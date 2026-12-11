@@ -29,6 +29,10 @@
     tryN(0);
   }
 
+  // 页面打开后就先把地图程序和底图取回来，滑到图 2 时不用再等
+  const warm = () => setTimeout(() => { loadLeaflet(() => {}); if (!window.TDT_KEY) new Image().src = 'img/ui/relief.webp'; }, 600);
+  if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm);
+
   // 标出来的车站：[站名, 最小缩放级, 文字放哪边]
   const KEY = { 峨眉: [0, 'r'], 金口河: [8.6, 'r'], 汉源: [8.6, 'l'], 甘洛: [0, 'r'], 普雄: [0, 'r'], 沙马拉达: [0, 'r'], 喜德: [window.innerWidth < 760 ? 7.6 : 0, 'b'], 冕宁: [0, 'l'], 西昌: [0, 'l'], 西昌南: [9.2, 'r'], 德昌: [0, 'l'], 米易: [0, 'l'], 攀枝花南: [0, 'l'] };
   const FAST = ['越西', '西昌西']; // 12306 截图里能核到的新线站（冕宁、攀枝花南是新老共用站）

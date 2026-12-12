@@ -6,7 +6,7 @@
   'use strict';
   if (!window.FIGS || !window.GEO) return;
   const G = window.GEO;
-  const C = { green: '#1f7a4c', olive: '#6d8b2f', blue: '#35577d', river: '#3b86c4', old: '#8d8170', red: '#c8281e', ink: '#2b1d17' };
+  const C = { green: '#2f5a45', olive: '#6d7a3f', blue: '#3b546b', river: '#5f87a3', old: '#8d8170', red: '#ad2a22', ink: '#1f1813' };
   const ref = n => `\u2060<sup class="ref"><a href="#ref-${n}" data-ref="${n}">${n}</a></sup>`;
   // Leaflet 按需加载，不挡页面渲染：依次试 jsDelivr、国内镜像、unpkg；同一个 npm 文件，SRI 一样
   const LF = { js: 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=', css: 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=' };

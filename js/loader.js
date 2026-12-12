@@ -45,7 +45,7 @@
   // 新成昆：从普雄脚下一条直线穿山到终点
   const nx0 = 60, nx1 = 1540, NY = x => 420 + (x - nx0) / (nx1 - nx0) * 76;
   const ndeg = Math.atan2(NY(nx1) - NY(nx0), nx1 - nx0) * 180 / Math.PI;
-  const emu = (() => { const c = x => `<path d="M${x - 62},-4V-21H${x}V-4Z" fill="#fffdf6"/><path d="M${x - 56},-15h50" stroke="#35577d" stroke-width="4"/>`; return c(-128) + c(-64) + `<path d="M-64,-4V-21H-28Q-8,-20 2,-5Q2,-4 -2,-4Z" fill="#fffdf6"/><path d="M-58,-15h28" stroke="#35577d" stroke-width="4"/><path d="M-22,-18Q-10,-16 -5,-9H-18Z" fill="#8aa3b8" stroke-width="2"/>`; })();
+  const emu = (() => { const c = x => `<path d="M${x - 62},-4V-21H${x}V-4Z" fill="#fffdf6"/><path d="M${x - 56},-15h50" stroke="#3b546b" stroke-width="4"/>`; return c(-128) + c(-64) + `<path d="M-64,-4V-21H-28Q-8,-20 2,-5Q2,-4 -2,-4Z" fill="#fffdf6"/><path d="M-58,-15h28" stroke="#3b546b" stroke-width="4"/><path d="M-22,-18Q-10,-16 -5,-9H-18Z" fill="#8aa3b8" stroke-width="2"/>`; })();
 
   const BOARDS = ['尼波', '沙马拉达', '喜德', '冕宁', '西昌', '德昌', '米易'];
   const at = n => xm(S.find(q => q[0] === n)[1]);
@@ -60,7 +60,7 @@
     <path d="${line(-900, 2496)} V${BASE} H-900Z" fill="url(#ld-g1)" stroke="none"/>
     <path d="M-900,${NY(-900) + 14}L2500,${NY(2500) + 14}V${BASE}H-900Z" fill="url(#ld-g2)" stroke="none"/>
     <path d="M${nx0},${NY(nx0) - 30}L${nx1},${NY(nx1) - 30}" stroke="#8b9384" stroke-width="2" stroke-dasharray="3 9"/>
-    <path d="M-900,${NY(-900)}L2500,${NY(2500)}" stroke="#35577d" stroke-width="3.4"/>
+    <path d="M-900,${NY(-900)}L2500,${NY(2500)}" stroke="#3b546b" stroke-width="3.4"/>
     <g id="ld-emu">${emu}</g>
     <path d="${line(-900, 2496)}" />
     ${G(170, puxiong)}${G(60, tree(46))}

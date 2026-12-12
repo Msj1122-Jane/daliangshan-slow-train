@@ -14,7 +14,7 @@
     const W = N ? 360 : 1000, H = N ? 660 : 352;
     const sp = N ? 9.6 : 12, r = N ? 4.1 : 5.1, box = sp * 10 + 10;
     const cols = N ? 3 : 7, gapX = N ? (W - 24 - cols * box) / (cols - 1) : (W - 16 - cols * box) / (cols - 1);
-    let s = `<defs><pattern id="f7h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f3e6c8"/><line x1="0" y1="0" x2="0" y2="7" stroke="#8a5a2b" stroke-width="2.6"/></pattern></defs>`;
+    let s = `<defs><pattern id="f7h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="rgba(236,228,210,.4)"/><line x1="0" y1="0" x2="0" y2="7" stroke="#8a5a2b" stroke-width="1.6" opacity=".6"/></pattern></defs>`;
     // 图例
     const lg = [[C.red, '工业和建筑业', 'chim'], ['#d9a03a', '农业', 'wheat'], ['#e6dccb', '服务业（商贸、交通，也含学校、医院、政府）', 'roof']];
     const LP = N ? [[12, 22], [140, 22], [12, 48]] : [[10, 28], [160, 28], [238, 28]];
@@ -29,7 +29,7 @@
       const col = i % cols, row = Math.floor(i / cols);
       const bx = (N ? 12 : 8) + col * (box + gapX) + (N && i === 6 ? box + gapX : 0), by = top + row * (box + (N ? 70 : 92));
       if (help) s += `<rect x="${bx - 6}" y="${by - 6}" width="${box + 12}" height="${box + 12}" rx="6" fill="url(#f7h)"/>`;
-      s += `<rect x="${bx}" y="${by}" width="${box}" height="${box}" rx="4" fill="#fffaf0" stroke="${n === '越西' ? C.red : '#d9c7a3'}" stroke-width="${n === '越西' ? 3 : 1.2}"/>`;
+      s += `<rect x="${bx}" y="${by}" width="${box}" height="${box}" rx="2" fill="rgba(236,228,210,.55)" stroke="${n === '越西' ? C.red : 'rgba(31,24,19,.25)'}" stroke-width="${n === '越西' ? 2.6 : 1}"/>`;
       let g = '';
       for (let k = 0; k < 100; k++) {
         const c = k % 10, rr = 9 - Math.floor(k / 10);
@@ -145,11 +145,11 @@
       const cx = N ? 84 : 170 + i * 330, cy = N ? 96 + i * 168 : 212;
       const hi = n === '西昌';
       s += `<g class="f9-clock" data-i="${i}">`;
-      s += `<circle cx="${cx}" cy="${cy}" r="${R + 10}" fill="${C.lac}"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#fffdf5"/>`;
-      s += `<path class="f9-sec" d="" fill="${hi ? C.red : '#e88a3a'}" opacity=".85"/>`;
-      for (let k = 0; k < 60; k++) { const big = k % 5 === 0, p1 = pt(cx, cy, R - 3, k * 12), p2 = pt(cx, cy, R - (big ? 14 : 8), k * 12); s += `<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${C.lac}" stroke-width="${big ? 3 : 1.2}"/>`; }
-      for (let h = 1; h <= 12; h++) { const p = pt(cx, cy, R - (N ? 24 : 34), h * 60); s += T(p[0].toFixed(1), (p[1] + (N ? 4.5 : 7)).toFixed(1), h, { a: 'middle', s: N ? 12 : 20, w: 800, f: C.lac }); }
-      s += `<line class="f9-h" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - R * .5}" stroke="${C.lac}" stroke-width="${N ? 4 : 6}" stroke-linecap="round"/><line class="f9-m" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - R * .78}" stroke="${C.lac}" stroke-width="${N ? 2.4 : 3.4}" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="${N ? 4 : 6}" fill="${C.red}"/>`;
+      s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(236,228,210,.6)" stroke="${C.lac}" stroke-width="1.8"/><circle cx="${cx}" cy="${cy}" r="${R + 7}" fill="none" stroke="${C.lac}" stroke-width=".8" opacity=".45"/>`;
+      s += `<path class="f9-sec" d="" fill="${hi ? C.red : '#c8912f'}" opacity="${hi ? .62 : .5}"/>`;
+      for (let k = 0; k < 12; k++) { const p1 = pt(cx, cy, R - 3, k * 60), p2 = pt(cx, cy, R - (k % 3 ? 9 : 15), k * 60); s += `<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${C.lac}" stroke-width="${k % 3 ? 1.4 : 2.4}"/>`; }
+      for (const h of [12, 3, 6, 9]) { const p = pt(cx, cy, R - (N ? 24 : 32), h * 60); s += T(p[0].toFixed(1), (p[1] + (N ? 4.5 : 7)).toFixed(1), h, { a: 'middle', s: N ? 13 : 20, w: 700, f: C.lac, extra: ' style="font-family:var(--serif)"' }); }
+      s += `<line class="f9-h" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - R * .5}" stroke="${C.lac}" stroke-width="${N ? 3 : 4}" stroke-linecap="round"/><line class="f9-m" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - R * .78}" stroke="${C.lac}" stroke-width="${N ? 1.8 : 2.2}" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="${N ? 3 : 4}" fill="${C.lac}"/><circle cx="${cx}" cy="${cy}" r="${N ? 4 : 6}" fill="${C.red}"/>`;
       if (!N) {
         s += T(cx, 52, n, { a: 'middle', s: 26, w: 900, f: hi ? C.red : C.lac });
         s += T(cx, 362, `南下 ${a} 到 → 北上 ${d} 开`, { a: 'middle', s: 16, f: C.muted });
@@ -200,7 +200,7 @@
       { k: 'nibo', title: '尼波', stamp: '尼波站', lines: ['依火五沙、阿西木果、阿西五且 · 土豆和土特产 ' + ref(22)], notes: [['note', '69 岁的依火达拉牵羊上车（2025）', 11]] },
       { k: 'yanxian', title: '沿线', stamp: '', lines: ['吉克木果 · 羊 ' + ref(22)], notes: [['note', '翁古木且坐慢车去买种羊，车费 10 元，雇车要 500—600 元（2019）', 13]] },
       { k: 'lugu', title: '泸沽', stamp: '冕宁站', lines: ['<small>新华社报道里的手账没写这一站，下面的贴纸来自《人民日报》的报道。</small>'], notes: [['note', '阿依阿呷：“这一篓子能卖 400 块钱”（2025）', 11]] },
-      { k: 'last', title: '最后一页', stamp: '', lines: ['手艺人、村支书、包工头……', '谁有活干，谁要找人，都记在这里。 ' + ref(22), '<small>原手账记着联系方式；这本示意手账不写任何号码。</small>'], notes: [] }
+      { k: 'last', title: '最后一页', stamp: '', lines: ['手艺人、村党组织书记、招揽劳务的包工头……', '谁有活干，谁要找人，都记在这里。 ' + ref(22), '<small>原手账记着联系方式；这本示意手账不写任何号码。</small>'], notes: [] }
     ];
     const root = div('f-nb' + (N ? ' narrow' : ''), `
       <div class="nb-book"><div class="nb-spread"><div class="nb-l"></div><div class="nb-r"></div></div><div class="nb-leaf"></div></div>
@@ -251,8 +251,8 @@
         T(tx + 14, ty + (N ? 25 : 28), '普雄 → 西昌', { s: N ? 16 : 18, w: 900, f: '#3a2414' }) + T(tx + 14, ty + (N ? 48 : 54), y + ' 年', { s: N ? 14 : 15, f: '#8a5a2a', w: 700 }) + T(tx + tw * .85, ty + th / 2 + 6, '12.5 元', { a: 'middle', s: N ? 15 : 17, w: 900, f: C.green2 }) + `</g>`;
       s += `<line x1="${cx}" y1="${ty + th}" x2="${cx}" y2="${cy - R - 30}" stroke="#8a7a66" stroke-width="2" stroke-dasharray="2 3"/>`;
       // 钟面 = 一天的收入
-      s += `<circle cx="${cx}" cy="${cy}" r="${R + 8}" fill="${C.lac}"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="#fffdf5"/>`;
-      s += `<path class="f11-sec" data-h="${h}" d="" fill="${C.red}" opacity=".82"/>`;
+      s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(236,228,210,.6)" stroke="${C.lac}" stroke-width="1.8"/><circle cx="${cx}" cy="${cy}" r="${R + 7}" fill="none" stroke="${C.lac}" stroke-width=".8" opacity=".45"/>`;
+      s += `<path class="f11-sec" data-h="${h}" d="" fill="${C.red}" opacity=".62"/>`;
       for (let k = 0; k < 24; k++) { const p1 = pt(cx, cy, R - 2, k), p2 = pt(cx, cy, R - (k % 6 ? 8 : 15), k); s += `<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${C.lac}" stroke-width="${k % 6 ? 1.3 : 2.6}"/>`; }
       const o8 = R + 8, fs = N ? 12.5 : 13.5, hc = '#6b5848';
       s += T(cx, cy - o8 - 9, '0时', { a: 'middle', s: fs, f: hc, w: 700 }) + T(cx, cy + o8 + 20, '12时', { a: 'middle', s: fs, f: hc, w: 700 }) +

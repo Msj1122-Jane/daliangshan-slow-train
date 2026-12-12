@@ -36,7 +36,7 @@
     const segInfo = [
       { name: '峨眉—普雄', col: '#8a6a44' },
       { name: '普雄—西昌', col: C.green },
-      { name: '西昌南—攀枝花南', col: '#2f6fae' }
+      { name: '西昌南—攀枝花南', col: '#3b546b' }
     ].map((g, j) => { const m = SUM[sk.find(k => seg({ segment: k }) === j)]; return Object.assign(g, { n: m.n, med: m.median_road_km, over: m.over30 }); });
     const NS = SS.length;
     const CTY = { 甘洛: '甘洛县', 越西: '越西县', 喜德: '喜德县', 冕宁: '冕宁县', 西昌: '西昌市', 德昌: '德昌县', 米易: '米易县', 盐边: '盐边县', 攀枝花: '攀枝花市', 汉源: '雅安市汉源县', '': '乐山市境内' };
@@ -112,8 +112,8 @@
       return N ? `<g class="f14-lab" data-n="${n}">` + T(base + q.road_km * k + 6 + dx, py + 4.5 + dy, txt, { s: 12, w: 900, f: C.red }) + `</g>`
         : `<g class="f14-lab" data-n="${n}">` + T(px + 6 + dx, base + q.road_km * k + 16 + dy, txt, { s: 13.5, w: 900, f: C.red }) + `</g>`;
     };
-    s += N ? lab('乐武', '63.5 公里') + lab('尼波', '46.0') + lab('德昌', '4.8 公里')
-      : lab('乐武', '乐武 63.5 公里') + lab('尼波', '尼波 46.0', -56, 18) + lab('德昌', '德昌 4.8 公里', 0, 6);
+    s += N ? lab('红峰', '53.4 公里') + lab('尼波', '46.0') + lab('德昌', '4.8 公里')
+      : lab('红峰', '红峰 53.4 公里') + lab('尼波', '尼波 46.0', -56, 18) + lab('德昌', '德昌 4.8 公里', 0, 6);
     const root = div('f-line' + (N ? ' narrow' : ''), svg(W, H, s) + `
       <div class="ctrl f14-ctrl"><button type="button" data-s="0">尼波 vs 德昌</button><button type="button" data-s="1">全部 ${NS} 站</button><button type="button" data-s="4">峨眉—普雄</button><button type="button" data-s="3">西昌南—攀枝花南</button><button type="button" data-s="5">帮扶县</button><button type="button" data-s="2">普雄—西昌</button></div>
       <p class="say f14-say"></p>`);
@@ -180,14 +180,14 @@
       s += `<path d="M${X[0]},${Y} q${(X[1] - X[0]) / 4},-22 ${(X[1] - X[0]) / 2},0 t${(X[1] - X[0]) / 2},0" fill="none" stroke="#a0784a" stroke-width="7" stroke-dasharray="12 7" stroke-linecap="round"/>`;
       s += `<line x1="${X[1]}" y1="${Y}" x2="${X[2]}" y2="${Y}" stroke="${C.blue}" stroke-width="10" stroke-linecap="round"/><line x1="${X[2]}" y1="${Y}" x2="${X[3]}" y2="${Y}" stroke="#a9a192" stroke-width="6" stroke-linecap="round"/>`;
       ['普雄', '越西站', '西昌西', '西昌'].forEach((n, i) => { s += `<circle cx="${X[i]}" cy="${Y}" r="10" fill="#fff" stroke="${i === 1 || i === 2 ? C.blue2 : C.ink}" stroke-width="3.6"/>` + T(X[i], Y - 22, n, { a: 'middle', s: 16, w: 800 }); });
-      s += T((X[0] + X[1]) / 2, Y + 34, '公路 35 公里，约 1 小时', { a: 'middle', s: 14.5, w: 700, f: '#7a5326' }) + T((X[0] + X[1]) / 2, Y + 54, '班车票价没查到，没算', { a: 'middle', s: 13, f: C.muted });
+      s += T((X[0] + X[1]) / 2, Y + 34, '公路 35 公里，半小时到 1 小时', { a: 'middle', s: 14.5, w: 700, f: '#7a5326' }) + T((X[0] + X[1]) / 2, Y + 54, '另付班车费', { a: 'middle', s: 13, f: C.muted });
       s += T((X[1] + X[2]) / 2, Y + 34, '动车 46—60 分钟', { a: 'middle', s: 14.5, w: 700, f: C.blue2 }) + T((X[1] + X[2]) / 2, Y + 54, '车票 32 元起', { a: 'middle', s: 13, w: 700, f: C.blue2 });
       s += T(X[3] + 16, Y + 5, '进城约 20 分钟', { s: 14.5, w: 700, f: C.muted });
       s += `<line x1="900" y1="${Y - 34}" x2="900" y2="${Y + 40}" stroke="${C.green}" stroke-width="2" stroke-dasharray="4 4"/>` + T(900, Y + 58, '慢车这时才到西昌', { a: 'middle', s: 13, w: 700, f: C.green2 });
-      s += `<path d="M${X[3] + 4},${Y - 40} H896" stroke="${C.red}" stroke-width="1.6" fill="none" marker-end="url(#f15ar)"/>` + T((X[3] + 900) / 2 + 40, Y - 48, '大约早到 1 小时 40 分', { a: 'middle', s: 13.5, w: 800, f: C.red });
+      s += `<path d="M${X[3] + 4},${Y - 40} H896" stroke="${C.red}" stroke-width="1.6" fill="none" marker-end="url(#f15ar)"/>` + T((X[3] + 900) / 2 + 40, Y - 48, '早到一两个小时', { a: 'middle', s: 13.5, w: 800, f: C.red });
       s += T(30, 232, '线长按所需时间画', { s: 12.5, f: C.muted });
       s += `<g class="f15-chick">${I.chicken(X[1] + 70, Y - 8, 1.1)}${I.cross(X[1] + 98, Y - 42, .8)}</g>`;
-      s += T(535, 326, '约 2 小时 6 分到 2 小时 20 分（估算，没算候车）｜ 车票 32 元起，另加班车费 ｜ 鸡和羊上不了动车', { a: 'middle', s: 15.5, w: 800, f: C.blue2 }) + `</g>`;
+      s += T(535, 326, '约 1 个半到 2 个多小时（估算，不含候车）｜ 车票 32 元起，另付班车费 ｜ 鸡和羊上不了动车', { a: 'middle', s: 15.5, w: 800, f: C.blue2 }) + `</g>`;
     } else {
       s += `<g class="f15-a"><rect x="4" y="6" width="352" height="148" rx="10" class="f15-bg"/>` + T(16, 34, '坐慢车 · 一趟到底', { s: 17, w: 900, f: C.green2 });
       s += `<line x1="40" y1="78" x2="320" y2="78" stroke="${C.green}" stroke-width="9" stroke-linecap="round"/>`;
@@ -195,7 +195,7 @@
       s += `<circle cx="40" cy="78" r="9" fill="#fff" stroke="${C.green2}" stroke-width="3.4"/><circle cx="320" cy="78" r="9" fill="#fff" stroke="${C.green2}" stroke-width="3.4"/>` + T(40, 108, '普雄', { a: 'middle', s: 13.5, w: 800 }) + T(320, 108, '西昌', { a: 'middle', s: 13.5, w: 800 });
       s += T(180, 140, '3 小时 55 分 ｜ 12.5 元 ｜ 鸡羊能带', { a: 'middle', s: 14, w: 900, f: C.green2 }) + `</g>`;
       s += `<g class="f15-b"><rect x="4" y="166" width="352" height="366" rx="10" class="f15-bg"/>` + T(16, 194, '换动车 · 倒两次车', { s: 17, w: 900, f: C.blue2 });
-      const rows = [['普雄', ''], ['越西站', '公路 35 公里，约 1 小时（车费没查到）'], ['西昌西', '动车 46—60 分钟 · 32 元起'], ['西昌', '进城约 20 分钟']];
+      const rows = [['普雄', ''], ['越西站', '公路 35 公里，半小时到 1 小时，另付班车费'], ['西昌西', '动车 46—60 分钟 · 32 元起'], ['西昌', '进城约 20 分钟']];
       rows.forEach(([n, d], i) => {
         const y = 222 + i * 58;
         if (i) s += `<line x1="40" y1="${y - 58 + 10}" x2="40" y2="${y - 10}" stroke="${i === 1 ? '#a0784a' : i === 2 ? C.blue : '#a9a192'}" stroke-width="${i === 2 ? 8 : 6}" ${i === 1 ? 'stroke-dasharray="8 5"' : ''}/>` + T(58, y - 25, d, { s: 12.5, w: 700, f: i === 2 ? C.blue2 : '#7a5326' });
@@ -205,7 +205,7 @@
       const PXn = 300 / 235;
       s += T(16, 430, '按时间画：', { s: 12, f: C.muted }) + T(82, 430, '慢车 3 小时 55 分', { s: 12, w: 800, f: C.green2 });
       s += `<rect x="16" y="438" width="300" height="9" rx="4.5" fill="${C.green}"/><rect x="16" y="458" width="${(133 * PXn).toFixed(1)}" height="9" rx="4.5" fill="${C.blue}"/>` + T(16 + 133 * PXn + 8, 467, '换动车约 2 小时 13 分', { s: 12, w: 800, f: C.blue2 });
-      s += T(16, 496, '约 2 小时 6 分到 2 小时 20 分（估算）', { s: 13, w: 800, f: C.blue2 }) + T(16, 516, '车票 32 元起，另加班车费 · 鸡和羊上不了动车', { s: 13, w: 800, f: C.blue2 }) + `</g>`;
+      s += T(16, 496, '约 1 个半到 2 个多小时（估算）', { s: 13, w: 800, f: C.blue2 }) + T(16, 516, '车票 32 元起，另付班车费 · 鸡和羊上不了动车', { s: 13, w: 800, f: C.blue2 }) + `</g>`;
     }
     const root = div('f-route' + (N ? ' narrow' : ''), `
       <div class="ctrl f15-ctrl"><span>这位老乡（示意）带着：</span><button type="button" data-l="0">空着手</button><button type="button" data-l="1">背一篓菜</button><button type="button" data-l="2">牵一只羊</button>
@@ -219,8 +219,8 @@
       if (L === 2) { a = 1; bb = 0; t = '牵着羊，只能走上面这条：动车不让带活的家禽家畜。'; }
       else if (L < 0 || Hh < 0) { t = L < 0 ? '先选他带什么出门。' : '再选他赶不赶时间。'; }
       else if (Hh === 0) { a = 1; bb = 0; t = '不赶时间：慢车一趟到底，12.5 元，不用换车。'; }
-      else if (L === 0) { a = 0; bb = 1; t = '空着手又赶时间：换动车大约能快 1 小时 40 分，但车票要多花将近 20 元，另加班车费，还要多倒两次车。'; }
-      else { a = 1; bb = 1; t = '背一篓菜又赶时间：两条路都能走。换动车大约快 1 小时 40 分，但要多倒两次车，车票多花将近 20 元，另加班车费。'; }
+      else if (L === 0) { a = 0; bb = 1; t = '空着手又赶时间：换动车能快一两个小时，但车票要多花将近 20 元，另付班车费，还要多倒两次车。'; }
+      else { a = 1; bb = 1; t = '背一篓菜又赶时间：两条路都能走。换动车能快一两个小时，但要多倒两次车，车票多花将近 20 元，另付班车费。'; }
       root.classList.toggle('pa', a && !bb); root.classList.toggle('pb', bb && !a);
       say.textContent = t;
     };
@@ -274,7 +274,7 @@
     const yr = v => N ? 56 + (v - 2016) / 14 * 470 : 40 + (v - 2016) / 14 * 920;
     if (!N) {
       const ay = 214;
-      s += `<rect x="${yr(2016)}" y="20" width="${yr(2020.99) - yr(2016)}" height="176" rx="8" fill="#f3e3c0" opacity=".7"/><rect x="${yr(2021)}" y="20" width="${yr(2025.99) - yr(2021)}" height="176" rx="8" fill="#e4ecd9" opacity=".8"/><rect x="${yr(2026)}" y="20" width="${yr(2030) - yr(2026)}" height="176" rx="8" fill="none" stroke="#9a8f80" stroke-dasharray="5 4"/>`;
+      s += `<rect x="${yr(2016)}" y="20" width="${yr(2020.99) - yr(2016)}" height="176" rx="8" fill="#f3e3c0" opacity=".28"/><rect x="${yr(2021)}" y="20" width="${yr(2025.99) - yr(2021)}" height="176" rx="8" fill="#e4ecd9" opacity=".28"/><rect x="${yr(2026)}" y="20" width="${yr(2030) - yr(2026)}" height="176" rx="8" fill="none" stroke="#9a8f80" stroke-dasharray="5 4"/>`;
       s += T(yr(2016) + 12, 46, '脱贫攻坚那几年：先求出得去', { s: 16, w: 900, f: '#8a5a1a' });
       ['新改建农村公路 1.39 万公里', '97.4% 的建制村通了客车', '直升机把挖掘机吊进阿布洛哈村修路'].forEach((t, i) => { s += T(yr(2016) + 12, 76 + i * 24, '· ' + t, { s: 14, f: C.ink }); });
       s += T(yr(2021) + 12, 46, '这几年：再求出得快', { s: 16, w: 900, f: C.green2 });
@@ -289,7 +289,7 @@
       s += `<path d="M${yr(2016)},${ay + 36} H${yr(2026.95)}" stroke="${C.green}" stroke-width="4"/><path d="M${yr(2026.95)},${ay + 36} H${yr(2029.6)}" stroke="${C.green}" stroke-width="4" stroke-dasharray="6 7"/>` + T(yr(2016), ay + 56, '慢车：按时刻表一天一趟', { s: 13.5, w: 800, f: C.green2 }) + T(yr(2030), ay + 43, '？', { a: 'middle', s: 24, w: 900, f: C.green2 });
     } else {
       const ax = 54;
-      s += `<rect x="6" y="${yr(2016) - 10}" width="${W - 12}" height="${yr(2020.99) - yr(2016) + 10}" rx="8" fill="#f3e3c0" opacity=".7"/><rect x="6" y="${yr(2021)}" width="${W - 12}" height="${yr(2025.99) - yr(2021)}" rx="8" fill="#e4ecd9" opacity=".8"/><rect x="6" y="${yr(2026)}" width="${W - 12}" height="${yr(2030) - yr(2026) + 10}" rx="8" fill="none" stroke="#9a8f80" stroke-dasharray="5 4"/>`;
+      s += `<rect x="6" y="${yr(2016) - 10}" width="${W - 12}" height="${yr(2020.99) - yr(2016) + 10}" rx="8" fill="#f3e3c0" opacity=".28"/><rect x="6" y="${yr(2021)}" width="${W - 12}" height="${yr(2025.99) - yr(2021)}" rx="8" fill="#e4ecd9" opacity=".28"/><rect x="6" y="${yr(2026)}" width="${W - 12}" height="${yr(2030) - yr(2026) + 10}" rx="8" fill="none" stroke="#9a8f80" stroke-dasharray="5 4"/>`;
       s += `<line x1="${ax}" y1="${yr(2016)}" x2="${ax}" y2="${yr(2030)}" stroke="${C.ink}" stroke-width="2"/>`;
       [2016, 2021, 2026, 2030].forEach(v => { s += T(ax - 6, yr(v) + (v === 2016 || v === 2030 ? 4 : 14), v, { a: 'end', s: 12, f: C.muted }); });
       [[2022.95, '2022.12'], [2025.99, '2025.12']].forEach(([v, t]) => { s += `<circle cx="${ax}" cy="${yr(v) - (v > 2025 ? 6 : 0)}" r="5" fill="${C.red}"/>` + T(ax - 8, yr(v) + (v > 2025 ? -6 : 4), t, { a: 'end', s: 12, w: 800, f: C.red }); });

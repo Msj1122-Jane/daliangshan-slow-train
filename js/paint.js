@@ -20,20 +20,22 @@
   function ridged(u, s, o) { let v = 0, a = .5, f = 1, n = 0; for (let k = 0; k < (o || 4); k++) { const r = 1 - Math.abs(2 * vn(u * f, s + k * 13) - 1); v += a * r * r; n += a; a *= .5; f *= 2.1; } return v / n; }
 
   /* ---------- 一天的色板（按分钟插值） ---------- */
+  // 水墨 + 矿物色：天空近纸色，山用花青、石青、墨绿层层淡出，不用亮蓝亮绿
   const KEYS = [
-    { t: 395, sky: ['#060a24', '#10174a', '#221f68', '#3a2c76'], stars: 1, cloud: ['#1c1f4e', '#37326f'], m: ['#252a62', '#1e2156', '#181946', '#111236'], ground: '#1b172e', grass: '#1a2335', fore: '#090817', light: '#7c80e2', win: 1, rim: .2, fog: '#3a3a7a' },
-    { t: 446, sky: ['#131c5a', '#3e2e84', '#b5447c', '#ff9158'], stars: .45, cloud: ['#583a78', '#ff9b7c'], m: ['#5c4689', '#4a397a', '#372b64', '#27214c'], ground: '#35283e', grass: '#33434a', fore: '#171128', light: '#ffa86c', win: .9, rim: .55, fog: '#c88aa8' },
-    { t: 472, sky: ['#2b58b6', '#7577c3', '#ff986a', '#ffd47a'], stars: .04, cloud: ['#c98bb2', '#ffd3a2'], m: ['#9b88c4', '#7b6caf', '#545f94', '#33596a'], ground: '#5c4535', grass: '#4d7a38', fore: '#1f2f1b', light: '#ffbf63', win: .5, rim: 1, fog: '#ffd9c4' },
-    { t: 535, sky: ['#2278d6', '#55a9ea', '#b4ddf5', '#fff0be'], stars: 0, cloud: ['#ffffff', '#fff1cf'], m: ['#94badd', '#6b9eca', '#468a8a', '#3a7b43'], ground: '#8a6a43', grass: '#5d9c39', fore: '#2b4a1f', light: '#ffe39c', win: .18, rim: .6, fog: '#ffffff' },
-    { t: 665, sky: ['#126dd8', '#43a1ef', '#9bd7fb', '#e0f5ff'], stars: 0, cloud: ['#ffffff', '#ffffff'], m: ['#a6c9ea', '#7aafdb', '#479b89', '#438f3d'], ground: '#a27947', grass: '#6aaf3a', fore: '#2b531f', light: '#fff4c8', win: .12, rim: .35, fog: '#ffffff' },
-    { t: 760, sky: ['#186bd0', '#4a9ee6', '#a5d8f6', '#ecf3dc'], stars: 0, cloud: ['#ffffff', '#fff8e6'], m: ['#aac6e2', '#80acd6', '#559a86', '#4f8c3c'], ground: '#a87d4a', grass: '#73ab3c', fore: '#2f5220', light: '#fff0c0', win: .12, rim: .35, fog: '#ffffff' },
-    { t: 880, sky: ['#1b66c9', '#529fe2', '#aedaf2', '#f6ecc8'], stars: 0, cloud: ['#ffffff', '#fff0d2'], m: ['#b0c2d8', '#879fca', '#5d9088', '#54863d'], ground: '#a27848', grass: '#77a53a', fore: '#2f4e1f', light: '#ffe6a6', win: .14, rim: .45, fog: '#fff6e0' },
-    { t: 960, sky: ['#2866bd', '#62a0dc', '#cfdcc4', '#ffe6b0'], stars: 0, cloud: ['#fff6e4', '#ffdcaa'], m: ['#b4b6ca', '#8a9cc4', '#658c8b', '#56813e'], ground: '#9d7145', grass: '#7c9d37', fore: '#2f481e', light: '#ffd585', win: .18, rim: .6, fog: '#ffecce' },
-    { t: 1012, sky: ['#2f66b4', '#6fa0d4', '#e6d3a4', '#ffdc9c'], stars: 0, cloud: ['#fff0da', '#ffd09a'], m: ['#b9b0bf', '#9499bb', '#6d8a88', '#5b7b3f'], ground: '#966b41', grass: '#7f9436', fore: '#2f431d', light: '#ffc96f', win: .24, rim: .75, fog: '#ffe4bd' }
+    { t: 395, sky: ['#0d121b', '#151c27', '#1f2834', '#2c3540'], stars: .8, cloud: ['#1b222c', '#28313c'], m: ['#2a323d', '#222a34', '#1a212a', '#12181e'], ground: '#17181a', grass: '#1a211e', fore: '#0a0c0d', light: '#8e9aab', win: 1, rim: .12, fog: '#333d49' },
+    { t: 428, sky: ['#141b28', '#1f2836', '#3b3f4c', '#5b5560'], stars: .3, cloud: ['#2a303b', '#4a4650'], m: ['#3a404c', '#323845', '#283039', '#1c2522'], ground: '#25221f', grass: '#26302b', fore: '#101211', light: '#b0a090', win: .95, rim: .2, fog: '#4a4c56' },
+    { t: 438, sky: ['#8796a6', '#b2b6bc', '#dccab4', '#ead9be'], stars: 0, cloud: ['#b8b2ae', '#e6d6c2'], m: ['#9a9ca8', '#7c8492', '#5b6668', '#3e4c40'], ground: '#5a4b3c', grass: '#4f5e45', fore: '#1d231b', light: '#e8c49a', win: .55, rim: .5, fog: '#e4d9c8' },
+    { t: 472, sky: ['#687e96', '#9ea4b0', '#dcc3a6', '#ecdbbd'], stars: .03, cloud: ['#bcaaa0', '#ebdac4'], m: ['#9ea0ab', '#7f8796', '#5b6a6d', '#3d5043'], ground: '#655341', grass: '#56684a', fore: '#20271e', light: '#ecc592', win: .5, rim: .7, fog: '#e9ddcb' },
+    { t: 535, sky: ['#7690a8', '#a3b4c1', '#d2d7d2', '#ece5d4'], stars: 0, cloud: ['#efe9dd', '#ebe3d3'], m: ['#a6b1bb', '#8696a2', '#647b73', '#4a6248'], ground: '#857059', grass: '#6a7c52', fore: '#283124', light: '#efdfbc', win: .18, rim: .45, fog: '#eee8dc' },
+    { t: 665, sky: ['#6b8fad', '#9ab3c6', '#cad7dc', '#ebe7da'], stars: 0, cloud: ['#f1ece2', '#ece6da'], m: ['#a3b3c0', '#8299a9', '#5f7d74', '#4b6648'], ground: '#93785a', grass: '#6e8350', fore: '#293223', light: '#f2e6c8', win: .12, rim: .35, fog: '#efebe2' },
+    { t: 760, sky: ['#6e8fab', '#9db4c5', '#cfd9da', '#ede7d6'], stars: 0, cloud: ['#f1ece1', '#ede5d6'], m: ['#a7b4c0', '#869aa9', '#627e75', '#4e6749'], ground: '#977b5c', grass: '#728551', fore: '#2b3324', light: '#f1e3c2', win: .12, rim: .35, fog: '#efe9df' },
+    { t: 880, sky: ['#7290aa', '#a2b5c2', '#d6d8d0', '#efe5cf'], stars: 0, cloud: ['#f0e9db', '#ede2cd'], m: ['#acb3bf', '#8b99a8', '#677c74', '#527047'], ground: '#977a5a', grass: '#768550', fore: '#2c3323', light: '#f0dcb4', win: .14, rim: .4, fog: '#f0e7d6' },
+    { t: 960, sky: ['#7a8fa6', '#a8b0b8', '#ddd0b5', '#efdcbb'], stars: 0, cloud: ['#efe3cf', '#ead6b8'], m: ['#b0afb9', '#8f97a6', '#6a7a74', '#55693f'], ground: '#93744f', grass: '#7a8049', fore: '#2c3021', light: '#eccf9c', win: .18, rim: .5, fog: '#eee0c8' },
+    { t: 1012, sky: ['#7e8ca1', '#aca7aa', '#e1c9a2', '#ecd3a8'], stars: 0, cloud: ['#ecdcc6', '#e6cba6'], m: ['#b3aab3', '#9394a6', '#6e7874', '#596638'], ground: '#8e6c4a', grass: '#7c7a45', fore: '#2c2d20', light: '#e8c286', win: .24, rim: .6, fog: '#ecdbc1' }
   ];
   const STORM = { sky: ['#353d4c', '#525c6b', '#77808c', '#959ea8'], cloud: ['#454d5a', '#6a727e'], m: ['#6b7584', '#596372', '#46515d', '#384840'], ground: '#4a4038', grass: '#3c5131', fore: '#192018', light: '#c8d0d8', rim: .08, win: .65, fog: '#9aa2aa', stars: 0 };
   // 颜料感：压掉三成饱和度，再透一点纸色，和手绘、文字纸接得上
-  const pig = c => { const l = c[0] * .3 + c[1] * .59 + c[2] * .11, d = [0, 1, 2].map(i => lerp(c[i], l, .3)); return mix(d, [246, 232, 206], .07); };
+  const pig = c => { const l = c[0] * .3 + c[1] * .59 + c[2] * .11, d = [0, 1, 2].map(i => lerp(c[i], l, .12)); return mix(d, [240, 230, 210], .05); };
   function prep(k) { const o = {}; for (const key in k) { const v = k[key]; o[key] = Array.isArray(v) ? v.map(q => pig(hex(q))) : typeof v === 'string' ? pig(hex(v)) : v; } return o; }
   const PK = KEYS.map(prep), PS = prep(STORM);
   function blend(a, b, t) {
@@ -82,33 +84,37 @@
     if (kind === 0) { // 柏
       ctx.beginPath(); ctx.moveTo(x + sway, y - s * 1.35); ctx.quadraticCurveTo(x + s * .42, y - s * .5, x + s * .3, y - s * .25); ctx.lineTo(x - s * .3, y - s * .25); ctx.quadraticCurveTo(x - s * .42, y - s * .5, x + sway, y - s * 1.35); ctx.fill();
     } else {
-      ctx.beginPath(); ctx.arc(x + sway * .5, y - s * .7, s * .42, 0, 6.29); ctx.arc(x - s * .28 + sway * .4, y - s * .5, s * .3, 0, 6.29); ctx.arc(x + s * .3 + sway * .4, y - s * .52, s * .3, 0, 6.29); ctx.fill();
-      ctx.fillStyle = rgb(mix(c, WHITE, .18)); ctx.beginPath(); ctx.arc(x - s * .1 + sway * .5, y - s * .82, s * .2, 0, 6.29); ctx.fill();
-      if (fruit) { ctx.fillStyle = '#ff8a1c'; for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.arc(x + Math.cos(k * 2.4) * s * .3 + sway * .5, y - s * .65 + Math.sin(k * 2.4) * s * .25, s * .055 + .6, 0, 6.29); ctx.fill(); } }
+      // 点叶法：一簇簇横点，下密上疏
+      ctx.fillStyle = rgb(mix(c, BLACK, .25), .9);
+      for (let k = 0; k < 16; k++) {
+        const a = k * 2.39996, r = Math.sqrt(k / 16) * s * .42;
+        ctx.beginPath(); ctx.ellipse(x + Math.cos(a) * r * 1.15 + sway * .5, y - s * .68 + Math.sin(a) * r * .75, s * .1, s * .055, -.25, 0, 6.29); ctx.fill();
+      }
+      void fruit;
     }
   }
   /* 人：剪影 + 彩色衣服。kind: 0 背篓 1 抱鸡 2 学生 3 披擦尔瓦的老人 4 拎年肉 */
   function person(ctx, x, y, s, kind, hue, bob) {
     const by = y - bob;
-    const cloth = ['#c8281e', '#f2b630', '#2f6fd0', '#1b1a22', '#7a3cb0', '#e5562a'][hue % 6];
+    const cloth = ['#2a2628', '#3a2e2a', '#232a33', '#5a2622', '#2c3330', '#463626'][hue % 6];
     ctx.fillStyle = '#2a1b17';
     ctx.fillRect(x - s * .12, by - s * .32, s * .09, s * .32); ctx.fillRect(x + s * .03, by - s * .32, s * .09, s * .32);
     ctx.fillStyle = cloth;
-    if (kind === 3) { ctx.beginPath(); ctx.moveTo(x - s * .32, by - s * .3); ctx.lineTo(x, by - s * .92); ctx.lineTo(x + s * .32, by - s * .3); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#f2b630'; ctx.fillRect(x - s * .3, by - s * .36, s * .6, s * .05); }
+    if (kind === 3) { ctx.beginPath(); ctx.moveTo(x - s * .32, by - s * .3); ctx.lineTo(x, by - s * .92); ctx.lineTo(x + s * .32, by - s * .3); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#b8862e'; ctx.fillRect(x - s * .3, by - s * .36, s * .6, s * .04); }
     else { ctx.beginPath(); ctx.moveTo(x - s * .2, by - s * .3); ctx.lineTo(x - s * .16, by - s * .82); ctx.lineTo(x + s * .16, by - s * .82); ctx.lineTo(x + s * .2, by - s * .3); ctx.closePath(); ctx.fill(); }
-    ctx.fillStyle = '#b57a4c'; ctx.beginPath(); ctx.arc(x, by - s * .95, s * .13, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#4a3528'; ctx.beginPath(); ctx.arc(x, by - s * .95, s * .13, 0, 6.29); ctx.fill();
     ctx.fillStyle = '#2a1d17'; ctx.beginPath(); ctx.arc(x, by - s * 1.0, s * .135, Math.PI, 0); ctx.fill();
     if (kind === 0) { // 背篓
-      ctx.fillStyle = '#c99a52'; ctx.beginPath(); ctx.moveTo(x - s * .34, by - s * 1.02); ctx.lineTo(x - s * .12, by - s * 1.02); ctx.lineTo(x - s * .16, by - s * .42); ctx.lineTo(x - s * .3, by - s * .42); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#9a7646'; ctx.beginPath(); ctx.moveTo(x - s * .34, by - s * 1.02); ctx.lineTo(x - s * .12, by - s * 1.02); ctx.lineTo(x - s * .16, by - s * .42); ctx.lineTo(x - s * .3, by - s * .42); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = '#8a6430'; ctx.lineWidth = .8; for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(x - s * .33 + k * .005 * s, by - s * (1.02 - k * .15)); ctx.lineTo(x - s * .13, by - s * (1.02 - k * .15)); ctx.stroke(); }
-      ctx.fillStyle = '#6fae3a'; ctx.beginPath(); ctx.arc(x - s * .23, by - s * 1.04, s * .09, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#5c6e3e'; ctx.beginPath(); ctx.arc(x - s * .23, by - s * 1.04, s * .09, Math.PI, 0); ctx.fill();
     } else if (kind === 1) { // 抱鸡
-      ctx.fillStyle = '#fff3dc'; ctx.beginPath(); ctx.ellipse(x + s * .2, by - s * .62, s * .14, s * .1, 0, 0, 6.29); ctx.fill();
-      ctx.fillStyle = '#e0301e'; ctx.beginPath(); ctx.arc(x + s * .33, by - s * .72, s * .035, 0, 6.29); ctx.fill();
+      ctx.fillStyle = '#e8dfcf'; ctx.beginPath(); ctx.ellipse(x + s * .2, by - s * .62, s * .14, s * .1, 0, 0, 6.29); ctx.fill();
+      ctx.fillStyle = '#a8322a'; ctx.beginPath(); ctx.arc(x + s * .33, by - s * .72, s * .035, 0, 6.29); ctx.fill();
     } else if (kind === 2) { // 书包
-      ctx.fillStyle = '#e0301e'; ctx.fillRect(x - s * .3, by - s * .78, s * .14, s * .3);
+      ctx.fillStyle = '#8a3a2e'; ctx.fillRect(x - s * .3, by - s * .78, s * .14, s * .3);
     } else if (kind === 4) { // 年肉
-      ctx.fillStyle = '#d4685a'; ctx.fillRect(x + s * .16, by - s * .55, s * .16, s * .2); ctx.fillStyle = '#f5e2c8'; ctx.fillRect(x + s * .16, by - s * .55, s * .16, s * .05);
+      ctx.fillStyle = '#a8322a'; ctx.fillRect(x + s * .16, by - s * .55, s * .16, s * .2); ctx.fillStyle = '#f5e2c8'; ctx.fillRect(x + s * .16, by - s * .55, s * .16, s * .05);
     }
   }
   function goat(ctx, x, y, s, c) {
@@ -167,21 +173,11 @@
       const sy = hz - 40 - e * 470;
       const vis = 1 - st.wet * .9;
       const low = 1 - clamp(e * 2.2, 0, 1);
-      const sc = mix([255, 248, 220], p.light, .4 + low * .5);
-      const R = 300 + low * 260;
-      const g2 = ctx.createRadialGradient(sx, sy, 20, sx, sy, R);
-      g2.addColorStop(0, rgb(sc, .75 * vis)); g2.addColorStop(.25, rgb(p.light, .28 * vis)); g2.addColorStop(1, rgb(p.light, 0));
-      ctx.fillStyle = g2; ctx.fillRect(sx - R, sy - R, R * 2, R * 2);
-      if (low > .2 && vis > .3) { // 光芒
-        ctx.save(); ctx.translate(sx, sy); ctx.rotate(st.now * .012);
-        for (let k = 0; k < 16; k++) {
-          ctx.rotate(Math.PI * 2 / 16);
-          ctx.fillStyle = rgb(sc, .07 * low * vis);
-          ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(1400, -46 - (k % 3) * 22); ctx.lineTo(1400, 46 + (k % 2) * 30); ctx.lineTo(0, 6); ctx.fill();
-        }
-        ctx.restore();
-      }
-      ctx.fillStyle = rgb(mix(sc, WHITE, .35), vis); ctx.beginPath(); ctx.arc(sx, sy, 38 + low * 10, 0, 6.29); ctx.fill();
+      const sc = mix([246, 236, 214], [196, 72, 48], .25 + low * .65);
+      const g2 = ctx.createRadialGradient(sx, sy, 30, sx, sy, 150);
+      g2.addColorStop(0, rgb(sc, .22 * vis)); g2.addColorStop(1, rgb(sc, 0));
+      ctx.fillStyle = g2; ctx.fillRect(sx - 150, sy - 150, 300, 300);
+      ctx.fillStyle = rgb(sc, .9 * vis); ctx.beginPath(); ctx.arc(sx, sy, 34, 0, 6.29); ctx.fill();
       st.sun = { x: sx, y: sy, low, vis };
     } else st.sun = null;
   }
@@ -193,10 +189,14 @@
       const x = ((c.u - st.cx * f - st.now * (far ? 3 : 7)) % span + span) % span - 400;
       if (x < -400 || x > st.Wd + 400) continue;
       const y = c.y + st.camY * (far ? .05 : .1), s = c.sc * (far ? .8 : 1.15);
-      ctx.fillStyle = rgb(p.cloud[1], far ? .55 : .8);
-      for (const q of c.puffs) { ctx.beginPath(); ctx.arc(x + q.x * s, y + q.y * s - 5, q.r * s, 0, 6.29); ctx.fill(); }
-      ctx.fillStyle = rgb(p.cloud[0], far ? .5 : .78);
-      for (const q of c.puffs) { ctx.beginPath(); ctx.arc(x + q.x * s + 4, y + q.y * s + 4, q.r * s * .92, 0, 6.29); ctx.fill(); }
+      // 水墨里的云是一道道横着的雾，不是一团团棉花
+      for (let k = 0; k < 3; k++) {
+        const rx = (170 + c.puffs.length * 26) * s * (1 - k * .22), ry = (7 + k * 3) * s, cx = x + (k - 1) * 60 * s, cy = y + k * 9 * s;
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rx);
+        g.addColorStop(0, rgb(p.cloud[k ? 0 : 1], (far ? .32 : .5) * (1 - k * .25))); g.addColorStop(1, rgb(p.cloud[0], 0));
+        ctx.save(); ctx.translate(cx, cy); ctx.scale(1, ry / rx); ctx.translate(-cx, -cy);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, rx, 0, 6.29); ctx.fill(); ctx.restore();
+      }
     }
   }
 
@@ -215,10 +215,26 @@
     }
     ctx.lineTo(st.Wd + 10, H + 10); ctx.closePath();
     const top = o.base - o.amp + yo;
-    const g = ctx.createLinearGradient(0, top, 0, o.base + 220 + yo);
-    g.addColorStop(0, rgb(mix(o.col, p.light, p.rim * o.lit))); g.addColorStop(.45, rgb(o.col)); g.addColorStop(1, rgb(mix(o.col, p.fog, o.haze)));
+    const g = ctx.createLinearGradient(0, top, 0, o.base + 200 + yo);
+    g.addColorStop(0, rgb(mix(o.col, [24, 26, 30], o.inkT || .18))); g.addColorStop(.38, rgb(o.col)); g.addColorStop(1, rgb(mix(o.col, p.fog, Math.min(.92, o.haze * 1.9))));
     ctx.fillStyle = g; ctx.fill();
-    return { pts, yo };
+    return { pts, yo, col: o.col, seed: o.seed };
+  }
+  // 皴：顺着山坡往下的短笔，疏密随噪声变
+  function cun(ctx, st, r, f, len, alpha, ink) {
+    const off = st.cx * f;
+    ctx.strokeStyle = rgb(mix(r.col, [20, 22, 26], ink), alpha); ctx.lineWidth = 1.1; ctx.lineCap = 'round'; ctx.beginPath();
+    for (let i = 2; i < r.pts.length - 2; i += 4) {
+      const sx = r.pts[i], y = r.pts[i + 1], u = (sx + off) / 9 | 0;
+      const slope = (r.pts[i + 3] - r.pts[i - 1]) / 14;
+      for (let k = 0; k < 3; k++) {
+        const q = h1(u * 3 + k, r.seed + 7); if (q > .55) continue;
+        const d = 6 + k * len * .7 + h1(u, r.seed + k) * 10, l = len * (.5 + q);
+        const dx = clamp(slope, -1.2, 1.2) * l * .9;
+        ctx.moveTo(sx, y + d); ctx.lineTo(sx + dx, y + d + l);
+      }
+    }
+    ctx.stroke();
   }
   function ridgeAt(r, sx) { const i = clamp((sx + 14) / 7, 0, r.pts.length / 2 - 2); const k = i | 0; return lerp(r.pts[k * 2 + 1], r.pts[k * 2 + 3], i - k); }
   function strokeRidge(ctx, r, dy, color, w) {
@@ -234,11 +250,12 @@
     const r1 = range(ctx, st, p, { f: .05, base: 470, amp: 250, wl: 700, seed: 3, ridged: true, col: p.m[0], haze: .35, lit: .5, yp: .08, rug: true, flat: .55, lift: 40 });
     ctx.save(); clipRange(ctx, r1);
     const sg = ctx.createLinearGradient(0, 220, 0, 330); const snow = mix(WHITE, p.light, .35 + p.rim * .3);
-    sg.addColorStop(0, rgb(snow, .92 - st.wet * .4)); sg.addColorStop(1, rgb(snow, 0));
+    sg.addColorStop(0, rgb(snow, .55 - st.wet * .3)); sg.addColorStop(1, rgb(snow, 0));
     ctx.fillStyle = sg; ctx.fillRect(0, 0, st.Wd, 330 + r1.yo); ctx.restore();
-    strokeRidge(ctx, r1, 0, rgb(p.light, .35 * p.rim), 1.5);
-    const r2 = range(ctx, st, p, { f: .11, base: 520, amp: 190, wl: 520, seed: 11, ridged: true, col: p.m[1], haze: .45, lit: .45, yp: .15, rug: true, flat: .45, lift: 30 });
-    strokeRidge(ctx, r2, 0, rgb(p.light, .3 * p.rim), 1.4);
+    strokeRidge(ctx, r1, 0, rgb(mix(p.m[0], [20, 22, 26], .35), .45), 1.2);
+    const r2 = range(ctx, st, p, { f: .11, base: 520, amp: 190, wl: 520, seed: 11, ridged: true, col: p.m[1], haze: .45, lit: .45, yp: .15, rug: true, flat: .45, lift: 30, inkT: .25 });
+    cun(ctx, st, r2, .11, 16, .22, .45);
+    strokeRidge(ctx, r2, 0, rgb(mix(p.m[1], [20, 22, 26], .45), .55), 1.3);
     // 云海
     const sea = field(W.cloudsea, st.cx + st.Wd / 2);
     if (sea > .01) {
@@ -253,9 +270,10 @@
     // 中景：梯田
     const r3 = range(ctx, st, p, { f: .24, base: 590, amp: 150, wl: 420, seed: 23, ridged: false, col: p.m[2], haze: .3, lit: .4, yp: .3, rug: true, flat: .35, lift: 25 });
     ctx.save(); clipRange(ctx, r3);
-    for (let k = 1; k < 9; k++) strokeRidge(ctx, r3, k * 15 + 4, rgb(mix(p.m[2], p.light, .5), .13), 2);
+    for (let k = 1; k < 9; k++) strokeRidge(ctx, r3, k * 15 + 4, rgb(mix(p.m[2], p.light, .5), .09), 2);
     ctx.restore();
-    strokeRidge(ctx, r3, 0, rgb(p.light, .45 * p.rim), 1.6);
+    cun(ctx, st, r3, .24, 20, .28, .5);
+    strokeRidge(ctx, r3, 0, rgb(mix(p.m[2], [20, 22, 26], .5), .6), 1.5);
     // 中景小屋
     const off3 = st.cx * .24;
     for (let c = Math.floor((off3 - 40) / 90); c <= (off3 + st.Wd + 40) / 90; c++) {
@@ -269,9 +287,10 @@
   function drawNear(ctx, st, p) {
     const r4 = range(ctx, st, p, { f: .5, base: 660, amp: 120, wl: 330, seed: 37, ridged: false, col: p.m[3], haze: .25, lit: .35, yp: .55, rug: true, flat: .3, lift: 18 });
     ctx.save(); clipRange(ctx, r4);
-    for (let k = 1; k < 6; k++) strokeRidge(ctx, r4, k * 20 + 8, rgb(mix(p.m[3], p.grass, .6), .22), 3);
+    for (let k = 1; k < 6; k++) strokeRidge(ctx, r4, k * 20 + 8, rgb(mix(p.m[3], p.grass, .6), .14), 3);
     ctx.restore();
-    strokeRidge(ctx, r4, 0, rgb(p.light, .4 * p.rim), 1.8);
+    cun(ctx, st, r4, .5, 26, .32, .55);
+    strokeRidge(ctx, r4, 0, rgb(mix(p.m[3], [20, 22, 26], .55), .65), 1.7);
     const off = st.cx * .5, tc = mix(p.m[3], p.grass, .35);
     const glow = [255, 205, 110];
     for (let c = Math.floor((off - 80) / 70); c <= (off + st.Wd + 80) / 70; c++) {
@@ -327,16 +346,17 @@
     const c = field(W.city, st.cx + st.Wd / 2);
     if (c < .02) return;
     const off = st.cx * .62, yb = 700 + st.camY * .6;
-    ctx.globalAlpha = c;
+    ctx.globalAlpha = c * .8;
     for (let k = Math.floor((off - 60) / 46); k <= (off + st.Wd + 60) / 46; k++) {
       const sx = k * 46 - off, h = 40 + h1(k, 71) * 120, w = 30 + h1(k, 72) * 14;
-      const col = mix(mix(p.m[3], [200, 190, 180], .35), p.light, .15);
+      const col = mix(mix(p.m[1], p.fog, .45), p.light, .08); // 城市也只是远处一片淡墨
       ctx.fillStyle = rgb(col); ctx.fillRect(sx, yb - h, w, h);
       ctx.fillStyle = rgb(mix(col, BLACK, .2)); ctx.fillRect(sx + w * .65, yb - h, w * .35, h);
       const lit = p.win;
+      if (lit < .3) continue;
       for (let yy = yb - h + 8; yy < yb - 8; yy += 11) for (let xx = sx + 4; xx < sx + w - 6; xx += 8) {
         const on = h1(k * 131 + yy, 73 + xx) < .45 + lit * .3;
-        ctx.fillStyle = on ? rgb([255, 214, 120], .25 + lit * .7 * (.7 + .3 * Math.sin(st.now * 2 + xx + yy))) : rgb(mix(col, BLACK, .3), .6);
+        if (!on) continue; ctx.fillStyle = rgb([240, 200, 120], (lit - .3) * (.7 + .3 * Math.sin(st.now * 2 + xx + yy)));
         ctx.fillRect(xx, yy, 4, 5);
       }
     }
@@ -350,11 +370,11 @@
       for (let x = m.x0; x < m.x1; x += 120) {
         const sx = x - st.cx, ty = trackY(x) + st.camY - 70;
         const k = (x / 120) | 0;
-        const cc = [['#d8261c', '#fff1d6'], ['#f2b630', '#c8281e'], ['#2f6fd0', '#fff1d6'], ['#1f8a4f', '#f2b630']][k % 4];
+        const cc = [['#9a3a2c', '#e3d6bb'], ['#b0843a', '#7a2a22'], ['#4f6a7f', '#e3d6bb'], ['#3f5f4a', '#b0843a']][k % 4];
         ctx.fillStyle = '#5a3a24'; ctx.fillRect(sx - 44, ty - 40, 3, 46); ctx.fillRect(sx + 41, ty - 40, 3, 46);
         for (let s = 0; s < 6; s++) { ctx.fillStyle = s % 2 ? cc[1] : cc[0]; ctx.beginPath(); ctx.moveTo(sx - 52 + s * 17.3, ty - 40); ctx.lineTo(sx - 52 + (s + 1) * 17.3, ty - 40); ctx.lineTo(sx - 46 + (s + 1) * 15.3, ty - 62); ctx.lineTo(sx - 46 + s * 15.3, ty - 62); ctx.fill(); }
         ctx.fillStyle = '#8a5a30'; ctx.fillRect(sx - 40, ty - 6, 80, 10);
-        const goods = ['#e8352a', '#7cc04a', '#f5a623', '#c86a3a', '#9b4ab0'];
+        const goods = ['#a8452f', '#6f8a4a', '#c08a3a', '#8a5a3a', '#6a4a6a'];
         for (let g = 0; g < 9; g++) { ctx.fillStyle = goods[(k + g) % 5]; ctx.beginPath(); ctx.arc(sx - 34 + g * 8.5, ty - 9 - (g % 2) * 3, 4.5, 0, 6.29); ctx.fill(); }
         person(ctx, sx + 58, ty + 8, 40, (k % 3) === 0 ? 0 : 3, k, Math.abs(Math.sin(st.now * 2 + k)) * 1.5);
       }
@@ -464,7 +484,7 @@
     ctx.fillStyle = g; ctx.fill();
     // 坡上的梯田、树、房子（在铁路下方）
     ctx.save(); ctx.clip();
-    const fieldC = [mix(p.grass, p.light, .3), mix(p.grass, [214, 168, 70], .55), mix(p.grass, [150, 190, 80], .35), mix(p.ground, p.light, .2)];
+    const fieldC = [mix(p.grass, p.light, .22), mix(p.grass, [176, 150, 98], .45), mix(p.grass, [128, 146, 96], .3), mix(p.ground, p.light, .15)];
     for (let k = 1; k < 11; k++) {
       ctx.beginPath();
       for (let sx = -20; sx <= st.Wd + 20; sx += 16) { const wx = x0 + sx + 20; const y = trackY(wx) + 26 + dipAt(wx) * .9 + k * 19 + Math.sin(wx / 210 + k) * 5 + st.camY; sx === -20 ? ctx.moveTo(sx, y) : ctx.lineTo(sx, y); }
@@ -579,18 +599,18 @@
   }
   function drawLoco(ctx, st, p, L, day) {
     const body = ctx.createLinearGradient(0, -58, 0, -12);
-    body.addColorStop(0, '#2f9a63'); body.addColorStop(1, '#176840');
+    body.addColorStop(0, '#3b6650'); body.addColorStop(1, '#22463a');
     ctx.fillStyle = body;
     ctx.beginPath(); ctx.moveTo(-L + 3, -12); ctx.lineTo(-L + 3, -56); ctx.lineTo(L - 26, -56); ctx.lineTo(L - 4, -36); ctx.lineTo(L - 2, -12); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#efe2bb'; ctx.fillRect(-L + 3, -31, L * 2 - 6, 6);
-    ctx.fillStyle = '#c8281e'; ctx.fillRect(-L + 3, -25, L * 2 - 6, 2);
+    ctx.fillStyle = '#d8c9a2'; ctx.fillRect(-L + 3, -31, L * 2 - 6, 5);
+    ctx.fillStyle = '#9c2f27'; ctx.fillRect(-L + 3, -26, L * 2 - 6, 2);
     ctx.fillStyle = '#123d2a'; ctx.fillRect(-L + 3, -14, L * 2 - 5, 4);
     // 驾驶室窗
     ctx.fillStyle = rgb(mix([30, 50, 70], p.sky[2], .45 * day));
     ctx.beginPath(); ctx.moveTo(L - 30, -52); ctx.lineTo(L - 12, -52); ctx.lineTo(L - 5, -38); ctx.lineTo(L - 30, -38); ctx.closePath(); ctx.fill();
     for (let k = 0; k < 4; k++) { ctx.fillStyle = 'rgba(20,40,30,.55)'; ctx.fillRect(-L + 18 + k * 22, -50, 14, 10); }
     // 路徽
-    ctx.fillStyle = '#c8281e'; ctx.beginPath(); ctx.arc(L - 18, -20, 4, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#9c2f27'; ctx.beginPath(); ctx.arc(L - 18, -20, 4, 0, 6.29); ctx.fill();
     // 车顶与受电弓
     ctx.fillStyle = '#3a4742'; ctx.fillRect(-L + 8, -61, L * 2 - 40, 5);
     const wy = -112 + 2 - (-0); // 局部坐标里接触网约在 -110
@@ -609,14 +629,14 @@
   }
   function drawCar(ctx, st, p, L, i, day) {
     const body = ctx.createLinearGradient(0, -60, 0, -12);
-    body.addColorStop(0, '#32a066'); body.addColorStop(.55, '#1f7a4c'); body.addColorStop(1, '#165e3a');
+    body.addColorStop(0, '#3e6b53'); body.addColorStop(.55, '#2e5743'); body.addColorStop(1, '#213f32');
     ctx.fillStyle = body; rr(ctx, -L + 3, -58, L * 2 - 6, 46, 5); ctx.fill();
     ctx.fillStyle = '#3d4b45'; rr(ctx, -L + 6, -64, L * 2 - 12, 7, 3); ctx.fill();
     ctx.fillStyle = rgb(mix([110, 130, 120], p.light, .3)); ctx.fillRect(-L + 10, -64, L * 2 - 20, 1.5);
-    ctx.fillStyle = '#f2c230'; ctx.fillRect(-L + 3, -27, L * 2 - 6, 4);
+    ctx.fillStyle = '#c3a052'; ctx.fillRect(-L + 3, -27, L * 2 - 6, 3);
     ctx.fillStyle = '#123d2a'; ctx.fillRect(-L + 3, -16, L * 2 - 6, 4);
     // 门
-    ctx.fillStyle = '#18603c'; ctx.fillRect(-L + 7, -54, 13, 40); ctx.fillRect(L - 20, -54, 13, 40);
+    ctx.fillStyle = '#26493a'; ctx.fillRect(-L + 7, -54, 13, 40); ctx.fillRect(L - 20, -54, 13, 40);
     // 窗：白天是天光反射，夜里是暖灯
     const n = 8, ww = 13, gap = (L * 2 - 48 - n * ww) / (n - 1);
     const lamp = [255, 214, 128], refl = mix(p.sky[2], WHITE, .25);
@@ -680,7 +700,7 @@
       const sx = k * 18 + h1(k, 61) * 12 - off, hgt = 18 + h1(k, 62) * 30, sw = Math.sin(st.now * 1.8 + k * .7) * 4;
       ctx.strokeStyle = rgb(mix(c, p.grass, .35)); ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(sx, base); ctx.quadraticCurveTo(sx + sw * .5, base - hgt * .6, sx + sw, base - hgt); ctx.stroke();
-      if (h1(k, 63) < .16) { ctx.fillStyle = h1(k, 64) < .6 ? '#f6c12e' : '#fff4e0'; ctx.beginPath(); ctx.arc(sx + sw, base - hgt, 3.4, 0, 6.29); ctx.fill(); }
+      if (h1(k, 63) < .07) { ctx.fillStyle = h1(k, 64) < .6 ? '#b8903e' : '#e6dccb'; ctx.beginPath(); ctx.arc(sx + sw, base - hgt, 3.4, 0, 6.29); ctx.fill(); }
     }
   }
 
@@ -741,6 +761,38 @@
     ctx.restore();
   }
 
+  let mistC = null, profC = null;
+  function drawMist(ctx, st, p) {
+    const V = st.veil; if (!V || !V.length) return;
+    const N = 96, prof = new Float32Array(N); let bot = 0, wsum = 0;
+    for (const v of V) {
+      for (let k = 0; k < N; k++) {
+        const x = (k + .5) / N * st.Wd, d = Math.max(v.l - x, x - v.r, 0);
+        const a = v.a * (1 - sm(clamp(d / 260, 0, 1)));
+        if (a > prof[k]) prof[k] = a;
+      }
+      bot += v.b * v.a; wsum += v.a;
+    }
+    let mx = 0; for (let k = 0; k < N; k++) mx = Math.max(mx, prof[k]); if (mx < .01) return;
+    const yb = clamp(bot / Math.max(wsum, 1e-3), 300, H - 170);
+    if (!mistC) { mistC = document.createElement('canvas'); profC = document.createElement('canvas'); profC.height = 1; profC.width = N; }
+    const Wc = Math.ceil(st.Wd / 2), Hc = H / 2;
+    if (mistC.width !== Wc) { mistC.width = Wc; mistC.height = Hc; }
+    const pc = profC.getContext('2d'), im = pc.createImageData(N, 1);
+    for (let k = 0; k < N; k++) { im.data[k * 4 + 3] = prof[k] * 255; }
+    pc.putImageData(im, 0, 0);
+    const m = mistC.getContext('2d');
+    const l = .3 * p.sky[1][0] + .59 * p.sky[1][1] + .11 * p.sky[1][2];
+    const col = mix([238, 231, 215], mix(p.sky[1], p.sky[2], .3), clamp((125 - l) / 55, 0, 1));
+    p.mist = col;
+    m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, Wc, Hc);
+    const g = m.createLinearGradient(0, 0, 0, Hc);
+    g.addColorStop(0, rgb(col, .93)); g.addColorStop(clamp((yb - 30) / H, 0, 1), rgb(col, .9)); g.addColorStop(clamp((yb + 130) / H, 0, 1), rgb(col, 0)); g.addColorStop(1, rgb(col, 0));
+    m.fillStyle = g; m.fillRect(0, 0, Wc, Hc);
+    m.globalCompositeOperation = 'destination-in'; m.imageSmoothingEnabled = true;
+    m.drawImage(profC, 0, 0, N, 1, 0, 0, Wc, Hc);
+    ctx.drawImage(mistC, 0, 0, Wc, Hc, 0, 0, st.Wd, H);
+  }
   P.paint = function (ctx, st) {
     if (!W) return;
     const p = palette(st.min, st.wet);
@@ -751,6 +803,7 @@
     drawMountains(ctx, st, p);
     drawClouds(ctx, st, p, false);
     drawNear(ctx, st, p);
+    drawMist(ctx, st, p);
     const sc = SC.length ? scenesAt(st) : [];
     for (const [q, w] of sc) { plane(ctx, st, q.img.far, w, .05, H * .96, H * .9 + st.camY * .12); plane(ctx, st, q.img.mid, w, .24, H * .86, H * .9 + st.camY * .5); }
     drawCity(ctx, st, p);

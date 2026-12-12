@@ -1,4 +1,4 @@
-/* 配图：拍立得照片、三张车票、我们做了什么、冷链和背篓、结尾胶片墙 */
+/* 配图：照片、发现页、结尾胶片墙（三张车票、冷链和背篓已不用） */
 (function () {
   'use strict';
   const PH = 'img/photos/';
@@ -26,20 +26,20 @@
   };
   const img = k => `<img src="${PH + PHOTOS[k][0]}" alt="${PHOTOS[k][1]}" loading="lazy" decoding="async">`;
 
-  // 手绘：由现场照片处理成水彩线稿，边缘晕开，直接画在纸上
-  const SK = 'img/sketches/';
-  const sk = k => `<img src="${SK + PHOTOS[k][0].replace('.jpg', '.webp')}" alt="手绘：${PHOTOS[k][1]}" loading="lazy" decoding="async">`;
-  function drawn(list, w, h, note = '据我们 2026 年 11 月拍的照片处理而成') { // list: [key, x%, y%, width%, 说明]
+  // 木刻：由现场照片（已做模糊处理）转成套色木刻效果，印在纸上
+  const SK = 'img/woodcut/';
+  const sk = k => `<img src="${SK + PHOTOS[k][0].replace('.jpg', '.webp')}" alt="木刻效果：${PHOTOS[k][1]}" loading="lazy" decoding="async">`;
+  function drawn(list, w, h, note = '木刻效果，据 2026 年 11 月 22 日现场照片处理') { // list: [key, x%, y%, width%, 说明]
     const box = el('div', 'drawn'); box.style.aspectRatio = (w / h).toFixed(3);
     box.innerHTML = list.map(([k, x, y, ww, cap]) => `<figure style="left:${x}%;top:${y}%;width:${ww}%">${sk(k)}<figcaption>${cap || PHOTOS[k][1]}</figcaption></figure>`).join('') + (note ? `<p class="dr-note">${note}</p>` : '');
     return { el: box, w };
   }
 
   const ICON = {
-    train: '<svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="30" rx="6" fill="#1f7a4c"/><rect x="8" y="36" width="48" height="4" fill="#f2b630"/><rect x="14" y="21" width="9" height="9" rx="2" fill="#ffd98a"/><rect x="27" y="21" width="9" height="9" rx="2" fill="#ffd98a"/><rect x="40" y="21" width="9" height="9" rx="2" fill="#ffd98a"/><circle cx="20" cy="50" r="5" fill="#2a2a30"/><circle cx="44" cy="50" r="5" fill="#2a2a30"/></svg>',
-    ruler: '<svg viewBox="0 0 64 64"><path d="M10 50 L32 14 L54 50" fill="none" stroke="#c8281e" stroke-width="4" stroke-dasharray="5 4"/><circle cx="10" cy="50" r="6" fill="#1f7a4c"/><circle cx="54" cy="50" r="6" fill="#2f6fd0"/><text x="32" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#3a2414">km</text></svg>',
-    book: '<svg viewBox="0 0 64 64"><rect x="12" y="10" width="40" height="46" rx="3" fill="#c8281e"/><rect x="18" y="18" width="28" height="4" fill="#fff6e0"/><rect x="18" y="27" width="22" height="3" fill="#f2b630"/><rect x="18" y="34" width="25" height="3" fill="#f2b630"/><rect x="18" y="41" width="18" height="3" fill="#f2b630"/></svg>',
-    cal: '<svg viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="40" rx="4" fill="#fff6e0" stroke="#3a2414" stroke-width="3"/><rect x="10" y="14" width="44" height="10" fill="#c8281e"/><g fill="#1f7a4c"><rect x="16" y="30" width="7" height="6"/><rect x="28" y="30" width="7" height="6"/><rect x="40" y="30" width="7" height="6"/><rect x="16" y="41" width="7" height="6"/><rect x="28" y="41" width="7" height="6"/></g></svg>',
+    train: '<svg viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="30" rx="6" fill="#2f5a45"/><rect x="8" y="36" width="48" height="4" fill="#c8912f"/><rect x="14" y="21" width="9" height="9" rx="2" fill="#e3cfa0"/><rect x="27" y="21" width="9" height="9" rx="2" fill="#e3cfa0"/><rect x="40" y="21" width="9" height="9" rx="2" fill="#e3cfa0"/><circle cx="20" cy="50" r="5" fill="#2a2a30"/><circle cx="44" cy="50" r="5" fill="#2a2a30"/></svg>',
+    ruler: '<svg viewBox="0 0 64 64"><path d="M10 50 L32 14 L54 50" fill="none" stroke="#ad2a22" stroke-width="4" stroke-dasharray="5 4"/><circle cx="10" cy="50" r="6" fill="#2f5a45"/><circle cx="54" cy="50" r="6" fill="#3b546b"/><text x="32" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#3a2414">km</text></svg>',
+    book: '<svg viewBox="0 0 64 64"><rect x="12" y="10" width="40" height="46" rx="3" fill="#ad2a22"/><rect x="18" y="18" width="28" height="4" fill="#fff6e0"/><rect x="18" y="27" width="22" height="3" fill="#c8912f"/><rect x="18" y="34" width="25" height="3" fill="#c8912f"/><rect x="18" y="41" width="18" height="3" fill="#c8912f"/></svg>',
+    cal: '<svg viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="40" rx="4" fill="#fff6e0" stroke="#3a2414" stroke-width="3"/><rect x="10" y="14" width="44" height="10" fill="#ad2a22"/><g fill="#2f5a45"><rect x="16" y="30" width="7" height="6"/><rect x="28" y="30" width="7" height="6"/><rect x="40" y="30" width="7" height="6"/><rect x="16" y="41" width="7" height="6"/><rect x="28" y="41" width="7" height="6"/></g></svg>',
     news: '<svg viewBox="0 0 64 64"><rect x="10" y="12" width="44" height="42" rx="3" fill="#fff6e0" stroke="#3a2414" stroke-width="3"/><rect x="16" y="18" width="32" height="8" fill="#1b1210"/><g fill="#7a6656"><rect x="16" y="31" width="32" height="3"/><rect x="16" y="38" width="32" height="3"/><rect x="16" y="45" width="20" height="3"/></g></svg>'
   };
 
@@ -55,7 +55,7 @@
     [/书架和学习车厢/, () => drawn([['studywin', 0, 6, 41, '3 号学习车厢的车窗'], ['shelf', 42, 0, 22, '车厢里的书架'], ['seats', 65, 8, 35, '学习车厢的木头座椅']], 980, 330)],
     [/这些小站，正是/, () => drawn([['sack', 0, 0, 100, '候车室里，一大袋粮食压在背篓上']], 330, 470)],
     [/两普/, () => drawn([['loco', 0, 0, 100, '车站边架起来的老机车']], 300, 430)],
-    [/车外的变化还没有走到/, () => drawn([['window', 0, 0, 100, '从车厢里看出去的站台']], 480, 492)]
+    [/动车站还没有/, () => drawn([['window', 0, 0, 100, '从车厢里看出去的站台']], 480, 492)]
   ];
   PICS.mate = text => { const m = MATES.find(q => q[0].test(text)); return m ? m[1]() : null; };
   PICS['三张车票'] = b => {
@@ -71,11 +71,36 @@
       update(p, vis) { node.querySelectorAll('.stamp').forEach((s, i) => s.classList.toggle('on', vis > .55 + i * .08)); }
     };
   };
-  PICS['我们做了什么'] = b => {
-    const icons = ['ruler', 'book', 'cal', 'news', 'train'];
-    const big = ['50 个', '7 份', '7 个', Object.keys(window.APP.REFS).length + ' 条', '1 程'];
-    const node = el('div', 'pic-card', `<h4>这篇报道，我们做了这些事</h4><div class="did">${b.items.map((t, i) => `<div>${ICON[icons[i]]}<b>${big[i]}</b>${t.replace(/[；。]$/, '')}</div>`).join('')}</div>`);
-    return { el: node, w: 1000 };
+  // 发现页：三条结论，每条一个大数字、一张小图、一句话
+  PICS['发现'] = (b, bi, narrow) => {
+    const D = window.DATA, ST = D.stations.stations.filter(q => q.segment === '南段·普雄—西昌');
+    const R = b.rows, far = ST.filter(q => q.road_km > 30).length;
+    // 小图一：15 个站离动车站多远
+    const bw = 15, gap = 5, H0 = 110, k = H0 / 60;
+    const bars = ST.map((q, i) => `<rect x="${i * (bw + gap)}" y="${H0 - q.road_km * k}" width="${bw}" height="${Math.max(1.5, q.road_km * k)}" class="${q.road_km > 30 ? 'red' : 'muted'}"/>`).join('');
+    const g1 = `<svg viewBox="-4 -16 ${ST.length * (bw + gap) + 64} ${H0 + 40}" class="fd-svg">${bars}
+      <line x1="-4" x2="${ST.length * (bw + gap)}" y1="${H0 - 30 * k}" y2="${H0 - 30 * k}" class="ln" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="${ST.length * (bw + gap) + 4}" y="${H0 - 30 * k + 4}" font-size="14">30 公里</text>
+      <text x="0" y="${H0 + 20}" font-size="14" class="muted">普雄</text><text x="${(ST.length - 1) * (bw + gap) + bw}" y="${H0 + 18}" font-size="14" class="muted" text-anchor="end">西昌</text></svg>`;
+    // 小图二：车票钱
+    const sc = 190 / 40;
+    const g2 = `<svg viewBox="0 0 300 120" class="fd-svg">
+      <text x="0" y="22" font-size="15">慢车 普雄—西昌</text><rect x="0" y="30" width="${12.5 * sc}" height="20" class="slow"/><text x="${12.5 * sc + 8}" y="46" font-size="17" font-weight="700">12.5 元</text>
+      <text x="0" y="78" font-size="15">换动车 越西—西昌西</text><rect x="0" y="86" width="${32 * sc}" height="20" class="red"/><line x1="${32 * sc + 4}" x2="${32 * sc + 30}" y1="96" y2="96" class="ln" stroke-width="1.6"/><path d="M${32 * sc + 34},96 l-8,-4.5 v9z" class="red"/>
+      <text x="${32 * sc - 6}" y="101" font-size="15" font-weight="700" fill="#fff" text-anchor="end">32 元起</text><text x="${32 * sc + 40}" y="101" font-size="15" font-weight="700" class="redt">＋到站车费</text></svg>`;
+    // 小图：换动车能省多少分钟（14 个站，往上是省，往下是慢车更快）
+    const DD = D.d2d.rows, kk = 0.5, Z = 84;
+    const gS = `<svg viewBox="-4 -10 ${DD.length * 20 + 70} 150" class="fd-svg">${DD.map((r, i) => `<rect x="${i * 20}" y="${r.save >= 0 ? Z - r.save * kk : Z}" width="15" height="${Math.max(1.5, Math.abs(r.save) * kk)}" class="${r.save < 20 ? 'red' : 'muted'}"/>`).join('')}
+      <line x1="-4" x2="${DD.length * 20}" y1="${Z}" y2="${Z}" class="ln" stroke-width="1.2"/><line x1="-4" x2="${DD.length * 20}" y1="${Z - 20 * kk}" y2="${Z - 20 * kk}" class="ln" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="${DD.length * 20 + 4}" y="${Z - 20 * kk + 4}" font-size="14">20 分钟</text><text x="0" y="${Z + 40}" font-size="14" class="muted">普雄</text><text x="${(DD.length - 1) * 20 + 15}" y="${Z + 40}" font-size="14" class="muted" text-anchor="end">月华</text></svg>`;
+    // 小图三：能不能带活禽活畜
+    const g3 = `<div class="fd-rule"><div><span>动车</span><em class="no">不能带</em></div><div><span>V6533</span><em class="yes">专设一节车厢</em></div><p>活禽、活畜随身带车</p></div>`;
+    const col = (r, g) => `<div class="fd-col"><span class="fd-k">${r[0]}</span><b class="fd-big">${r[1].replace(/(\d+(?:\.\d+)?)/, '<i>$1</i>')}</b>${g}<p>${r[2]}</p></div>`;
+    const node = el('div', 'pic-card find', `<h4>${b.desc}</h4>
+      <div class="fd-cols">${col([R[0][0], far + ' / ' + ST.length, R[0][2]], g1)}${col(R[1], gS)}${col(R[2], g2 + g3)}</div>
+      ${R[3] ? `<p class="fd-but"><span class="fd-k">${R[3][0]}</span>${R[3][2]}</p>` : ''}
+      <p class="fd-src">来源：${b.source.replace(/<sup[\s\S]*?<\/sup>/g, '')}</p>`);
+    return { el: node, w: narrow ? 600 : 1060 };
   };
   PICS['冷链和背篓'] = (b, bi, narrow) => {
     const node = el('div', 'pic-card');
@@ -87,16 +112,16 @@
       <rect x="0" y="300" width="485" height="80" fill="#a88a6a"/>
       <g transform="translate(40,120)"><rect width="330" height="170" rx="6" fill="#f4f7fa" stroke="#9aa8b4" stroke-width="3"/>
         <g stroke="#c9d2da" stroke-width="3">${Array.from({ length: 10 }, (_, i) => `<line x1="${30 + i * 30}" y1="12" x2="${30 + i * 30}" y2="158"/>`).join('')}</g>
-        <rect x="0" y="70" width="330" height="22" fill="#2f6fd0"/><text x="165" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">冷 链 班 列</text>
+        <rect x="0" y="70" width="330" height="22" fill="#3b546b"/><text x="165" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">冷 链 班 列</text>
         <circle cx="40" cy="185" r="14" fill="#2a2a30"/><circle cx="290" cy="185" r="14" fill="#2a2a30"/></g>
-      ${Array.from({ length: 9 }, (_, i) => `<circle cx="${392 + (i % 3) * 22}" cy="${270 - Math.floor(i / 3) * 20}" r="11" fill="${i % 2 ? '#7a2f8f' : '#9a3aa8'}"/>`).join('')}
+      ${Array.from({ length: 9 }, (_, i) => `<circle cx="${392 + (i % 3) * 22}" cy="${270 - Math.floor(i / 3) * 20}" r="11" fill="${i % 2 ? '#5a3550' : '#6a3d5e'}"/>`).join('')}
       ${Array.from({ length: 6 }, (_, i) => `<ellipse cx="${396 + i * 13}" cy="293" rx="5.5" ry="9" fill="#3d1230"/><circle cx="${394 + i * 13}" cy="289" r="1.6" fill="#8a4a7a"/>`).join('')}
       <text x="242" y="40" text-anchor="middle" class="t-serif" font-size="24" fill="#14385f">西昌南货场</text>
       <text x="242" y="68" text-anchor="middle" font-size="15" fill="#14385f">葡萄、桑葚装进冷藏箱，预计三天到杭州</text>
       <rect x="515" y="0" width="485" height="380" rx="6" fill="url(#cc-in)"/>
-      <rect x="515" y="0" width="485" height="64" fill="#1f7a4c"/><rect x="515" y="60" width="485" height="6" fill="#f2b630"/>
-      <rect x="560" y="80" width="140" height="110" rx="8" fill="#bfe3f5" stroke="#145a36" stroke-width="6"/><rect x="740" y="80" width="140" height="110" rx="8" fill="#bfe3f5" stroke="#145a36" stroke-width="6"/>
-      <path d="M560 160 Q600 120 640 150 T700 140 V190 H560Z" fill="#6aa84f" opacity=".8"/><path d="M740 150 Q780 110 830 140 T880 130 V190 H740Z" fill="#6aa84f" opacity=".8"/>
+      <rect x="515" y="0" width="485" height="64" fill="#2f5a45"/><rect x="515" y="60" width="485" height="6" fill="#c8912f"/>
+      <rect x="560" y="80" width="140" height="110" rx="8" fill="#bfe3f5" stroke="#22443a" stroke-width="6"/><rect x="740" y="80" width="140" height="110" rx="8" fill="#bfe3f5" stroke="#22443a" stroke-width="6"/>
+      <path d="M560 160 Q600 120 640 150 T700 140 V190 H560Z" fill="#6d7a50" opacity=".8"/><path d="M740 150 Q780 110 830 140 T880 130 V190 H740Z" fill="#6d7a50" opacity=".8"/>
       <rect x="515" y="300" width="485" height="80" fill="#8a5a3a"/>
       <g transform="translate(640,170)"><path d="M0 0 L120 0 L100 140 L20 140Z" fill="#c99a52" stroke="#8a6430" stroke-width="4"/>
         ${Array.from({ length: 6 }, (_, i) => `<line x1="${4 + i * 1.5}" y1="${20 + i * 20}" x2="${116 - i * 1.5}" y2="${20 + i * 20}" stroke="#8a6430" stroke-width="3"/>`).join('')}

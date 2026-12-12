@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   const S = window.STORY, D = window.DATA, P = window.PAINT, FIGS = window.FIGS || {};
+  const FIGNO = {}; { let k = 0; S.blocks.forEach(b => { if (b.type === 'fig') FIGNO[b.n] = ++k; }); } // 图号按出现顺序排，代码里仍用原编号
   const H = 900;
   const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => Array.from(r.querySelectorAll(q));
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
@@ -86,7 +87,7 @@
     if (window.PICS) window.PICS._usedFirst = false;
     placeDom();
     const small = Hpx < 560;
-    const MAX = small ? 120 : 190, LONG = 372; // LONG：一张纸的文字栏最多放多少字
+    const MAX = small ? 110 : 150, LONG = 300; // LONG：一张纸的文字栏最多放多少字
     let lastPlaque = null, hold = [];          // hold：等着和下一张图合成一张纸的段落
     const take = () => { // 从后往前取，取到文字栏放得下为止；更早的段落单独成卡
       let n = 0, k = hold.length;
@@ -110,9 +111,9 @@
     S.blocks.forEach((b, bi) => {
       if (b.type === 'p' && !b.lead) { const html = b.html + (b.list ? '<ul>' + b.list.map(li => `<li>${li}</li>`).join('') + '</ul>' : ''); hold.push({ html, text: strip(html) }); return; }
       if (b.type !== 'fig' && b.type !== 'pic') flush();
-      if (b.type === 'p') {
-        const cs = COL ? [b.html] : chunks(b.html, MAX * .9);
-        cs.forEach((c, k) => add('card', el('div', 'card lead', `<p>${deco(c)}</p>`), { block: bi, text: strip(c), gapB: k < cs.length - 1 ? 70 : 150 }));
+      if (b.type === 'p') { // 导语：几行大字压在夜色上，不放底框
+        const q = /？$/.test(strip(b.html).trim());
+        add('line', el('div', 'line' + (q ? ' ask' : ''), `<p>${deco(b.html)}</p>`), { block: bi, text: strip(b.html), gapB: q ? 260 : 110 });
       } else if (b.type === 'quiz') {
         add('quiz', quizCard(b), { gapA: 120, gapB: 260 });
       } else if (b.type === 'chapter') {
@@ -137,6 +138,7 @@
       }
     });
     flush();
+    { const k0 = items.findIndex(i => i.kind === 'station'); items.forEach((it, k) => { if (k < k0) it.el.classList.add('night'); }); }
     // 一行里写了几站的站牌：沙马拉达立在图 3 前面，喜德立在写到“9 时 48 分”的那张纸前面；终点站留给结尾
     for (const it of items.filter(i => i.kind === 'station' && i.multi)) {
       const m = toMin(it.stop.t), hm = `${Math.floor(m / 60)} 时 ${String(m % 60).padStart(2, '0')} 分`;
@@ -172,9 +174,9 @@
 
   function figWrap(b, f) {
     const node = el('figure', 'fig');
-    node.innerHTML = `<div class="fig-head"><span class="fig-n">图 ${b.n}</span><h3>${b.title}</h3></div>
+    node.innerHTML = `<div class="fig-head"><span class="fig-n">图 ${FIGNO[b.n]}</span><h3>${b.title}</h3>${b.unit ? `<p class="unit">${b.unit}</p>` : ''}</div>
       <div class="fig-body"></div>
-      <figcaption>${b.notes.length ? `<p class="note">${b.notes.map(n => '· ' + n).join('<br>')}</p>` : ''}<p class="src">数据来源：${b.source}</p></figcaption>`;
+      <figcaption><p class="src">来源：${b.source.replace(/<sup[\s\S]*?<\/sup>/g, '').replace(/[；;]\s*$/, '')}</p></figcaption>`;
     if (f) { $('.fig-body', node).appendChild(f.el); if (f.cls) node.classList.add(f.cls); }
     else $('.fig-body', node).innerHTML = '<div class="todo">（图稍后补上）</div>';
     node.addEventListener('click', e => { if (e.target.closest('.fig-head') && Wpx < 900) node.classList.toggle('zoom'); });
@@ -190,20 +192,20 @@
     if (c._k === w + 'x' + h) return; c._k = w + 'x' + h;
     const q = w * h > 1.2e6 ? .4 : .6, W = Math.round(w * q), Hh = Math.round(h * q);
     c.width = W; c.height = Hh;
-    const dark = node.classList.contains('lead'), fill = dark ? [24, 17, 56] : [250, 242, 225], rim = dark ? [24, 17, 56] : [196, 150, 98], top = dark ? .76 : .985;
+    const dark = node.classList.contains('lead'), fill = dark ? [24, 17, 56] : [242, 233, 214], rim = dark ? [24, 17, 56] : [150, 118, 84], top = dark ? .76 : .99;
     const g = c.getContext('2d'), im = g.createImageData(W, Hh), D = im.data;
-    const edge = (n, k) => Float32Array.from({ length: n }, (_, i) => { const u = i / q; return (P.fbm(u / 150, seed * 7 + k, 2) - .5) * 22 + (P.fbm(u / 34, seed * 7 + k + 3, 2) - .5) * 7; });
-    const T = edge(W, 0), B = edge(W, 11), Lf = edge(Hh, 23), R = edge(Hh, 37), r = 60, m = 17;
+    const edge = (n, k) => Float32Array.from({ length: n }, (_, i) => { const u = i / q; return (P.fbm(u / 150, seed * 7 + k, 2) - .5) * 6 + (P.fbm(u / 9, seed * 7 + k + 3, 2) - .5) * 3.2; }); // 土纸毛边：只留细碎的纤维边，不要水彩洇开
+    const T = edge(W, 0), B = edge(W, 11), Lf = edge(Hh, 23), R = edge(Hh, 37), r = 8, m = 17;
     for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) {
       const dx = Math.min(x / q - m - Lf[y], (W - 1 - x) / q - m - R[y]), dy = Math.min(y / q - m - T[x], (Hh - 1 - y) / q - m - B[x]);
       const d = dx < r && dy < r ? r - Math.hypot(r - dx, r - dy) : Math.min(dx, dy);
-      if (d < -12) continue;
-      const a = sm((d + 12) / 24), k = (y * W + x) * 4, z = d > 70 ? 0 : Math.exp(-(((d - 7) / 6) ** 2)) * .24 + Math.max(0, 1 - d / 70) * .13;
+      if (d < -2) continue;
+      const a = sm((d + 2) / 4), k = (y * W + x) * 4, z = d > 30 ? 0 : Math.exp(-(((d - 2) / 3) ** 2)) * .16 + Math.max(0, 1 - d / 30) * .05;
       D[k] = lerp(fill[0], rim[0], z); D[k + 1] = lerp(fill[1], rim[1], z); D[k + 2] = lerp(fill[2], rim[2], z); D[k + 3] = 255 * a * top;
     }
     g.putImageData(im, 0, 0);
   }
-  const papers = () => items.forEach((it, i) => { if (it.el.matches('.card, .sheet')) paper(it.el, i + 1); });
+  const papers = () => {}; // 不再垫纸：字和图直接写在长卷上（paper() 留着备用）
 
   /* ---------- 排版：把所有东西放进世界坐标 ---------- */
   function layout() {
@@ -383,7 +385,8 @@
 
   /* ---------- 手机一栏：滚动位置 ↔ 镜头位置 ---------- */
   function vwOf(it) {
-    if (it.kind === 'card') return it.el.classList.contains('lead') ? 600 : 520;
+    if (it.kind === 'card') return 520;
+    if (it.kind === 'line') return 560;
     if (it.kind === 'quiz') return 620;
     if (it.kind === 'station') return 360;
     if (it.kind === 'plaque') return 400;
@@ -450,6 +453,14 @@
     // 轨面最低压到底栏上方：火车始终露在画面里，图框可以挡住受电弓，但不能让整列车沉到底栏下
     if (!COL) need = Math.min(need, Math.max(0, 826 - P.trackY(st.cx + st.trainX)));
     st.camY += (need - st.camY) * (1 - Math.exp(-dt * 4));
+    // 留白：屏幕上有字、有图的地方，告诉画师把天空淡成纸色
+    st.veil = [];
+    if (!COL) for (const it of items) {
+      if (it.skip || !['fig', 'pic', 'card', 'line', 'quiz', 'plaque'].includes(it.kind)) continue;
+      const left = it.x - st.cx; if (left > Wd + 300 || left + it.w < -300) continue;
+      const fade = sm(clamp((Wd + 300 - left) / 300, 0, 1)) * sm(clamp((left + it.w + 300) / 300, 0, 1));
+      st.veil.push({ l: left - 40, r: left + it.w + 40, b: it.y + it.h + 10, a: (it.kind === 'line' || it.kind === 'plaque' ? .8 : 1) * fade });
+    }
     // 画
     ctx.setTransform(s * dpr, 0, 0, s * dpr, 0, 0);
     const pal = P.paint(ctx, st);
@@ -569,7 +580,9 @@
   /* ---------- 附录 ---------- */
   function buildAppx() {
     const a = $('#appx-body');
+    const figNotes = S.blocks.filter(b => b.type === 'fig' && b.notes.length);
     a.innerHTML = `<h2>数据说明</h2>${S.notes.map(n => `<h4>${n.title}</h4><ul>${n.items.map(i => `<li>${i}</li>`).join('')}</ul>`).join('')}
+      <h2>图表注释</h2>${figNotes.map(b => `<h4>图 ${FIGNO[b.n]}　${strip(b.title)}</h4><ul>${b.notes.map(i => `<li>${i}</li>`).join('')}</ul><p class="fn-src">来源：${b.source}</p>`).join('')}
       <h2>名词解释</h2><dl>${S.glossary.map(g => `<dt>${g.term}</dt><dd>${g.def}</dd>`).join('')}</dl>
       <h2>参考资料</h2><ol class="refs">${S.refs.map(r => `<li id="ref-${r.n}"><span>[${r.n}]</span> ${r.url ? r.text.replace(r.url, `<a href="${r.url}" target="_blank" rel="noopener">${r.url}</a>`) : r.text}</li>`).join('')}</ol>
       <h2>制作说明</h2><p>结尾的照片均为作者 2026 年 11 月跟车采访期间拍摄，能认出的人脸都做了模糊处理。正文里的手绘由这些照片处理而成，长卷画面和图表由代码绘制；画中人物为示意，不对应真实个人。标题字体为思源宋体（SIL Open Font License）。</p>

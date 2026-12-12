@@ -4,9 +4,9 @@
 (function () {
   'use strict';
   const C = {
-    lac: '#1b1210', red: '#c8281e', red2: '#9e1d15', gold: '#f2b630', gold2: '#ffd76a', cream: '#fff7e6', paper: '#fbf0d9',
-    green: '#1f7a4c', green2: '#145a36', ink: '#2b1d17', muted: '#7a6656', blue: '#5b7fa6', blue2: '#35577d',
-    navy: '#1d4f9a', water: '#3b86c4', line: '#d9c7a3', grey: '#b9b0a2', wood: '#9a6634'
+    lac: '#17110d', red: '#ad2a22', red2: '#8a1f18', gold: '#c8912f', gold2: '#e2bc72', cream: '#f6eedd', paper: '#f1e7d3',
+    green: '#2f5a45', green2: '#22443a', ink: '#1f1813', muted: '#6c5d50', blue: '#5d7891', blue2: '#3b546b',
+    navy: '#2c4a6b', water: '#5f87a3', line: '#d4c5a8', grey: '#b3aa9c', wood: '#8a6236'
   };
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const sm = t => (t = clamp(t, 0, 1), t * t * (3 - 2 * t));
@@ -168,76 +168,82 @@
   /* ===== 图 3：同一段山路，15 站 vs 4 站 ===== */
   FIGS[3] = (b, o = {}) => {
     const N = o.narrow;
-    const D = window.DATA.stations.stations;
-    const names = ['普雄', '上普雄', '尔赛河', '尼波', '乐武', '红峰', '沙马拉达', '瓦祖', '新凉', '联合乡', '喜德', '冕山', '冕宁', '月华', '西昌'];
-    const st = names.map(n => D.find(q => q.name === n));
-    // 用站点坐标量出沿线累计直线距离，只用来排横向位置
-    const hv = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dg = (b.lon - a.lon) * r; const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
-    const cum = [0]; for (let i = 1; i < st.length; i++) cum.push(cum[i - 1] + hv(st[i - 1], st[i]));
-    const Dt = cum[cum.length - 1], ip = cum[6] / Dt;
-    // 示意山形：从普雄一路爬到沙马拉达，再下到西昌
-    const EL = [1881, 1953, 2051, 2141, 2190, 2222, 2244, 2153, 2010, 1936, 1845, 1774, 1653, 1595, 1518]; // 各站海拔大概（SRTM），红峰和乐武略压低：最高处是沙马拉达隧道
-    const raw = u => { let i = 1; while (i < cum.length - 1 && u * Dt > cum[i]) i++; return EL[i - 1] + (EL[i] - EL[i - 1]) * Math.max(0, Math.min(1, (u * Dt - cum[i - 1]) / (cum[i] - cum[i - 1]))); };
-    const prof = u => (raw(u - .016) + 2 * raw(u) + raw(u + .016)) / 4;
-    const W = N ? 360 : 1000, H = N ? 760 : 470;
-    // 坐标：宽版 u→x、海拔→y；窄版 u→y、海拔→x
-    const P = (u, e, wig = 0) => N ? [110 + (e - 1450) / 830 * 165 + wig, 70 + u * 620] : [46 + u * 900, 420 - (e - 1450) / 830 * 280 + wig];
-    const wig = u => Math.sin(u * 46) * 4 * Math.sin(Math.PI * u) * Math.min(1, Math.abs(u - ip) / .16);
-    const pts = []; for (let k = 0; k <= 240; k++) { const u = k / 240; pts.push(P(u, prof(u), wig(u))); }
-    const path = 'M' + pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' L');
-    const sp = st.map((q, i) => { const u = cum[i] / Dt; return { n: names[i], u, xy: P(u, prof(u), wig(u)) }; });
-    let s = `<defs><linearGradient id="f3m" x1="0" y1="0" x2="${N ? 1 : 0}" y2="${N ? 0 : 1}"><stop offset="0" stop-color="#6f9a55"/><stop offset=".55" stop-color="#4d7a45"/><stop offset="1" stop-color="#2f5a3a"/></linearGradient>
-      <linearGradient id="f3b" x1="0" y1="0" x2="${N ? 1 : 0}" y2="${N ? 0 : 1}"><stop offset="0" stop-color="#9fb7c9"/><stop offset="1" stop-color="#7b93a8"/></linearGradient></defs>`;
-    // 远山
-    const far = []; for (let k = 0; k <= 60; k++) { const u = k / 60; const e = 2500 + Math.sin(u * 9) * 180 + Math.sin(u * 23 + 1) * 90 - u * 380; far.push(P(u, e)); }
-    if (!N) s += `<path d="M46,470 L${far.map(q => q.map(v => v.toFixed(1)).join(',')).join(' L')} L946,470Z" fill="url(#f3b)" opacity=".55"/>`;
-    else s += `<path d="M0,70 L${far.map(q => q.map(v => v.toFixed(1)).join(',')).join(' L')} L0,690Z" fill="url(#f3b)" opacity=".5"/>`;
-    s += N ? `<path d="${path} L0,690 L0,70Z" fill="url(#f3m)"/>` : `<path d="${path} L946,470 L46,470Z" fill="url(#f3m)"/>`;
-    // 新线：一根直线，大部分埋在山体里；冕宁是新老线共用的站，用短线连起来
-    const NP = u => P(u, 1771 - 303 * u);
-    const A = NP(0), B = NP(1);
-    s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#dfe9f3" stroke-width="${N ? 4 : 5}" stroke-dasharray="10 8" opacity=".95"/>`;
-    s += `<line class="f3-flash" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#bfe0ff" stroke-width="${N ? 6 : 7}" stroke-linecap="round" pathLength="1" stroke-dasharray=".08 1.2" stroke-dashoffset=".08"/>`;
-    const um = sp[12].u, mOld = sp[12].xy, mNew = NP(um);
-    s += `<line x1="${mOld[0].toFixed(1)}" y1="${mOld[1].toFixed(1)}" x2="${mNew[0].toFixed(1)}" y2="${mNew[1].toFixed(1)}" stroke="#dfe9f3" stroke-width="3" stroke-dasharray="3 3"/>`;
-    const newSt = [[N ? '越西' : '越西（离普雄约 35 公里公路）', A], ['喜德西', NP(sp[10].u + .015)], [N ? '冕宁（共用）' : '冕宁 · 新老线共用', mNew], ['西昌西', NP(sp[14].u - .02)]];
-    newSt.forEach(([n, q]) => {
-      s += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${N ? 7 : 8}" fill="${C.blue}" stroke="#fff" stroke-width="2.5"/>`;
-      const lw = n.length * (N ? 12.5 : 14) + 14;
-      const lx = N ? q[0] - 12 - lw : Math.max(4, Math.min(q[0] - lw / 2, 946 - lw)), lyy = N ? q[1] - 10 : q[1] + 16;
-      s += `<rect x="${lx.toFixed(1)}" y="${lyy.toFixed(1)}" width="${lw}" height="${N ? 20 : 22}" rx="11" fill="${C.blue2}"/>` + T(lx + lw / 2, lyy + (N ? 14.5 : 16), n, { a: 'middle', s: N ? 12.5 : 14, w: 800, f: '#fff' });
+    const TR = window.DATA.fig3terrain;
+    const names = TR.st.map(q => q.n), U = TR.st.map(q => q.u);
+    // 轨面海拔：按 SRTM 站点海拔取整，沙马拉达取成昆铁路最高处 2244 米
+    const EL = [1881, 1953, 2051, 2141, 2190, 2222, 2244, 2153, 2010, 1936, 1845, 1774, 1653, 1595, 1518];
+    const lin = u => { let i = 1; while (i < U.length - 1 && u > U[i]) i++; const f = clamp((u - U[i - 1]) / (U[i] - U[i - 1]), 0, 1); return EL[i - 1] + (EL[i] - EL[i - 1]) * f; };
+    const tE = u => (lin(u - .012) + 2 * lin(u) + lin(u + .012)) / 4;
+    const W = N ? 360 : 1000, H = N ? 740 : 500;
+    const P = (u, e) => N ? [52 + (e - 1350) / 2600 * 300, 70 + u * 640] : [40 + u * 920, 480 - (e - 1350) / 2600 * 400];
+    const pl = a => a.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' L');
+    const pts = []; for (let k = 0; k <= 240; k++) { const u = k / 240; pts.push(P(u, tE(u))); }
+    const sp = names.map((n, i) => ({ n, u: U[i], xy: P(U[i], tE(U[i])) }));
+    const PAPER = '#ece4d2', INK = '#2a2420', BLUE = '#3b546b';
+    const dir = N ? 'x1="1" y1="0" x2="0" y2="0"' : 'x1="0" y1="0" x2="0" y2="1"';
+    const ink = ['#a3aca8', '#86928d', '#687872', '#4e5f57'];
+    let s = '<defs>' + ink.map((c, i) => `<linearGradient id="f3l${i}" ${dir}><stop offset="0" stop-color="${c}" stop-opacity="${.62 + i * .1}"/><stop offset=".5" stop-color="${c}" stop-opacity="${.36 + i * .1}"/><stop offset="1" stop-color="${PAPER}" stop-opacity="0"/></linearGradient>`).join('')
+      + `<linearGradient id="f3g" ${dir}><stop offset="0" stop-color="#d8cbae"/><stop offset=".25" stop-color="${PAPER}"/><stop offset="1" stop-color="${PAPER}" stop-opacity=".2"/></linearGradient></defs>`;
+    // 海拔参考线
+    [2000, 3000].forEach(e => {
+      const a = P(0, e), z = P(1, e);
+      s += `<line x1="${a[0]}" y1="${a[1]}" x2="${z[0]}" y2="${z[1]}" stroke="${INK}" stroke-width=".8" stroke-dasharray="2 5" opacity=".35"/>`;
+      s += N ? T(a[0] + 4, 58, e + ' 米', { s: 12, f: '#6c5d50' }) : T(z[0] + 4, z[1] + 4, e + ' 米', { s: 12, f: '#6c5d50' });
     });
-    s += `<path d="${path}" fill="none" stroke="#fff8e6" stroke-width="${N ? 7 : 8}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path class="f3-old" d="${path}" fill="none" stroke="${C.green2}" stroke-width="${N ? 4 : 4.5}" stroke-linecap="round" stroke-linejoin="round"/>`;
-    // 站牌：宽版挂在线上方，分三层避让；窄版写在右边
-    const lv = [];
+    // 远近四层山：线路两侧 24、16、10、5 公里内的最高山脊
+    TR.layers.forEach((L, i) => {
+      const r = L.map((e, k) => P(k / (L.length - 1), Math.max(e, tE(k / (L.length - 1)) + 30)));
+      const close = N ? ` L0,${r[r.length - 1][1].toFixed(1)} L0,${r[0][1].toFixed(1)}Z` : ` L${r[r.length - 1][0].toFixed(1)},${H} L${r[0][0].toFixed(1)},${H}Z`;
+      s += `<path d="M${pl(r)}${close}" fill="url(#f3l${i})"/><path d="M${pl(r)}" fill="none" stroke="${INK}" stroke-width="${.7 + i * .25}" opacity="${.22 + i * .1}" stroke-linejoin="round"/>`;
+    });
+    // 线路下面是平地，写站名用
+    const close = N ? ` L0,${pts[240][1].toFixed(1)} L0,${pts[0][1].toFixed(1)}Z` : ` L${pts[240][0].toFixed(1)},${H} L${pts[0][0].toFixed(1)},${H}Z`;
+    s += `<path d="M${pl(pts)}${close}" fill="url(#f3g)"/>`;
+    // 新成昆：越西、喜德西、冕宁、西昌西连成一线，大多走在隧道里
+    const F = TR.fast.map(q => ({ n: q.n, u: q.u, e: q.n === '冕宁' ? EL[12] : q.e }));
+    const nl = []; for (let k = 0; k <= 120; k++) { const u = k / 120; let i = 1; while (i < F.length - 1 && u > F[i].u) i++; const f = sm((u - F[i - 1].u) / (F[i].u - F[i - 1].u)); nl.push(P(u, F[i - 1].e + (F[i].e - F[i - 1].e) * f)); }
+    s += `<path d="M${pl(nl)}" fill="none" stroke="${BLUE}" stroke-width="${N ? 2.4 : 2.8}" stroke-dasharray="8 6" opacity=".9"/>`;
+    s += `<path class="f3-flash" d="M${pl(nl)}" fill="none" stroke="${BLUE}" stroke-width="${N ? 5 : 6}" stroke-linecap="round" pathLength="1" stroke-dasharray=".06 1.2" stroke-dashoffset=".06" opacity=".75"/>`;
+    // 老成昆：地图上的铁路画法，黑白相间
+    s += `<path class="f3-old" d="M${pl(pts)}" fill="none" stroke="${INK}" stroke-width="${N ? 5 : 6}" stroke-linejoin="round" stroke-linecap="round"/><path d="M${pl(pts)}" fill="none" stroke="${PAPER}" stroke-width="${N ? 2 : 2.4}" stroke-dasharray="9 9"/>`;
+    const halo = ` stroke="${PAPER}" stroke-width="4" paint-order="stroke" stroke-linejoin="round"`;
+    // 动车站
+    F.forEach((q, i) => {
+      const [x, y] = nl[Math.round(q.u * 120)];
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${N ? 5.5 : 6.5}" fill="${PAPER}" stroke="${BLUE}" stroke-width="2.6"/>`;
+      const lab = q.n === '冕宁' ? (N ? '冕宁 共用' : '冕宁 · 两线共用') : q.n;
+      if (N) s += T(x - 10, y + (i === 0 ? 16 : i === 3 ? -2 : 5), lab, { a: 'end', s: 13, w: 700, f: BLUE, c: 'f3-fast', extra: halo });
+      else s += T(i === 0 ? x - 4 : i === 3 ? x + 4 : x, y + 24, lab, { a: i === 0 ? 'start' : i === 3 ? 'end' : 'middle', s: 14.5, w: 700, f: BLUE, c: 'f3-fast', extra: halo });
+    });
+    // 两条线的名字直接写在线旁
+    if (!N) {
+      const a = pts[Math.round(.06 * 240)], z = nl[Math.round(.34 * 120)];
+      s += T(a[0] + 10, a[1] + 34, '老成昆', { s: 16, w: 800, f: INK, extra: halo }) + T(z[0], z[1] + 26, '新成昆 · 大多在隧道里', { a: 'middle', s: 15, w: 700, f: BLUE, extra: halo });
+    } else {
+      const z = nl[Math.round(.36 * 120)];
+      s += T(z[0] - 8, z[1], '新成昆', { a: 'end', s: 13, w: 700, f: BLUE, extra: halo }) + T(z[0] - 8, z[1] + 16, '多在隧道里', { a: 'end', s: 12, f: BLUE, extra: halo });
+    }
+    // 慢车站：宽版竖排写在线上方，挨得近的往两边让；窄版横排写在右边
+    const lx = sp.map(q => q.xy[N ? 1 : 0]), gap = N ? 19 : 21;
+    for (let it = 0; it < 40; it++) for (let i = 1; i < lx.length; i++) { const d = lx[i] - lx[i - 1]; if (d < gap) { lx[i - 1] -= (gap - d) / 2; lx[i] += (gap - d) / 2; } }
     sp.forEach((q, i) => {
-      const [x, y] = q.xy, nm = q.n, wN = nm.length * (N ? 13.5 : 15) + 12;
-      let sx, sy;
+      const [x, y] = q.xy;
       if (!N) {
-        let L = 0; while (lv.some(o2 => Math.abs(o2.x - x) < (o2.w + wN) / 2 + 4 && Math.abs(o2.top - (y - 34 - L * 32)) < 27)) L++;
-        sy = y - 34 - L * 32; sx = x - wN / 2;
-        lv.push({ x, w: wN, top: sy });
-        s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${sy + 22}" stroke="#4b3b2c" stroke-width="1.4"/>`;
-        s += `<g class="f3-sign" data-i="${i}"><rect x="${sx.toFixed(1)}" y="${sy}" width="${wN}" height="23" rx="2.5" fill="#fdfbf3" stroke="${C.navy}" stroke-width="2"/>` + T(x, sy + 17, nm, { a: 'middle', s: 15, w: 800, f: C.lac }) + `</g>`;
+        const by = y - 20;
+        s += `<g class="f3-sign" data-i="${i}"><path d="M${x.toFixed(1)},${(y - 5).toFixed(1)} L${lx[i].toFixed(1)},${(by + 4).toFixed(1)}" stroke="${INK}" stroke-width="1" fill="none"/>`
+          + T(lx[i], by, q.n, { a: 'end', s: 18, w: 700, f: INK, extra: halo + ' writing-mode="vertical-rl" letter-spacing="2" style="font-family:var(--serif)"' })
+          + (q.n === '沙马拉达' ? T(lx[i], by - 86, '成昆铁路最高处 · 海拔 2200 多米', { a: 'middle', s: 14.5, w: 800, f: C.red, extra: halo }) : '') + '</g>';
       } else {
-        // 窄版：站挨得近时往下错开，用细线连回站点
-        sx = x + 16; sy = Math.max(y - 11, (lv.bot ?? -99) + 3); lv.bot = sy + 22;
-        if (sy > y - 9) s += `<path d="M${(x + 5).toFixed(1)},${y.toFixed(1)} L${(sx - 2).toFixed(1)},${(sy + 11).toFixed(1)}" stroke="#fdfbf3" stroke-width="1.3" fill="none" opacity=".9"/>`;
-        s += `<g class="f3-sign" data-i="${i}"><rect x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" width="${wN}" height="22" rx="2.5" fill="#fdfbf3" stroke="${C.navy}" stroke-width="1.8"/>` + T(sx + wN / 2, sy + 16, nm, { a: 'middle', s: 13.5, w: 800, f: C.lac }) + `</g>`;
+        s += `<g class="f3-sign" data-i="${i}"><path d="M${(x + 5).toFixed(1)},${y.toFixed(1)} L${(x + 14).toFixed(1)},${lx[i].toFixed(1)}" stroke="${INK}" stroke-width="1" fill="none"/>`
+          + T(x + 17, lx[i] + 5, q.n + (q.n === '沙马拉达' ? ' · 最高处' : ''), { s: 13.5, w: 700, f: q.n === '沙马拉达' ? C.red : INK, extra: halo }) + '</g>';
       }
-      s += `<circle class="f3-dot" data-i="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${N ? 5 : 6}" fill="#fff" stroke="${C.green2}" stroke-width="2.6"/>`;
+      s += `<circle class="f3-dot" data-i="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${N ? 4.5 : 5.5}" fill="${PAPER}" stroke="${INK}" stroke-width="2.4"/>`;
     });
-    const pk = sp[6].xy;
-    s += N ? `<line x1="122" y1="${(pk[1] - 1).toFixed(1)}" x2="${(pk[0] - 9).toFixed(1)}" y2="${(pk[1] - 1).toFixed(1)}" stroke="#fff" stroke-width="1.2" opacity=".8"/>` + T(116, pk[1] + 4, '海拔 2200 多米', { a: 'end', s: 13.5, w: 800, f: '#fff' }) + T(116, pk[1] + 21, '成昆铁路最高处', { a: 'end', s: 12, f: '#fff' })
-      : T(pk[0] - 6, 22, '▼ 沙马拉达 · 这一带海拔 2200 多米 · 成昆铁路最高处', { s: 15, w: 800, f: C.red });
-    s += `<g class="f3-train" transform="translate(${sp[0].xy[0]},${sp[0].xy[1]})"><rect x="-11" y="-7" width="22" height="14" rx="3" fill="${C.green}" stroke="${C.gold}" stroke-width="2"/></g>`;
-    // 计数
-    s += N ? T(16, 26, '慢车已停 <tspan class="f3-n" fill="' + C.green2 + '" font-size="22">1</tspan> / 15 站', { s: 15, w: 800 }) + T(16, 50, '动车 4 站（越西、喜德西、冕宁、西昌西）', { s: 13.5, w: 700, f: C.blue2, c: 'f3-fast' })
-      : T(946, 62, '慢车已停 <tspan class="f3-n" fill="' + C.green2 + '" font-size="28">1</tspan> / 15 站', { a: 'end', s: 19, w: 800 }) + T(946, 88, '新线只设 4 个客运站：越西、喜德西、冕宁、西昌西', { a: 'end', s: 16, w: 700, f: C.blue2, c: 'f3-fast' });
-    s += N ? T(16, 726, '墨绿实线：老成昆　虚线：新成昆（多在隧道里）', { s: 12, f: C.muted }) + T(16, 744, '山形为示意，不按真实海拔比例', { s: 12, f: C.muted })
-      : T(946, 462, '墨绿实线：老成昆　虚线：新成昆，多在隧道里　山形为示意，不按真实海拔比例', { a: 'end', s: 13, f: '#eef4e8' });
+    s += `<g class="f3-train" transform="translate(${sp[0].xy[0]},${sp[0].xy[1]})"><rect x="-10" y="-6" width="20" height="12" rx="2" fill="${C.green}" stroke="${INK}" stroke-width="1.6"/></g>`;
+    s += N ? T(14, 24, '慢车已停 <tspan class="f3-n" fill="' + C.red + '" font-size="22">1</tspan> / 15 站', { s: 15, w: 800, f: INK }) + T(14, 44, '新线只设 4 个客运站', { s: 13.5, w: 700, f: BLUE, c: 'f3-fast' })
+      : T(40, 34, '慢车已停 <tspan class="f3-n" fill="' + C.red + '" font-size="30">1</tspan> / 15 站', { s: 20, w: 800, f: INK }) + T(40, 60, '新线只设 4 个客运站：越西、喜德西、冕宁、西昌西', { s: 15.5, w: 700, f: BLUE, c: 'f3-fast' });
     const root = div('f-climb', svg(W, H, s));
-    const tr = root.querySelector('.f3-train'), old = root.querySelector('.f3-old'), nEl = root.querySelector('.f3-n');
+    const tr = root.querySelector('.f3-train'), nEl = root.querySelector('.f3-n');
     const signs = root.querySelectorAll('.f3-sign'), dots = root.querySelectorAll('.f3-dot'), flash = root.querySelector('.f3-flash');
     let last = -1;
     return {
@@ -245,12 +251,11 @@
       update(p, vis) {
         const t = sm((p - .16) / .30);
         if (Math.abs(t - last) < .001) return; last = t;
-        // 车沿老线走：按横向（窄版按纵向）位置找到 u
         const k = Math.min(240, Math.round(t * 240)), q = pts[k];
         tr.setAttribute('transform', `translate(${q[0].toFixed(1)},${q[1].toFixed(1)})`);
         let n = 0; sp.forEach((z, i) => { const on = t >= z.u - .002; signs[i].classList.toggle('lit', on); dots[i].classList.toggle('lit', on); if (on) n++; });
         nEl.textContent = Math.max(1, n);
-        flash.setAttribute('stroke-dashoffset', (.08 - sm((t - .3) / .25) * 1.15).toFixed(3));
+        flash.setAttribute('stroke-dashoffset', (.06 - sm((t - .3) / .25) * 1.15).toFixed(3));
         root.classList.toggle('on', vis > .3);
       }
     };
@@ -376,7 +381,7 @@
     const W = N ? 360 : 1000, H = N ? 752 : 470;
     const cols = N ? 11 : 22, rowsN = N ? 8 : 4;
     const color = new Set([5, 17, 26, 38, 49, 60, 71, 83]);
-    const pal = ['#c8281e', '#f2b630', '#2f6fae', '#8e44ad', '#e67e22', '#16a085', '#d35400', '#c0392b'];
+    const pal = ['#ad2a22', '#c8912f', '#3b546b', '#8e44ad', '#e67e22', '#16a085', '#d35400', '#c0392b'];
     let s = `<defs><linearGradient id="f6w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#5e3a17"/></linearGradient>
       <linearGradient id="f6sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3ea"/><stop offset="1" stop-color="#e8f1d8"/></linearGradient><clipPath id="f6win"><rect x="${N ? 20 : 690}" y="${N ? 54 : 70}" width="${N ? 320 : 270}" height="${N ? 120 : 250}" rx="14"/></clipPath></defs>`;
     // 车厢墙

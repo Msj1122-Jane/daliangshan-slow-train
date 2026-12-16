@@ -342,65 +342,111 @@
   }
 
   /* 城市剪影（西昌、攀枝花），黄昏亮灯 */
-  function drawCity(ctx, st, p) {
+  function drawCity(ctx, st, p) { // 城市：两排矮楼，压在中景的田和树后面，底部融进雾里
     const c = field(W.city, st.cx + st.Wd / 2);
     if (c < .02) return;
-    const off = st.cx * .62, yb = 700 + st.camY * .6;
-    ctx.globalAlpha = c * .8;
-    for (let k = Math.floor((off - 60) / 46); k <= (off + st.Wd + 60) / 46; k++) {
-      const sx = k * 46 - off, h = 40 + h1(k, 71) * 120, w = 30 + h1(k, 72) * 14;
-      const col = mix(mix(p.m[1], p.fog, .45), p.light, .08); // 城市也只是远处一片淡墨
-      ctx.fillStyle = rgb(col); ctx.fillRect(sx, yb - h, w, h);
-      ctx.fillStyle = rgb(mix(col, BLACK, .2)); ctx.fillRect(sx + w * .65, yb - h, w * .35, h);
-      const lit = p.win;
-      if (lit < .3) continue;
-      for (let yy = yb - h + 8; yy < yb - 8; yy += 11) for (let xx = sx + 4; xx < sx + w - 6; xx += 8) {
-        const on = h1(k * 131 + yy, 73 + xx) < .45 + lit * .3;
-        if (!on) continue; ctx.fillStyle = rgb([240, 200, 120], (lit - .3) * (.7 + .3 * Math.sin(st.now * 2 + xx + yy)));
-        ctx.fillRect(xx, yy, 4, 5);
+    const lit = p.win;
+    for (let L = 0; L < 2; L++) {
+      const f = L ? .2 : .13, off = st.cx * f, yb = (L ? 648 : 618) + st.camY * .45, gap = L ? 40 : 34;
+      const base = mix(mix([168, 176, 168], p.m[1], L ? .42 : .25), p.light, L ? .1 : .22), side = mix(base, p.m[2], .4);
+      for (let k = Math.floor((off - 60) / gap); k <= (off + st.Wd + 60) / gap; k++) {
+        const r = h1(k, 71 + L * 9), seg = h1(Math.floor(k / 5), 75 + L * 9);
+        if (r < .16) continue;                                  // 留几处空当，不排成一堵墙
+        const sx = k * gap - off, w = 20 + h1(k, 72 + L) * 14, h = 26 + seg * 42 + r * (L ? 34 : 52), y = yb - h;
+        ctx.globalAlpha = c * (L ? .92 : .7);
+        ctx.fillStyle = rgb(base); ctx.fillRect(sx, y, w, h + 60);
+        ctx.fillStyle = rgb(side); ctx.fillRect(sx + w * .68, y, w * .32, h + 60);
+        ctx.fillStyle = rgb(mix(base, [196, 150, 96], .45)); ctx.fillRect(sx - 1, y - 2, w + 2, 3);
+        if (r > .7) ctx.fillRect(sx + w * .3, y - 7, 6, 5);     // 楼顶水箱
+        for (let yy = y + 7; yy < yb + 20; yy += 9) for (let xx = sx + 4; xx < sx + w * .62; xx += 6) {
+          const on = lit > .3 && h1(k * 131 + ((yy - y) | 0), 73 + ((xx - sx) | 0)) < .35 + lit * .3;
+          ctx.fillStyle = on ? rgb([240, 200, 120], (lit - .2)) : rgb(mix(side, BLACK, .12), .55);
+          ctx.fillRect(xx, yy, 3, 4.5);
+        }
       }
     }
     ctx.globalAlpha = 1;
   }
 
   /* 集市：彩色棚子、货、人 */
-  function drawMarket(ctx, st, p) {
+  function drawMarket(ctx, st, p) { // 赶场：Gemini 画的摊子（布棚杂货、鸡笼、菜摊、衣摊），没加载出来时用代码画的棚子
     for (const m of W.markets) {
-      if (m.x1 < st.cx - 200 || m.x0 > st.cx + st.Wd + 200) continue;
-      for (let x = m.x0; x < m.x1; x += 120) {
-        const sx = x - st.cx, ty = trackY(x) + st.camY - 70;
-        const k = (x / 120) | 0;
+      if (m.x1 < st.cx - 300 || m.x0 > st.cx + st.Wd + 300) continue;
+      ctx.beginPath();
+      for (let x = m.x0 - 180; x <= m.x1 + 60; x += 20) { const e = sm(clamp(Math.min(x - m.x0 + 180, m.x1 + 60 - x) / 120, 0, 1)), y = trackY(x) + st.camY + 16 - 34 * e; x === m.x0 - 180 ? ctx.moveTo(x - st.cx, y) : ctx.lineTo(x - st.cx, y); }
+      ctx.lineTo(m.x1 + 60 - st.cx, trackY(m.x1) + st.camY + 18); ctx.lineTo(m.x0 - 180 - st.cx, trackY(m.x0) + st.camY + 18); ctx.closePath();
+      ctx.fillStyle = rgb(mix(mix([206, 184, 146], p.ground, .25), p.light, .12)); ctx.fill();
+      for (let x = m.x0; x < m.x1; x += 150) {
+        const k = (x / 150) | 0, im = art('market/m' + (1 + (k % 4))), sx = x - st.cx, ty = trackY(x) + st.camY;
+        if (im) { // 站在铁路后面的空地上，火车从摊子前面开过
+          const h = 88 + (k % 3) * 5, w = h * im.naturalWidth / im.naturalHeight, b = ty - 1 - (k % 2) * 5;
+          ctx.fillStyle = 'rgba(60,44,30,.16)'; ctx.beginPath(); ctx.ellipse(sx, b - 2, w * .52, 6, 0, 0, 6.29); ctx.fill();
+          ctx.drawImage(im, sx - w / 2, b - h, w, h); continue;
+        }
+        const y = ty - 70;
         const cc = [['#9a3a2c', '#e3d6bb'], ['#b0843a', '#7a2a22'], ['#4f6a7f', '#e3d6bb'], ['#3f5f4a', '#b0843a']][k % 4];
-        ctx.fillStyle = '#5a3a24'; ctx.fillRect(sx - 44, ty - 40, 3, 46); ctx.fillRect(sx + 41, ty - 40, 3, 46);
-        for (let s = 0; s < 6; s++) { ctx.fillStyle = s % 2 ? cc[1] : cc[0]; ctx.beginPath(); ctx.moveTo(sx - 52 + s * 17.3, ty - 40); ctx.lineTo(sx - 52 + (s + 1) * 17.3, ty - 40); ctx.lineTo(sx - 46 + (s + 1) * 15.3, ty - 62); ctx.lineTo(sx - 46 + s * 15.3, ty - 62); ctx.fill(); }
-        ctx.fillStyle = '#8a5a30'; ctx.fillRect(sx - 40, ty - 6, 80, 10);
-        const goods = ['#a8452f', '#6f8a4a', '#c08a3a', '#8a5a3a', '#6a4a6a'];
-        for (let g = 0; g < 9; g++) { ctx.fillStyle = goods[(k + g) % 5]; ctx.beginPath(); ctx.arc(sx - 34 + g * 8.5, ty - 9 - (g % 2) * 3, 4.5, 0, 6.29); ctx.fill(); }
-        person(ctx, sx + 58, ty + 8, 40, (k % 3) === 0 ? 0 : 3, k, Math.abs(Math.sin(st.now * 2 + k)) * 1.5);
+        ctx.fillStyle = '#5a3a24'; ctx.fillRect(sx - 44, y - 40, 3, 46); ctx.fillRect(sx + 41, y - 40, 3, 46);
+        for (let q = 0; q < 6; q++) { ctx.fillStyle = q % 2 ? cc[1] : cc[0]; ctx.beginPath(); ctx.moveTo(sx - 52 + q * 17.3, y - 40); ctx.lineTo(sx - 52 + (q + 1) * 17.3, y - 40); ctx.lineTo(sx - 46 + (q + 1) * 15.3, y - 62); ctx.lineTo(sx - 46 + q * 15.3, y - 62); ctx.fill(); }
+        ctx.fillStyle = '#8a5a30'; ctx.fillRect(sx - 40, y - 6, 80, 10);
       }
     }
   }
 
+
+  // Gemini 手绘站房：普雄站（米黄面砖、三块白方牌）、山里的小站（白墙、青瓦）
+  const ART = {};
+  const art = k => { if (!ART[k]) { const im = new Image(); im.src = `img/${k.includes('/') ? k : 'art/' + k}.webp`; ART[k] = im; } return ART[k].complete && ART[k].naturalWidth ? ART[k] : null; };
+  P.preloadArt = () => { ['c1', 'woman', 'student', 'cape'].forEach(n => art('cabin/' + n)); art('puxiong'); art('station'); for (let i = 1; i <= 9; i++) art('people/p' + i); for (let i = 1; i <= 4; i++) art('market/m' + i); };
   function drawStations(ctx, st, p, front) {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     for (const s of W.stations) {
       if (s.x < st.cx - 500 || s.x > st.cx + st.Wd + 500) continue;
       const sx = s.x - st.cx, ty = trackY(s.x) + st.camY;
+      const imP = s.name === '普雄' && art('puxiong'), imS = !s.big && art('station');
+      if (imP) { // 普雄站房 + 三块方牌上的红字
+        const bw = 330, bh = bw * imP.naturalHeight / imP.naturalWidth, bx = sx - bw / 2 - 40, by = ty - 6 - bh;
+        ctx.drawImage(imP, bx, by, bw, bh);
+        ctx.font = `900 ${Math.round(bw * .082 * .72)}px "Songti SC","Noto Serif SC",serif`; ctx.fillStyle = '#c8281e';
+        ['普', '雄', '站'].forEach((ch, k) => ctx.fillText(ch, bx + bw * ([.325, .459, .594][k] + .041), by + bh * .069));
+      } else if (imS) { // 小站：白墙青瓦，门头上写站名
+        const bw = s.name.length > 2 ? 190 : 170, bh = bw * imS.naturalHeight / imS.naturalWidth, bx = sx - bw - 30, by = ty - 4 - bh;
+        ctx.drawImage(imS, bx, by, bw, bh);
+        ctx.font = `700 ${Math.round(bh * .062)}px "PingFang SC","Heiti SC",sans-serif`; ctx.fillStyle = '#2a2622';
+        ctx.fillText(s.name.split('').join(' '), bx + bw * .5, by + bh * .42);
+      }
       // 站房（在铁路后面）
-      if (s.big) {
+      if (s.big && !imP) {
         const bw = s.name === '普雄' ? 260 : 200, bh = s.name === '普雄' ? 120 : 92, bx = sx - bw / 2 - 40;
-        const wall = s.name === '普雄' ? [244, 214, 120] : [236, 226, 206];
-        ctx.fillStyle = rgb(mix(wall, p.light, .15)); ctx.fillRect(bx, ty - 14 - bh, bw, bh);
-        ctx.fillStyle = rgb(mix(wall, BLACK, .25)); ctx.fillRect(bx, ty - 14 - bh, bw, 8);
-        ctx.fillStyle = '#7a2a1e'; ctx.fillRect(bx - 8, ty - 22 - bh, bw + 16, 9);
-        for (let k = 0; k < 5; k++) { ctx.fillStyle = rgb([255, 214, 130], .3 + p.win * .7); ctx.fillRect(bx + 18 + k * (bw - 36) / 4 - 9, ty - 14 - bh * .62, 18, 26); }
-        ctx.fillStyle = '#c8281e'; ctx.font = `700 ${s.name === '普雄' ? 30 : 22}px "Songti SC","Noto Serif SC",serif`;
-        ctx.fillText(s.name + '站', sx - 40, ty - 22 - bh - (s.name === '普雄' ? 24 : 18));
+        const wall = mix([232, 214, 178], p.light, .1), ink = rgb([74, 54, 40], .8), yt = ty - 6 - bh;
+        ctx.fillStyle = rgb(wall); ctx.fillRect(bx, yt, bw, bh);
+        ctx.fillStyle = rgb(mix(wall, BLACK, .16)); ctx.fillRect(bx + bw - 22, yt, 22, bh);            // 侧面
+        const bays = 6, bwid = (bw - 22) / bays;
+        for (let r = 0; r < 2; r++) for (let k = 0; k < bays; k++) {                                   // 两层窗，下层中间两间是门
+          const door = r && (k === 2 || k === 3), wx = bx + k * bwid + 5, wy = yt + 12 + r * 44, wh = door ? bh - 56 : 24;
+          ctx.fillStyle = rgb(p.win > .3 ? mix([52, 74, 78], [255, 214, 130], p.win) : [52, 74, 78]); ctx.fillRect(wx, wy, bwid - 10, wh);
+          ctx.strokeStyle = rgb(mix(wall, WHITE, .3)); ctx.lineWidth = 1.4; ctx.strokeRect(wx, wy, bwid - 10, wh);
+          ctx.beginPath(); ctx.moveTo(wx + (bwid - 10) / 2, wy); ctx.lineTo(wx + (bwid - 10) / 2, wy + wh); ctx.stroke();
+        }
+        ctx.fillStyle = rgb(mix([122, 42, 30], p.light, .06)); ctx.fillRect(bx - 4, yt + 42, bw + 4, 5);   // 雨棚
+        ctx.fillRect(bx - 8, yt - 8, bw + 16, 9);
+        ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.strokeRect(bx + .5, yt + .5, bw - 1, bh); ctx.strokeRect(bx - 7.5, yt - 7.5, bw + 15, 8);
+        // 站房顶上的站名：一个字一块白方牌，红色粗宋体（照普雄站实拍）
+        const word = (s.name + '站').split(''), T = s.name === '普雄' ? 34 : 26, g = T * .32, tw = word.length * T + (word.length - 1) * g;
+        ctx.font = `900 ${Math.round(T * .74)}px "Songti SC","Noto Serif SC",serif`;
+        word.forEach((ch, k) => {
+          const x0 = sx - 40 - tw / 2 + k * (T + g), y0 = ty - 26 - bh - T;
+          ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(x0 + 2, y0 + 3, T, T);
+          ctx.fillStyle = '#f4efe4'; ctx.fillRect(x0, y0, T, T);
+          ctx.strokeStyle = '#b9ae9a'; ctx.lineWidth = 1; ctx.strokeRect(x0 + .5, y0 + .5, T - 1, T - 1);
+          ctx.fillStyle = '#c8281e'; ctx.fillText(ch, x0 + T / 2, y0 + T / 2 + 1);
+        });
       }
       // 站台、站名牌
       const pl = s.big ? 520 : 240;
-      ctx.fillStyle = rgb(mix([196, 186, 170], p.light, .2)); ctx.fillRect(sx - pl / 2, ty + 6, pl, 9);
-      ctx.fillStyle = rgb(mix([150, 140, 126], BLACK, .1)); ctx.fillRect(sx - pl / 2, ty + 15, pl, 5);
+      if (!s.crowd) {
+        ctx.fillStyle = rgb(mix([196, 186, 170], p.light, .2)); ctx.fillRect(sx - pl / 2, ty + 6, pl, 9);
+        ctx.fillStyle = rgb(mix([150, 140, 126], BLACK, .1)); ctx.fillRect(sx - pl / 2, ty + 15, pl, 5);
+      }
       // 灯
       ctx.fillStyle = '#3a3a3a'; ctx.fillRect(sx - pl / 2 + 30, ty - 90, 3, 96);
       if (p.win > .25) { const lg = ctx.createRadialGradient(sx - pl / 2 + 31, ty - 92, 2, sx - pl / 2 + 31, ty - 92, 60); lg.addColorStop(0, `rgba(255,214,130,${p.win})`); lg.addColorStop(1, 'rgba(255,214,130,0)'); ctx.fillStyle = lg; ctx.fillRect(sx - pl / 2 - 30, ty - 152, 122, 122); }
@@ -415,10 +461,11 @@
       const sx = s.x - st.cx, ty = trackY(s.x) + st.camY, pl = s.big ? 520 : 240;
       const bx = sx + pl / 2 - 56, by = ty - 58;
       ctx.fillStyle = '#3a3a3a'; ctx.fillRect(bx - 26, by, 3, 64); ctx.fillRect(bx + 23, by, 3, 64);
-      ctx.fillStyle = '#fdfaf0'; ctx.fillRect(bx - 32, by - 14, 64, 28);
-      ctx.strokeStyle = '#1d4f9a'; ctx.lineWidth = 2; ctx.strokeRect(bx - 32, by - 14, 64, 28);
-      ctx.fillStyle = '#1b1b1b'; ctx.font = `700 ${s.name.length > 3 ? 11 : 14}px "PingFang SC","Noto Sans SC",sans-serif`; ctx.fillText(s.name, bx, by - 2);
-      ctx.fillStyle = '#1d4f9a'; ctx.font = '600 6px "PingFang SC",sans-serif'; ctx.fillText(s.py || '', bx, by + 9);
+      ctx.fillStyle = '#fbfaf6'; ctx.fillRect(bx - 32, by - 15, 64, 30);
+      ctx.strokeStyle = '#262626'; ctx.lineWidth = 1.6; ctx.strokeRect(bx - 31, by - 14, 62, 28);
+      ctx.fillStyle = '#1b1b1b'; ctx.font = `700 ${s.name.length > 3 ? 11 : 14}px "PingFang SC","Noto Sans SC",sans-serif`; ctx.fillText(s.name, bx, by - 4);
+      ctx.font = '600 5.5px "PingFang SC",sans-serif'; ctx.fillText(s.py || '', bx, by + 5);
+      ctx.fillRect(bx - 27, by + 9, 54, .8);
     }
   }
 
@@ -426,11 +473,24 @@
     for (const s of W.stations) {
       if (!s.crowd || s.x < st.cx - 400 || s.x > st.cx + st.Wd + 400) continue;
       const ty = trackY(s.x) + st.camY;
-      for (let k = 0; k < s.crowd; k++) {
-        const x = s.x - st.cx - 230 + k * (440 / s.crowd) + h1(k, 81) * 20;
-        person(ctx, x, ty + 34, 44 + h1(k, 82) * 10, (h1(k, 83) * 5) | 0, k + 1, Math.abs(Math.sin(st.now * 1.6 + k * 1.7)) * 1.2);
+      const pics = art('people/p1');
+      { // 有人的站台：近侧一整块台面，黄色安全线，人站在台面上
+        const a = s.x - st.cx - 262, w = 524, sl = 16, top = ty + 8, bot = ty + 37;
+        ctx.fillStyle = rgb(mix(mix([190, 180, 162], p.ground, .18), p.light, .2));
+        ctx.beginPath(); ctx.moveTo(a, top); ctx.lineTo(a + w, top); ctx.lineTo(a + w + sl, bot); ctx.lineTo(a - sl, bot); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = rgb(mix([206, 160, 60], p.light, .15), .85); ctx.fillRect(a, top + 4, w, 2.4);
+        ctx.strokeStyle = rgb(mix([120, 110, 96], p.ground, .3), .35); ctx.lineWidth = 1;
+        for (let q = 1; q < 13; q++) { const u = q / 13; ctx.beginPath(); ctx.moveTo(a + w * u, top + 7); ctx.lineTo(a - sl + (w + 2 * sl) * u, bot); ctx.stroke(); }
+        ctx.fillStyle = rgb(mix(mix([128, 116, 100], BLACK, .15), p.ground, .2)); ctx.fillRect(a - sl, bot, w + 2 * sl, 8);
       }
-      if (s.crowd > 8) { goat(ctx, s.x - st.cx + 200, ty + 34, 40, '#f4ead8'); goat(ctx, s.x - st.cx + 236, ty + 36, 34, '#3a2a22'); }
+      for (let k = 0; k < s.crowd; k++) {
+        const x = s.x - st.cx - 230 + k * (440 / s.crowd) + h1(k, 81) * 20, bob = Math.abs(Math.sin(st.now * 1.6 + k * 1.7)) * 1.2;
+        // Gemini 画的乘客：背篓、红桶、编织袋、背孩子、学生、牵羊、抱鸡、提篮子（不画站务员，免得和真实工作人员混淆）
+        const im = pics && art('people/p' + (1 + ((k * 5 + (s.x | 0)) % 8)));
+        if (im) { const h = 58 + h1(k, 82) * 8, w = h * im.naturalWidth / im.naturalHeight; const b = ty + 33 - (k % 3) * 4; ctx.fillStyle = 'rgba(40,30,22,.22)'; ctx.beginPath(); ctx.ellipse(x, b - 1, w * .42, 3, 0, 0, 6.29); ctx.fill(); ctx.drawImage(im, x - w / 2, b - h - bob, w, h); }
+        else person(ctx, x, ty + 34, 44 + h1(k, 82) * 10, (h1(k, 83) * 5) | 0, k + 1, bob);
+      }
+      if (s.crowd > 8 && !pics) { goat(ctx, s.x - st.cx + 200, ty + 34, 40, '#f4ead8'); goat(ctx, s.x - st.cx + 236, ty + 36, 34, '#3a2a22'); }
     }
   }
 
@@ -444,8 +504,8 @@
       const a = Math.max(x0, r.x0 - 400), b = Math.min(x1, r.x1 + 400); if (b <= a) continue;
       const band = (grow, dy) => {
         ctx.beginPath();
-        for (let x = a; x <= b; x += 12) { const y = riverY(x) + st.camY + dy - riverW(x) / 2 - grow * riverAt(x); x === a ? ctx.moveTo(x - st.cx, y) : ctx.lineTo(x - st.cx, y); }
-        for (let x = b; x >= a; x -= 12) ctx.lineTo(x - st.cx, riverY(x) + st.camY + dy + (riverW(x) / 2 + grow) * 1.15);
+        for (let x = a; x <= b; x += 12) { const q = riverAt(x), y = riverY(x) + st.camY + dy * q - riverW(x) / 2 - grow * q; x === a ? ctx.moveTo(x - st.cx, y) : ctx.lineTo(x - st.cx, y); }
+        for (let x = b; x >= a; x -= 12) { const q = riverAt(x); ctx.lineTo(x - st.cx, riverY(x) + st.camY + dy * q + (riverW(x) / 2 + grow * q) * 1.15); } // 河头河尾收成尖，不留平头
         ctx.closePath();
       };
       const water = mix(mix(p.sky[1], [70, 128, 140], .35), WHITE, .12);
@@ -498,6 +558,7 @@
       const r = h1(c, 143);
       if (field(W.city, wx) > .6) continue;
       if (riverAt(wx) > .05 && Math.abs(y - 8 - riverY(wx) - st.camY) < 46) continue;
+      if (st.painted) continue; // 有 Gemini 手绘景时，不再撒旧版的矢量小房子和树
       if (r < .08) { for (let k = 0; k < 3; k++) house(ctx, sx + k * 24, y + (k % 2) * 8, 22, 15, mix([222, 170, 104], p.light, .15), mix([70, 40, 30], p.ground, .2), p.win, glow); }
       else if (r < .5) tree(ctx, sx, y, 34 + h1(c, 144) * 30, mix(p.grass, p.light, h1(c, 145) * .2 - .05), h1(c, 146) < .4 ? 0 : 1, h1(c, 147) < .3, Math.sin(st.now * 1.2 + c) * 1.5);
     }
@@ -543,6 +604,14 @@
       const g = ctx.createLinearGradient(0, trackY(b.x0) + st.camY, 0, trackY(b.x0) + b.depth + st.camY);
       g.addColorStop(0, rgb(stone)); g.addColorStop(1, rgb(dark));
       ctx.fillStyle = g; ctx.fill('evenodd');
+      for (let k = 0; k < n; k++) { // 桥洞里是一层背光的暗部，不露出远处的画
+        const a = b.x0 + k * span + span * .14, c = b.x0 + (k + 1) * span - span * .14, mid = (a + c) / 2, r = (c - a) / 2;
+        const top = trackY(mid) + st.camY + 30, bot = trackY(mid) + 14 + dipAt(mid) + st.camY + 6;
+        if (bot - top < 30) continue;
+        const hg = ctx.createLinearGradient(0, top, 0, bot); hg.addColorStop(0, rgb(mix(dark, BLACK, .5))); hg.addColorStop(1, rgb(mix(dark, BLACK, .15)));
+        ctx.save(); ctx.beginPath(); ctx.moveTo(a - st.cx, bot); ctx.lineTo(a - st.cx, top + r); ctx.arc(mid - st.cx, top + r, r, Math.PI, 0); ctx.lineTo(c - st.cx, bot); ctx.closePath(); ctx.clip();
+        ctx.fillStyle = hg; ctx.fillRect(a - st.cx, top, c - a, Math.max(0, bot - top - 4)); ctx.restore();
+      }
       // 护栏
       ctx.strokeStyle = rgb(dark); ctx.lineWidth = 1.5; ctx.beginPath();
       for (let x = b.x0; x <= b.x1; x += 10) { const y = trackY(x) + st.camY - 7; x === b.x0 ? ctx.moveTo(x - st.cx, y) : ctx.lineTo(x - st.cx, y); }
@@ -651,6 +720,22 @@
       if (r > .86) { ctx.fillStyle = '#fff3dc'; ctx.beginPath(); ctx.ellipse(x + 8, -37.5, 3.2, 2.2, 0, 0, 6.29); ctx.fill(); ctx.fillStyle = '#e0301e'; ctx.fillRect(x + 10, -40.5, 1.6, 1.6); }
       if (i === 3 && k % 3 === 1) { ctx.fillStyle = '#e0301e'; ctx.fillRect(x + 2, -41, 4, 5); }
       ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(x + 1, -50, ww - 2, 2);
+      // 镜头推近时，旁边的窗子换成手绘车厢：行李架、窗帘、坐着的人，放大了也看得清
+      const c1 = st.zoomK > 2 && i === 1 && k !== 4 && art('cabin/c1'); // 第 5 扇由推近的真车厢顶上
+      if (st.zoomK > 2 && i === 1 && k === 4) { // 推近的车厢盖在这扇窗上，圆角处垫车厢内壁的颜色
+        const g = ctx.createLinearGradient(0, -51, 0, -35); g.addColorStop(0, '#e6dfcc'); g.addColorStop(.25, '#b9c2b9'); g.addColorStop(.85, '#a3b0aa'); g.addColorStop(1, '#6e7c7c');
+        ctx.save(); ctx.globalAlpha *= clamp((st.zoomK - 2) / 2.5, 0, 1); ctx.fillStyle = g; rr(ctx, x, -51, ww, 16, 2); ctx.fill(); ctx.strokeStyle = '#c9b98c'; ctx.lineWidth = .45; rr(ctx, x - .2, -51.2, ww + .4, 16.4, 2.1); ctx.stroke(); ctx.restore();
+      }
+      if (c1) {
+        const who = ['woman', 'student', 'cape'][(seed * 7) % 3], im = art('cabin/' + who), sk = 16 / 900, side = h1(seed, 95) < .5;
+        ctx.save(); ctx.globalAlpha *= clamp((st.zoomK - 2) / 2.5, 0, 1); rr(ctx, x, -51, ww, 16, 2); ctx.clip();
+        ctx.fillStyle = rgb(mix(refl, WHITE, .2)); ctx.fillRect(x, -51, ww, 16);
+        const iw = ww / sk, kx = c1.naturalWidth / 1600; ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(c1, (800 - iw / 2) * kx, 0, iw * kx, 900 * kx, x, -51, ww, 16);
+        if (im) { const h = 9.6, w = h * im.naturalWidth / im.naturalHeight, ix = side ? x + 3.6 : x + ww - 3.6; ctx.save(); ctx.translate(ix, -35.2); if ((who === 'student') === side) ctx.scale(-1, 1); ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore(); }
+        ctx.restore();
+        ctx.save(); ctx.globalAlpha *= clamp((st.zoomK - 2) / 2.5, 0, 1); ctx.strokeStyle = '#c9b98c'; ctx.lineWidth = .45; rr(ctx, x - .2, -51.2, ww + .4, 16.4, 2.1); ctx.stroke(); ctx.restore();
+      }
     }
     // 车号牌
     ctx.fillStyle = '#fdf6e0'; ctx.fillRect(-L + 22, -22, 16, 7);
@@ -664,25 +749,44 @@
     for (const t of W.tunnels) {
       if (t.x1 + 300 < st.cx || t.x0 - 300 > st.cx + st.Wd) continue;
       const a = t.x0 - 140, b = t.x1 + 140;
-      ctx.beginPath(); ctx.moveTo(a - st.cx, H + 10);
+      ctx.beginPath(); ctx.moveTo(a - 210 - st.cx, H + 10); ctx.quadraticCurveTo(a - 60 - st.cx, trackY(a) + st.camY + 70, a - st.cx, trackY(a) + st.camY + 30); // 山脚往两边铺开
       for (let x = a; x <= b; x += 14) {
         const e = Math.min(x - a, b - x) / 140;
         const hgt = clamp(e, 0, 1);
         const y = trackY(x) + st.camY + 30 - sm(hgt) * (170 + 90 * fbm(x / 260, 9, 3));
         ctx.lineTo(x - st.cx, y);
       }
-      ctx.lineTo(b - st.cx, H + 10); ctx.closePath();
-      const g = ctx.createLinearGradient(0, 480 + st.camY, 0, H);
-      g.addColorStop(0, rgb(mix(p.m[3], p.light, .25 * p.rim))); g.addColorStop(.5, rgb(mix(p.m[3], p.grass, .4))); g.addColorStop(1, rgb(mix(p.ground, BLACK, .3)));
-      ctx.fillStyle = g; ctx.fill();
+      ctx.quadraticCurveTo(b + 60 - st.cx, trackY(b) + st.camY + 70, b + 210 - st.cx, H + 10); ctx.closePath();
+      const L = .1 + .12 * p.rim, tone = c => rgb(mix(mix(c, p.m[3], .28), p.light, L));
+      const top = x => trackY(x) + st.camY + 30 - sm(clamp(Math.min(x - a, b - x) / 140, 0, 1)) * (170 + 90 * fbm(x / 260, 9, 3));
+      ctx.fillStyle = tone([58, 98, 92]); ctx.fill();
+      ctx.save(); ctx.clip();                                          // 和手绘远山一样分几层坡面，顶上一道受光
+      const va = Math.max(a - 210, st.cx - 20), vb = Math.min(b + 210, st.cx + st.Wd + 20);
+      [[34, [86, 122, 104], 24], [70, [48, 84, 76], 30], [112, [122, 132, 92], 22], [150, [52, 82, 66], 34], [206, [92, 108, 72], 20], [262, [44, 68, 54], 26]].forEach(([d, c, am], k) => {
+        ctx.beginPath(); ctx.moveTo(va - st.cx, H + 10);
+        for (let x = va; x <= vb + 10; x += 10) ctx.lineTo(x - st.cx, top(x) + d + am * (fbm(x / (120 + k * 26), 31 + k, 3) - .5) * 2.4);
+        ctx.lineTo(vb - st.cx, H + 10); ctx.closePath(); ctx.fillStyle = tone(c); ctx.fill();
+        ctx.strokeStyle = k % 2 ? rgb(mix([206, 158, 88], p.light, .15), .55) : rgb(mix([40, 60, 54], p.m[3], .3), .4); ctx.lineWidth = k % 2 ? 2.2 : 1.2; ctx.stroke();
+      });
+      ctx.restore();
+      const ra = Math.max(a, st.cx - 20), rb = Math.min(b, st.cx + st.Wd + 20);
+      ctx.beginPath(); for (let x = ra; x <= rb; x += 10) x === ra ? ctx.moveTo(x - st.cx, top(x) + 1.5) : ctx.lineTo(x - st.cx, top(x) + 1.5);
+      ctx.strokeStyle = rgb(mix([214, 160, 92], p.light, .2), .75); ctx.lineWidth = 3; ctx.stroke();
       // 山上的树
       for (let x = a + 60; x < b - 60; x += 46) { const y = trackY(x) + st.camY + 30 - sm(clamp(Math.min(x - a, b - x) / 140, 0, 1)) * (170 + 90 * fbm(x / 260, 9, 3)); tree(ctx, x - st.cx, y + 10, 22 + h1(x, 3) * 16, mix(p.m[3], p.grass, .5), h1(x, 4) < .5 ? 0 : 1, false, Math.sin(st.now + x) * 1.2); }
       for (const [px, dir] of [[t.x0, 1], [t.x1, -1]]) { // 洞口
         const sx = px - st.cx, y = trackY(px) + st.camY + 16;
-        ctx.fillStyle = rgb(mix([196, 176, 140], p.light, .2)); ctx.beginPath(); ctx.moveTo(sx - 52, y); ctx.lineTo(sx - 52, y - 70); ctx.arc(sx, y - 70, 52, Math.PI, 0); ctx.lineTo(sx + 52, y); ctx.fill();
+        const stone = mix([198, 180, 146], p.light, .14), joint = rgb(mix(stone, BLACK, .38), .7);
+        ctx.fillStyle = rgb(mix(stone, BLACK, .1)); ctx.fillRect(sx - 74, y - 142, 148, 142);                    // 石砌洞门墙
+        ctx.fillStyle = rgb(mix(stone, WHITE, .18)); ctx.fillRect(sx - 80, y - 150, 160, 10);
+        ctx.strokeStyle = joint; ctx.lineWidth = .8; ctx.beginPath();
+        for (let r = 1; r < 10; r++) { const yy = y - 142 + r * 14.2; ctx.moveTo(sx - 74, yy); ctx.lineTo(sx + 74, yy); for (let q = 0; q < 6; q++) { const xx = sx - 74 + (q + (r % 2 ? .5 : 0)) * 27; ctx.moveTo(xx, yy); ctx.lineTo(xx, yy - 14.2); } }
+        ctx.stroke(); ctx.strokeStyle = joint; ctx.strokeRect(sx - 74, y - 142, 148, 142);
+        ctx.fillStyle = rgb(stone); ctx.beginPath(); ctx.moveTo(sx - 50, y); ctx.lineTo(sx - 50, y - 64); ctx.arc(sx, y - 64, 50, Math.PI, 0); ctx.lineTo(sx + 50, y); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); for (let q = 0; q <= 10; q++) { const an = Math.PI + q * Math.PI / 10; ctx.moveTo(sx + Math.cos(an) * 38, y - 64 + Math.sin(an) * 38); ctx.lineTo(sx + Math.cos(an) * 50, y - 64 + Math.sin(an) * 50); } ctx.stroke();
         ctx.fillStyle = '#0c0809'; ctx.beginPath(); ctx.moveTo(sx - 38, y); ctx.lineTo(sx - 38, y - 64); ctx.arc(sx, y - 64, 38, Math.PI, 0); ctx.lineTo(sx + 38, y); ctx.fill();
-        ctx.fillStyle = '#1b1210'; ctx.fillRect(sx - 30, y - 138, 60, 16);
-        ctx.fillStyle = '#f2c230'; ctx.font = '700 9px "Songti SC",serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t.label || '隧道', sx, y - 130);
+        ctx.fillStyle = rgb(mix(stone, WHITE, .3)); ctx.fillRect(sx - 34, y - 138, 68, 18); ctx.strokeRect(sx - 34, y - 138, 68, 18);
+        ctx.fillStyle = '#3a2418'; ctx.font = '700 11px "Songti SC",serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t.label || '隧道', sx, y - 128.5);
         void dir;
       }
     }
@@ -717,7 +821,7 @@
       if (flash > 0) { ctx.fillStyle = `rgba(240,240,255,${Math.min(.6, flash).toFixed(2)})`; ctx.fillRect(0, 0, st.Wd, H); }
     }
     // 鸟群
-    const bf = field(W.birds, st.cx + st.Wd / 2);
+    const bf = st.zoomK > 1.05 || (st.veil || []).some(v => v.a > .25) ? 0 : field(W.birds, st.cx + st.Wd / 2); // 有字有图时不飞鸟
     if (bf > .02) {
       ctx.strokeStyle = rgb(mix([40, 30, 30], p.sky[1], .3), .8 * bf); ctx.lineWidth = 1.6;
       for (let k = 0; k < 7; k++) {
@@ -749,49 +853,58 @@
     }
     return out;
   }
-  function plane(ctx, st, im, w, f, h, bottom) {
+  // 长卷拼接：把一张画的右端淡到它自己的左端，做成首尾相接的一段，不用镜像（镜像会出现左右对称的山）
+  const TILES = new Map();
+  function tileOf(im, ov) {
+    if (TILES.has(im)) return TILES.get(im);
+    const nw = im.naturalWidth, nh = im.naturalHeight, e = 3, o = Math.round(nw * ov), w = nw - o - e * 2;
+    const mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = nh; return c; };
+    const T = mk(), t = T.getContext('2d'), R = mk(), r = R.getContext('2d');
+    const fade = (c, from, to) => { const g = c.createLinearGradient(w - o, 0, w, 0); g.addColorStop(0, `rgba(0,0,0,${from})`); g.addColorStop(1, `rgba(0,0,0,${to})`); c.globalCompositeOperation = 'destination-in'; c.fillStyle = g; c.fillRect(0, 0, w, nh); };
+    t.drawImage(im, e + o, 0, w, nh, 0, 0, w, nh); fade(t, 1, 0);
+    r.drawImage(im, e, 0, o, nh, w - o, 0, o, nh); fade(r, 0, 1);
+    t.globalCompositeOperation = 'lighter'; t.drawImage(R, 0, 0);
+    TILES.set(im, T); return T;
+  }
+  function plane(ctx, st, im, w, f, h, bottom, ov = .1) {
     if (!im) return;
-    const iw = h * im.naturalWidth / im.naturalHeight, off = st.cx * f;
+    const T = tileOf(im, ov), iw = h * T.width / T.height, off = st.cx * f, px = ctx.getTransform().a || 1, snap = v => Math.round(v * px) / px;
     ctx.save(); ctx.globalAlpha = w;
-    for (let k = Math.floor(off / iw); k <= (off + st.Wd) / iw; k++) {
-      const x = k * iw - off;
-      if (k & 1) { ctx.save(); ctx.translate(x + iw, bottom - h); ctx.scale(-1, 1); ctx.drawImage(im, 0, 0, iw + 1, h); ctx.restore(); }
-      else ctx.drawImage(im, x, bottom - h, iw + 1, h);
-    }
+    for (let k = Math.floor(off / iw); k <= (off + st.Wd) / iw; k++) { const x0 = snap(k * iw - off), x1 = snap((k + 1) * iw - off); ctx.drawImage(T, x0, bottom - h, x1 - x0, h); }
     ctx.restore();
   }
 
-  let mistC = null, profC = null;
-  function drawMist(ctx, st, p) {
-    const V = st.veil; if (!V || !V.length) return;
-    const N = 96, prof = new Float32Array(N); let bot = 0, wsum = 0;
-    for (const v of V) {
-      for (let k = 0; k < N; k++) {
-        const x = (k + .5) / N * st.Wd, d = Math.max(v.l - x, x - v.r, 0);
-        const a = v.a * (1 - sm(clamp(d / 260, 0, 1)));
-        if (a > prof[k]) prof[k] = a;
-      }
-      bot += v.b * v.a; wsum += v.a;
+  let profC = null;
+  function drawMist(ctx, st, p) { // 纸雾：低分辨率算一张遮罩再放大；每一栏字按自己的下沿收，长短栏互不平均
+    if (!st.veil || !st.veil.length) return;
+    const V = st.veil.map(v => ({ ...v })).sort((a, b) => a.l - b.l);
+    for (let i = 1; i < V.length; i++) { // 相邻两块之间的空当补上，免得露出一道竖着的亮条
+      const a = V[i - 1], b = V[i], gap = b.l - a.r; if (gap <= 0 || gap > 700) continue;
+      const e = gap / 2 * Math.min(1, Math.min(a.a, b.a) * 1.2); a.r += e; b.l -= e;
     }
-    let mx = 0; for (let k = 0; k < N; k++) mx = Math.max(mx, prof[k]); if (mx < .01) return;
-    const yb = clamp(bot / Math.max(wsum, 1e-3), 300, H - 170);
-    if (!mistC) { mistC = document.createElement('canvas'); profC = document.createElement('canvas'); profC.height = 1; profC.width = N; }
-    const Wc = Math.ceil(st.Wd / 2), Hc = H / 2;
-    if (mistC.width !== Wc) { mistC.width = Wc; mistC.height = Hc; }
-    const pc = profC.getContext('2d'), im = pc.createImageData(N, 1);
-    for (let k = 0; k < N; k++) { im.data[k * 4 + 3] = prof[k] * 255; }
-    pc.putImageData(im, 0, 0);
-    const m = mistC.getContext('2d');
+    const N = 96, M = 60;
+    if (!profC) { profC = document.createElement('canvas'); profC.width = N; profC.height = M; }
     const l = .3 * p.sky[1][0] + .59 * p.sky[1][1] + .11 * p.sky[1][2];
     const col = mix([238, 231, 215], mix(p.sky[1], p.sky[2], .3), clamp((125 - l) / 55, 0, 1));
     p.mist = col;
-    m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, Wc, Hc);
-    const g = m.createLinearGradient(0, 0, 0, Hc);
-    g.addColorStop(0, rgb(col, .93)); g.addColorStop(clamp((yb - 30) / H, 0, 1), rgb(col, .9)); g.addColorStop(clamp((yb + 130) / H, 0, 1), rgb(col, 0)); g.addColorStop(1, rgb(col, 0));
-    m.fillStyle = g; m.fillRect(0, 0, Wc, Hc);
-    m.globalCompositeOperation = 'destination-in'; m.imageSmoothingEnabled = true;
-    m.drawImage(profC, 0, 0, N, 1, 0, 0, Wc, Hc);
-    ctx.drawImage(mistC, 0, 0, Wc, Hc, 0, 0, st.Wd, H);
+    const pc = profC.getContext('2d'), im = pc.createImageData(N, M), D = im.data;
+    let mx = 0;
+    for (const v of V) {
+      const vb = clamp(v.b, 300, H - 170);
+      for (let i = 0; i < N; i++) {
+        const x = (i + .5) / N * st.Wd, ax = v.a * (1 - sm(clamp(Math.max(v.l - x, x - v.r, 0) / 260, 0, 1)));
+        if (ax < .01) continue;
+        for (let j = 0; j < M; j++) {
+          const al = ax * (.92 - .92 * sm(clamp(((j + .5) / M * H - vb + 20) / 150, 0, 1))) * 255, o = (j * N + i) * 4 + 3;
+          if (al > D[o]) { D[o] = al; if (al > mx) mx = al; }
+        }
+      }
+    }
+    if (mx < 3) return;
+    for (let k = 0; k < N * M; k++) { D[k * 4] = col[0]; D[k * 4 + 1] = col[1]; D[k * 4 + 2] = col[2]; }
+    pc.putImageData(im, 0, 0);
+    ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(profC, 0, 0, N, M, 0, 0, st.Wd, H); ctx.restore();
   }
   P.paint = function (ctx, st) {
     if (!W) return;
@@ -803,24 +916,34 @@
     drawMountains(ctx, st, p);
     drawClouds(ctx, st, p, false);
     drawNear(ctx, st, p);
+    // Gemini 手绘远景、中景画在“纸雾”下面：正文和图表背后始终是一层纸色，不和山抢
+    const sc = SC.length ? scenesAt(st) : []; st.painted = sc.length > 0;
+    for (const [q, w] of sc) { plane(ctx, st, q.img.far, w, .05, H * .96, H * .92 + st.camY * .12, .22); }
+    if (!sc.length) drawCity(ctx, st, p);
+    for (const [q, w] of sc) plane(ctx, st, q.img.mid, w, .24, 330, H * .9 + st.camY * .5);
+    drawCatenary(ctx, st, p);
     drawMist(ctx, st, p);
-    const sc = SC.length ? scenesAt(st) : [];
-    for (const [q, w] of sc) { plane(ctx, st, q.img.far, w, .05, H * .96, H * .9 + st.camY * .12); plane(ctx, st, q.img.mid, w, .24, H * .86, H * .9 + st.camY * .5); }
-    drawCity(ctx, st, p);
-    drawValley(ctx, st, p);
+    if (!sc.length) drawValley(ctx, st, p);
     drawMarket(ctx, st, p);
     drawGround(ctx, st, p);
     drawBridges(ctx, st, p);
-    drawCatenary(ctx, st, p);
     drawStations(ctx, st, p, front);
-    drawTrain(ctx, st, p, front);
+    if (!st.hideTrain) drawTrain(ctx, st, p, front);
     drawBoards(ctx, st, p, front);
     drawTunnels(ctx, st, p);
     drawPeople(ctx, st, p);
-    let nearW = 0; for (const [q, w] of sc) if (q.img.near) { nearW = Math.max(nearW, w); plane(ctx, st, q.img.near, w, 1.35, H * .9, H - 40 + st.camY * 1.1); }
+    let nearW = 0; for (const [q, w] of sc) if (q.img.near) { nearW = Math.max(nearW, w); plane(ctx, st, q.img.near, w, 1.35, 170, H - 22 + st.camY * 1.1); }
     if (nearW < .99) { ctx.save(); ctx.globalAlpha = 1 - nearW; drawFore(ctx, st, p); ctx.restore(); }
     drawWeather(ctx, st, p);
     return p;
+  };
+  // 第 i 节车厢第 k 个窗户在屏幕上的位置（世界单位，含镜头上摇）：车窗推镜用
+  P.carWin = function (st, i, k) {
+    const front = st.cx + st.trainX;
+    const xr = front - (LOCO + GAP) - (i - 1) * (CAR + GAP), xl = xr - CAR;
+    const yc = (trackY(xl + 26) + trackY(xr - 26)) / 2 + st.camY - 2;
+    const L = CAR / 2, n = 8, ww = 13, gap = (L * 2 - 48 - n * ww) / (n - 1);
+    return { x: (xl + xr) / 2 - st.cx - L + 24 + k * (ww + gap), y: yc - 51, w: ww, h: 16 };
   };
   P.person = person; P.goat = goat; P.tree = tree; P.house = house;
   window.PAINT = P;

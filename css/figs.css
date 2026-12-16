@@ -219,7 +219,7 @@ html.col .fig .ctrl button { padding: 7px 12px; font-size: 14px; }
 /* ===== 图 2 真实地图 ===== */
 .f2m { display: grid; grid-template-columns: 1.5fr 1fr; gap: calc(18px * var(--fs)); align-items: stretch; }
 .f2m.narrow { grid-template-columns: 1fr; }
-.f2m-map { position: relative; z-index: 0; isolation: isolate; height: calc(600px * var(--fs)); min-height: 340px; background: transparent; overflow: hidden;  }
+.f2m-map { position: relative; z-index: 0; isolation: isolate; height: calc(572px * var(--fs)); min-height: 340px; background: transparent; overflow: hidden;  }
 .f2m.narrow .f2m-map { height: 470px; }
 .f2m-map.leaflet-container { font-family: var(--sans); background: transparent; }
 .f2m-map { -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 97%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 97%, transparent); mask-composite: intersect; }

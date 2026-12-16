@@ -94,7 +94,7 @@
   // 轨道长度和 x 的对应，给进度条用
   const lenAt = (() => { const n = 240, a = []; for (let i = 0; i <= n; i++) a.push([go.getPointAtLength(L * i / n).x, L * i / n]); return x => { let i = 1; while (i < n && a[i][0] < x) i++; const p = a[i - 1], r = a[i]; return p[1] + (r[1] - p[1]) * Math.max(0, Math.min(1, (x - p[0]) / Math.max(.01, r[0] - p[0]))); }; })();
 
-  const DUR = still ? 600 : 5200; // 慢车走完全程的最短时间；动车按 4 倍速来回
+  const DUR = still ? 600 : 3400; // 慢车走完全程的最短时间；动车按 4 倍速来回
   let real = 0, shown = 0, t0 = performance.now(), last = t0, cb = null, over = false, skip = false;
   const pad = n => String(n).padStart(2, '0');
 
@@ -125,7 +125,7 @@
     emuG.setAttribute('transform', `translate(${x.toFixed(1)},${NY(x).toFixed(1)}) rotate(${ndeg.toFixed(2)})`);
     if (cb && shown > .999 && real > .999) {
       over = true; word.textContent = '回到普雄，从头坐一遍'; ld.classList.add('end');
-      setTimeout(cb, still || skip ? 200 : 900); return;
+      setTimeout(cb, still || skip ? 200 : 700); return;
     }
     requestAnimationFrame(frame);
   }

@@ -1,0 +1,2 @@
+Noto Sans Yi — Copyright 2012 Google Inc. Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+Used only to show Yi station names (ꆀꀧ 尼波, ꇊꃶ 乐武, ꂳꎭ 冕山) on station signs.

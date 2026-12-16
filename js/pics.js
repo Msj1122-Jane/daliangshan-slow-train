@@ -44,20 +44,9 @@
   };
 
   const PICS = {};
-  PICS['照片'] = () => {
-    const first = !PICS._usedFirst; PICS._usedFirst = true;
-    return first
-      ? drawn([['station', 0, 2, 46, '普雄站'], ['stairs', 47, 0, 25, '通往站台的台阶，红桶和背篓'], ['pork', 73, 4, 27, '红桶里装着年肉'], ['baskets', 2, 50, 43, '背着背篓排队进站'], ['carriage', 60, 52, 40, '队伍里的背篓和口袋']], 980, 660)
-      : drawn([['valley', 0, 4, 62, '车窗外的山谷和村子'], ['green', 65, 0, 34, '停在站台边的绿皮车']], 900, 480);
-  };
-  // 后面没有跟图的段落，配一张手绘
-  const MATES = [
-    [/书架和学习车厢/, () => drawn([['studywin', 0, 6, 41, '3 号学习车厢的车窗'], ['shelf', 42, 0, 22, '车厢里的书架'], ['seats', 65, 8, 35, '学习车厢的木头座椅']], 980, 330)],
-    [/这些小站，正是/, () => drawn([['sack', 0, 0, 100, '候车室里，一大袋粮食压在背篓上']], 330, 470)],
-    [/两普/, () => drawn([['loco', 0, 0, 100, '车站边架起来的老机车']], 300, 430)],
-    [/动车站还没有/, () => drawn([['window', 0, 0, 100, '从车厢里看出去的站台']], 480, 492)]
-  ];
-  PICS.mate = text => { const m = MATES.find(q => q[0].test(text)); return m ? m[1]() : null; };
+  // 现场照片不放进正文，统一收到结尾胶片墙；正文只用和长卷画风一致的插画
+  PICS['照片'] = () => null;
+  PICS.mate = () => null;
   PICS['三张车票'] = b => {
     const node = el('div', 'tickets tri');
     node.innerHTML = b.rows.map((r, i) => `<div class="tk"><div class="tk-k">检验 ${'一二三'[i]} · V6533</div><div class="tk-t">${r[0]}</div><div class="tk-d">${r[1]}</div></div>`).join('');
@@ -167,6 +156,6 @@
       requestAnimationFrame(loop);
     })();
   };
-  PICS.preload = () => ['station', 'stairs', 'baskets', 'pork', 'carriage'].map(k => SK + PHOTOS[k][0].replace('.jpg', '.webp')).concat('img/ui/grain.png');
+  PICS.preload = () => ['img/ui/grain.png'];
   window.PICS = PICS;
 })();

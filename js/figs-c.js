@@ -187,7 +187,7 @@
       s += `<path d="M${X[3] + 4},${Y - 40} H896" stroke="${C.red}" stroke-width="1.6" fill="none" marker-end="url(#f15ar)"/>` + T((X[3] + 900) / 2 + 40, Y - 48, '早到一两个小时', { a: 'middle', s: 13.5, w: 800, f: C.red });
       s += T(30, 232, '线长按所需时间画', { s: 12.5, f: C.muted });
       s += `<g class="f15-chick">${I.chicken(X[1] + 70, Y - 8, 1.1)}${I.cross(X[1] + 98, Y - 42, .8)}</g>`;
-      s += T(535, 326, '约 1 个半到 2 个多小时（估算，不含候车）｜ 车票 32 元起，另付班车费 ｜ 鸡和羊上不了动车', { a: 'middle', s: 15.5, w: 800, f: C.blue2 }) + `</g>`;
+      s += T(535, 326, '约 1 个半到 2 个多小时（估算，不含候车）｜ 车票 32 元起，另付班车费 ｜ 鸡和羊不能随身带上动车', { a: 'middle', s: 15.5, w: 800, f: C.blue2 }) + `</g>`;
     } else {
       s += `<g class="f15-a"><rect x="4" y="6" width="352" height="148" rx="10" class="f15-bg"/>` + T(16, 34, '坐慢车 · 一趟到底', { s: 17, w: 900, f: C.green2 });
       s += `<line x1="40" y1="78" x2="320" y2="78" stroke="${C.green}" stroke-width="9" stroke-linecap="round"/>`;
@@ -205,7 +205,7 @@
       const PXn = 300 / 235;
       s += T(16, 430, '按时间画：', { s: 12, f: C.muted }) + T(82, 430, '慢车 3 小时 55 分', { s: 12, w: 800, f: C.green2 });
       s += `<rect x="16" y="438" width="300" height="9" rx="4.5" fill="${C.green}"/><rect x="16" y="458" width="${(133 * PXn).toFixed(1)}" height="9" rx="4.5" fill="${C.blue}"/>` + T(16 + 133 * PXn + 8, 467, '换动车约 2 小时 13 分', { s: 12, w: 800, f: C.blue2 });
-      s += T(16, 496, '约 1 个半到 2 个多小时（估算）', { s: 13, w: 800, f: C.blue2 }) + T(16, 516, '车票 32 元起，另付班车费 · 鸡和羊上不了动车', { s: 13, w: 800, f: C.blue2 }) + `</g>`;
+      s += T(16, 496, '约 1 个半到 2 个多小时（估算）', { s: 13, w: 800, f: C.blue2 }) + T(16, 516, '车票 32 元起，另付班车费 · 鸡和羊不能随身带上动车', { s: 13, w: 800, f: C.blue2 }) + `</g>`;
     }
     const root = div('f-route' + (N ? ' narrow' : ''), `
       <div class="ctrl f15-ctrl"><span>这位老乡（示意）带着：</span><button type="button" data-l="0">空着手</button><button type="button" data-l="1">背一篓菜</button><button type="button" data-l="2">牵一只羊</button>
@@ -216,7 +216,7 @@
       root.querySelectorAll('[data-l]').forEach(bt => bt.classList.toggle('on', +bt.dataset.l === L));
       root.querySelectorAll('[data-h]').forEach(bt => bt.classList.toggle('on', +bt.dataset.h === Hh));
       let a = 1, bb = 1, t = '';
-      if (L === 2) { a = 1; bb = 0; t = '牵着羊，只能走上面这条：动车不让带活的家禽家畜。'; }
+      if (L === 2) { a = 1; bb = 0; t = '牵着羊，只能走上面这条：动车上不能随身带活的家禽家畜。'; }
       else if (L < 0 || Hh < 0) { t = L < 0 ? '先选他带什么出门。' : '再选他赶不赶时间。'; }
       else if (Hh === 0) { a = 1; bb = 0; t = '不赶时间：慢车一趟到底，12.5 元，不用换车。'; }
       else if (L === 0) { a = 0; bb = 1; t = '空着手又赶时间：换动车能快一两个小时，但车票要多花将近 20 元，另付班车费，还要多倒两次车。'; }
@@ -236,7 +236,7 @@
   const RUN16 = [['D263', '07:38', '09:06', '41 元'], ['D251', '10:56', '12:36', '42 元起'], ['V6533', '11:20', '16:33', '16.5 元'], ['D271', '11:29', '13:17', '42 元起'], ['D239', '11:41', '13:00', '42 元起'], ['D235', '12:35', '13:54', '42 元起'], ['C77', '12:43', '14:08', '42 元起'], ['D275', '13:51', '15:15', '42 元起'], ['C791', '14:08', '15:25', '42 元起'], ['D117', '14:31', '16:05', '50 元'], ['D255', '15:25', '16:57', '42 元起'], ['D245', '16:28', '17:53', '42 元起'], ['C45', '16:40', '18:11', '42 元起'], ['D279', '17:52', '19:11', '42 元起'], ['C31', '18:25', '20:01', '42 元起'], ['D243', '19:01', '20:22', '42 元起'], ['C751', '19:26', '20:58', '42 元起'], ['D261', '19:45', '21:04', '42 元起'], ['C781', '20:48', '22:08', '42 元起'], ['C49', '21:00', '22:37', '42 元起'], ['D175', '21:23', '22:42', '42 元起']];
   FIGS[16] = (b, o = {}) => {
     const N = o.narrow, M = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
-    const W = N ? 360 : 1000, rh = N ? 21 : 22.5, y0 = N ? 92 : 84, ex = N ? 8 : 14, H = y0 + RUN16.length * rh + ex + (N ? 10 : 40);
+    const W = N ? 360 : 1000, rh = N ? 21 : 21, y0 = N ? 92 : 80, ex = N ? 8 : 12, H = y0 + RUN16.length * rh + ex + (N ? 10 : 34);
     const x0 = N ? 12 : 30, x1 = N ? 348 : 970, X = m => x0 + (m - 420) / 960 * (x1 - x0);
     const yOf = i => y0 + i * rh + (i > 2 ? ex : 0) + (i === 2 ? ex / 2 : 0) + rh / 2;
     let s = N ? T(12, 24, '从西昌到攀枝花南，直达车', { s: 14, w: 700 }) + T(12, 50, '动车 至少 20 趟', { s: 17, f: C.blue2, w: 900 }) + T(170, 50, '慢车 1 趟', { s: 17, f: C.green2, w: 900 })
@@ -250,9 +250,10 @@
         const cw = w / 5;
         for (let k = 0; k < 5; k++) s += `<rect x="${(xa + k * cw + .8).toFixed(1)}" y="${(y - bh / 2).toFixed(1)}" width="${(cw - 1.6).toFixed(1)}" height="${bh}" rx="3" fill="${C.green}" stroke="${C.green2}" stroke-width="1"/>`;
         s += `<rect x="${xa}" y="${(y + bh / 2 - 5).toFixed(1)}" width="${w.toFixed(1)}" height="2.4" fill="${C.gold}"/>`;
+        for (let k = 0; k < 5; k++) for (let j = 0; j < (N ? 2 : 4); j++) { const g = (cw - 1.6) / (N ? 2 : 4); s += `<rect x="${(xa + k * cw + .8 + g * (j + .5) - g * .28).toFixed(1)}" y="${(y - bh / 2 + 4).toFixed(1)}" width="${(g * .56).toFixed(1)}" height="${(bh * .36).toFixed(1)}" rx="1" fill="#f6e6bd"/>`; } // 车窗
       } else s += `<path d="M${xa.toFixed(1)},${(y - bh / 2).toFixed(1)} h${(w - 9).toFixed(1)} q8,1 9,${bh} h${(-w).toFixed(1)}z" fill="#7d9cc0" stroke="${C.blue2}" stroke-width=".8"/>`;
       s += `</g>`;
-      s += slow ? T((xa + xb) / 2, y + (N ? 2.5 : 4), N ? 'V6533 11:20' : 'V6533 走 5 小时 13 分', { a: 'middle', s: N ? 13 : 17, w: 900, f: '#fff' }) + (N ? T(xb + 6, y + 4.5, '走 5 小时 13 分', { s: 12.5, w: 900, f: C.green2 }) : T(xb + 10, y + 5, '11:20 开，16:33 到，16.5 元', { s: 16, w: 900, f: C.green2 }))
+      s += slow ? (N ? T(xa - 6, y + 4.5, 'V6533 11:20', { a: 'end', s: 12.5, w: 900, f: C.green2 }) + T(xb + 6, y + 4.5, '走 5 小时 13 分', { s: 12.5, w: 900, f: C.green2 }) : T(xb + 10, y + 5, 'V6533　11:20 开，16:33 到，走 5 小时 13 分，16.5 元', { s: 15, w: 900, f: C.green2 }))
         : T(late ? xa - 8 : xb + 8, y + (N ? 4.5 : 5), N ? `${n} ${d}` : `${n}　${d} 开，${a} 到`, { a: late ? 'end' : 'start', s: N ? 12 : 14, f: '#4c5c70', w: 600 });
       s += `</g>`;
     });

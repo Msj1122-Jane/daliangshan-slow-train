@@ -77,6 +77,7 @@
   /* ---------- 组装 DOM ---------- */
   function add(kind, node, opt = {}) {
     node.classList.add('it', 'it-' + kind);
+    if (kind === 'card' && (!items.length || items[items.length - 1].kind !== 'card')) node.classList.add('run0');
     layer.appendChild(node);
     const it = Object.assign({ kind, el: node, x: 0, y: 0, w: 0, h: 0, gapB: 140, gapA: 0 }, opt);
     items.push(it); return it;
@@ -84,6 +85,10 @@
 
   function build() {
     layer.innerHTML = ''; items = []; glossUsed.clear();
+    $$('.cabin', stage).forEach(n => n.remove());
+    // 推镜头进车厢的两段：赶场的人、上学的孩子
+    const CAB = S.blocks.map((b, i) => b.type === 'p' && /收鸡蛋|另一群熟客是学生/.test(b.html) ? i : -1).filter(i => i >= 0);
+    let cabList = [];
     if (window.PICS) window.PICS._usedFirst = false;
     placeDom();
     const small = Hpx < 560;
@@ -106,22 +111,38 @@
       const list = hold; hold = [];
       const mate = window.PICS && window.PICS.mate && window.PICS.mate(list.map(q => q.text).join(''));
       if (mate) { sheet(list, mate.el, 'pic', { api: mate, wD: mate.w }); return; }
-      list.forEach(q => { const cs = COL ? [q.html] : chunks(q.html, MAX); cs.forEach((c, k) => add('card', el('div', 'card', `<p>${deco(c)}</p>`), { text: strip(c), gapB: k < cs.length - 1 ? 70 : 150 })); });
+      list.forEach(q => { const cs = COL ? [q.html] : chunks(q.html, MAX); cs.forEach(c => add('card', el('div', 'card', `<p>${deco(c)}</p>`), { text: strip(c), gapB: 76 })); });
     };
     S.blocks.forEach((b, bi) => {
+      if (CAB.includes(bi)) {
+        flush(); cabList.push({ html: b.html, text: strip(b.html) });
+        if (bi === CAB[CAB.length - 1] && window.YI) {
+          const api = YI.cabin(cabList, deco, COL);
+          const it = add('cabin', api.el, { api, cabin: !COL, text: cabList.map(q => q.text).join(''), gapA: 160, gapB: 200 });
+          if (!COL) { layer.after(api.el); it.on = true; }
+        }
+        return;
+      }
       if (b.type === 'p' && !b.lead) { const html = b.html + (b.list ? '<ul>' + b.list.map(li => `<li>${li}</li>`).join('') + '</ul>' : ''); hold.push({ html, text: strip(html) }); return; }
       if (b.type !== 'fig' && b.type !== 'pic') flush();
       if (b.type === 'p') { // 导语：几行大字压在夜色上，不放底框
         const q = /？$/.test(strip(b.html).trim());
-        add('line', el('div', 'line' + (q ? ' ask' : ''), `<p>${deco(b.html)}</p>`), { block: bi, text: strip(b.html), gapB: q ? 260 : 110 });
+        add('line', el('div', 'line' + (q ? ' ask' : ''), `<p>${deco(b.html.replace(/\d[\d.]* (?:公里|小时|分钟|元|个站)/g, m => `<span class="nw">${m}</span>`))}</p>`), { block: bi, text: strip(b.html), gapB: q ? 260 : 110 });
       } else if (b.type === 'quiz') {
         add('quiz', quizCard(b), { gapA: 120, gapB: 260 });
       } else if (b.type === 'chapter') {
-        if (b.kind) {
+        const nx = S.blocks[bi + 1], sts = nx && nx.type === 'station' ? nx.stops.map(q => q.name) : [];
+        if (b.kind && window.YI) {
+          const pl = YI.frame(b.kind, b.title, [], true);
+          lastPlaque = add('plaque', pl, { chapter: b, gapA: 160, gapB: 140, title: b.kind + '·' + b.title });
+        } else if (window.YI) {
+          const pl = YI.frame('第' + b.num + '程', b.title, sts);
+          lastPlaque = add('tunnel', pl, { chapter: b, title: b.num + '、' + b.title });
+        } else if (b.kind) {
           const pl = el('div', 'plaque small', `<span class="pk">${b.kind}</span><b>${b.title}</b>`);
           lastPlaque = add('plaque', pl, { chapter: b, gapA: 160, gapB: 140, title: b.kind + '·' + b.title });
         } else {
-          const pl = el('div', 'plaque', `<span class="pk">第${b.num}站</span><b>${b.title}</b><i class="orn"></i>`);
+          const pl = el('div', 'plaque', `<span class="pk">第${b.num}程</span><b>${b.title}</b><i class="orn"></i>`);
           lastPlaque = add('tunnel', pl, { chapter: b, title: b.num + '、' + b.title });
         }
       } else if (b.type === 'station') {
@@ -151,6 +172,7 @@
 
   function stationBoard(stp) {
     const prevNext = (() => { const i = TT.findIndex(r => r.name === stp.name); return [TT[i - 1] ? TT[i - 1].name : '', TT[i + 1] ? TT[i + 1].name : '']; })();
+    if (window.YI) return YI.board(stp, prevNext[0], prevNext[1], PY[stp.name]);
     const node = el('div', 'board', `
       <div class="b-time">${stp.t}</div>
       <div class="b-main"><b>${stp.name.split('').join('<i></i>')}</b><span>${PY[stp.name] || ''}</span></div>
@@ -174,7 +196,7 @@
 
   function figWrap(b, f) {
     const node = el('figure', 'fig');
-    node.innerHTML = `<div class="fig-head"><span class="fig-n">图 ${FIGNO[b.n]}</span><h3>${b.title}</h3>${b.unit ? `<p class="unit">${b.unit}</p>` : ''}</div>
+    node.innerHTML = `<div class="fig-head"><span class="fig-n">图 ${FIGNO[b.n]}</span><h3>${b.title.replace(/\d[\d.]* (?:公里|小时|分钟|分|趟|个站|元|月|米)/g, m => `<span class="nw">${m}</span>`)}</h3>${b.unit ? `<p class="unit">${b.unit}</p>` : ''}</div>
       <div class="fig-body"></div>
       <figcaption><p class="src">来源：${b.source.replace(/<sup[\s\S]*?<\/sup>/g, '').replace(/[；;]\s*$/, '')}</p></figcaption>`;
     if (f) { $('.fig-body', node).appendChild(f.el); if (f.cls) node.classList.add(f.cls); }
@@ -225,6 +247,7 @@
       }
       it.w = it.el.offsetWidth / s; it.h = it.el.offsetHeight / s;
       it.fw = box.offsetWidth / s; it.fo = it.fx ? box.offsetLeft / s : 0;
+      if (it.cabin) { it.w = Wd * 4; it.h = H; it.fw = it.w; it.fo = 0; it.api.size(Wpx, Hpx, dpr); }
     }
     if (!COL) papers();
     // 横向排
@@ -245,7 +268,7 @@
         const frontMid = (x0 + x1) / 2 + 60;
         const pc = frontMid - trainX + VW / 2;
         it.x = pc - it.w / 2; it.y = (H - it.h) / 2 - 30; it.ax = frontMid;
-        tunnels.push({ x0, x1, label: it.chapter.num ? '第' + it.chapter.num + '站' : '隧道', it });
+        tunnels.push({ x0, x1, label: it.chapter.num ? '第' + it.chapter.num + '程' : '隧道', it });
         plaques.push(it);
         x = x1 + 260;
         continue;
@@ -333,17 +356,17 @@
     for (const it of items) if (it.ax === undefined || it.kind !== 'tunnel') it.ax = it.x + it.w / 2 - VW / 2 + VTX;
     P.setWorld(world);
     // 纵向位置
-    let cyc = 0;
-    const tops = [70, 128, 96, 150, 82, 116];
+    // 章法：正文一律从同一条顶线排起；图的标题也对齐这条线，放不下才居中
+    const Y0 = 96;
     for (const it of items) {
-      if (COL || it.kind === 'tunnel' || it.skip) continue;
+      if (COL || it.kind === 'tunnel' || it.skip || it.cabin) continue;
       if (it.kind === 'station') { it.y = 52; continue; }
-      if (it.kind === 'fig' || it.tilt) { it.y = Math.max(24, (H - it.h) / 2 - 40); continue; }
+      if (it.kind === 'fig' || it.tilt) { it.y = Math.max(20, Math.min(Y0 - 6, 690 - it.h)); continue; }
       if (it.kind === 'plaque') { it.y = 120; continue; }
       let minTrack = 9999;
       for (let xx = it.x; xx <= it.x + it.w; xx += 40) minTrack = Math.min(minTrack, P.trackY(xx));
       const room = minTrack - 150;
-      let y = tops[cyc++ % tops.length];
+      let y = it.kind === 'line' ? 170 : Y0;
       if (y + it.h > room) y = Math.max(28, room - it.h);
       it.y = y;
       it.need = Math.max(0, it.y + it.h + 20 - (minTrack - 140));
@@ -461,9 +484,38 @@
       const fade = sm(clamp((Wd + 300 - left) / 300, 0, 1)) * sm(clamp((left + it.w + 300) / 300, 0, 1));
       st.veil.push({ l: left - 40, r: left + it.w + 40, b: it.y + it.h + 10, a: (it.kind === 'line' || it.kind === 'plaque' ? .8 : 1) * fade });
     }
-    // 画
-    ctx.setTransform(s * dpr, 0, 0, s * dpr, 0, 0);
-    const pal = P.paint(ctx, st);
+    // 推镜头：从行驶的火车外面推近 1 号车厢的一扇窗，窗子一边放大一边移到画面中央，钻进车厢；读完两段再退出来
+    let cab = null, cp = 0, ex = 0, zoom = 1, Tx = 0, Ty = 0;
+    if (!COL) for (const it of items) {
+      if (!it.cabin) continue;
+      const p = (st.cx - (it.x - Wd)) / it.w;
+      if (p > .03 && p < .99) { cab = it; cp = p; } else if (it.el.style.visibility !== 'hidden') it.el.style.visibility = 'hidden';
+    }
+    if (cab) {
+      // q：从外面推近车窗（指数放大，看起来匀速）；ex：车窗铺到整屏后，墙从窗边往两侧展开
+      const q = cp < .5 ? sm((cp - .03) / .18) : sm((.99 - cp) / .08);
+      ex = cp < .5 ? sm((cp - .19) / .08) : sm((.92 - cp) / .07);
+      const w = P.carWin(st, 1, 4);
+      zoom = Math.pow(.92 * Hpx / (w.h * s), q);
+      const wx = (w.x + w.w / 2) * s, wy = (w.y + w.h / 2) * s, m = sm(Math.min(1, q * 1.25));
+      Tx = lerp(wx, Wpx / 2, m) - zoom * wx; Ty = lerp(wy, Hpx / 2, m) - zoom * wy;
+      cab.tw = { x: Tx + zoom * w.x * s, y: Ty + zoom * w.y * s, w: w.w * s * zoom, h: w.h * s * zoom, r: 3 * s * zoom };
+      layer.style.transformOrigin = '0 0';
+      layer.style.transform = `translate(${Tx.toFixed(1)}px,${Ty.toFixed(1)}px) scale(${zoom.toFixed(4)})`;
+      st.zoomed = true;
+    } else if (st.zoomed) { layer.style.transform = ''; st.zoomed = false; }
+    // 画：推镜头时直接在画布里放大，线条不糊（车厢铺满屏幕时外面的长卷被挡住，不用画）
+    ctx.setTransform(s * dpr * zoom, 0, 0, s * dpr * zoom, Tx * dpr, Ty * dpr);
+    st.zoomK = zoom;
+    let pal = st.lastPal;
+    if (!(cab && ex > .999) || !pal) { pal = P.paint(ctx, st); st.lastPal = pal; }
+    if (cab) {
+      const a = cab.api, cc = a.cv.getContext('2d');
+      cc.setTransform(s * dpr, 0, 0, s * dpr, 0, 0);
+      P.paint(cc, Object.assign({}, st, { hideTrain: true, veil: [], camY: 0 }));
+      a.frame(ex, cab.tw, Wpx, Hpx, cp);
+      if (cab.el.style.visibility !== 'visible') cab.el.style.visibility = 'visible';
+    }
     // DOM 位置
     if (COL) {
       const vh = window.innerHeight, sy = window.scrollY;
@@ -480,7 +532,7 @@
       }
     }
     for (const it of items) {
-      if (it.skip || COL) continue;
+      if (it.skip || COL || it.cabin) continue;
       const left = it.x - st.cx;
       const on = left < Wd + 200 && left + it.w > -200;
       if (on !== it.on) { it.el.style.visibility = on ? 'visible' : 'hidden'; it.on = on; }
@@ -585,7 +637,7 @@
       <h2>图表注释</h2>${figNotes.map(b => `<h4>图 ${FIGNO[b.n]}　${strip(b.title)}</h4><ul>${b.notes.map(i => `<li>${i}</li>`).join('')}</ul><p class="fn-src">来源：${b.source}</p>`).join('')}
       <h2>名词解释</h2><dl>${S.glossary.map(g => `<dt>${g.term}</dt><dd>${g.def}</dd>`).join('')}</dl>
       <h2>参考资料</h2><ol class="refs">${S.refs.map(r => `<li id="ref-${r.n}"><span>[${r.n}]</span> ${r.url ? r.text.replace(r.url, `<a href="${r.url}" target="_blank" rel="noopener">${r.url}</a>`) : r.text}</li>`).join('')}</ol>
-      <h2>制作说明</h2><p>结尾的照片均为作者 2026 年 11 月跟车采访期间拍摄，能认出的人脸都做了模糊处理。正文里的手绘由这些照片处理而成，长卷画面和图表由代码绘制；画中人物为示意，不对应真实个人。标题字体为思源宋体（SIL Open Font License）。</p>
+      <h2>制作说明</h2><p>结尾的照片均为作者 2026 年 11 月跟车采访期间拍摄，能认出的人脸都做了模糊处理。长卷里的山水、站房、车厢内景、人物和图表里的车票图标是 AI 生成的插画（Google Gemini），作者按真实沿线和现场照片写了画面要求，再抠图拼进长卷；它们是示意图，不是照片，画中人物不对应真实个人。列车、站牌和图表由代码绘制。站名牌上的彝文用 Noto Sans Yi 字体，标题字体为思源宋体（均为 SIL Open Font License）。</p>
       <p>${S.byline}</p>`;
   }
 
@@ -603,6 +655,7 @@
 
   function init() {
     measure();
+    if (P.preloadArt) P.preloadArt();
     build();
     buildAppx();
     if (window.PICS && window.PICS.ending) window.PICS.ending($('#film-strip'));

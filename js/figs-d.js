@@ -168,9 +168,9 @@
     const R = D.d2d.rows;
     const WT = '#d8cebb', DR = '#aea392', TR = '#7a7064', SL = '#3a332d';
     const SEG = [['开车', DR], ['进站', WT], ['动车', TR], ['进城', DR]];
-    const lab = r => r.save >= 0 ? `省 ${hm(r.save)}` : `慢车快 ${hm(r.save)}`;
-    const col = r => r.save < 20 ? RED : INK;
-    const wgt = r => r.save < 20 || r.save >= 60 ? 800 : 500;
+    const lab = r => Math.abs(r.save) < 10 ? '差不多' : r.save > 0 ? `省 ${hm(r.save)}` : `慢车快 ${hm(r.save)}`;
+    const col = r => r.save < 30 ? RED : INK;
+    const wgt = r => r.save >= 60 || r.save <= -10 ? 800 : 500;
     const slowBar = (x, y, r, k, h) => `<g class="f15-s" style="--d:${r.i}">` + rc(x, y, 20 * k, h, WT) + rc(x + 20 * k, y, r.ride * k, h, SL) + `</g>`;
     const fastBar = (x, y, r, k, h) => { let t = `<g class="f15-f" style="--d:${r.i}">`; r.seg.forEach((v, j) => { t += rc(x, y, v * k, h, SEG[j][1]); x += v * k; }); return t + `</g><g class="f15-no">${ln(x - r.alt * k, y + h / 2, x, y + h / 2, RED, 2)}</g>`; };
     const legend = (x, y, sz, nar) => {

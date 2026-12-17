@@ -79,9 +79,9 @@
       <text x="${32 * sc - 6}" y="101" font-size="15" font-weight="700" fill="#fff" text-anchor="end">32 元起</text><text x="${32 * sc + 40}" y="101" font-size="15" font-weight="700" class="redt">＋到站车费</text></svg>`;
     // 小图：换动车能省多少分钟（14 个站，往上是省，往下是慢车更快）
     const DD = D.d2d.rows, kk = 0.5, Z = 84;
-    const gS = `<svg viewBox="-4 -10 ${DD.length * 20 + 70} 150" class="fd-svg">${DD.map((r, i) => `<rect x="${i * 20}" y="${r.save >= 0 ? Z - r.save * kk : Z}" width="15" height="${Math.max(1.5, Math.abs(r.save) * kk)}" class="${r.save < 20 ? 'red' : 'muted'}"/>`).join('')}
-      <line x1="-4" x2="${DD.length * 20}" y1="${Z}" y2="${Z}" class="ln" stroke-width="1.2"/><line x1="-4" x2="${DD.length * 20}" y1="${Z - 20 * kk}" y2="${Z - 20 * kk}" class="ln" stroke-width="1.2" stroke-dasharray="4 3"/>
-      <text x="${DD.length * 20 + 4}" y="${Z - 20 * kk + 4}" font-size="14">20 分钟</text><text x="0" y="${Z + 40}" font-size="14" class="muted">普雄</text><text x="${(DD.length - 1) * 20 + 15}" y="${Z + 40}" font-size="14" class="muted" text-anchor="end">月华</text></svg>`;
+    const gS = `<svg viewBox="-4 -10 ${DD.length * 20 + 70} 150" class="fd-svg">${DD.map((r, i) => `<rect x="${i * 20}" y="${r.save >= 0 ? Z - r.save * kk : Z}" width="15" height="${Math.max(1.5, Math.abs(r.save) * kk)}" class="${r.save < 30 ? 'red' : 'muted'}"/>`).join('')}
+      <line x1="-4" x2="${DD.length * 20}" y1="${Z}" y2="${Z}" class="ln" stroke-width="1.2"/><line x1="-4" x2="${DD.length * 20}" y1="${Z - 30 * kk}" y2="${Z - 30 * kk}" class="ln" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="${DD.length * 20 + 4}" y="${Z - 30 * kk + 4}" font-size="14">半小时</text><text x="0" y="${Z + 40}" font-size="14" class="muted">普雄</text><text x="${(DD.length - 1) * 20 + 15}" y="${Z + 40}" font-size="14" class="muted" text-anchor="end">月华</text></svg>`;
     // 小图三：能不能带活禽活畜
     const g3 = `<div class="fd-rule"><div><span>动车</span><em class="no">不能带</em></div><div><span>V6533</span><em class="yes">专设一节车厢</em></div><p>活禽、活畜随身带车</p></div>`;
     const col = (r, g) => `<div class="fd-col"><span class="fd-k">${r[0]}</span><b class="fd-big">${r[1].replace(/(\d+(?:\.\d+)?)/, '<i>$1</i>')}</b>${g}<p>${r[2]}</p></div>`;

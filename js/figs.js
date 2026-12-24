@@ -6,23 +6,85 @@
         hi: '#fffaf0', bar: '#a58a63', prof: '#b9842a', t1: '#55807a', t2: '#3c5f52', drive: '#9a6b3d', wait: '#d9cdb1', band: '#e6b451', hatch: '#eadfc6', hatch2: '#cdbb95', road: '#6d4c33', relief: '#7f9f9a' };
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
   const sm = t => (t = clamp(t, 0, 1), t * t * (3 - 2 * t));
-  const hm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.round(m % 60)).padStart(2, '0')}`;
+  const hm = m => {
+    const whole = Math.round(m);
+    return `${String(Math.floor(whole / 60)).padStart(2, '0')}:${String(whole % 60).padStart(2, '0')}`;
+  };
   const dur = m => m < 60 ? `${m} 分钟` : `${Math.floor(m / 60)} 小时${m % 60 ? ' ' + String(m % 60).padStart(2, '0') + ' 分' : ''}`;
   const T = (x, y, s, o = {}) => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="${o.s || 13}" fill="${o.f || C.ink}"${o.a ? ` text-anchor="${o.a}"` : ''}${o.w ? ` font-weight="${o.w}"` : ''}${o.h ? ` stroke="${o.hc || C.paper}" stroke-width="${o.h}" paint-order="stroke" stroke-linejoin="round"` : ''}${o.c ? ` class="${o.c}"` : ''}${o.x || ''}>${s}</text>`;
   // 竖排站名：一个字一行
-  const V = (x, y, s, o = {}) => { const z = (o.s || 13) * 1.12; return `<g${o.c ? ` class="${o.c}"` : ''}>` + [...s].map((c, k) => T(x, y + k * z, c, { ...o, c: '', a: 'middle' })).join('') + '</g>'; };
+  const V = (x, y, s, o = {}) => { const z = (o.s || 13) * 1.56; return `<g${o.c ? ` class="${o.c}"` : ''}>` + [...s].map((c, k) => T(x, y + k * z, c, { ...o, c: '', a: 'middle' })).join('') + '</g>'; };
   const img = (src, x, y, w, h, o = '') => `<image href="img/${src}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none" ${o}/>`;
-  const svg = (W, H, s) => `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${s}</svg>`;
+  const svg = (W, H, s) => `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"${s.includes("data-tip=") ? "" : ' aria-hidden="true"'}>${s}</svg>`;
   const P = pts => 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
   // 一小截绿皮车（车头朝右，右端是车鼻）：从编组图右边裁出来
   let uid = 0;
-  const train = (x, y, h, w) => { const id = 'tc' + (++uid), full = h * 2812 / 204; return `<g><clipPath id="${id}"><rect x="${x - w}" y="${y - h}" width="${w}" height="${h}"/></clipPath>${img('art/train.webp', x - full, y - h, full, h, `clip-path="url(#${id})"`)}</g>`; };
-  const tipAttr = t => ` data-tip="${t.replace(/"/g, '&quot;')}"`;
+  const train = (x, y, h, w) => { const id = 'tc' + (++uid), full = h * 4278 / 204; return `<g><clipPath id="${id}"><rect x="${x - w}" y="${y - h}" width="${w}" height="${h}"/></clipPath>${img('art/train.webp', x - full, y - h, full, h, `clip-path="url(#${id})"`)}</g>`; };
+  const tipAttr = t => ` tabindex="0" role="button" aria-label="${t.replace(/<[^>]+>/g, ' ').replace(/"/g, '&quot;')}" data-tip="${t.replace(/"/g, '&quot;')}"`;
   const hit = (x, y, w, h, t) => `<rect class="hit" x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" width="${(+w).toFixed(1)}" height="${(+h).toFixed(1)}" fill="#000" opacity="0"${tipAttr(t)}/>`;
   window.KIT = { D, C, clamp, lerp, sm, hm, dur, T, V, img, svg, P, train, hit };
   const FIG = window.FIG = {};
   const S15 = D.stops.slice(0, 15);
   const roadTip = a => `<b>${a.n}站</b>　海拔 ${Math.round(a.e)} 米<br>${a.rm ? `去最近的${a.f}站：${a.rk} 公里，开车 ${dur(a.rm)}` : '老站和动车站是同一个站'}`;
+
+  /* ---------- 图 4：沿线县市经济落差 ---------- */
+  FIG.econ = (g, W, N) => {
+    const rows = D.econ.gradient, xc = rows[rows.length - 1], maxG = 850;
+    const fmt = v => v == null ? '—' : v.toLocaleString('en-US');
+    const rowTip = r => {
+      const ratio = r.n === xc.n ? '全州经济核心' : `西昌 GDP 约为${r.n}的 ${(xc.gdp / r.gdp).toFixed(1)} 倍`;
+      return `<b>${r.n}${r.n === '西昌' ? '市' : '县'}${r.yr ? `（${r.yr} 年口径）` : '（2025 年）'}</b>${r.help ? ' · 国家乡村振兴重点帮扶县' : ''}<br>GDP ${r.gdp.toFixed(2)} 亿元（${ratio}）<br>农村年人均可支配收入：${r.inc == null ? '本表未列' : fmt(r.inc) + ' 元'}<br>第二产业占比：${r.sec.toFixed(1)}%　城镇化率：${r.urb.toFixed(2)}%`;
+    };
+    let s = '';
+    if (!N) {
+      const L = 136, colSec = W - 6, colInc = W - 98, barR = W - 216, barMax = Math.max(120, barR - L - 72);
+      const top = 36, rh = 62, H = top + rh * rows.length + 34;
+      s += T(0, 18, '县市', { s: 13, f: C.muted, w: 600 })
+        + T(L, 18, '地区生产总值（亿元）', { s: 13, f: C.muted, w: 600 })
+        + T(colInc, 18, '农村年人均收入', { a: 'end', s: 13, f: C.muted, w: 600 })
+        + T(colSec, 18, '二产占比', { a: 'end', s: 13, f: C.muted, w: 600 })
+        + `<path d="M0 28H${W}" stroke="${C.line}" stroke-width="1.2"/>`;
+      rows.forEach((r, i) => {
+        const y0 = top + i * rh, cy = y0 + rh * .5;
+        const bw = Math.max(8, r.gdp / maxG * barMax);
+        const col = r.help ? C.red : r.n === '西昌' ? C.green2 : C.bar;
+        if (i) s += `<path d="M0 ${y0}H${W}" stroke="${C.line}" stroke-dasharray="2 3" opacity=".7"/>`;
+        s += T(0, r.help || r.yr ? cy - 2 : cy + 5, r.n, { s: 16, w: 700, f: r.help ? C.red : r.n === '西昌' ? C.green2 : C.ink });
+        if (r.help) s += `<rect x="0" y="${cy + 6}" width="84" height="17" rx="3" fill="#a92c2218" stroke="#a92c2255"/>` + T(42, cy + 18, '重点帮扶县', { a: 'middle', s: 11, w: 600, f: C.red });
+        else if (r.yr) s += T(0, cy + 18, `${r.yr} 年口径`, { s: 11.5, f: C.muted });
+        s += `<rect x="${L}" y="${cy - 11}" width="${barMax}" height="22" rx="2" fill="#e6dcc5" opacity=".55"/>`;
+        s += `<rect class="barx" x="${L}" y="${cy - 11}" width="${bw.toFixed(1)}" height="22" rx="2" fill="${col}"/>`;
+        if (r.n === '西昌') s += `<rect x="${(L + bw - 5).toFixed(1)}" y="${cy - 11}" width="5" height="22" rx="1" fill="${C.gold}"/>`;
+        s += T(L + bw + 8, cy + 5, `${r.gdp.toFixed(1)} 亿`, { s: 14.5, w: 700, f: r.help ? C.red : r.n === '西昌' ? C.green2 : C.ink });
+        s += T(colInc, cy + 5, r.inc == null ? '—' : `${fmt(r.inc)} 元`, { a: 'end', s: 14, w: r.inc == null ? 400 : 600, f: r.inc == null ? C.muted : C.ink });
+        s += T(colSec, cy + 5, `${r.sec.toFixed(1)}%`, { a: 'end', s: 14, w: 600, f: r.help ? C.red : C.muted });
+        s += hit(0, y0, W, rh, rowTip(r));
+      });
+      s += T(0, H - 10, `西昌 GDP 约为喜德的 ${(xc.gdp / rows[0].gdp).toFixed(1)} 倍、越西的 ${(xc.gdp / rows[1].gdp).toFixed(1)} 倍；冕宁为 2024 年口径，本表未列农村收入。`, { s: 12.5, f: C.muted });
+      g.innerHTML = svg(W, H, s);
+      return;
+    }
+    const top = 24, rh = 64, H = top + rh * rows.length + 28, barMax = Math.max(100, W - 66);
+    s += T(0, 14, 'GDP（亿元）· 农村年人均收入（元）· 二产占比', { s: 12, f: C.muted, w: 600 })
+      + `<path d="M0 21H${W}" stroke="${C.line}"/>`;
+    rows.forEach((r, i) => {
+      const y0 = top + i * rh, bw = Math.max(8, r.gdp / maxG * barMax);
+      const col = r.help ? C.red : r.n === '西昌' ? C.green2 : C.bar;
+      if (i) s += `<path d="M0 ${y0}H${W}" stroke="${C.line}" stroke-dasharray="2 3" opacity=".7"/>`;
+      s += T(0, y0 + 21, r.n, { s: 15, w: 700, f: r.help ? C.red : r.n === '西昌' ? C.green2 : C.ink });
+      if (r.help) s += `<rect x="36" y="${y0 + 8}" width="64" height="16" rx="3" fill="#a92c2218" stroke="#a92c2255"/>` + T(68, y0 + 20, '重点帮扶县', { a: 'middle', s: 10.5, w: 600, f: C.red });
+      else if (r.yr) s += T(36, y0 + 20, `${r.yr} 年`, { s: 11, f: C.muted });
+      const meta = `收入 ${r.inc == null ? '—' : fmt(r.inc)} · 二产 ${r.sec.toFixed(1)}%`;
+      s += T(W, y0 + 20, meta, { a: 'end', s: W < 330 ? 11 : 12, f: C.muted });
+      s += `<rect x="0" y="${y0 + 31}" width="${barMax}" height="18" rx="2" fill="#e6dcc5" opacity=".55"/>`;
+      s += `<rect class="barx" x="0" y="${y0 + 31}" width="${bw.toFixed(1)}" height="18" rx="2" fill="${col}"/>`;
+      if (r.n === '西昌') s += `<rect x="${(bw - 4).toFixed(1)}" y="${y0 + 31}" width="4" height="18" rx="1" fill="${C.gold}"/>`;
+      s += T(bw + 6, y0 + 45, `${r.gdp.toFixed(1)} 亿`, { s: 13, w: 700, f: r.help ? C.red : r.n === '西昌' ? C.green2 : C.ink });
+      s += hit(0, y0, W, rh, rowTip(r));
+    });
+    s += T(0, H - 8, `西昌约为喜德 ${(xc.gdp / rows[0].gdp).toFixed(1)} 倍、越西 ${(xc.gdp / rows[1].gdp).toFixed(1)} 倍（冕宁 2024 年）`, { s: 11.5, f: C.muted });
+    g.innerHTML = svg(W, H, s);
+  };
 
   /* ---------- 车站海拔和去动车站的路 ---------- */
   FIG.road = (g, W, N) => {
@@ -33,31 +95,34 @@
       s += '<g mask="url(#rdm)">' + D.ridge.L.map((l, k) => { const n = l.length - 1; return `<path d="${P(l.map((e, i) => [L + i / n * (R - L), Math.max(4, y(e))]))}L${R} ${y0}L${L} ${y0}Z" fill="${cols[k]}"/>`; }).join('') + '</g>';
       s += `<path d="${P([[L, y(1850)], ...S15.map(a => [x(a.km), y(a.e)]), [R, y(1500)]])}L${R} ${y0}L${L} ${y0}Z" fill="${C.t2}"/>`;
       [1500, 2000, 2500, 3000, 3500].forEach(e => { s += T(L - 8, y(e) + 4, e, { a: 'end', s: 13, f: C.muted }); });
-      s += T(L - 8, 12, '海拔（米）', { a: 'start', s: 13, f: C.muted, x: ` dx="-42"` });
+      s += T(L - 8, 17, '海拔（米）', { a: 'start', s: 13, f: C.muted, x: ` dx="-42"` });
       s += `<path d="M${L} ${y(2000)}H${R}" stroke="#f6ead0" stroke-width="1.2" stroke-dasharray="5 5" opacity=".9"/>`;
       s += `<path d="${P(S15.map(a => [x(a.km), y(a.e)]))}" fill="none" stroke="#f3e2b4" stroke-width="3.4" stroke-linejoin="round"/>`;
-      const hp = S15[5]; s += train(x(34.5), y(2266) - 1, 17, 64);
+      const lw = S15[4], hp = S15[5];
+      const gradient = (y(hp.e) - y(lw.e)) / (x(hp.km) - x(lw.km));
+      const nose = x(hp.km) - 5, wheels = y(hp.e) - 5 * gradient;
+      s += `<g class="climb" transform="translate(${nose},${wheels}) rotate(${Math.atan(gradient) * 180 / Math.PI})">${train(0, 1, 16, 54)}</g>`;
       s += T(x(hp.km) + 6, y(hp.e) - 26, `红峰 ${hp.e} 米`, { s: 14, w: 700, h: 4 });
       S15.forEach(a => { s += `<circle cx="${x(a.km)}" cy="${y(a.e)}" r="5" fill="${a.e >= 2000 ? C.red : C.hi}" stroke="${C.hi}" stroke-width="1.6"/>`; });
-      const b0 = 398, k = 3.5;
+      const b0 = 408, k = 3.5;
       s += `<path d="M${L} ${b0}H${R}" stroke="${C.ink}" stroke-width="1.4"/>`;
       [10, 20, 30, 40, 50].forEach(v => { s += `<path d="M${L} ${b0 + v * k}H${R}" stroke="${C.line}"/>` + T(L - 8, b0 + v * k + 4, v, { a: 'end', s: 13, f: C.muted }); });
       s += T(L - 50, b0 + 5 * k - 12, '公里', { s: 13, f: C.muted });
+      s += `<path d="M${L} ${b0 + 42.195 * k}H${R}" stroke="${C.green2}" stroke-width="1.5" stroke-dasharray="2 4"/>` + T(R, b0 + 42.195 * k - 7, '全程马拉松 42.2 公里', { a: 'end', s: 13, f: C.green2, w: 600, h: 4 });
       S15.forEach(a => {
         const X = x(a.km), hi = a.e >= 2000;
-        s += V(X, y0 + 20, a.n, { s: 13, w: hi ? 700 : 400, f: hi ? C.red : C.ink });
+        s += V(X, y0 + 17, a.n, { s: 13, w: hi ? 700 : 400, f: hi ? C.red : C.ink });
         s += `<rect class="bar" style="--d:${a.km * 6}ms" x="${X - 9}" y="${b0}" width="18" height="${Math.max(a.rk * k, 1.5)}" fill="${hi ? C.red : C.bar}"/>`;
-        s += T(X, b0 + a.rk * k + 17, a.rm ? a.rm : '同站', { a: 'middle', s: 14, w: 700, f: hi ? C.red : C.ink, h: 4 });
-        if (a.rm) s += T(X, b0 + a.rk * k + 31, '分钟', { a: 'middle', s: 13, f: C.muted, h: 3 });
+        s += T(X, b0 + a.rk * k + 17, a.rm ? a.rm : '同站', { a: 'middle', s: 14, w: 700, f: hi ? C.red : C.ink, h: 6 });
+        if (a.rm) s += T(X - (a.km === 0 && W < 850 ? 7 : 0), b0 + a.rk * k + 38, '分钟', { a: 'middle', s: 13, f: C.muted, h: 6 });
       });
       S15.forEach((a, i) => { const X = x(a.km), l = i ? (X + x(S15[i - 1].km)) / 2 : X - 16, rr = i < 14 ? (X + x(S15[i + 1].km)) / 2 : X + 16; s += hit(l, 0, rr - l, H, roadTip(a)); });
-      s += `<path d="M${L} ${b0 + 42.195 * k}H${R}" stroke="${C.green2}" stroke-width="1.5" stroke-dasharray="2 4"/>` + T(R, b0 + 42.195 * k - 7, '全程马拉松 42.2 公里', { a: 'end', s: 13, f: C.green2, w: 600, h: 4 });
       g.innerHTML = svg(W, H, s); return;
     }
     // 窄屏：往下就是往南，左边是海拔剖面，右边是去动车站的路
     const rh = 37, top = 46, H = top + rh * 15 + 14, xm = W * .31, ex = e => (e - 1400) / 950 * (xm - 8), yy = k => top + rh * (k + .5);
     const bx = W * .55, k = (W - bx - 64) / 54; let s = '';
-    s += `<path d="M0 ${top}L${S15.map((a, i) => ex(a.e).toFixed(1) + ' ' + yy(i)).join('L')}L0 ${top + rh * 15}Z" fill="${C.t1}"/><path d="M0 ${top + 14}L${S15.map((a, i) => (ex(a.e) * .72).toFixed(1) + ' ' + yy(i)).join('L')}L0 ${top + rh * 15}Z" fill="${C.t2}"/>`;
+    s += `<path d="M0 ${top}L${S15.map((a, i) => ex(a.e).toFixed(1) + ' ' + yy(i)).join('L')}L0 ${top + rh * 15}Z" fill="${C.t1}"/>`;
     s += `<path d="${P(S15.map((a, i) => [ex(a.e), yy(i)]))}" fill="none" stroke="${C.prof}" stroke-width="3"/><path d="M${ex(2000)} ${top - 8}V${H - 14}" stroke="${C.ink}" stroke-dasharray="3 4" opacity=".6"/>`;
     s += T(ex(2000), top - 14, '2000 米', { a: 'middle', s: 13, f: C.muted }) + T(0, 14, '海拔', { s: 13, f: C.muted }) + T(bx, 14, '去动车站的路', { s: 13, f: C.muted });
     s += `<path d="M${bx + 42.195 * k} ${top - 8}V${H - 14}" stroke="${C.green2}" stroke-width="1.4" stroke-dasharray="2 4"/>` + T(bx + 42.195 * k, top - 14, '马拉松 42.2 公里', { a: 'middle', s: 13, f: C.green2, w: 600 });
@@ -65,112 +130,324 @@
       const hi = a.e >= 2000, Y = yy(i);
       s += `<circle cx="${ex(a.e)}" cy="${Y}" r="4.6" fill="${hi ? C.red : C.hi}" stroke="${hi ? C.hi : C.green2}" stroke-width="1.4"/>` + T(bx - 8, Y + 5, a.n, { a: 'end', s: 14, w: hi ? 700 : 400, f: hi ? C.red : C.ink });
       s += hit(0, Y - rh / 2, W, rh, roadTip(a));
-      s += `<rect class="barx" x="${bx}" y="${Y - 8}" width="${Math.max(a.rk * k, 1.5)}" height="16" fill="${hi ? C.red : C.bar}"/>` + T(bx + a.rk * k + 5, Y + 5, a.rm ? `${a.rm}分钟` : '同站', { s: 13, w: 600, f: hi ? C.red : C.ink, h: 3 });
+      s += `<rect class="barx" x="${bx}" y="${Y - 8}" width="${Math.max(a.rk * k, 1.5)}" height="16" fill="${hi ? C.red : C.bar}"/>`;
+      const end = bx + a.rk * k + 5, label = { s: 12, w: 600, f: hi ? C.red : C.ink, h: 6 };
+      s += T(end, Y + (a.rm ? -4 : 4), a.rm ? `${a.rk} 公里` : '同站', label);
+      if (a.rm) s += T(end, Y + 14, `${a.rm} 分钟`, label);
     });
     g.innerHTML = svg(W, H, s);
   };
 
-  /* ---------- 11 月的集 ---------- */
+  /* ---------- 图 6：从家门到集市 · 空间分布与当天往返时间窗 ---------- */
   FIG.market = (g, W, N) => {
-    const M = D.market, sum = M.wd.map((_, i) => M.rows.reduce((a, r) => a + r[i], 0));
-    const L = N ? 0 : 74, R = W - (N ? 0 : 4), dx = (R - L) / 30, rh = N ? 40 : 37, art = N ? 96 : 168, top = art + (N ? 30 : 34), r = Math.min(dx * .42, 12.5), X = i => L + dx * (i + .5);
-    const H = top + rh * 6 + 46; let s = '';
-    const A = [['m1', 900 / 675], ['m3', 900 / 522], ['m2', 900 / 511], ['m4', 897 / 662]].slice(0, N ? 3 : 4), ah = [1, .78, .8, 1], tw = A.reduce((a, m, i) => a + m[1] * ah[i], 0), u = Math.min(art, (W - 30) / tw);
-    let ax = (W - u * tw - (N ? 0 : 60)) / 2;
-    s += `<ellipse cx="${W / 2}" cy="${art - 3}" rx="${W * .48}" ry="${N ? 5 : 9}" fill="#c9b48a" opacity=".45"/>`;
-    A.forEach((m, i) => { const h = u * ah[i]; s += img(`market/${m[0]}.webp`, ax, art - h, h * m[1], h); ax += h * m[1] + (N ? 0 : 20); });
-    const x22 = X(21); s += `<rect x="${x22 - dx / 2}" y="${top - 20}" width="${dx}" height="${rh * 6 + 48}" fill="#e6c98a" opacity=".6"/>`;
-    for (let i = 0; i < 30; i++) if (!N || i === 0 || (i + 1) % 5 === 0 || i === 21) s += T(X(i), top - 6, i + 1, { a: 'middle', s: N ? 12 : 13, f: i === 21 ? C.red : C.muted, w: i === 21 ? 700 : 400 });
-    if (!N) s += T(0, top - 6, '11 月', { s: 13, f: C.muted });
-    M.names.forEach((n, k) => {
-      const Y = top + rh * (k + .5) + (N ? 8 : 0);
-      if (N) s += T(0, Y - 12, n, { s: 13, w: 600 }); else s += T(L - 14, Y + 5, n, { a: 'end', s: 15, w: 600 });
-      s += `<path d="M${L} ${Y}H${R}" stroke="${C.line}"/>`;
-      for (let i = 0; i < 30; i++) s += M.rows[k][i] ? `<g class="dot" style="--d:${i * 18 + k * 30}ms">${i === 21 ? `<circle cx="${X(i)}" cy="${Y}" r="${r * 1.16}" fill="${C.red}"/>` : ''}${N ? `<circle cx="${X(i)}" cy="${Y}" r="${r}" fill="${i === 21 ? C.red : '#b07a35'}"/>` : img('icons/beilou.webp', X(i) - r * .93, Y - r * 1.12, r * 1.86, r * 2.2)}</g>` : `<circle cx="${X(i)}" cy="${Y}" r="${N ? 1 : 1.8}" fill="#bdae90"/>`;
+    const by = n => D.stops.find(s => s.n === n);
+    const items = [
+      { key: '喜德', label: '喜德', short: '喜德', tier: 'small', tag: '小集', rule: '原拉克乡集期（周日、周三）', info: '辐射周边村寨，上午进集后可从容周转五个多小时' },
+      { key: '冕山', label: '冕山', short: '冕山', tier: 'small', tag: '小集', rule: '天天集', info: '距站较近，每日逢集，方便周边乡亲就近换取日用品' },
+      { key: '冕宁', label: '泸沽镇（冕宁站）', short: '泸沽镇', tier: 'hub', tag: '区域大集', rule: '天天集 · 出站步行约 10 分钟', info: '泸沽综合贸易中心，山货集散枢纽，卖出山货后顺手批回米面油' },
+      { key: '月华', label: '月华', short: '月华', tier: 'small', tag: '小集', rule: '定期集（每逢周日）', info: '安宁河谷沿线场镇集市，间隔含出站、往返集市与进站时间' },
+      { key: '西昌', label: '西昌', short: '西昌', tier: 'city', tag: '大城市场', rule: '全天候农贸市场 · 差价最大', info: '卖蛋、采购的时间还要扣去出站、往返市场和再次进站的时间' },
+      { key: '德昌', label: '德昌', short: '德昌', tier: 'south', tag: '交会以南', rule: '县城集市', info: '两车中午在西昌南与德昌间交会，北上车已先开走，从普雄当天无法往返' },
+      { key: '乐跃', label: '乐跃', short: '乐跃', tier: 'south', tag: '交会以南', rule: '双日集（逢双号）', info: '两车在西昌南与德昌之间交会，乐跃在交会点以南' },
+      { key: '永郎', label: '永郎', short: '永郎', tier: 'south', tag: '交会以南', rule: '双日集（逢双号）', info: '两车在西昌南与德昌之间交会，永郎在交会点以南' }
+    ].map(it => {
+      const s = by(it.key);
+      return { ...it, s, stay: s.nd - s.sa };
     });
-    for (let i = 0; i < 30; i++) { const on = M.names.filter((_, k) => M.rows[k][i]); s += hit(X(i) - dx / 2, top - 20, dx, rh * 6 + 30, `<b>11 月 ${i + 1} 日，星期${'日一二三四五六'[new Date(2026, 10, i + 1).getDay()]}</b><br>${on.length} 处赶集：${on.join('、')}`); }
-    const ys = top + rh * 6 + 22;
-    s += N ? T(x22 + dx, ys + 14, '22 日，6 处全开', { a: 'end', s: 13, f: C.red, w: 700 }) : T(L - 14, ys, '一天几处', { a: 'end', s: 13, f: C.muted }) + sum.map((v, i) => T(X(i), ys, v, { a: 'middle', s: 13, w: i === 21 ? 700 : 400, f: i === 21 ? C.red : C.ink })).join('');
-    g.innerHTML = svg(W, H, s);
+    const tierCol = { small: C.earth, hub: C.green2, city: C.red, south: C.muted };
+    const art = N ? 76 : 126;
+    let s = '';
+    // 顶部保留手绘摊位小景作温情抬头
+    const A = [['m1', 900 / 675], ['m3', 900 / 522], ['m2', 900 / 511], ['m4', 897 / 662]].slice(0, N ? 3 : 4), ah = [1, .78, .8, 1];
+    const tw = A.reduce((a, m, i) => a + m[1] * ah[i], 0), u = Math.min(art, (W - 24) / tw);
+    let ax = (W - u * tw - (N ? 0 : 48)) / 2;
+    s += `<ellipse cx="${W / 2}" cy="${art - 3}" rx="${W * .46}" ry="${N ? 4 : 8}" fill="#c9b48a" opacity=".42"/>`;
+    A.forEach((m, i) => { const h = u * ah[i]; s += img(`market/${m[0]}.webp`, ax, art - h, h * m[1], h); ax += h * m[1] + (N ? 0 : 16); });
+
+    const tipOf = it => {
+      const a = it.s;
+      const stayText = it.stay > 0 ? `当天往返间隔 <b>${dur(it.stay)}${it.key === '西昌' ? `（${it.stay} 分钟）` : ''}</b>` : `北上车 ${hm(a.nd)} 已先开走，从普雄当天无法往返`;
+      return `<b>${it.label} · ${it.tag}</b><br>集期：${it.rule}<br>南下 V6533 ${hm(a.sa)} 到　北上 V6534 ${hm(a.nd)} 开<br>${stayText}<br>${it.info}`;
+    };
+
+    let yCur = art + (N ? 16 : 22);
+    // 上部：沿线大小集空间分布（老成昆轨线）
+    if (!N) {
+      const rL = 42, rR = W - 26, rY = yCur + 62;
+      const routeNodes = [
+        { name: '普雄', sub: '07:15 出发', tier: 'origin' },
+        { name: '喜德', sub: '小集', tier: 'small', it: items[0] },
+        { name: '冕山', sub: '小集·天天', tier: 'small', it: items[1] },
+        { name: '泸沽镇', sub: '区域大集·步行10分', tier: 'hub', it: items[2] },
+        { name: '月华', sub: '小集·定期', tier: 'small', it: items[3] },
+        { name: '西昌', sub: '大城市场·132分', tier: 'city', it: items[4] },
+        { name: '德昌', sub: '当天难返', tier: 'south', it: items[5] },
+        { name: '乐跃', sub: '当天难返', tier: 'south', it: items[6] },
+        { name: '永郎', sub: '当天难返', tier: 'south', it: items[7] }
+      ];
+      const pos = [0, .14, .25, .39, .51, .64, .78, .89, 1].map(t => lerp(rL, rR, t));
+      const cutX = (pos[5] + pos[6]) / 2;
+      s += T(0, yCur + 8, '沿线赶集空间分布（由北向南）', { s: 13.5, w: 700, f: C.green2 });
+      // 分级图例
+      const lg = [['小集', C.earth, 5.5], ['区域大集', C.green2, 7.5], ['大城市场', C.red, 8.5], ['交会以南（当天难返）', C.muted, 4.5]];
+      let lx = W - 372;
+      lg.forEach(([txt, col, rr]) => {
+        s += `<circle cx="${lx}" cy="${yCur + 4}" r="${rr * .72}" fill="${col}"/>` + T(lx + 10, yCur + 8, txt, { s: 12, f: C.muted });
+        lx += txt.length * 12.5 + 28;
+      });
+      // 铁轨主线：普雄到交会点为实线，交会点以南为灰虚线
+      s += `<path d="M${pos[0]} ${rY}H${cutX}" stroke="${C.green}" stroke-width="3.2"/>`;
+      s += `<path d="M${cutX} ${rY}H${pos[8]}" stroke="#b6a993" stroke-width="2.4" stroke-dasharray="5 5"/>`;
+      s += `<path d="M${cutX} ${rY - 22}V${rY + 26}" stroke="${C.red}" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+      s += T(cutX, rY - 26, '约 12:29 交会', { a: 'middle', s: 11.5, w: 600, f: C.red });
+      routeNodes.forEach((nd, i) => {
+        const cx = pos[i], isOrigin = nd.tier === 'origin';
+        const rad = isOrigin ? 6 : nd.tier === 'city' ? 10 : nd.tier === 'hub' ? 8.5 : nd.tier === 'small' ? 6 : 4.5;
+        if (nd.tier === 'city' || nd.tier === 'hub') s += `<circle cx="${cx}" cy="${rY}" r="${rad + 3.5}" fill="none" stroke="${tierCol[nd.tier]}" stroke-width="1.4" opacity=".45"/>`;
+        s += `<circle cx="${cx}" cy="${rY}" r="${rad}" fill="${isOrigin ? C.hi : tierCol[nd.tier]}" stroke="${isOrigin ? C.green : C.hi}" stroke-width="${isOrigin ? 2.4 : 1.6}"/>`;
+        s += T(cx, rY + 24, nd.name, { a: 'middle', s: nd.tier === 'city' || nd.tier === 'hub' ? 14 : 13, w: nd.tier === 'south' ? 500 : 700, f: isOrigin ? C.green2 : tierCol[nd.tier] });
+        s += T(cx, rY + 45, nd.sub, { a: 'middle', s: 11, f: nd.tier === 'city' ? C.red : C.muted });
+        if (nd.it) s += hit(cx - 34, rY - 22, 68, 68, tipOf(nd.it));
+      });
+      yCur = rY + 70;
+    } else {
+      // 窄屏：一行简洁图例，每站行内自带集市分级轻标
+      const lg = [['小集', C.earth], ['区域大集', C.green2], ['大城市场', C.red], ['交会以南', C.muted]];
+      let lx = 2;
+      lg.forEach(([txt, col]) => {
+        s += `<circle cx="${lx + 4}" cy="${yCur + 2}" r="4" fill="${col}"/>` + T(lx + 12, yCur + 6, txt, { s: 11.5, f: C.muted });
+        lx += txt.length * 12 + 24;
+      });
+      yCur += 22;
+    }
+
+    // 下部：水平当天往返时间窗条（07:00 → 18:00）
+    const L = N ? 4 : 156, R = W - (N ? 6 : 16), xT = m => lerp(L, R, (m - 420) / 660);
+    s += `<path d="M0 ${yCur - 8}H${W}" stroke="${C.line}"/>`;
+    if (!N) {
+      s += T(0, yCur + 10, '从普雄出发 · 当天往返时间窗', { s: 13.5, w: 700, f: C.green2 });
+      s += `<circle cx="${L + 56}" cy="${yCur + 6}" r="4.5" fill="${C.green}"/>` + T(L + 65, yCur + 10, 'V6533 南下到站', { s: 12, f: C.muted })
+        + `<rect x="${L + 175}" y="${yCur}" width="20" height="11" rx="2" fill="${C.band}"/>` + T(L + 201, yCur + 10, '可赶集停留时长', { s: 12, f: C.muted })
+        + `<circle cx="${L + 311}" cy="${yCur + 6}" r="4.5" fill="${C.red}"/>` + T(L + 320, yCur + 10, 'V6534 北上发车回家', { s: 12, f: C.muted });
+      yCur += 48;
+    } else {
+      s += `<circle cx="5" cy="${yCur + 8}" r="4" fill="${C.green}"/>` + T(13, yCur + 12, '南下到站', { s: 11, f: C.muted })
+        + `<rect x="68" y="${yCur + 3}" width="16" height="9" rx="2" fill="${C.band}"/>` + T(88, yCur + 12, '可停留时长', { s: 11, f: C.muted })
+        + `<circle cx="156" cy="${yCur + 8}" r="4" fill="${C.red}"/>` + T(164, yCur + 12, '北上返程', { s: 11, f: C.muted });
+      yCur += 44;
+    }
+
+    const rh = N ? 54 : 42, gapSouth = N ? 24 : 26;
+    const gridTop = yCur, gridBot = gridTop + rh * items.length + gapSouth;
+    // 时间刻度线 07:00 → 18:00
+    for (let h = 7; h <= 18; h++) {
+      if ((N || W < 790) && ![7, 9, 11, 13, 15, 18].includes(h)) continue;
+      const gx = xT(h * 60);
+      s += `<path d="M${gx.toFixed(1)} ${gridTop}V${gridBot}" stroke="${C.line}" opacity=".75"/>`;
+      s += T(gx, gridTop - 7, `${String(h).padStart(2, '0')}:00`, { a: h === 7 ? 'start' : h === 18 ? 'end' : 'middle', s: N ? 11 : 12, f: C.muted });
+    }
+    // 12:29 交会竖虚线
+    const meetX = xT(749);
+    s += `<path d="M${meetX.toFixed(1)} ${gridTop}V${gridBot}" stroke="${C.red}" stroke-width="1.2" stroke-dasharray="3 4" opacity=".65"/>`;
+
+    items.forEach((it, idx) => {
+      const isSouth = it.stay <= 0;
+      const rowY = gridTop + idx * rh + (idx >= 5 ? gapSouth : 0);
+      if (idx === 5) {
+        const divY = rowY - gapSouth / 2;
+        s += `<path d="M0 ${divY}H${W}" stroke="${C.red}" stroke-dasharray="4 4" opacity=".55"/>`;
+        s += T(N ? 4 : L, divY - 4, N ? '约 12:29 交会，以下三站从普雄当天无法往返' : '交会点（约 12:29）以南，回程车已先开走，从普雄当天无法往返', { s: N ? 11 : 12, w: 600, f: C.red, h: 4 });
+      }
+      const barY = N ? rowY + 34 : rowY + rh * .5;
+      // 左侧站名（桌面）或行首站名（手机）
+      if (!N) {
+        s += T(L - 14, barY - 4, it.label, { a: 'end', s: it.tier === 'city' || it.tier === 'hub' ? 14.5 : 13.5, w: isSouth ? 500 : 700, f: tierCol[it.tier] });
+        s += T(L - 14, barY + 16, it.tag, { a: 'end', s: 11, f: C.muted });
+      } else {
+        s += T(4, rowY + 16, it.short, { s: 13.5, w: isSouth ? 500 : 700, f: tierCol[it.tier] });
+        s += T(4 + it.short.length * 14 + 6, rowY + 16, it.tag, { s: 11, f: C.muted });
+      }
+      if (!isSouth) {
+        const x1 = xT(it.s.sa), x2 = xT(it.s.nd), bw = x2 - x1;
+        const bh = N ? 16 : 22, isXC = it.key === '西昌';
+        const durTxt = dur(it.stay) + (isXC ? `（${it.stay} 分钟）` : '');
+        s += `<rect class="barx" x="${x1.toFixed(1)}" y="${(barY - bh / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh}" rx="3" fill="${isXC ? '#eab555' : C.band}" stroke="${isXC ? C.red : C.gold}" stroke-width="${isXC ? 1.8 : 1}"/>`;
+        s += `<circle cx="${x1.toFixed(1)}" cy="${barY}" r="${N ? 4.2 : 5}" fill="${C.green}" stroke="${C.hi}" stroke-width="1.5"/>`;
+        s += `<circle cx="${x2.toFixed(1)}" cy="${barY}" r="${N ? 4.2 : 5}" fill="${C.red}" stroke="${C.hi}" stroke-width="1.5"/>`;
+        if (!N) {
+          s += T(x1 - 8, barY + 4, hm(it.s.sa), { a: 'end', s: 11.5, f: C.green2, h: 3 });
+          s += T(x2 + 8, barY + 4, hm(it.s.nd), { s: 11.5, f: C.red, h: 3 });
+          if (bw > (isXC ? 155 : 95)) s += T((x1 + x2) / 2, barY + 4.5, durTxt, { a: 'middle', s: isXC ? 12.5 : 12.5, w: 700, f: isXC ? C.red : C.ink });
+          else s += T(x2 + 46, barY + 4.5, durTxt, { s: 12.5, w: 700, f: isXC ? C.red : C.ink, h: 4 });
+        } else {
+          s += T(W - 4, rowY + 16, `${hm(it.s.sa)}–${hm(it.s.nd)} · ${durTxt}`, { a: 'end', s: W < 330 && isXC ? 10.5 : 11.5, w: 700, h: 3, f: isXC ? C.red : C.green2 });
+        }
+      } else {
+        const xBack = xT(it.s.nd), xArr = xT(it.s.sa);
+        s += `<path d="M${xArr.toFixed(1)} ${barY}H${(xBack + 6).toFixed(1)}" stroke="#9e9282" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+        s += `<path d="M${(xBack + 10).toFixed(1)} ${barY - 4}L${(xBack + 4).toFixed(1)} ${barY}L${(xBack + 10).toFixed(1)} ${barY + 4}" fill="none" stroke="#9e9282" stroke-width="1.5"/>`;
+        s += `<circle cx="${xBack.toFixed(1)}" cy="${barY}" r="${N ? 3.8 : 4.5}" fill="#b7867f" stroke="${C.hi}" stroke-width="1.2"/>`;
+        s += `<circle cx="${xArr.toFixed(1)}" cy="${barY}" r="${N ? 3.8 : 4.5}" fill="#8da196" stroke="${C.hi}" stroke-width="1.2"/>`;
+        const msg = `北上 ${hm(it.s.nd)} 已先开走`;
+        if (!N) s += T(xArr + 10, barY + 4, `${msg}（南下 ${hm(it.s.sa)} 才到）`, { s: 11.5, f: C.muted, h: 3 });
+        else s += T(W - 4, rowY + 16, `${msg} · 南下 ${hm(it.s.sa)} 到`, { a: 'end', s: 11, f: C.muted, h: 3 });
+      }
+      s += hit(0, rowY, W, rh, tipOf(it));
+    });
+    g.innerHTML = svg(W, gridBot + 10, s);
   };
 
-  /* ---------- 票价不动，收入在涨：平的是铁轨，往上走的是山坡 ---------- */
+  /* ---------- 图 7：12.5 元像铁轨一样没动，越西农民收入十年翻番 ---------- */
   FIG.fare = (g, W, N) => {
-    const L = N ? 30 : 60, R = W - (N ? 34 : 70), H = N ? 350 : 440, y0 = H - 40, y = v => lerp(y0, 26, v / 50), x = yr => lerp(L, R, (yr - 2016) / 9), d = yr => D.inc[yr] / 365;
-    const A = [2016, 2017, 2018, 2019, 2020, 2021, 2022], B = [2024, 2025]; let s = '';
-    s += `<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8a7c"/><stop offset="1" stop-color="#b9c4a0" stop-opacity=".55"/></linearGradient></defs>`;
-    [0, 10, 20, 30, 40, 50].forEach(v => { s += `<path d="M${L} ${y(v)}H${R}" stroke="${C.line}"/>` + T(L - 7, y(v) + 4, v, { a: 'end', s: 13, f: C.muted }); });
-    const area = (Y, k) => `<path d="${P(Y.map(q => [x(q), y(d(q) * k)]))}L${x(Y[Y.length - 1])} ${y0}L${x(Y[0])} ${y0}Z" fill="url(#fg)"/>`;
-    s += area(A, 1) + area(B, 1);
-    [.82, .66, .5].forEach(k => { [A, B].forEach(Y => { s += `<path d="${P(Y.map(q => [x(q), y(d(q) * k)]))}" fill="none" stroke="#f0e3b8" stroke-width="1.2" opacity=".55"/>`; }); });
-    [A, B].forEach(Y => { s += `<path class="draw" pathLength="1" d="${P(Y.map(q => [x(q), y(d(q))]))}" fill="none" stroke="${C.green2}" stroke-width="3" stroke-linejoin="round"/>`; });
-    s += T((x(2022) + x(2024)) / 2, y(20), N ? '断开' : '2023 年只公布增速', { a: 'middle', s: 13, f: C.muted });
-    const yf = y(12.5);
-    for (let q = L - 4; q < R + 6; q += N ? 8 : 12) s += `<rect x="${q}" y="${yf + 1}" width="${N ? 3 : 5}" height="5" fill="${C.road}"/>`;
-    s += `<path d="M${L - 6} ${yf}H${R + 8}" stroke="${C.red}" stroke-width="3"/>` + train(x(N ? 2019.6 : 2018.8), yf, N ? 19 : 28, N ? 84 : 168);
-    [...A, ...B].forEach(q => {
-      const e = q === 2016 || q === 2025; s += `<circle cx="${x(q)}" cy="${y(d(q))}" r="${e ? 5.5 : 4}" fill="${C.hi}" stroke="${C.green2}" stroke-width="2.4"/>`;
-      if (!N || e || q === 2022 || q === 2019) s += T(x(q), y(d(q)) - 13, d(q).toFixed(1), { a: 'middle', s: e ? 17 : 13, w: e ? 700 : 500, f: C.green2, h: 4 });
+    const steps = D.econ.income_steps, price = D.fares.slow.普雄;
+    const gdp = D.econ.yuexi_gdp, g0 = gdp[0], g1 = gdp[gdp.length - 1];
+    const gPct = ((g1[1] - g0[1]) / g0[1] * 100).toFixed(1);
+    const L = N ? 39 : 58, R = W - (N ? 10 : 30), top = N ? 82 : 66, H = N ? 378 : 430, y0 = H - 56;
+    const y = v => lerp(y0, top, v / 52), yf = y(price);
+    const cols = [0, 1, 2].map(i => lerp(L + (N ? 46 : 112), R - (N ? 46 : 112), i / 2));
+    const bw = N ? Math.min(68, (R - L) * .25) : Math.min(128, (R - L) * .21);
+    let s = `<defs>
+      <pattern id="fht" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="#f2d5cd"/><path d="M0 0V8" stroke="${C.red}" stroke-width="2" opacity=".45"/>
+      </pattern>
+      <linearGradient id="fgr" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2f5a45"/><stop offset="1" stop-color="#699482"/>
+      </linearGradient>
+    </defs>`;
+    // 顶部图例＋越西 GDP 附注
+    if (!N) {
+      s += `<rect x="${L}" y="12" width="14" height="12" rx="2" fill="url(#fht)" stroke="${C.red}"/>` + T(L + 20, 23, `${price} 元慢车票占比`, { s: 12.5, f: C.red, w: 600 })
+        + `<rect x="${L + 150}" y="12" width="14" height="12" rx="2" fill="url(#fgr)"/>` + T(L + 170, 23, '留给日子的余量（元/天）', { s: 12.5, f: C.green2, w: 600 });
+      s += `<rect x="${R - 306}" y="4" width="306" height="28" rx="4" fill="#fffaf0" stroke="${C.gold}" stroke-width="1"/>`
+        + T(R - 153, 22, `${g0[0]}→${g1[0]} 越西 GDP：${g0[1].toFixed(1)} 亿 → ${g1[1].toFixed(1)} 亿（+${gPct}%）`, { a: 'middle', s: 12, w: 600, f: C.earth });
+    } else {
+      s += `<rect x="0" y="4" width="${W}" height="24" rx="4" fill="#fffaf0" stroke="${C.gold}" stroke-width="1"/>`
+        + T(W / 2, 20, `${g0[0]}→${g1[0]} 越西 GDP ${g0[1].toFixed(1)}→${g1[1].toFixed(1)} 亿（+${gPct}%）`, { a: 'middle', s: 11.5, w: 600, f: C.earth });
+      s += `<rect x="${L}" y="38" width="12" height="10" rx="2" fill="url(#fht)" stroke="${C.red}"/>` + T(L + 17, 47, `${price} 元车票占比`, { s: 11.5, f: C.red, w: 600 })
+        + `<rect x="${L + 118}" y="38" width="12" height="10" rx="2" fill="url(#fgr)"/>` + T(L + 135, 47, '留给日子的余量', { s: 11.5, f: C.green2, w: 600 });
+    }
+    // 纵轴刻度（元/天）
+    [0, 10, 20, 30, 40, 50].forEach(v => {
+      s += `<path d="M${L} ${y(v).toFixed(1)}H${R}" stroke="${C.line}"/>` + T(L - 8, y(v) + 4, v, { a: 'end', s: 12, f: C.muted });
     });
-    for (let q = 2016; q <= 2025; q++) if (!N || q % 3 === 0 || q === 2022 || q === 2025) s += T(x(q), y0 + 20, q, { a: 'middle', s: 13, f: C.muted });
-    s += T(x(2025) + 8, yf + 22, '12.5 元', { a: 'end', s: 15, w: 700, f: C.red, h: 4 }) + T(x(2016) - 4, yf + 22, `${N ? '占' : '占一天收入的'} ${(12.5 / d(2016) * 100).toFixed(0)}%`, { s: 13, w: 600, f: C.red, h: 4 }) + T(x(2025) + 8, yf + 41, `${N ? '占' : '占一天收入的'} ${(12.5 / d(2025) * 100).toFixed(0)}%`, { a: 'end', s: 13, w: 600, f: C.red, h: 4 });
-    s += T(x(2016) - 4, 16, '越西农民一天的收入（元）', { s: 14, w: 600, f: C.green2 });
+    s += T(L - 8, top - 10, '元/天', { a: 'end', s: 11.5, f: C.muted });
+
+    // 三个阶梯柱：下方 12.5 元车票占比（朱红斜线），上方留给日子的余量（温暖墨绿）
+    steps.forEach((st, i) => {
+      const cx = cols[i], x0 = cx - bw / 2, yt = y(st.daily), rem = st.daily - price;
+      const ticketH = y0 - yf, remH = yf - yt;
+      s += `<rect x="${x0.toFixed(1)}" y="${yt.toFixed(1)}" width="${bw.toFixed(1)}" height="${remH.toFixed(1)}" rx="3" fill="url(#fgr)"/>`;
+      s += `<rect x="${x0.toFixed(1)}" y="${yf.toFixed(1)}" width="${bw.toFixed(1)}" height="${ticketH.toFixed(1)}" fill="url(#fht)" stroke="${C.red}" stroke-width="1.2"/>`;
+      // 柱顶日均收入
+      s += T(cx, yt - 10, `${st.daily.toFixed(1)} 元/天`, { a: 'middle', s: N ? 14 : 17, w: 700, f: C.green2, h: 4 });
+      // 绿段内标余量（空间足够时）
+      if (remH > 34) s += T(cx, yt + remH / 2 + 4, `余 ${rem.toFixed(1)} 元`, { a: 'middle', s: N ? 11 : 12.5, w: 600, f: '#f7f1e3' });
+      // 红段内标车票占比
+      s += T(cx, yf + ticketH / 2 + 5, `占 ${st.share.toFixed(1)}%`, { a: 'middle', s: N ? 12 : 14, w: 700, f: C.red, h: 4 });
+      // 底部年份与阶段标签
+      s += T(cx, y0 + 22, `${st.yr} 年`, { a: 'middle', s: N ? 14 : 16, w: 700, f: C.ink });
+      s += T(cx, y0 + 45, st.tag, { a: 'middle', s: N ? 11.5 : 13, f: C.muted });
+      const baseAnnual = steps[0].annual;
+      const growth = i === 0 ? '十年对照起点' : `较 2016 年增长 ${((st.annual / baseAnnual - 1) * 100).toFixed(1)}%`;
+      const padding = Math.min(12, (cols[1] - cols[0] - bw) / 2);
+      s += hit(x0 - padding, top - 16, bw + padding * 2, y0 - top + 64,
+        `<b>${st.yr} 年 · ${st.tag}</b><br>越西农村年人均可支配收入：${st.annual.toLocaleString('en-US')} 元<br>折合日均：${st.daily.toFixed(1)} 元/天（${growth}）<br>${price} 元慢车票占一日收入的 <b>${st.share.toFixed(1)}%</b>，余下 ${rem.toFixed(1)} 元`);
+    });
+
+    // 贯穿三柱的 12.5 元朱红铁轨线＋小绿皮车剪影
+    for (let q = L - 2; q < R + 2; q += N ? 8 : 11) s += `<rect x="${q}" y="${(yf + 1).toFixed(1)}" width="${N ? 3 : 5}" height="4.5" fill="${C.road}"/>`;
+    s += `<path d="M${L - 4} ${yf.toFixed(1)}H${R + 4}" stroke="${C.red}" stroke-width="2.8"/>`;
+    const midGap = (cols[0] + cols[1]) / 2;
+    s += train(midGap + (N ? 18 : 42), yf, N ? 14 : 21, N ? 38 : 84);
+    s += T(R, yf - 8, N ? `${price} 元车票未涨` : `${price} 元慢车票 · 普雄至西昌`, { a: 'end', s: N ? 11 : 12.5, w: 700, f: C.red, h: 4 });
+
     g.innerHTML = svg(W, H, s);
   };
 
   /* ---------- 一张票当尺子 ---------- */
   FIG.ticket = (g, W, N) => {
-    const inc = D.inc[2025] / 365, R = [['坐慢车', '普雄到西昌', 12.5, '12.5 元', C.ink], ['铁路贴的钱', '平均每张票', 36.5, '34—39 元', C.red], ['面包车＋动车', '同样从普雄到西昌', 52, '52 元起', C.ink], ['越西农民的收入', '一人一天，2025 年', inc, inc.toFixed(1) + ' 元', C.green2]];
-    const L = N ? 0 : 190, tw = N ? (W - 62) / 5 : (W - L - 110) / 4.3, th = tw * .7, rh = N ? th + 52 : th + 26, H = rh * 4; let s = '';
+    const price = D.fares.slow.普雄, via = D.fares.van_px_yx + D.fares.fast.越西;
+    const inc = D.inc[2025] / 365, R = [['坐慢车', '普雄到西昌', price, price + ' 元', C.ink], ['跨年粗估补贴', '2018 补贴 / 2021 客流粗估', 39, '34—39 元', C.red], ['面包车＋动车', '同样从普雄到西昌', via, '约 ' + via + ' 元', C.ink], ['越西农民的收入', '一人一天，2025 年', inc, inc.toFixed(1) + ' 元', C.green2]];
+    const L = N ? 0 : 190, tw = N ? (W - 76) / 4.2 : (W - L - 110) / 4.3, th = tw * .63, rh = N ? th + 52 : th + 26, H = rh * 4; let s = '';
     R.forEach((r, k) => {
-      const n = r[2] / 12.5, Y = k * rh + (N ? 38 : 12), id = 'tk' + k;
+      const n = r[2] / price, Y = k * rh + (N ? 38 : 12), id = 'tk' + k;
       if (N) s += T(0, Y - 10, `${r[0]}<tspan font-size="12" font-weight="400" fill="${C.muted}" dx="8">${r[1]}</tspan>`, { s: 15, w: 700, f: r[4] });
       else s += T(L - 20, Y + th / 2 - 2, r[0], { a: 'end', s: 17, w: 700, f: r[4] }) + T(L - 20, Y + th / 2 + 18, r[1], { a: 'end', s: 13.5, f: C.muted });
-      s += `<clipPath id="${id}"><rect x="${L}" y="${Y - 4}" width="${n * tw}" height="${th + 8}"/></clipPath>`;
-      for (let i = 0; i < Math.ceil(n); i++) s += img('gm/ticket.webp', L + i * tw + 2, Y, tw - 4, th, 'opacity=".16"');
-      s += `<g clip-path="url(#${id})">`;
-      for (let i = 0; i < Math.ceil(n); i++) s += `<g class="tk" style="--d:${k * 160 + i * 110}ms">${img('gm/ticket.webp', L + i * tw + 2, Y, tw - 4, th)}${n - i >= .8 ? T(L + (i + .5) * tw, Y + th / 2 + (N ? 4 : 6), N ? '12.5' : '12.5 元', { a: 'middle', s: N ? 12 : 18, w: 600, f: '#8a3a2c' }) : ''}</g>`;
-      s += '</g>' + T(L + n * tw + 8, Y + th / 2 + 6, r[3], { s: N ? 15 : 19, w: 700, f: r[4], h: 5 });
+      if (k === 1) {
+        const lo = L + 34 / price * tw, hi = L + n * tw, mid = Y + th / 2;
+        s += `<path d="M${L} ${mid}H${lo}" stroke="${C.line}" stroke-dasharray="4 4"/>
+          <path class="subsidy-range" d="M${lo} ${mid}H${hi}M${lo} ${mid - 9}v18M${hi} ${mid - 9}v18" stroke="${C.red}" stroke-width="3"/>`;
+      } else {
+        s += `<clipPath id="${id}"><rect x="${L}" y="${Y - 4}" width="${n * tw}" height="${th + 8}"/></clipPath>`;
+        // 只取票纸的实际印刷区，最后一张由整行裁切，不画未达到的部分。
+        s += `<g clip-path="url(#${id})">`;
+        for (let i = 0; i < Math.ceil(n); i++) {
+          const left = L + i * tw, width = tw - (i + 1 < n ? 3 : 0);
+          s += `<g class="tk" style="--d:${k * 160 + i * 110}ms">
+            <svg x="${left}" y="${Y}" width="${width}" height="${th}" viewBox="29 101 505 317" preserveAspectRatio="none" overflow="hidden">
+              <rect x="30" y="103" width="502" height="312" rx="6" fill="#fae8c1"/>${img('gm/ticket.webp', 0, 0, 600, 436)}
+            </svg>${n - i >= .8 ? T(left + width / 2, Y + th / 2 + (N ? 4 : 6), N ? price : price + ' 元', { a: 'middle', s: N ? 12 : 18, w: 600, f: '#8a3a2c' }) : ''}</g>`;
+        }
+        s += '</g>';
+      }
+      s += T(L + n * tw + 10, Y + th / 2 + 6, r[3], { s: N ? 15 : 19, w: 700, f: r[4], h: 5, c: 'ticket-amount' });
+      const count = k === 1 ? `${(34 / price).toFixed(2)}—${(39 / price).toFixed(2)}` : n.toFixed(2);
+      const extra = ['', '<br>按 2018 年报道的年补贴 1000 多万元与 2021 年平日客流 700—800 人粗估，仅作量级参考。',
+        `<br>面包车 ${D.fares.van_px_yx} 元＋动车 ${D.fares.fast.越西} 元起`, `<br>${D.inc[2025]} 元 ÷ 365 天`][k];
+      s += hit(0, k * rh, W, rh, `<b>${r[0]} · ${k === 3 ? inc.toFixed(2) + ' 元' : r[3]}</b><br>约合 ${count} 张慢车票${extra}`);
     });
     g.innerHTML = svg(W, H, s);
   };
 
   /* ---------- 西昌到攀枝花的一天 ---------- */
   FIG.day = (g, W, N) => {
-    const m = t => +t.slice(0, 2) * 60 + +t.slice(3), L = N ? 2 : 10, R = W - (N ? 2 : 10), x = t => lerp(L, R, (t - 420) / 930), rh = N ? 22 : 25, top = 34, H = top + rh * D.runs.length + 12; let s = '';
+    const m = t => +t.slice(0, 2) * 60 + +t.slice(3), L = N ? 2 : 10, R = W - (N ? 2 : 10), x = t => lerp(L, R, (t - 420) / 930), rh = N ? 22 : 25, top = N ? 84 : 65, H = top + rh * D.runs.length + 12;
+    let s = T(2, 17, `动车：西昌西 → 攀枝花南（${D.runs.length - 1} 趟）`, { s: 14, f: C.blue, w: 700 })
+      + T(N ? 2 : 284, N ? 39 : 17, '慢车：西昌 → 攀枝花南（1 趟）', { s: 14, f: C.green2, w: 700 });
     for (let h = 7; h <= 22; h++) if (!N || h % 3 === 1) s += `<path d="M${x(h * 60)} ${top - 8}V${H}" stroke="${C.line}"/>` + T(x(h * 60), top - 15, h + (h === 7 || N ? ' 时' : ''), { a: h === 7 ? 'start' : h === 22 ? 'end' : 'middle', s: 13, f: C.muted });
     D.runs.forEach((r, k) => {
       const a = x(m(r[1])), b = x(m(r[2])), Y = top + rh * (k + .5), v = r[0][0] === 'V';
       if (v) {
         s += `<path d="M${a} ${Y + 8}H${b}" stroke="${C.road}" stroke-width="3" stroke-dasharray="3 4"/><g class="run" style="--d:${k * 60}ms">${train(b, Y + 7, N ? 15 : 19, Math.min(b - a, N ? 120 : 262))}<path d="M${a} ${Y + 7}H${b}" stroke="${C.green}" stroke-width="3"/></g>`;
-        s += T(b + 8, Y + 5, N ? '慢车，5 小时 13 分' : '慢车 V6533，5 小时 13 分，16.5 元', { s: N ? 13 : 15, w: 700, f: C.green2, h: 4 });
+        s += T(b + 8, Y + 5, N ? `慢车 ${dur(m(r[2]) - m(r[1]))}` : `慢车 ${r[0]}，${dur(m(r[2]) - m(r[1]))}，${r[3]} 元`, { s: W < 314 ? 12 : N ? 13 : 15, w: 700, f: C.green2, h: 4 });
       } else {
-        const ew = N ? 34 : 50, eh = ew * 150 / 700;
-        s += `<g class="run" style="--d:${k * 60}ms"><path d="M${a} ${Y + 5}H${b - ew * .6}" stroke="${C.blue}" stroke-width="${N ? 5 : 6}"/>${img('gm/emu1.webp', b - ew, Y + 8 - eh, ew, eh)}</g>`;
+        const ew = N ? Math.min(34, b - a) : 50, eh = ew * 150 / 700;
+        s += `<g class="run" style="--d:${k * 60}ms"><path d="M${a} ${Y + 5}H${N ? b : b - ew * .6}" stroke="${C.blue}" stroke-width="${N ? 5 : 6}"/>${img('gm/emu1.webp', b - ew, Y + 8 - eh, ew, eh)}</g>`;
+        if (N && (k === 0 || k === D.runs.length - 1)) {
+          s += T(k ? a - 7 : b + 7, Y + 5, `${k ? '末班' : '首班'} ${r[0]}`, { a: k ? 'end' : 'start', s: 12, f: C.blue, w: 600 });
+        }
         if (!N) s += b > W * .9 ? T(a - 8, Y + 5, r[0], { s: 13, a: 'end', f: C.muted }) : T(b + 8, Y + 5, `${r[0]}`, { s: 13, f: C.muted });
       }
     });
     D.runs.forEach((r, k) => { const v = r[0][0] === 'V'; s += hit(0, top + rh * k, W, rh, `<b>${r[0]}　${v ? '慢车' : '动车'}</b><br>${v ? '西昌' : '西昌西'} ${r[1]} 开，攀枝花南 ${r[2]} 到<br>路上 ${dur(m(r[2]) - m(r[1]))}，${v ? '硬座' : '二等座'} ${r[3]} 元`); });
-    const f = D.runs.findIndex(r => r[0] === 'C791'), F = D.runs[f]; s += T(x(m(F[2])) + (N ? 6 : 50), top + rh * (f + .5) + 5, '最快，1 小时 17 分', { s: 13, w: 600, f: C.blue, h: 4 });
+    const minutes = D.runs.map(r => m(r[2]) - m(r[1]));
+    const f = minutes.indexOf(Math.min(...minutes)), F = D.runs[f];
+    const before = N && x(m(F[2])) + 128 > W;
+    s += T(before ? x(m(F[1])) - 6 : x(m(F[2])) + (N ? 6 : 50), top + rh * (f + .5) + 5, (N ? `${F[0]} 最快 ` : '最快，') + dur(minutes[f]), { a: before ? 'end' : 'start', s: N ? 12 : 13, w: 600, f: C.blue, h: 4 });
     g.innerHTML = svg(W, H, s);
   };
 
   /* ---------- 十年里的人：一个小人 1000 人 ---------- */
   FIG.pop = (g, W, N) => {
     const grp = { hi: '山上', mid: '河谷', seat: '县城' }, sub = { hi: '和海拔 2000 米以上的车站同名的乡镇', mid: '和普雄站、冕山站同名的乡镇', seat: '越西、喜德的县城' };
-    const L = N ? 0 : 150, R = W - (N ? 0 : 92), u = N ? (W - 2) / 24 : 14.4, per = Math.floor((R - L) / u), uh = N ? 27 : 27; let s = '', Y = 4, last = '';
+    const L = N ? 0 : 150, R = W - (N ? 0 : 152), u = N ? (W - 2) / 24 : 14.4, per = Math.floor((R - L) / u), uh = N ? 27 : 43; let s = '', Y = 4, last = '';
     // 小人是插画图标：留在山上的披擦尔瓦（绿）、进城的人背着包（红）、少掉的人只剩虚线轮廓
     const man = (x, y, k, src, cl) => { const h = N ? 22 : 23.5, w = h * .585; return `<g class="${cl}">${img(`gm/${src}.webp`, x + (u - w) / 2 - 1, y, w, h)}</g>`; };
     D.pop.forEach(p => {
       if (p[3] !== last) { last = p[3]; Y += 24; s += T(0, Y, grp[last], { s: 17, w: 700, f: last === 'seat' ? C.red : C.green2 }) + T(42, Y, sub[last], { s: 13.5, f: C.muted }); Y += 14; }
+      const start = Y;
       const a = p[1] / 1000, b = p[2] / 1000, n = Math.max(Math.round(a), Math.round(b)), keep = Math.min(Math.round(a), Math.round(b)), up = b > a, pc = Math.round((b / a - 1) * 100), rows = Math.ceil(n / per);
-      if (N) { Y += 16; s += T(0, Y, p[0], { s: 14, w: 600 }) + T(W, Y, `${(a / 10).toFixed(1)} 万 → ${(b / 10).toFixed(1)} 万人`, { a: 'end', s: 13.5, f: C.muted }) + T(64 + (p[0].length > 4 ? 14 : 0), Y, (up ? '＋' : '－') + Math.abs(pc) + '%', { s: 14, w: 700, f: up ? C.red : C.ink, x: ' dx="6"' }); Y += 8; }
+      const exact = `${p[1].toLocaleString('en-US')} → ${p[2].toLocaleString('en-US')} 人`;
+      if (N) { Y += 16; s += T(0, Y, p[0], { s: 14, w: 600 }) + T(W, Y, exact, { a: 'end', s: 13.5, f: C.muted }) + T(64 + (p[0].length > 4 ? 14 : 0), Y, (up ? '＋' : '－') + Math.abs(pc) + '%', { s: 14, w: 700, f: up ? C.red : C.ink, x: ' dx="6"' }); Y += 8; }
       for (let i = 0; i < n; i++) {
-        const X = L + (i % per) * u, y = Y + Math.floor(i / per) * uh;
+        const X = L + (i % per) * u, y = Y + Math.floor(i / per) * uh + (N ? 0 : 8);
         s += i < keep ? man(X, y, i, 'i-stay', 'pm') : up ? man(X, y, i, 'i-out', 'pm up') : man(X, y, i, 'i-gone', 'pm gone');
       }
-      if (!N) { const yc = Y + rows * uh / 2; s += T(L - 16, yc + 3, p[0], { a: 'end', s: 15, w: 600 }); const ex = L + Math.min(n, per) * u + 12; s += T(ex, yc - 1, (up ? '＋' : '－') + Math.abs(pc) + '%', { s: 17, w: 700, f: up ? C.red : C.ink }) + T(ex, yc + 14, `${(p[1] / 1e4).toFixed(1)}→${(p[2] / 1e4).toFixed(1)} 万`, { s: 13.5, f: C.muted }); }
+      if (!N) { const yc = Y + uh / 2; s += T(L - 16, yc + 3, p[0], { a: 'end', s: 15, w: 600 }); const ex = L + Math.min(n, per) * u + 12; s += T(ex, yc - 6, (up ? '＋' : '－') + Math.abs(pc) + '%', { s: 17, w: 700, f: up ? C.red : C.ink }) + T(ex, yc + 17, exact, { s: 13.5, f: C.muted }); }
       Y += rows * uh + (N ? 4 : 8);
+      const diff = p[2] - p[1];
+      s += hit(0, start, W, Y - start, `<b>${p[0]}</b><br>2010 年 ${p[1]} 人，2020 年 ${p[2]} 人<br>${up ? '增加' : '减少'} ${Math.abs(diff)} 人（${up ? '+' : ''}${(diff / p[1] * 100).toFixed(2)}%）`);
+
     });
     g.innerHTML = svg(W, Y + 6, s);
   };

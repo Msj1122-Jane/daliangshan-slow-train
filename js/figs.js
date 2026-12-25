@@ -29,18 +29,19 @@
 
   /* ---------- 图 4：沿线县市经济落差 ---------- */
   FIG.econ = (g, W, N) => {
-    const rows = D.econ.gradient, xc = rows[rows.length - 1], maxG = 850;
+    const rows = D.econ.gradient, xc = rows[rows.length - 1], ls = D.econ.liangshan, maxG = 850;
     const fmt = v => v == null ? '—' : v.toLocaleString('en-US');
     const rowTip = r => {
       const ratio = r.n === xc.n ? '全州经济核心' : `西昌 GDP 约为${r.n}的 ${(xc.gdp / r.gdp).toFixed(1)} 倍`;
-      return `<b>${r.n}${r.n === '西昌' ? '市' : '县'}${r.yr ? `（${r.yr} 年口径）` : '（2025 年）'}</b>${r.help ? ' · 国家乡村振兴重点帮扶县' : ''}<br>GDP ${r.gdp.toFixed(2)} 亿元（${ratio}）<br>农村年人均可支配收入：${r.inc == null ? '本表未列' : fmt(r.inc) + ' 元'}<br>第二产业占比：${r.sec.toFixed(1)}%　城镇化率：${r.urb.toFixed(2)}%`;
+      const vsLs = r.inc < ls.inc ? `低于凉山州均值（${fmt(ls.inc)} 元）` : `高于凉山州均值（${fmt(ls.inc)} 元）`;
+      return `<b>${r.n}${r.n === '西昌' ? '市' : '县'}（2025 年）</b>${r.help ? ' · 国家乡村振兴重点帮扶县' : ''}<br>GDP ${r.gdp.toFixed(2)} 亿元（${ratio}）<br>农村年人均可支配收入：${fmt(r.inc)} 元（日均 ${(r.inc / 365).toFixed(1)} 元，${vsLs}）<br>第二产业占比：${r.sec.toFixed(1)}%　城镇化率：${r.urb.toFixed(2)}%`;
     };
     let s = '';
     if (!N) {
       const L = 136, colSec = W - 6, colInc = W - 98, barR = W - 216, barMax = Math.max(120, barR - L - 72);
       const top = 36, rh = 62, H = top + rh * rows.length + 34;
       s += T(0, 18, '县市', { s: 13, f: C.muted, w: 600 })
-        + T(L, 18, '地区生产总值（亿元）', { s: 13, f: C.muted, w: 600 })
+        + T(L, 18, '2025 年地区生产总值（亿元）', { s: 13, f: C.muted, w: 600 })
         + T(colInc, 18, '农村年人均收入', { a: 'end', s: 13, f: C.muted, w: 600 })
         + T(colSec, 18, '二产占比', { a: 'end', s: 13, f: C.muted, w: 600 })
         + `<path d="M0 28H${W}" stroke="${C.line}" stroke-width="1.2"/>`;
@@ -49,23 +50,22 @@
         const bw = Math.max(8, r.gdp / maxG * barMax);
         const col = r.help ? C.red : r.n === '西昌' ? C.green2 : C.bar;
         if (i) s += `<path d="M0 ${y0}H${W}" stroke="${C.line}" stroke-dasharray="2 3" opacity=".7"/>`;
-        s += T(0, r.help || r.yr ? cy - 2 : cy + 5, r.n, { s: 16, w: 700, f: r.help ? C.red : r.n === '西昌' ? C.green2 : C.ink });
+        s += T(0, r.help ? cy - 2 : cy + 5, r.n, { s: 16, w: 700, f: r.help ? C.red : r.n === '西昌' ? C.green2 : C.ink });
         if (r.help) s += `<rect x="0" y="${cy + 6}" width="84" height="17" rx="3" fill="#a92c2218" stroke="#a92c2255"/>` + T(42, cy + 18, '重点帮扶县', { a: 'middle', s: 11, w: 600, f: C.red });
-        else if (r.yr) s += T(0, cy + 18, `${r.yr} 年口径`, { s: 11.5, f: C.muted });
         s += `<rect x="${L}" y="${cy - 11}" width="${barMax}" height="22" rx="2" fill="#e6dcc5" opacity=".55"/>`;
         s += `<rect class="barx" x="${L}" y="${cy - 11}" width="${bw.toFixed(1)}" height="22" rx="2" fill="${col}"/>`;
         if (r.n === '西昌') s += `<rect x="${(L + bw - 5).toFixed(1)}" y="${cy - 11}" width="5" height="22" rx="1" fill="${C.gold}"/>`;
         s += T(L + bw + 8, cy + 5, `${r.gdp.toFixed(1)} 亿`, { s: 14.5, w: 700, f: r.help ? C.red : r.n === '西昌' ? C.green2 : C.ink });
-        s += T(colInc, cy + 5, r.inc == null ? '—' : `${fmt(r.inc)} 元`, { a: 'end', s: 14, w: r.inc == null ? 400 : 600, f: r.inc == null ? C.muted : C.ink });
+        s += T(colInc, cy + 5, `${fmt(r.inc)} 元`, { a: 'end', s: 14, w: 600, f: r.inc < ls.inc ? C.red : C.ink });
         s += T(colSec, cy + 5, `${r.sec.toFixed(1)}%`, { a: 'end', s: 14, w: 600, f: r.help ? C.red : C.muted });
         s += hit(0, y0, W, rh, rowTip(r));
       });
-      s += T(0, H - 10, `西昌 GDP 约为喜德的 ${(xc.gdp / rows[0].gdp).toFixed(1)} 倍、越西的 ${(xc.gdp / rows[1].gdp).toFixed(1)} 倍；冕宁为 2024 年口径，本表未列农村收入。`, { s: 12.5, f: C.muted });
+      s += T(0, H - 10, `西昌 GDP 约为喜德的 ${(xc.gdp / rows[0].gdp).toFixed(1)} 倍、越西的 ${(xc.gdp / rows[1].gdp).toFixed(1)} 倍；红字农村收入低于凉山全州均值（${fmt(ls.inc)} 元）。`, { s: 12.5, f: C.muted });
       g.innerHTML = svg(W, H, s);
       return;
     }
     const top = 24, rh = 64, H = top + rh * rows.length + 28, barMax = Math.max(100, W - 66);
-    s += T(0, 14, 'GDP（亿元）· 农村年人均收入（元）· 二产占比', { s: 12, f: C.muted, w: 600 })
+    s += T(0, 14, '2025 年 GDP（亿元）· 农村收入 · 二产占比', { s: 12, f: C.muted, w: 600 })
       + `<path d="M0 21H${W}" stroke="${C.line}"/>`;
     rows.forEach((r, i) => {
       const y0 = top + i * rh, bw = Math.max(8, r.gdp / maxG * barMax);
@@ -73,16 +73,15 @@
       if (i) s += `<path d="M0 ${y0}H${W}" stroke="${C.line}" stroke-dasharray="2 3" opacity=".7"/>`;
       s += T(0, y0 + 21, r.n, { s: 15, w: 700, f: r.help ? C.red : r.n === '西昌' ? C.green2 : C.ink });
       if (r.help) s += `<rect x="36" y="${y0 + 8}" width="64" height="16" rx="3" fill="#a92c2218" stroke="#a92c2255"/>` + T(68, y0 + 20, '重点帮扶县', { a: 'middle', s: 10.5, w: 600, f: C.red });
-      else if (r.yr) s += T(36, y0 + 20, `${r.yr} 年`, { s: 11, f: C.muted });
-      const meta = `收入 ${r.inc == null ? '—' : fmt(r.inc)} · 二产 ${r.sec.toFixed(1)}%`;
-      s += T(W, y0 + 20, meta, { a: 'end', s: W < 330 ? 11 : 12, f: C.muted });
+      const meta = `收入 ${fmt(r.inc)} · 二产 ${r.sec.toFixed(1)}%`;
+      s += T(W, y0 + 20, meta, { a: 'end', s: W < 330 ? 11 : 12, f: r.inc < ls.inc ? C.red : C.muted });
       s += `<rect x="0" y="${y0 + 31}" width="${barMax}" height="18" rx="2" fill="#e6dcc5" opacity=".55"/>`;
       s += `<rect class="barx" x="0" y="${y0 + 31}" width="${bw.toFixed(1)}" height="18" rx="2" fill="${col}"/>`;
       if (r.n === '西昌') s += `<rect x="${(bw - 4).toFixed(1)}" y="${y0 + 31}" width="4" height="18" rx="1" fill="${C.gold}"/>`;
       s += T(bw + 6, y0 + 45, `${r.gdp.toFixed(1)} 亿`, { s: 13, w: 700, f: r.help ? C.red : r.n === '西昌' ? C.green2 : C.ink });
       s += hit(0, y0, W, rh, rowTip(r));
     });
-    s += T(0, H - 8, `西昌约为喜德 ${(xc.gdp / rows[0].gdp).toFixed(1)} 倍、越西 ${(xc.gdp / rows[1].gdp).toFixed(1)} 倍（冕宁 2024 年）`, { s: 11.5, f: C.muted });
+    s += T(0, H - 8, `凉山全州农村收入均值 ${fmt(ls.inc)} 元；喜德、越西明显偏低`, { s: 11.5, f: C.muted });
     g.innerHTML = svg(W, H, s);
   };
 
@@ -142,11 +141,11 @@
   FIG.market = (g, W, N) => {
     const by = n => D.stops.find(s => s.n === n);
     const items = [
-      { key: '喜德', label: '喜德', short: '喜德', tier: 'small', tag: '小集', rule: '原拉克乡集期（周日、周三）', info: '辐射周边村寨，上午进集后可从容周转五个多小时' },
+      { key: '喜德', label: '喜德', short: '喜德', tier: 'small', tag: '小集', fare: '普雄出发 6 元', rule: '原拉克乡集期（周日、周三）', info: '辐射周边村寨，上午进集后可从容周转五个多小时' },
       { key: '冕山', label: '冕山', short: '冕山', tier: 'small', tag: '小集', rule: '天天集', info: '距站较近，每日逢集，方便周边乡亲就近换取日用品' },
-      { key: '冕宁', label: '泸沽镇（冕宁站）', short: '泸沽镇', tier: 'hub', tag: '区域大集', rule: '天天集 · 出站步行约 10 分钟', info: '泸沽综合贸易中心，山货集散枢纽，卖出山货后顺手批回米面油' },
+      { key: '冕宁', label: '泸沽镇（冕宁站）', short: '泸沽镇', tier: 'hub', tag: '区域大集', fare: '普雄出发 8.5 元', rule: '天天集 · 出站步行约 10 分钟', info: '泸沽综合贸易中心，山货集散枢纽，卖出山货后顺手批回米面油' },
       { key: '月华', label: '月华', short: '月华', tier: 'small', tag: '小集', rule: '定期集（每逢周日）', info: '安宁河谷沿线场镇集市，间隔含出站、往返集市与进站时间' },
-      { key: '西昌', label: '西昌', short: '西昌', tier: 'city', tag: '大城市场', rule: '全天候农贸市场 · 差价最大', info: '卖蛋、采购的时间还要扣去出站、往返市场和再次进站的时间' },
+      { key: '西昌', label: '西昌', short: '西昌', tier: 'city', tag: '大城市场', fare: '普雄出发 12.5 元', rule: '全天候农贸市场 · 差价最大', info: '卖蛋、采购的时间还要扣去出站、往返市场和再次进站的时间' },
       { key: '德昌', label: '德昌', short: '德昌', tier: 'south', tag: '交会以南', rule: '县城集市', info: '两车中午在西昌南与德昌间交会，北上车已先开走，从普雄当天无法往返' },
       { key: '乐跃', label: '乐跃', short: '乐跃', tier: 'south', tag: '交会以南', rule: '双日集（逢双号）', info: '两车在西昌南与德昌之间交会，乐跃在交会点以南' },
       { key: '永郎', label: '永郎', short: '永郎', tier: 'south', tag: '交会以南', rule: '双日集（逢双号）', info: '两车在西昌南与德昌之间交会，永郎在交会点以南' }
@@ -167,7 +166,7 @@
     const tipOf = it => {
       const a = it.s;
       const stayText = it.stay > 0 ? `当天往返间隔 <b>${dur(it.stay)}${it.key === '西昌' ? `（${it.stay} 分钟）` : ''}</b>` : `北上车 ${hm(a.nd)} 已先开走，从普雄当天无法往返`;
-      return `<b>${it.label} · ${it.tag}</b><br>集期：${it.rule}<br>南下 V6533 ${hm(a.sa)} 到　北上 V6534 ${hm(a.nd)} 开<br>${stayText}<br>${it.info}`;
+      return `<b>${it.label} · ${it.tag}${it.fare ? ' · ' + it.fare : ''}</b><br>集期：${it.rule}<br>南下 V6533 ${hm(a.sa)} 到　北上 V6534 ${hm(a.nd)} 开<br>${stayText}<br>${it.info}`;
     };
 
     let yCur = art + (N ? 16 : 22);
@@ -299,11 +298,11 @@
 
   /* ---------- 图 7：12.5 元像铁轨一样没动，越西农民收入十年翻番 ---------- */
   FIG.fare = (g, W, N) => {
-    const steps = D.econ.income_steps, price = D.fares.slow.普雄;
+    const steps = D.econ.income_steps, price = D.fares.slow.普雄, lsDaily = D.econ.liangshan.daily, xdDaily = D.econ.county_daily['喜德'];
     const gdp = D.econ.yuexi_gdp, g0 = gdp[0], g1 = gdp[gdp.length - 1];
     const gPct = ((g1[1] - g0[1]) / g0[1] * 100).toFixed(1);
-    const L = N ? 39 : 58, R = W - (N ? 10 : 30), top = N ? 82 : 66, H = N ? 378 : 430, y0 = H - 56;
-    const y = v => lerp(y0, top, v / 52), yf = y(price);
+    const L = N ? 39 : 58, R = W - (N ? 10 : 30), top = N ? 88 : 72, H = N ? 402 : 450, y0 = H - 62;
+    const y = v => lerp(y0, top, v / 60), yf = y(price), yLs = y(lsDaily);
     const cols = [0, 1, 2].map(i => lerp(L + (N ? 46 : 112), R - (N ? 46 : 112), i / 2));
     const bw = N ? Math.min(68, (R - L) * .25) : Math.min(128, (R - L) * .21);
     let s = `<defs>
@@ -326,11 +325,13 @@
       s += `<rect x="${L}" y="38" width="12" height="10" rx="2" fill="url(#fht)" stroke="${C.red}"/>` + T(L + 17, 47, `${price} 元车票占比`, { s: 11.5, f: C.red, w: 600 })
         + `<rect x="${L + 118}" y="38" width="12" height="10" rx="2" fill="url(#fgr)"/>` + T(L + 135, 47, '留给日子的余量', { s: 11.5, f: C.green2, w: 600 });
     }
-    // 纵轴刻度（元/天）
-    [0, 10, 20, 30, 40, 50].forEach(v => {
+    // 纵轴刻度（元/天）与 2025 凉山全州日均收入对照线
+    [0, 15, 30, 45, 60].forEach(v => {
       s += `<path d="M${L} ${y(v).toFixed(1)}H${R}" stroke="${C.line}"/>` + T(L - 8, y(v) + 4, v, { a: 'end', s: 12, f: C.muted });
     });
-    s += T(L - 8, top - 10, '元/天', { a: 'end', s: 11.5, f: C.muted });
+    s += T(L - 8, top - 16, '元/天', { a: 'end', s: 11.5, f: C.muted });
+    s += `<path d="M${L} ${yLs.toFixed(1)}H${R}" stroke="${C.gold}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    s += T(R, yLs - 6, N ? `2025 凉山全州均线 ${lsDaily} 元` : `2025 凉山全州农村日均 ${lsDaily} 元（同属高海拔帮扶县的喜德为 ${xdDaily} 元）`, { a: 'end', s: N ? 10.5 : 12, w: 600, f: C.earth, h: 4 });
 
     // 三个阶梯柱：下方 12.5 元车票占比（朱红斜线），上方留给日子的余量（温暖墨绿）
     steps.forEach((st, i) => {
@@ -427,27 +428,68 @@
     g.innerHTML = svg(W, H, s);
   };
 
-  /* ---------- 十年里的人：一个小人 1000 人 ---------- */
+  /* ---------- 图 10：四县市 105 个乡镇全景 ＋ 真实站址所属乡镇（一个小人 1000 人） ---------- */
   FIG.pop = (g, W, N) => {
-    const grp = { hi: '山上', mid: '河谷', seat: '县城' }, sub = { hi: '和海拔 2000 米以上的车站同名的乡镇', mid: '和普雄站、冕山站同名的乡镇', seat: '越西、喜德的县城' };
-    const L = N ? 0 : 150, R = W - (N ? 0 : 152), u = N ? (W - 2) / 24 : 14.4, per = Math.floor((R - L) / u), uh = N ? 27 : 43; let s = '', Y = 4, last = '';
-    // 小人是插画图标：留在山上的披擦尔瓦（绿）、进城的人背着包（红）、少掉的人只剩虚线轮廓
-    const man = (x, y, k, src, cl) => { const h = N ? 22 : 23.5, w = h * .585; return `<g class="${cl}">${img(`gm/${src}.webp`, x + (u - w) / 2 - 1, y, w, h)}</g>`; };
+    const ov = D.pop_overview;
+    const grp = { hi: '高海拔站址', mid: '河谷节点', seat: '县城中心' };
+    const sub = { hi: N ? '6 座高海拔站实际所属乡镇' : '海拔 2000 米以上 6 座慢车站实际所属乡镇', mid: '普雄、冕山、冕宁站所在大镇', seat: '越西、喜德两县县城' };
+    const L = N ? 0 : 184, R = W - (N ? 0 : 156), u = N ? (W - 2) / 24 : 13.8, per = Math.floor((R - L) / u), uh = N ? 26 : 42;
+    let s = '', Y = 4, last = '';
+    // 上部全景条：四县市 105 个乡镇街道的整体迁徙格局（北三县 53/80 收缩 vs 西昌 21/25 增长）
+    const n3 = ov.north3, xc = ov.xichang;
+    const n3Pct = Math.round(n3.dec / n3.total * 100), xcPct = Math.round(xc.inc / xc.total * 100);
+    if (!N) {
+      const cardH = 66, half = (W - 18) / 2;
+      s += `<rect x="0" y="${Y}" width="${half}" height="${cardH}" rx="4" fill="#fffaf0" stroke="${C.line}"/>`;
+      s += T(14, Y + 21, `全景 · 北段三县（越西·喜德·冕宁）全部 ${n3.total} 个乡镇`, { s: 12.5, w: 700, f: C.ink });
+      const bw1 = half - 28, dw1 = bw1 * (n3.dec / n3.total);
+      s += `<rect x="14" y="${Y + 30}" width="${bw1}" height="12" rx="2" fill="#d9e5de"/><rect x="14" y="${Y + 30}" width="${dw1.toFixed(1)}" height="12" rx="2" fill="${C.ink}" opacity=".78"/>`;
+      s += T(14, Y + 57, `${n3.dec} 个乡镇常住人口减少（占 ${n3Pct}%）`, { s: 12, w: 700, f: C.ink })
+        + T(half - 14, Y + 57, `${n3.inc} 个增长`, { a: 'end', s: 12, f: C.green2 });
+      const x2 = half + 18;
+      s += `<rect x="${x2}" y="${Y}" width="${half}" height="${cardH}" rx="4" fill="#fffaf0" stroke="${C.line}"/>`;
+      s += T(x2 + 14, Y + 21, `对照 · 终点西昌市全部 ${xc.total} 个乡镇街道`, { s: 12.5, w: 700, f: C.red });
+      const iw2 = bw1 * (xc.inc / xc.total);
+      s += `<rect x="${x2 + 14}" y="${Y + 30}" width="${bw1}" height="12" rx="2" fill="#e6dcc8"/><rect x="${x2 + 14}" y="${Y + 30}" width="${iw2.toFixed(1)}" height="12" rx="2" fill="${C.red}"/>`;
+      s += T(x2 + 14, Y + 57, `${xc.inc} 个乡镇街道增长（占 ${xcPct}%，全市 +${xc.pct}%）`, { s: 12, w: 700, f: C.red })
+        + T(W - 14, Y + 57, `${xc.dec} 个减少`, { a: 'end', s: 12, f: C.muted });
+      Y += cardH + 14;
+    } else {
+      const cardH = 88;
+      s += `<rect x="0" y="${Y}" width="${W}" height="${cardH}" rx="4" fill="#fffaf0" stroke="${C.line}"/>`;
+      const bw = W - 20;
+      s += T(10, Y + 18, `北段三县 ${n3.total} 乡镇：${n3.dec} 个减少（${n3Pct}%）`, { s: 12, w: 700, f: C.ink });
+      s += `<rect x="10" y="${Y + 24}" width="${bw}" height="9" rx="2" fill="#d9e5de"/><rect x="10" y="${Y + 24}" width="${(bw * n3.dec / n3.total).toFixed(1)}" height="9" rx="2" fill="${C.ink}" opacity=".78"/>`;
+      s += T(10, Y + 54, W < 330 ? `西昌 ${xc.total} 乡街：${xc.inc} 个增（${xcPct}%，+${xc.pct}%）` : `终点西昌 ${xc.total} 乡街：${xc.inc} 个增长（${xcPct}%，全市 +${xc.pct}%）`, { s: 11.5, w: 700, f: C.red });
+      s += `<rect x="10" y="${Y + 60}" width="${bw}" height="9" rx="2" fill="#e6dcc8"/><rect x="10" y="${Y + 60}" width="${(bw * xc.inc / xc.total).toFixed(1)}" height="9" rx="2" fill="${C.red}"/>`;
+      Y += cardH + 10;
+    }
+    const man = (x, y, k, src, cl) => { const h = N ? 21 : 23, w = h * .585; return `<g class="${cl}">${img(`gm/${src}.webp`, x + (u - w) / 2 - 1, y, w, h)}</g>`; };
     D.pop.forEach(p => {
-      if (p[3] !== last) { last = p[3]; Y += 24; s += T(0, Y, grp[last], { s: 17, w: 700, f: last === 'seat' ? C.red : C.green2 }) + T(42, Y, sub[last], { s: 13.5, f: C.muted }); Y += 14; }
-      const start = Y;
+      if (p[3] !== last) { last = p[3]; Y += 22; s += T(0, Y, grp[last], { s: N ? 15.5 : 17, w: 700, f: last === 'seat' ? C.red : C.green2 }) + T(N ? 82 : 94, Y, sub[last], { s: N ? 11.5 : 13, f: C.muted }); Y += 12; }
+      const start = Y, tag = p[4] || '';
       const a = p[1] / 1000, b = p[2] / 1000, n = Math.max(Math.round(a), Math.round(b)), keep = Math.min(Math.round(a), Math.round(b)), up = b > a, pc = Math.round((b / a - 1) * 100), rows = Math.ceil(n / per);
       const exact = `${p[1].toLocaleString('en-US')} → ${p[2].toLocaleString('en-US')} 人`;
-      if (N) { Y += 16; s += T(0, Y, p[0], { s: 14, w: 600 }) + T(W, Y, exact, { a: 'end', s: 13.5, f: C.muted }) + T(64 + (p[0].length > 4 ? 14 : 0), Y, (up ? '＋' : '－') + Math.abs(pc) + '%', { s: 14, w: 700, f: up ? C.red : C.ink, x: ' dx="6"' }); Y += 8; }
+      if (N) {
+        Y += 16;
+        s += T(0, Y, p[0], { s: 14, w: 700 }) + T(W, Y, exact, { a: 'end', s: 12.5, f: C.muted }) + T(p[0].length * 14 + 8, Y, (up ? '＋' : '－') + Math.abs(pc) + '%', { s: 13.5, w: 700, f: up ? C.red : C.ink });
+        if (tag) { Y += 19; s += T(0, Y, tag, { s: 11, f: C.muted }); }
+        Y += 7;
+      }
       for (let i = 0; i < n; i++) {
         const X = L + (i % per) * u, y = Y + Math.floor(i / per) * uh + (N ? 0 : 8);
         s += i < keep ? man(X, y, i, 'i-stay', 'pm') : up ? man(X, y, i, 'i-out', 'pm up') : man(X, y, i, 'i-gone', 'pm gone');
       }
-      if (!N) { const yc = Y + uh / 2; s += T(L - 16, yc + 3, p[0], { a: 'end', s: 15, w: 600 }); const ex = L + Math.min(n, per) * u + 12; s += T(ex, yc - 6, (up ? '＋' : '－') + Math.abs(pc) + '%', { s: 17, w: 700, f: up ? C.red : C.ink }) + T(ex, yc + 17, exact, { s: 13.5, f: C.muted }); }
+      if (!N) {
+        const yc = Y + uh / 2;
+        s += T(L - 14, yc - 2, p[0], { a: 'end', s: 15, w: 700 });
+        if (tag) s += T(L - 14, yc + 15, tag, { a: 'end', s: 11.5, f: C.muted });
+        const ex = L + Math.min(n, per) * u + 12;
+        s += T(ex, yc - 6, (up ? '＋' : '－') + Math.abs(pc) + '%', { s: 17, w: 700, f: up ? C.red : C.ink }) + T(ex, yc + 16, exact, { s: 13, f: C.muted });
+      }
       Y += rows * uh + (N ? 4 : 8);
       const diff = p[2] - p[1];
-      s += hit(0, start, W, Y - start, `<b>${p[0]}</b><br>2010 年 ${p[1]} 人，2020 年 ${p[2]} 人<br>${up ? '增加' : '减少'} ${Math.abs(diff)} 人（${up ? '+' : ''}${(diff / p[1] * 100).toFixed(2)}%）`);
-
+      s += hit(0, start, W, Y - start, `<b>${p[0]}${tag ? '（' + tag + '）' : ''}</b><br>2010 年 ${p[1].toLocaleString('en-US')} 人，2020 年 ${p[2].toLocaleString('en-US')} 人<br>${up ? '增加' : '减少'} ${Math.abs(diff).toLocaleString('en-US')} 人（${up ? '+' : ''}${(diff / p[1] * 100).toFixed(1)}%）`);
     });
     g.innerHTML = svg(W, Y + 6, s);
   };

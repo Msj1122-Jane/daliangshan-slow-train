@@ -21,13 +21,14 @@
 
   INTER.calc = box => {
     const rows = D.d2d.filter(r => ['普雄', '尼波', '红峰', '喜德', '冕宁'].includes(r.n));
-    const daily = D.inc[2025] / 365, rural = D.rural.y2024, { slow, fast, van_px_yx } = D.fares;
+    const countyOf = { '普雄': '越西', '尼波': '喜德', '红峰': '喜德', '喜德': '喜德', '冕宁': '冕宁' };
+    const lsDaily = D.econ.liangshan.daily, rural = D.rural.y2024, { slow, fast, van_px_yx } = D.fares;
     const state = { start: 0, cargo: 0, mode: 0 };
     const field = (key, title, items) => `<div class="field"><b>${title}</b>${group(key, title, items)}</div>`;
     box.innerHTML = field('start', '出发站', rows.map(r => r.n))
       + field('cargo', '随身带什么', ['空手进城', '两篓土鸡蛋', '牵一只黑山羊'])
       + field('mode', '怎么去西昌', ['坐 V6533 慢车', '自家车换动车', '乡村班车换动车'])
-      + `<small class="same-station" hidden>冕宁新老同站，无需公路接驳。</small><div class="ledger" aria-live="polite"></div><small>收入按 2025 年越西农村居民年人均可支配收入折算，每天约 ${daily.toFixed(1)} 元。</small>`;
+      + `<small class="same-station" hidden>冕宁新老同站，无需公路接驳。</small><div class="ledger" aria-live="polite"></div><small class="inc-note"></small>`;
     const ledger = box.querySelector('.ledger');
     const meter = label => `<div><span>${label}</span><i><b></b></i><output></output></div>`;
     ledger.innerHTML = `<div class="metrics"></div>
@@ -36,7 +37,8 @@
     const bars = ledger.querySelectorAll('.compare > div');
     const modes = box.querySelectorAll('[data-key="mode"] button');
     const longest = Math.max(...rows.flatMap(r => [r.slow, r.sync_alt]));
-    bars[2].querySelector('i').insertAdjacentHTML('beforeend', `<em>1日收入(${daily.toFixed(1)}元)</em>`);
+    bars[2].querySelector('i').insertAdjacentHTML('beforeend', `<em class="day-ref"></em>`);
+    const dayRef = bars[2].querySelector('.day-ref'), incNote = box.querySelector('.inc-note');
     const setBar = (i, ratio, text) => {
       bars[i].querySelector('b').style.transform = `scaleX(${ratio})`;
       bars[i].querySelector('output').textContent = text;
@@ -44,6 +46,9 @@
     const metric = (label, value, note, warn) => `<div><span>${label}</span><strong class="${warn ? 'warn' : ''}">${value}</strong>${note}</div>`;
     function render() {
       const r = rows[state.start], same = r.km === 0;
+      const county = countyOf[r.n], daily = D.econ.county_daily[county];
+      dayRef.textContent = `${county}1日(${daily.toFixed(1)}元)`;
+      incNote.textContent = `按出发站所在${county}县 2025 年农村居民年人均可支配收入折算，日均约 ${daily.toFixed(1)} 元（凉山全州均值 ${lsDaily.toFixed(1)} 元/天）。`;
       modes[1].textContent = same ? '同站换动车' : '自家车换动车';
       modes[2].disabled = same;
       box.querySelector('.same-station').hidden = !same;
@@ -53,18 +58,18 @@
       }
       const train = state.mode === 0, bus = state.mode === 2;
       const goat = state.cargo === 2, eggs = state.cargo === 1, blocked = goat && !train;
-      const unknown = train && slow[r.n] == null, van = bus && r.n === '普雄';
-      const fare = train ? slow[r.n] ?? slow.普雄 : fast[r.fast] + (van ? van_px_yx : 0);
+      const van = bus && r.n === '普雄';
+      const fare = train ? slow[r.n] : fast[r.fast] + (van ? van_px_yx : 0);
       const share = (fare / daily * 100).toFixed(1);
       const minutes = train ? r.slow : r.sync_alt;
       const diff = r.sync_save < 0 ? `晚到 ${-r.sync_save} 分钟` : `早到 ${r.sync_save} 分钟`;
       const timeNote = train ? `${hm(r.sync_start)} 出发，含进站 20 分钟`
         : `${r.fast}站等 ${r.sync_train} 共 ${r.sync_wait} 分钟，比慢车${diff}。无缝对照为 ${dur(r.alt)}`;
-      const moneyNote = train ? unknown ? '参照普雄至西昌 12.5 元' : '慢车硬座'
+      const moneyNote = train ? '慢车硬座（12306 已核）'
         : van ? `按两段公开报价举例，面包车约 ${van_px_yx} 元＋动车 ${fast[r.fast]} 元起，两端接驳另计`
         : same ? '已知铁路票价，西昌西至西昌站接驳另计'
         : `动车票价，另计 ${r.km} 公里${bus ? '班车' : '自驾'}费用及西昌西至西昌站接驳`;
-      const message = train ? goat ? '14 号为家禽家畜专厢。携带家禽家畜请先向车站确认，按工作人员指引安放行李，保持通道畅通。'
+      const message = train ? goat ? '14 号为“慢车牧歌”家禽家畜免费专厢。携带家禽家畜请先向车站确认，按工作人员指引安放行李，保持通道畅通。'
         : eggs ? '请按工作人员指引安放行李，保持通道畅通。' : '从出发站直达西昌，无需换乘。'
         : blocked ? '无法随身带羊乘动车。依据国家铁路局、公安部 2022 年第 1 号公告。'
         : eggs && bus ? `2024 年凉山州农村客运班线客车中，${rural.pct}% 为小型客车或乘用车。能否放下两篓鸡蛋、如何收费，需向承运方确认。`
@@ -72,13 +77,13 @@
       const waiting = bus && !blocked ? '<p>公路段按自驾到站试算，未计班车等候。若错过动车，抵达时间也会改变。</p>' : '';
       setBar(0, minutes / longest, minutes + ' 分钟');
       setBar(1, r.slow / longest, r.slow + ' 分钟');
-      setBar(2, fare / daily * .8, (unknown ? '参照 ' : '约 ') + share + '%');
+      setBar(2, Math.min(1, fare / daily * .8), '约 ' + share + '%');
       bars[0].classList.toggle('slow-mode', train);
       bars[2].classList.toggle('over', fare > daily);
       ledger.classList.toggle('is-blocked', blocked);
       ledger.querySelector('.metrics').innerHTML = metric('门到门耗时', dur(minutes), timeNote, !train && r.sync_save < 0)
-        + metric('单程路费', unknown ? '票价待核' : `${van ? '约 ' : ''}${fare} 元${train || van || same ? '' : '起'}`, moneyNote)
-        + metric('占越西农村居民日均可支配收入', `${unknown ? '参照' : '约'} ${share}%`, unknown ? '按普雄票价举例' : share > 100 ? '超过一天收入' : '仅计已知票价', share > 100);
+        + metric('单程路费', `${van ? '约 ' : ''}${fare} 元${train || van || same ? '' : '起'}`, moneyNote)
+        + metric(`占${county}农村居民日均收入`, `约 ${share}%`, share > 100 ? '超过一天收入' : train ? '12306 硬座实查' : '仅计已知票价', share > 100);
       const verdict = ledger.querySelector('.verdict');
       verdict.innerHTML = `<div class="pass ${blocked ? 'blocked' : ''}"><b>${blocked ? '禁止随身进站' : train ? '乘车提示' : '换乘提示'}</b><div>${message}${waiting}</div></div>
         ${blocked ? '<button type="button" class="action switch">改乘 V6533 次（14 号家禽家畜专厢）</button><small>以下仅适用于不携带活体禽畜的旅客。</small>' : ''}`;
@@ -124,7 +129,7 @@
         saveSrc: '《四川日报》 · 2019',
         memoTitle: '发车与专厢备忘',
         memoLines: [
-          `尼波站至${nb.f}站，山路 ${nb.rk} 公里，驾车约 ${nb.rm} 分钟`,
+          `尼波站至${nb.f}站山路 ${nb.rk} 公里（约 ${nb.rm} 分钟）；慢车去喜德 5 元、西昌 10.5 元`,
           `南下 V6533 ${hm(nb.sd)} 开，北上 V6534 ${hm(nb.na)} 回到尼波`
         ]
       },
@@ -136,14 +141,14 @@
             ['南下上学', `喜德 ${hm(xd.sd)} 开 → 西昌 ${hm(xc.sa)} 到`],
             ['周五返家', `西昌 ${hm(xc.nd)} 开 → 冕宁 ${hm(mn.na)} / 喜德 ${hm(xd.na)} 到`]
           ],
-          foot: '3 号车厢设靠窗长桌与书柜（川观新闻 · 2023）'
+          foot: '3 号车厢累计投放图书 8800 册（《人民日报》· 2026）'
         },
-        pack: '喜德瓦尔学校的住校生每周往返一次，周五学校配合慢车时刻调整作息，孩子们在 3 号车厢写作业。',
-        packSrc: '《人民日报》 · 2026；川观新闻 · 2023',
+        pack: '每周仅通过喜德站往返家校的彝族学生就超 700 名；瓦尔学校 2000 余名学生每周往返，周五专门调作息配合列车。',
+        packSrc: '工人日报 · 2026；《人民日报》· 2026',
         pair: [['喜德 → 西昌', '5 元'], ['冕宁 → 西昌', '4 元']],
-        saveSlow: '慢车 4—5 元直达 · 有长桌书柜可写作业',
-        saveAlt: '喜德西、冕宁至西昌西分别为 19 元、12 元起',
-        saveSrc: '铁路 12306',
+        saveSlow: '慢车 4—5 元直达 · 上学季学生占全车七成',
+        saveAlt: '喜德西、冕宁至西昌西动车 19 元、12 元起',
+        saveSrc: '铁路 12306；工人日报 · 2026',
         memoTitle: '双向发车备忘（当期时刻表示例）',
         memoLines: [
           `去学校（南下 V6533）：喜德 ${hm(xd.sd)} 开 → 西昌 ${hm(xc.sa)} 到`,
@@ -154,10 +159,10 @@
         place: '泸沽镇', topic: '大蓟根', stops: ['冕宁'], art: 'v-herb.webp',
         pack: '阿依阿呷背着晒干的大蓟根，到冕宁站所在的泸沽镇赶集，一篓预计可卖约 400 元。',
         packSrc: '《人民日报》 · 2025',
-        pair: [['一篓大蓟根预计卖价', '约 400 元'], ['若坐汽车光车费', '大几十元']],
-        saveSlow: '慢车到冕宁站，步行到市场',
+        pair: [['一篓大蓟根预计卖价', '约 400 元'], ['普雄→冕宁慢车票', '8.5 元']],
+        saveSlow: '普雄 8.5 元 / 尼波 7.5 元 / 红峰 5 元直达冕宁站',
         saveAlt: '坐汽车光车费就要大几十元',
-        saveSrc: '《人民日报》 · 2025',
+        saveSrc: '铁路 12306；《人民日报》 · 2025',
         memoTitle: '赶集与步行备忘',
         memoLines: [
           '泸沽综合贸易中心天天集，出冕宁站步行约 10 分钟即达',

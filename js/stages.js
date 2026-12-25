@@ -155,7 +155,7 @@
       if (zin > 0) {
         const left = ['瓦祖', '新凉', '联合乡', '月华', '冕宁'];
         S15.forEach(s => { const l = left.includes(s.n), h = s.e >= 2000 && hi > .5, o = { al: zin, s: N ? 12.5 : 15, w: h ? 700 : 500, f: h ? C.red : C.ink, dx: l ? -12 : 12, a: l ? 'right' : 'left' }; if (s.n === '联合乡') { o.a = 'center'; o.dx = 8; o.dy = -17; } if (s.n === '喜德') { o.a = 'center'; o.dx = 2; o.dy = -17; } if (s.n === '冕山') { o.a = 'center'; o.dx = 6; o.dy = 18; } if (s.n === '冕宁') { o.dy = 4; o.f = C.red; o.w = 700; } if (s.n === '乐武') o.dy = -5; if (s.n === '红峰') o.dy = 6; if (s.n === '瓦祖') { o.a = 'left'; o.dx = -4; o.dy = 18; } lab(h && !N ? `${s.n} ${Math.round(s.e)} 米` : s.n === '冕宁' ? (W < 1250 ? '冕宁站' : '冕宁站（两线共用）') : s.n, s.ll[1], s.ll[0], o); });
-        [['越西', 12, 0], ['喜德西', -12, -8, 1], ['西昌西', -12, 0, 1]].forEach(q => lab(q[0] + '站', F[q[0]][2], F[q[0]][1], { al: zin, s: N ? 13 : 16, w: 700, f: C.red, dx: q[1], dy: q[2], a: q[3] ? 'right' : 'left' }));
+        [['越西', 12, 0, 0, '12趟/日'], ['喜德西', -12, -8, 1, '4趟/日'], ['西昌西', -12, 0, 1, '']].forEach(q => lab(q[0] + '站' + (!N && q[4] ? ' · ' + q[4] : ''), F[q[0]][2], F[q[0]][1], { al: zin, s: N ? 13 : 15, w: 700, f: C.red, dx: q[1], dy: q[2], a: q[3] ? 'right' : 'left' }));
       }
       if (hi > 0) ['尼波', '乐武', '红峰'].forEach((n, i) => { // 弧线只表示去哪个站，不是公路走向
         const s = by(n), u = sx(X(s.ll[1])), v = sy(Y(s.ll[0])), u2 = sx(X(F['越西'][2])), v2 = sy(Y(F['越西'][1])), b = -(N ? 24 : 54) - i * (N ? 18 : 40); c.globalAlpha = hi; c.beginPath(); c.moveTo(u, v); c.quadraticCurveTo((u + u2) / 2 + b, (v + v2) / 2, u2, v2); c.lineWidth = 2; c.strokeStyle = C.red; c.setLineDash([3, 6]); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
@@ -164,8 +164,20 @@
           a: 'right', s: N ? 13 : 14.5, w: 700, f: C.red, al: hi
         }));
       });
+      // 1970/2026 两枚年代刻度 + 右上区位小地图示意（避开右上角“隐藏道路”按钮与右侧悬浮站牌条）
+      if (!N) {
+        const bx = W - 294, by0 = 64;
+        c.fillStyle = 'rgba(243,236,219,.88)'; c.strokeStyle = '#c9b896'; c.lineWidth = 1;
+        c.fillRect(bx, by0, 148, 54); c.strokeRect(bx, by0, 148, 54);
+        c.fillStyle = C.muted; c.font = '600 11px "PingFang SC",sans-serif'; c.textAlign = 'left'; c.textBaseline = 'top';
+        c.fillText('区位示意 · 四川凉山', bx + 8, by0 + 7);
+        c.fillStyle = C.green2; c.font = '700 11.5px "PingFang SC",sans-serif';
+        c.fillText('1970 老成昆通车', bx + 8, by0 + 23);
+        c.fillStyle = C.red;
+        c.fillText('2026 改名 V6533', bx + 8, by0 + 38);
+      }
       if (!N) { const f = c.createLinearGradient(0, H - 90, 0, H); f.addColorStop(0, C.paper + '00'); f.addColorStop(1, C.paper); c.fillStyle = f; c.fillRect(0, H - 90, W, 91); }
-      { const kmpx = 1 / (111.32 * Math.cos(28.2 * Math.PI / 180) / (IW / (Ee - Ww)) / z), L = k > .5 ? 10 : 50, bw = L * kmpx, bx = N ? W - 14 - bw : W - 120 - bw, yy = H - (N ? 30 : 60); c.fillStyle = C.ink; c.fillRect(bx, yy, bw, 2); c.fillRect(bx, yy - 5, 2, 7); c.fillRect(bx + bw - 2, yy - 5, 2, 7); c.font = '500 13px "PingFang SC",sans-serif'; c.textAlign = 'center'; c.lineWidth = 3; c.strokeStyle = 'rgba(250,243,224,.9)'; c.strokeText(`${L} 公里`, bx + bw / 2, yy - 10); c.fillText(`${L} 公里`, bx + bw / 2, yy - 10); }
+      { const kmpx = 1 / (111.32 * Math.cos(28.2 * Math.PI / 180) / (IW / (Ee - Ww)) / z), L = k > .5 ? 10 : 50, bw = L * kmpx, bx = N ? W - 14 - bw : W - 120 - bw, yy = H - (N ? 22 : 60); c.fillStyle = C.ink; c.fillRect(bx, yy, bw, 2); c.fillRect(bx, yy - 5, 2, 7); c.fillRect(bx + bw - 2, yy - 5, 2, 7); c.font = '500 13px "PingFang SC",sans-serif'; c.textAlign = 'center'; c.lineWidth = 3; c.strokeStyle = 'rgba(250,243,224,.9)'; c.strokeText(`${L} 公里`, bx + bw / 2, yy - 10); c.fillText(`${L} 公里`, bx + bw / 2, yy - 10); }
     };
     return upd;
   };
@@ -300,7 +312,7 @@
     const sc = clamp(H * .94 / (CH + 26), .4, 1.16), y0 = H - CH * sc + 4, top = y0 - 26 * sc;
     const ground = `<defs><pattern id="cslp" width="24" height="14" patternUnits="userSpaceOnUse"><rect width="12" height="14" fill="#5b4634"/><rect x="12" width="12" height="14" fill="#a08561"/></pattern><linearGradient id="cgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c8762"/><stop offset=".45" stop-color="#b8a47c" stop-opacity=".8"/><stop offset="1" stop-color="#f3ecdb" stop-opacity="0"/></linearGradient></defs><rect x="-6000" y="436" width="${tot + 12000}" height="560" fill="url(#cgr)"/><rect x="-6000" y="423" width="${tot + 12000}" height="14" fill="url(#cslp)"/><path d="M-6000 422H${tot + 6000}" stroke="#3b342d" stroke-width="4"/>`;
     g.innerHTML = `<div class="c-sky"><img src="img/scenes/anning-far.webp" alt=""></div><div class="c-tag" style="top:${y0 - 8 * sc - 34}px"></div><div class="c-train"><svg viewBox="0 -26 ${tot} ${CH + 26}" width="${tot * sc}" height="${(CH + 26) * sc}" aria-hidden="true">${ground}${cs.map((c, k) => `<g transform="translate(${c.left},0)">${c.s}${skin(c)}</g>`).join('')}</svg></div>`;
-    const tr = g.querySelector('.c-train'), skyb = g.querySelector('.c-sky'), sky = g.querySelector('.c-sky img'), tag = g.querySelector('.c-tag'), sk = g.querySelectorAll('.skin'), TAG = ['普通车厢', '3 号车厢，学习车厢', '14 号车厢，家禽家畜专厢'];
+    const tr = g.querySelector('.c-train'), skyb = g.querySelector('.c-sky'), sky = g.querySelector('.c-sky img'), tag = g.querySelector('.c-tag'), sk = g.querySelectorAll('.skin'), TAG = ['普通车厢 · 集市通与彝绣展馆', '1–3 号学习车厢 · 移动的教室', '14 号活畜专厢 · 人畜分离'];
     const stg = g.closest('.stage'), pre = stg && stg.querySelector('.steps li.pre') ? 1 : 0, ft = stg && stg.querySelector('.ft'), opn = stg && stg.querySelector('.open-in');
     const fit = CW * sc < W, f0 = fit ? .5 : clamp(W / 2 / sc / CW, 0, .5) + .01, f1 = 1 - f0;
     // 推镜头：对准第一节车厢中间，从看见整列车推到车厢占满画面

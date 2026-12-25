@@ -27,6 +27,49 @@
   const S15 = D.stops.slice(0, 15);
   const roadTip = a => `<b>${a.n}站</b>　海拔 ${Math.round(a.e)} 米<br>${a.rm ? `去最近的${a.f}站：${a.rk} 公里，开车 ${dur(a.rm)}` : '老站和动车站是同一个站'}`;
 
+  /* ---------- 图 1：普雄—西昌双轨停站与速度刻度图 ---------- */
+  FIG.dual = (g, W, N) => {
+    const L = N ? 16 : 96, R = W - (N ? 16 : 36), x = km => L + km / 161 * (R - L);
+    const yTop = N ? 82 : 68, yBot = N ? 206 : 186, H = N ? 330 : 306;
+    const fastStops = [
+      { n: '越西站', km: 26, cnt: '12 趟/日' },
+      { n: '喜德西站', km: 82, cnt: '4 趟/日' },
+      { n: '冕宁站', km: 113, cnt: '7 趟/日' },
+      { n: '西昌西站', km: 155, cnt: '州府枢纽' }
+    ];
+    let s = '';
+    // 上轨：新成昆动车
+    s += T(N ? L : L - 14, N ? yTop - 38 : yTop + 5, '新成昆动车', { a: N ? 'start' : 'end', s: N ? 14 : 15, w: 700, f: C.blue });
+    s += T(N ? L : R, N ? yTop - 20 : yTop - 28, '设计时速 160 公里 · 约 1 小时 · 仅设 4 站', { a: N ? 'start' : 'end', s: N ? 11.5 : 13, w: 600, f: C.blue });
+    s += `<path d="M${L} ${yTop}H${R}" stroke="#d5dde2" stroke-width="8" stroke-linecap="round"/>`;
+    s += `<path class="barx" d="M${L} ${yTop}H${R}" stroke="${C.blue}" stroke-width="4" stroke-linecap="round"/>`;
+    fastStops.forEach((f, i) => {
+      const X = x(f.km);
+      s += `<circle class="dot" style="--d:${i * 90}ms" cx="${X}" cy="${yTop}" r="${N ? 6 : 7.5}" fill="${C.hi}" stroke="${C.blue}" stroke-width="2.6"/>`;
+      s += T(X, yTop + (N ? 22 : 24), f.n, { a: 'middle', s: N ? 11.5 : 13, w: 700, f: C.blue });
+      if (!N || i !== 3) s += T(X, yTop + (N ? 36 : 40), f.cnt, { a: 'middle', s: 11, f: C.muted });
+    });
+    // 下轨：V6533 老慢车
+    s += T(N ? L : L - 14, N ? yBot - 38 : yBot + 5, 'V6533 慢车', { a: N ? 'start' : 'end', s: N ? 14 : 15, w: 700, f: C.green2 });
+    s += T(N ? L : R, N ? yBot - 20 : yBot - 30, '07:15 普雄 → 11:10 西昌 · 3 小时 55 分 · 停 15 站', { a: N ? 'start' : 'end', s: N ? 11.5 : 13, w: 600, f: C.green2 });
+    s += `<path d="M${L} ${yBot}H${R}" stroke="#ded4bd" stroke-width="8" stroke-linecap="round"/>`;
+    s += `<path class="barx" d="M${L} ${yBot}H${R}" stroke="${C.green}" stroke-width="4" stroke-linecap="round"/>`;
+    const showN = ['普雄', '尼波', '红峰', '沙马拉达', '喜德', '冕宁', '西昌'];
+    S15.forEach((a, i) => {
+      const X = x(a.km), hi = a.e >= 2000;
+      s += `<circle class="dot" style="--d:${120 + i * 35}ms" cx="${X}" cy="${yBot}" r="${hi ? (N ? 4.8 : 6) : (N ? 3.8 : 4.6)}" fill="${hi ? C.red : C.hi}" stroke="${hi ? C.hi : C.green2}" stroke-width="1.8"/>`;
+      if (!N || showN.includes(a.n)) {
+        s += V(X, yBot + 17, a.n, { s: N ? 10.5 : 12, w: hi ? 700 : 500, f: hi ? C.red : C.ink });
+      }
+      s += hit(X - 10, yBot - 16, 20, 74, `<b>${a.n}站</b>（${a.km} 公里）<br>海拔 ${Math.round(a.e)} 米${hi ? ' · 海拔 2000 米以上小站' : ''}<br>V6533 ${a.sa == null ? hm(a.sd) + ' 始发' : hm(a.sa) + ' 到 / ' + hm(a.sd) + ' 开'}`);
+    });
+    // 图例
+    s += `<circle cx="${L + 6}" cy="${H - 12}" r="4.5" fill="${C.red}"/>`
+      + T(L + 16, H - 8, N ? '红点：海拔 2000 米以上 7 站（上轨按区位示意）' : '红点：海拔 2000 米以上 7 座深山小站（悬停或点击站点查看时刻）', { s: N ? 10.5 : 12.5, f: C.muted });
+    if (!N) s += T(R, H - 8, '上轨新线站点按南北对应区位示意', { a: 'end', s: 12, f: C.muted });
+    g.innerHTML = svg(W, H, s);
+  };
+
   /* ---------- 图 4：沿线县市经济落差 ---------- */
   FIG.econ = (g, W, N) => {
     const rows = D.econ.gradient, xc = rows[rows.length - 1], ls = D.econ.liangshan, maxG = 850;
@@ -89,7 +132,7 @@
   FIG.road = (g, W, N) => {
     const cols = ['#c9d3cb', '#a9bdb6', '#7f9f9a', '#55807a'];
     if (!N) {
-      const L = 52, R = W - 8, x = km => L + 26 + km / 161 * (R - L - 46), H = 640, yT = 24, y0 = 318, y = e => lerp(y0, yT, (e - 1300) / 2300);
+      const L = 52, R = W - 8, x = km => L + 26 + km / 161 * (R - L - 46), H = 668, yT = 24, y0 = 318, y = e => lerp(y0, yT, (e - 1300) / 2300);
       let s = '<defs><linearGradient id="rdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="rdh" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".05" stop-color="#fff"/><stop offset=".95" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="rdm"><rect x="' + L + '" y="0" width="' + (R - L) + '" height="' + H + '" fill="url(#rdh)"/></mask></defs>';
       s += '<g mask="url(#rdm)">' + D.ridge.L.map((l, k) => { const n = l.length - 1; return `<path d="${P(l.map((e, i) => [L + i / n * (R - L), Math.max(4, y(e))]))}L${R} ${y0}L${L} ${y0}Z" fill="${cols[k]}"/>`; }).join('') + '</g>';
       s += `<path d="${P([[L, y(1850)], ...S15.map(a => [x(a.km), y(a.e)]), [R, y(1500)]])}L${R} ${y0}L${L} ${y0}Z" fill="${C.t2}"/>`;
@@ -103,11 +146,11 @@
       s += `<g class="climb" transform="translate(${nose},${wheels}) rotate(${Math.atan(gradient) * 180 / Math.PI})">${train(0, 1, 16, 54)}</g>`;
       s += T(x(hp.km) + 6, y(hp.e) - 26, `红峰 ${hp.e} 米`, { s: 14, w: 700, h: 4 });
       S15.forEach(a => { s += `<circle cx="${x(a.km)}" cy="${y(a.e)}" r="5" fill="${a.e >= 2000 ? C.red : C.hi}" stroke="${C.hi}" stroke-width="1.6"/>`; });
-      const b0 = 408, k = 3.5;
+      const b0 = 406, k = 3.4;
       s += `<path d="M${L} ${b0}H${R}" stroke="${C.ink}" stroke-width="1.4"/>`;
       [10, 20, 30, 40, 50].forEach(v => { s += `<path d="M${L} ${b0 + v * k}H${R}" stroke="${C.line}"/>` + T(L - 8, b0 + v * k + 4, v, { a: 'end', s: 13, f: C.muted }); });
       s += T(L - 50, b0 + 5 * k - 12, '公里', { s: 13, f: C.muted });
-      s += `<path d="M${L} ${b0 + 42.195 * k}H${R}" stroke="${C.green2}" stroke-width="1.5" stroke-dasharray="2 4"/>` + T(R, b0 + 42.195 * k - 7, '全程马拉松 42.2 公里', { a: 'end', s: 13, f: C.green2, w: 600, h: 4 });
+      s += `<path d="M${L} ${b0 + 42.195 * k}H${R}" stroke="${C.green2}" stroke-width="1.5" stroke-dasharray="2 4" opacity=".75"/>` + T(R, b0 + 42.195 * k - 7, '全程马拉松 42.2 公里', { a: 'end', s: 13, f: C.green2, w: 600, h: 5 });
       S15.forEach(a => {
         const X = x(a.km), hi = a.e >= 2000;
         s += V(X, y0 + 17, a.n, { s: 13, w: hi ? 700 : 400, f: hi ? C.red : C.ink });
@@ -119,20 +162,20 @@
       g.innerHTML = svg(W, H, s); return;
     }
     // 窄屏：往下就是往南，左边是海拔剖面，右边是去动车站的路
-    const rh = 37, top = 46, H = top + rh * 15 + 14, xm = W * .31, ex = e => (e - 1400) / 950 * (xm - 8), yy = k => top + rh * (k + .5);
-    const bx = W * .55, k = (W - bx - 64) / 54; let s = '';
+    const rh = 38, top = 48, H = top + rh * 15 + 16, xm = W * .24, ex = e => (e - 1400) / 950 * (xm - 6), yy = k => top + rh * (k + .5);
+    const bx = W * .45, k = (W - bx - 72) / 55; let s = '';
     s += `<path d="M0 ${top}L${S15.map((a, i) => ex(a.e).toFixed(1) + ' ' + yy(i)).join('L')}L0 ${top + rh * 15}Z" fill="${C.t1}"/>`;
-    s += `<path d="${P(S15.map((a, i) => [ex(a.e), yy(i)]))}" fill="none" stroke="${C.prof}" stroke-width="3"/><path d="M${ex(2000)} ${top - 8}V${H - 14}" stroke="${C.ink}" stroke-dasharray="3 4" opacity=".6"/>`;
-    s += T(ex(2000), top - 14, '2000 米', { a: 'middle', s: 13, f: C.muted }) + T(0, 14, '海拔', { s: 13, f: C.muted }) + T(bx, 14, '去动车站的路', { s: 13, f: C.muted });
-    s += `<path d="M${bx + 42.195 * k} ${top - 8}V${H - 14}" stroke="${C.green2}" stroke-width="1.4" stroke-dasharray="2 4"/>` + T(bx + 42.195 * k, top - 14, '马拉松 42.2 公里', { a: 'middle', s: 13, f: C.green2, w: 600 });
+    s += `<path d="${P(S15.map((a, i) => [ex(a.e), yy(i)]))}" fill="none" stroke="${C.prof}" stroke-width="3"/><path d="M${ex(2000)} ${top - 8}V${H - 14}" stroke="${C.ink}" stroke-dasharray="3 4" opacity=".55"/>`;
+    s += T(ex(2000), top - 14, '2000 米', { a: 'middle', s: 12, f: C.muted }) + T(0, 14, '海拔', { s: 12.5, f: C.muted }) + T(bx, 14, '去动车站的路', { s: 12.5, f: C.muted });
+    s += `<path d="M${bx + 42.195 * k} ${top - 8}V${H - 14}" stroke="${C.green2}" stroke-width="1.4" stroke-dasharray="2 4" opacity=".55"/>` + T(Math.min(W - 4, bx + 42.195 * k), top - 14, '马拉松 42.2 公里', { a: 'middle', s: 11.5, f: C.green2, w: 600 });
     S15.forEach((a, i) => {
       const hi = a.e >= 2000, Y = yy(i);
-      s += `<circle cx="${ex(a.e)}" cy="${Y}" r="4.6" fill="${hi ? C.red : C.hi}" stroke="${hi ? C.hi : C.green2}" stroke-width="1.4"/>` + T(bx - 8, Y + 5, a.n, { a: 'end', s: 14, w: hi ? 700 : 400, f: hi ? C.red : C.ink });
+      s += `<circle cx="${ex(a.e)}" cy="${Y}" r="4.4" fill="${hi ? C.red : C.hi}" stroke="${hi ? C.hi : C.green2}" stroke-width="1.4"/>` + T(bx - 7, Y + 5, a.n, { a: 'end', s: 13.5, w: hi ? 700 : 400, f: hi ? C.red : C.ink });
       s += hit(0, Y - rh / 2, W, rh, roadTip(a));
       s += `<rect class="barx" x="${bx}" y="${Y - 8}" width="${Math.max(a.rk * k, 1.5)}" height="16" fill="${hi ? C.red : C.bar}"/>`;
-      const end = bx + a.rk * k + 5, label = { s: 12, w: 600, f: hi ? C.red : C.ink, h: 6 };
-      s += T(end, Y + (a.rm ? -4 : 4), a.rm ? `${a.rk} 公里` : '同站', label);
-      if (a.rm) s += T(end, Y + 14, `${a.rm} 分钟`, label);
+      const end = bx + a.rk * k + 5, label = { s: 11.5, w: 600, f: hi ? C.red : C.ink, h: 6, hc: C.paper };
+      s += T(end, Y + (a.rm ? -3 : 4), a.rm ? `${a.rk} 公里` : '同站', label);
+      if (a.rm) s += T(end, Y + 13, `${a.rm} 分钟`, label);
     });
     g.innerHTML = svg(W, H, s);
   };

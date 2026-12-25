@@ -111,9 +111,9 @@
   });
   $('.pic-stairs')?.insertAdjacentHTML('beforeend', '<small>示意插画</small>');
   $$('.gfx[role=img]').forEach(g => g.setAttribute('role', 'group'));
-  const PH = [['01-stairs-buckets', '通往站台的台阶上，红桶和背篓'], ['00-platform-station', '普雄站'], ['03-baskets-crowd', '背着背篓排队进站'], ['08-nian-pork', '红桶里装着年肉'], ['05-aisle-sack', '候车室里，背篓上搁着一个装得满满的透明袋子'], ['06-mother-basket', '背着背篓、带着两个孩子赶车'], ['10-green-carriage', '绿皮车厢'], ['11-rust-sign', '墙上的“5633/4”铁牌'], ['12-study-car-window', '3 号学习车厢'], ['13-bookshelf', '学习车厢里的书架'], ['07-vendor-fruit', '提着一篮零食糖果叫卖的人'], ['09-valley', '车窗外的山谷和村子']];
+  const PH = [['01-stairs-buckets', '通往站台的台阶上，红桶和背篓'], ['00-platform-station', '普雄站'], ['03-baskets-crowd', '背着背篓排队进站'], ['08-nian-pork', '红桶里装着年肉'], ['05-aisle-sack', '候车室里，背篓上搁着满满的袋子'], ['06-mother-basket', '背着背篓、带着两个孩子赶车'], ['10-green-carriage', '绿皮车厢'], ['11-rust-sign', '墙上的“5633/4”铁牌'], ['12-study-car-window', '3 号学习车厢'], ['13-bookshelf', '学习车厢里的书架'], ['07-vendor-fruit', '提着一篮零食糖果叫卖的人'], ['09-valley', '车窗外的山谷和村子']];
   const photoRatio = name => name.startsWith('00-') ? '1400/790' : /^(01|05|07|10|13)-/.test(name) ? '3/4' : '4/3';
-  const renderFilm = dup => `<div class="film-group"${dup ? ' aria-hidden="true"' : ''}>` + PH.map((p, i) => `<button type="button" class="film-frame" data-ph="${i}"${dup ? ' tabindex="-1"' : ''} aria-label="查看大图：${p[1]}"><span class="film-img"><img src="img/photos/${p[0]}.jpg" alt="${dup ? '' : p[1]}" style="aspect-ratio:${photoRatio(p[0])}" loading="lazy" decoding="async"></span><span class="film-cap"><b>${String(i + 1).padStart(2, '0')}</b>${p[1]}</span></button>`).join('') + '</div>';
+  const renderFilm = dup => `<div class="film-group"${dup ? ' aria-hidden="true"' : ''}>` + PH.map((p, i) => `<button type="button" class="film-frame" data-ph="${i}"${dup ? ' tabindex="-1"' : ''} aria-label="查看大图：${p[1]}"><span class="film-img"><img src="img/photos/${p[0]}.jpg" alt="${dup ? '' : p[1]}" style="aspect-ratio:${photoRatio(p[0])}"${!dup && i < 6 ? '' : ' loading="lazy"'} decoding="async"></span><span class="film-cap"><b>${String(i + 1).padStart(2, '0')}</b>${p[1]}</span></button>`).join('') + '</div>';
   const phGrid = $('.ph-grid');
   phGrid.innerHTML = `<div class="film-wrap"><div class="film-track">${renderFilm(false)}${renderFilm(true)}</div></div><p class="film-hint">${calm ? '左右滑动浏览胶片 · 点击任意一帧查看大图' : '悬停或按住可暂停 · 点击任意一帧查看大图'}</p><dialog class="film-lightbox" aria-label="现场照片大图"><button type="button" class="lb-close" aria-label="关闭大图">×</button><figure><img alt=""><figcaption><span class="lb-idx"></span><span class="lb-txt" aria-live="polite"></span></figcaption></figure><div class="lb-nav"><button type="button" class="lb-prev" aria-label="上一张">‹ 上一张</button><button type="button" class="lb-next" aria-label="下一张">下一张 ›</button></div></dialog>`;
   const filmWrap = $('.film-wrap', phGrid), lb = $('.film-lightbox', phGrid), lbImg = $('img', lb), lbIdx = $('.lb-idx', lb), lbTxt = $('.lb-txt', lb);
@@ -180,9 +180,9 @@
   const rail = $('#rail'), st = D.stops; let marks = [];
   const chapters = ['cover', ...$$('.ch').map(c => c.id), 'photos', 'i-ticket', 'notes'].map(id => $('#' + id));
   const names = {
-    cover: '封面', ch0: '开场 · 普雄站台', ch1: '第一程 · 山褶与落差', ch2: '第二程 · 出山账',
-    ch3: '第三程 · 132 分钟江湖', ch4: '第四程 · 12.5 元尺子', ch5: '第五程 · 新路与未来',
-    ch6: '结尾 · 攀枝花南', photos: '现场胶片', 'i-ticket': '纪念车票', notes: '数据说明'
+    cover: '封面', ch0: '序幕 · 普雄清晨', ch1: '第一程 · 针眼与褶皱', ch2: '第二程 · 慢下来的车厢',
+    ch3: '第三程 · 1995 年的 12.5 元', ch4: '第四程 · 新路与旧车',
+    ch5: '尾声 · 攀枝花南', photos: '现场胶片', 'i-ticket': '纪念车票', notes: '数据说明'
   };
   const labels = chapters.map(el => names[el.id] || ['.yf-k', '.yf-t'].map(sel =>
     $(sel, el).textContent.replace(/[\u00a0\u2060]/g, ch => ch === '\u2060' ? '' : ' ').trim()).join(' · '));

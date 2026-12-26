@@ -27,46 +27,76 @@
   const S15 = D.stops.slice(0, 15);
   const roadTip = a => `<b>${a.n}站</b>　海拔 ${Math.round(a.e)} 米<br>${a.rm ? `去最近的${a.f}站：${a.rk} 公里，开车 ${dur(a.rm)}` : '老站和动车站是同一个站'}`;
 
-  /* ---------- 图 1：普雄—西昌双轨停站与速度刻度图 ---------- */
+  /* ---------- 图 1：对称双翼装备对照图（新潮战机对比 × CGTN分段点阵条） ---------- */
   FIG.dual = (g, W, N) => {
-    const L = N ? 16 : 96, R = W - (N ? 16 : 36), x = km => L + km / 161 * (R - L);
-    const yTop = N ? 82 : 68, yBot = N ? 206 : 186, H = N ? 330 : 306;
-    const fastStops = [
-      { n: '越西站', km: 26, cnt: '12 趟/日' },
-      { n: '喜德西站', km: 82, cnt: '4 趟/日' },
-      { n: '冕宁站', km: 113, cnt: '7 趟/日' },
-      { n: '西昌西站', km: 155, cnt: '州府枢纽' }
+    const cx = W / 2, midW = N ? 104 : 138, gap = N ? 10 : 18;
+    const wing = Math.max(70, (W - midW) / 2 - gap - (N ? 6 : 24));
+    const headY = N ? 76 : 88, rowH = N ? 46 : 48;
+    const rows = [
+      { k: '运行速度', lv: '160 km/h', rv: '~40 km/h', lf: 10, rf: 3, tip: '新成昆线设计时速 160 公里；V6533 站站停，普雄至西昌均速约 41 公里/小时' },
+      { k: '北段设站', lv: '仅落 4 站', rv: '逢站停 15 站', lf: 3, rf: 10, tip: '普雄至西昌 161 公里区段：新线仅越西、喜德西、冕宁、西昌西 4 站；慢车停 15 站（含 7 座海拔 2000 米以上小站）' },
+      { k: '运行耗时', lv: '约 46 分钟', rv: '3 小时 55 分', lf: 2, rf: 10, tip: '动车从越西至西昌西最快 46 分钟；V6533 07:15 普雄始发、11:10 到西昌，耗时 3 小时 55 分' },
+      { k: '单程票价', lv: '32 元起', rv: '12.5 元', lf: 10, rf: 4, rc: C.red, tip: '越西至西昌西二等座 32 元起（不含 35.4 公里山路接驳）；V6533 普雄至西昌硬座 12.5 元，31 年未变' },
+      { k: '活畜与背篓', lv: '严禁携带', rv: '14 号专厢免费', pill: true, tip: '按铁路携带规定，动车严禁活体禽畜、大竹背篓难进过道；V6533 专设 14 号活畜专厢免费承运' }
     ];
+    const footY = headY + rows.length * rowH + 26;
+    const H = footY + (N ? 64 : 68);
     let s = '';
-    // 上轨：新成昆动车
-    s += T(N ? L : L - 14, N ? yTop - 38 : yTop + 5, '新成昆动车', { a: N ? 'start' : 'end', s: N ? 14 : 15, w: 700, f: C.blue });
-    s += T(N ? L : R, N ? yTop - 20 : yTop - 28, '设计时速 160 公里 · 约 1 小时 · 仅设 4 站', { a: N ? 'start' : 'end', s: N ? 11.5 : 13, w: 600, f: C.blue });
-    s += `<path d="M${L} ${yTop}H${R}" stroke="#d5dde2" stroke-width="8" stroke-linecap="round"/>`;
-    s += `<path class="barx" d="M${L} ${yTop}H${R}" stroke="${C.blue}" stroke-width="4" stroke-linecap="round"/>`;
-    fastStops.forEach((f, i) => {
-      const X = x(f.km);
-      s += `<circle class="dot" style="--d:${i * 90}ms" cx="${X}" cy="${yTop}" r="${N ? 6 : 7.5}" fill="${C.hi}" stroke="${C.blue}" stroke-width="2.6"/>`;
-      s += T(X, yTop + (N ? 22 : 24), f.n, { a: 'middle', s: N ? 11.5 : 13, w: 700, f: C.blue });
-      if (!N || i !== 3) s += T(X, yTop + (N ? 36 : 40), f.cnt, { a: 'middle', s: 11, f: C.muted });
-    });
-    // 下轨：V6533 老慢车
-    s += T(N ? L : L - 14, N ? yBot - 38 : yBot + 5, 'V6533 慢车', { a: N ? 'start' : 'end', s: N ? 14 : 15, w: 700, f: C.green2 });
-    s += T(N ? L : R, N ? yBot - 20 : yBot - 30, '07:15 普雄 → 11:10 西昌 · 3 小时 55 分 · 停 15 站', { a: N ? 'start' : 'end', s: N ? 11.5 : 13, w: 600, f: C.green2 });
-    s += `<path d="M${L} ${yBot}H${R}" stroke="#ded4bd" stroke-width="8" stroke-linecap="round"/>`;
-    s += `<path class="barx" d="M${L} ${yBot}H${R}" stroke="${C.green}" stroke-width="4" stroke-linecap="round"/>`;
-    const showN = ['普雄', '尼波', '红峰', '沙马拉达', '喜德', '冕宁', '西昌'];
-    S15.forEach((a, i) => {
-      const X = x(a.km), hi = a.e >= 2000;
-      s += `<circle class="dot" style="--d:${120 + i * 35}ms" cx="${X}" cy="${yBot}" r="${hi ? (N ? 4.8 : 6) : (N ? 3.8 : 4.6)}" fill="${hi ? C.red : C.hi}" stroke="${hi ? C.hi : C.green2}" stroke-width="1.8"/>`;
-      if (!N || showN.includes(a.n)) {
-        s += V(X, yBot + 17, a.n, { s: N ? 10.5 : 12, w: hi ? 700 : 500, f: hi ? C.red : C.ink });
+    // 顶部双翼列车侧影与标题
+    const eW = N ? Math.min(112, wing + 10) : 168, eH = eW * 32 / 150;
+    s += img('gm/emu1.webp', cx - midW / 2 - gap - eW, headY - eH - 32, eW, eH);
+    s += T(cx - midW / 2 - gap, headY - 12, '新成昆动车', { a: 'end', s: N ? 13.5 : 16, w: 700, f: C.blue });
+    if (!N) s += T(cx - midW / 2 - gap - 88, headY - 12, '穿山直走', { a: 'end', s: 12, f: C.muted });
+    const tW = N ? Math.min(116, wing + 10) : 176, tH = N ? 24 : 34;
+    s += train(cx + midW / 2 + gap + tW, headY - 30, tH, tW);
+    s += T(cx + midW / 2 + gap, headY - 12, 'V6533 慢车', { a: 'start', s: N ? 13.5 : 16, w: 700, f: C.green2 });
+    if (!N) s += T(cx + midW / 2 + gap + 92, headY - 12, '贴山慢行', { a: 'start', s: 12, f: C.muted });
+    // 中央竖虚线脊
+    s += `<line x1="${cx}" y1="${headY + 6}" x2="${cx}" y2="${headY + rows.length * rowH - 16}" stroke="${C.ink}" stroke-width="1.2" stroke-dasharray="3 4" opacity=".38"/>`;
+    // 5 行对称分段点阵对比
+    const segs = 10, barMax = N ? Math.min(72, wing * .64) : Math.min(168, wing * .58);
+    const sw = (barMax - (segs - 1) * 3) / segs;
+    rows.forEach((r, i) => {
+      const cy = headY + i * rowH + 22;
+      // 中央深色胶囊指标名
+      s += `<rect x="${(cx - midW / 2).toFixed(1)}" y="${(cy - 13).toFixed(1)}" width="${midW}" height="26" rx="13" fill="#241c16"/>`;
+      s += T(cx, cy + 4.5, r.k, { a: 'middle', s: N ? 11.5 : 12.5, w: 600, f: '#f3ecdb' });
+      const lx0 = cx - midW / 2 - gap, rx0 = cx + midW / 2 + gap;
+      if (r.pill) {
+        s += `<rect x="${(lx0 - (N ? 76 : 112)).toFixed(1)}" y="${(cy - 12).toFixed(1)}" width="${N ? 76 : 112}" height="24" rx="12" fill="none" stroke="${C.red}" stroke-width="1.5" stroke-dasharray="3 2"/>`;
+        s += T(lx0 - (N ? 38 : 56), cy + 4, r.lv, { a: 'middle', s: N ? 11 : 12.5, w: 700, f: C.red });
+        s += `<rect x="${rx0.toFixed(1)}" y="${(cy - 12).toFixed(1)}" width="${N ? 96 : 128}" height="24" rx="12" fill="${C.green2}"/>`;
+        s += T(rx0 + (N ? 48 : 64), cy + 4, r.rv, { a: 'middle', s: N ? 11 : 12.5, w: 700, f: '#fffaf0' });
+      } else {
+        // 左翼分段点阵（自中向左右延伸）
+        for (let k = 0; k < segs; k++) {
+          const xk = lx0 - (k + 1) * sw - k * 3;
+          s += `<rect x="${xk.toFixed(1)}" y="${(cy - 7).toFixed(1)}" width="${sw.toFixed(1)}" height="14" rx="2" fill="${k < r.lf ? C.blue : '#d7dde0'}" opacity="${k < r.lf ? .92 : .55}"/>`;
+        }
+        s += T(lx0 - barMax - (N ? 5 : 10), cy + 4.5, r.lv, { a: 'end', s: N ? 11 : 13.5, w: 700, f: C.blue });
+        // 右翼分段点阵
+        const rcol = r.rc || C.green2;
+        for (let k = 0; k < segs; k++) {
+          const xk = rx0 + k * (sw + 3);
+          s += `<rect x="${xk.toFixed(1)}" y="${(cy - 7).toFixed(1)}" width="${sw.toFixed(1)}" height="14" rx="2" fill="${k < r.rf ? rcol : '#dfd6c2'}" opacity="${k < r.rf ? .94 : .6}"/>`;
+        }
+        s += T(rx0 + barMax + (N ? 5 : 10), cy + 4.5, r.rv, { a: 'start', s: N ? 11 : 13.5, w: 700, f: rcol });
       }
-      s += hit(X - 10, yBot - 16, 20, 74, `<b>${a.n}站</b>（${a.km} 公里）<br>海拔 ${Math.round(a.e)} 米${hi ? ' · 海拔 2000 米以上小站' : ''}<br>V6533 ${a.sa == null ? hm(a.sd) + ' 始发' : hm(a.sa) + ' 到 / ' + hm(a.sd) + ' 开'}`);
+      s += hit(0, cy - 20, W, 40, `<b>${r.k}对比</b><br>${r.tip}`);
     });
-    // 图例
-    s += `<circle cx="${L + 6}" cy="${H - 12}" r="4.5" fill="${C.red}"/>`
-      + T(L + 16, H - 8, N ? '红点：海拔 2000 米以上 7 站（上轨按区位示意）' : '红点：海拔 2000 米以上 7 座深山小站（悬停或点击站点查看时刻）', { s: N ? 10.5 : 12.5, f: C.muted });
-    if (!N) s += T(R, H - 8, '上轨新线站点按南北对应区位示意', { a: 'end', s: 12, f: C.muted });
+    // 底部 161 公里设站密度缩略轨（4 蓝点 vs 15 站，红点为海拔 2000m+ 7 站）
+    const L = N ? 14 : 68, R = W - (N ? 14 : 68), x = km => L + km / 161 * (R - L);
+    s += `<path d="M${L} ${footY - 10}H${R}" stroke="${C.line}" stroke-width="1"/>`;
+    s += T(L, footY + 6, '设站密度对照（普雄—西昌 161 公里）：上为新线 4 站 · 下为慢车 15 站（红点海拔 ≥2000 米）', { s: N ? 10 : 11.5, f: C.muted });
+    const yR1 = footY + 24, yR2 = footY + 42;
+    s += `<path d="M${L} ${yR1}H${R}" stroke="${C.blue}" stroke-width="2" opacity=".45"/>`;
+    [26, 82, 113, 155].forEach(km => { s += `<circle cx="${x(km).toFixed(1)}" cy="${yR1}" r="4.5" fill="${C.hi}" stroke="${C.blue}" stroke-width="2"/>`; });
+    s += `<path d="M${L} ${yR2}H${R}" stroke="${C.green}" stroke-width="2.2" opacity=".6"/>`;
+    S15.forEach(a => {
+      const X = x(a.km), hi = a.e >= 2000;
+      s += `<circle cx="${X.toFixed(1)}" cy="${yR2}" r="${hi ? 4.8 : 3.5}" fill="${hi ? C.red : C.hi}" stroke="${hi ? C.hi : C.green2}" stroke-width="1.5"/>`;
+      s += hit(X - 8, yR2 - 10, 16, 20, `<b>${a.n}站</b>（${a.km} 公里 · 海拔 ${Math.round(a.e)} 米）<br>V6533 ${a.sa == null ? hm(a.sd) + ' 始发' : hm(a.sa) + ' 到 / ' + hm(a.sd) + ' 开'}`);
+    });
     g.innerHTML = svg(W, H, s);
   };
 

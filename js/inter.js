@@ -101,113 +101,163 @@
     render();
   };
 
+  /* ---------- 方案 B：S 型蜿蜒《07:15–14:53 列车长一日值乘数据手账长卷》 ---------- */
   INTER.journal = box => {
-    const xd = station('喜德'), mn = station('冕宁'), xc = station('西昌');
-    const px = station('普雄'), nb = station('尼波');
-    const pages = [
+    const nodes = [
       {
-        place: '普雄', topic: '土鸡蛋与蔬菜', stops: ['普雄'], art: 'v-eggs.webp',
-        pack: '阿尔阿支做了二十多年土鸡蛋生意，常搭慢车去西昌；吉克惹沙木几乎每天清晨赶车，去泸沽贩运蔬菜。',
-        packSrc: '《新京报》 · 2021',
-        pair: [['普雄 → 西昌硬座', '12.5 元'], ['普雄 → 冕宁硬座', '8.5 元']],
-        saveSlow: '蛋筐与菜篓直接上车，免收运费',
-        saveAlt: '普雄站位于越西县，系始发站',
-        saveSrc: '12306（2026.12）；《新京报》2021',
-        memoTitle: '发车与返程备忘',
-        memoLines: [
-          '普雄镇阳历逢 1、6 赶集（据民间圩日表）',
-          `南下 ${hm(px.sd)} 始发 → 西昌 ${hm(xc.sa)} 到；北上 ${hm(xc.nd)} 返程，两车时刻表间隔 ${xc.nd - xc.sa} 分钟`
+        idx: '01', time: '07:15', place: '普雄始发', role: '早市山货台账',
+        meta: ['海拔 1881m', '0 km', '至西昌 ¥12.5', '普通车厢'],
+        ticket: { from: '普雄', to: '西昌', price: '12.5', km: '161km', code: '5633 / V6533' },
+        photos: [
+          { src: 'img/photos/01-stairs-buckets.jpg', cap: '站台台阶上的大红桶与竹背篓', tape: 'tape-blue', rot: '-2.5deg' },
+          { src: 'img/photos/08-nian-pork.jpg', cap: '彝历新年红桶装满年肉', tape: 'tape-gold', rot: '2.2deg' }
+        ],
+        stamp: '普雄始发\n07:15 开',
+        note: '“今天彝历新年，普雄雾厚，窄楼梯上看不见拉杆箱，全是大红桶和竹背篓。记住慢点吹哨，等背大背篓的阿妈上完再关门。”',
+        receiptTitle: '早班载货记事单 · 11.22',
+        receipt: [
+          ['阿尔阿支（常客）', '土鸡蛋 2 筐 → 西昌', '免运费'],
+          ['吉克惹沙木', '空背篓 → 泸沽进菜', '¥8.5'],
+          ['普雄圩日', '阳历逢 1、6 赶集', '客流旺']
         ]
       },
       {
-        place: '尼波', topic: '黑山羊与山货', stops: ['尼波'], art: 'v-goat.webp',
-        pack: '69 岁的依火达拉在尼波牵羊去喜德；相邻的乐武站，吉克木各曾带 50 只羊坐慢车去冕宁，牲口免票。',
-        packSrc: '《人民日报》2025；川观新闻 2023',
-        pair: [['尼波 → 喜德硬座', '5 元'], ['尼波 → 西昌硬座', '10.5 元']],
-        saveSlow: '14 号活畜专厢设通风口与拴畜栏杆',
-        saveAlt: '人畜分离、牲口免费乘车',
-        saveSrc: '12306（2026.12）；川观新闻 2023',
-        memoTitle: '发车与专厢备忘',
-        memoLines: [
-          `尼波站海拔 ${Math.round(nb.e)} 米，去最近动车站山路 ${nb.rk} 公里`,
-          `南下 ${hm(nb.sd)} 开，北上 ${hm(nb.na)} 回到尼波`
+        idx: '02', time: '07:56–08:25', place: '尼波 → 红峰', role: '深山活畜专运台账',
+        meta: ['海拔 2141→2290m', '22–38 km', '绕动车站 46.5–53.7km', '14 号活畜专厢'],
+        ticket: { from: '尼波', to: '喜德', price: '5.0', km: '65km', code: '14 号专厢免票' },
+        art: { src: 'img/gm/v-goat.webp', cap: '牵羊上车 · 人畜分离' },
+        miniElev: true,
+        stamp: '14 号专厢\n牲口免票',
+        note: '“爬过 2100 米山垭口，这几个小站去越西动车站要绕四五十公里盘山路。69 岁的依火达拉牵羊去喜德，乐武还有老乡一次带过 50 只羊——通风口和拴畜栏杆昨晚冲净了，帮扶一把上台阶。”',
+        receiptTitle: '14 号专厢巡查清账',
+        receipt: [
+          ['车厢设施', '排泄沟 · 通风口 · 拴栏', '已检查'],
+          ['活畜政策', '鸡鸭牛羊小猪免费入住', '¥0'],
+          ['换乘对照', '红峰绕动车反晚 96 分', '慢车直达']
         ]
       },
       {
-        place: '喜德 / 冕宁', topic: '周末上学', stops: ['冕宁', '喜德'], north: true,
-        bookmark: {
-          title: '1–3 号学习车厢 · 读书时刻卡',
-          rows: [
-            ['南下上学', `喜德 ${hm(xd.sd)} 开 → 西昌 ${hm(xc.sa)} 到`],
-            ['周五返家', `西昌 ${hm(xc.nd)} 开 → 冕宁 ${hm(mn.na)} / 喜德 ${hm(xd.na)}`]
-          ],
-          foot: '累计投放图书 8800 册（川观新闻 · 2023）'
-        },
-        pack: '每周仅喜德站往返家校的学生就超 700 名；瓦尔学校专门配合列车时刻调整周五作息。',
-        packSrc: '《工人日报》2026；《人民日报》2023',
-        pair: [['喜德 → 西昌硬座', '5 元'], ['冕宁 → 西昌硬座', '4 元']],
-        saveSlow: '贴窗一排浅木长桌与书柜，沿线学生常坐',
-        saveAlt: '沿线乘降所可上车后补现金票',
-        saveSrc: '12306（2026.12）；《工人日报》2026',
-        memoTitle: '双向发车备忘',
-        memoLines: [
-          `南下上学：喜德 ${hm(xd.sd)} 开 → 西昌 ${hm(xc.sa)} 到`,
-          `周五返家：西昌 ${hm(xc.nd)} 开 → 冕宁 ${hm(mn.na)} / 喜德 ${hm(xd.na)}`
+        idx: '03', time: '09:48', place: '喜德站', role: '周末通学台账',
+        meta: ['海拔 1845m', '87 km', '至西昌 ¥5.0', '往返窗 305 分', '1–3 号学习车厢'],
+        ticket: { from: '喜德', to: '西昌', price: '5.0', km: '74km', code: '学习车厢 1–3 号' },
+        photos: [
+          { src: 'img/photos/12-study-car-window.jpg', cap: '3 号学习车厢贴窗木桌', tape: 'tape-green', rot: '1.8deg' },
+          { src: 'img/photos/13-bookshelf.jpg', cap: '车厢书柜累计 8800 册', tape: 'tape-red', rot: '-2.2deg' }
+        ],
+        stamp: '周末通学\n700+ 学生',
+        note: '“周五下午最热闹，光喜德站每周就有 700 多个娃坐这趟车往返家校，瓦尔学校专门按咱们的时刻表调了放学时间。小站乘降所的孩子先坐下写作业，等会走过来再补现金票。”',
+        sticky: {
+          title: '周五 / 周日校车备忘',
+          lines: [
+            '南下上学：喜德 09:53 开 → 西昌 11:10 到',
+            '周五返家：西昌 13:22 开 → 喜德 14:47 到',
+            '沿线不售票乘降所：先上车、后补现金票'
+          ]
+        }
+      },
+      {
+        idx: '04', time: '10:22', place: '冕宁站 · 泸沽镇', role: '双向商贸大集台账',
+        meta: ['海拔 1653m', '113 km', '普雄来 ¥8.5', '往返窗 235 分', '步行 10 分到集'],
+        ticket: { from: '普雄', to: '冕宁', price: '8.5', km: '113km', code: '站在泸沽镇' },
+        photos: [
+          { src: 'img/photos/07-vendor-fruit.jpg', cap: '车厢过道里的流动小生意', tape: 'tape-gold', rot: '-1.8deg' }
+        ],
+        art: { src: 'img/gm/pr-valley.webp', cap: '返程装满米面油与农资' },
+        stamp: '泸沽大集\n天天开市',
+        note: '“冕宁站就在泸沽镇上，出站走十分钟就是天天开的大集。沙马拉达、新凉下来的乡亲卖完山货，下午 14:17 返程车发车前，背篓又装满米面油、饲料和化肥扛回山上——一趟车，两头都不空。”',
+        receiptTitle: '泸沽双向流转供销单',
+        receipt: [
+          ['↓ 南下变现', '土鸡蛋 · 高山土豆 · 党参', '河谷大集'],
+          ['↑ 北上回山', '鲜菜瓜果 · 米面油 · 化肥', '返程车厢'],
+          ['停留窗口', '10:22 到 → 14:17 返程', '235 分钟']
         ]
       },
       {
-        place: '泸沽镇', topic: '集市与双向流向', stops: ['冕宁'], art: 'v-herb.webp',
-        pack: '每天有上百人带农副产品到冕宁站外的泸沽贸易中心售卖，卖完再买饲料、化肥与米面油返山。',
-        packSrc: '国铁集团 2020；《人民日报》2025',
-        pair: [['普雄 → 冕宁硬座', '8.5 元'], ['两车时刻表间隔', dur(mn.nd - mn.sa)]],
-        saveSlow: '冕宁站设在泸沽镇，出站步行约 10 分钟',
-        saveAlt: '泸沽集市天天开市，是北段重要集散地',
-        saveSrc: '12306（2026.12）；国铁集团 2020',
-        memoTitle: '赶集与步行备忘',
-        memoLines: [
-          '泸沽综合贸易中心天天集，出站步行约 10 分钟即达',
-          `南下 ${hm(mn.sa)} 到站、北上 ${hm(mn.nd)} 发车，往返从容`
+        idx: '05', time: '11:10 → 13:22', place: '西昌 · 西昌南', role: '132 分钟赶集窗口台账',
+        meta: ['海拔 1518m', '161–166 km', '普雄来 ¥12.5', '时刻表间隔 132 分', '西昌南停 24 分'],
+        ticket: { from: '西昌', to: '普雄', price: '12.5', km: '161km', code: '北上 V6534 返程' },
+        photos: [
+          { src: 'img/photos/11-rust-sign.jpg', cap: '车壁生锈的 5633/4 铁牌', tape: 'tape-red', rot: '2.4deg' },
+          { src: 'img/photos/09-valley.jpg', cap: '安宁河谷窗外的村寨', tape: 'tape-blue', rot: '-1.6deg' }
+        ],
+        stamp: '13:22 返程\n切勿误点',
+        note: '“上午 11:10 到西昌，11:28 到西昌南长停 24 分钟。赶西昌大市的乡亲节奏最紧——扣掉出站、去菜市、卖完土鸡蛋买好米油、再回站安检，必须卡准 13:22 北上 V6534，才能天黑前回山。”',
+        receiptTitle: '132 分钟极速赶集节拍',
+        receipt: [
+          ['11:10', 'V6533 抵达西昌站', '下车出站'],
+          ['11:25–13:00', '农贸市场卖蛋＋采买日用', '紧凑周转'],
+          ['13:22', 'V6534 准点北上返程', '天黑前归']
         ]
       }
     ];
-    box.innerHTML = group('page', '站点索引', pages.map(p => p.place + '<span> · ' + p.topic + '</span>')) + '<div class="book" aria-live="polite"></div>';
-    function turn(_, i) {
-      const p = pages[i];
-      const times = p.stops.map(n => {
-        const s = station(n), arrival = p.north ? s.na : s.sa, departure = p.north ? s.nd : s.sd;
-        return `<div><b>${n}站 · ${Math.round(s.e)} 米</b><br>${arrival == null ? '' : hm(arrival) + ' 到　'}${hm(departure)} 开</div>`;
-      }).join('');
-      const figures = p.pair.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
-      const artBlock = p.art
-        ? `<img class="journal-art" alt="" src="img/gm/${p.art}">`
-        : `<div class="j-bookmark"><b>${p.bookmark.title}</b>${p.bookmark.rows.map(([k, v]) => `<div><span>${k}</span><em>${v}</em></div>`).join('')}<small>${p.bookmark.foot}</small></div>`;
-      box.querySelector('.book').innerHTML = `<div class="paper">
-        <div class="leaf leaf-l">
-          <small class="j-badge">据公开报道与采集数据整理的模拟展陈</small>
-          <h4>${p.place} · ${p.topic}</h4>
-          <div class="j-sec">
-            <h5>【这一站装什么】</h5>
-            <p>${p.pack}</p>
-            <div class="entries"><dl>${figures}</dl></div>
-            <small>${p.packSrc}</small>
+    const miniElevSvg = `<div class="sj-elev">
+      <div class="sj-elev-k">撕边海拔爬坡简图（普雄 → 红峰）</div>
+      <svg viewBox="0 0 260 72" width="260" height="72" aria-hidden="true">
+        <path d="M16 54 L96 34 L176 20 L240 12" fill="none" stroke="#a92c22" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <circle cx="16" cy="54" r="3.5" fill="#1f4436"/><circle cx="96" cy="34" r="4" fill="#a92c22"/><circle cx="176" cy="20" r="4" fill="#a92c22"/><circle cx="240" cy="12" r="4.5" fill="#a92c22"/>
+        <text x="16" y="68" font-size="10" fill="#241c16" text-anchor="start">普雄 1881m</text>
+        <text x="96" y="50" font-size="10" font-weight="700" fill="#a92c22" text-anchor="middle">尼波 2141m</text>
+        <text x="176" y="36" font-size="10" fill="#6b5e50" text-anchor="middle">乐武 2232m</text>
+        <text x="244" y="28" font-size="10" font-weight="700" fill="#a92c22" text-anchor="end">红峰 2290m</text>
+      </svg>
+    </div>`;
+    const renderTicket = tk => `<div class="sj-ticket">
+      <div class="sj-tk-top"><span>${tk.code}</span><em>硬座</em></div>
+      <div class="sj-tk-mid"><b>${tk.from}</b><i>→</i><b>${tk.to}</b></div>
+      <div class="sj-tk-bot"><span>${tk.km}</span><strong>¥${tk.price}</strong></div>
+    </div>`;
+    const renderReceipt = (title, rows) => `<div class="sj-receipt">
+      <div class="sj-rc-h">${title}</div>
+      <table>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table>
+    </div>`;
+    const renderSticky = st => `<div class="sj-sticky">
+      <b>${st.title}</b><ul>${st.lines.map(l => `<li>${l}</li>`).join('')}</ul>
+    </div>`;
+    const cards = nodes.map((n, i) => {
+      const photosHtml = (n.photos || []).map(ph => `<figure class="sj-polaroid" style="--rot:${ph.rot}">
+        <i class="sj-tape ${ph.tape}"></i>
+        <img src="${ph.src}" alt="${ph.cap}" loading="lazy">
+        <figcaption>${ph.cap}</figcaption>
+      </figure>`).join('');
+      const artHtml = n.art ? `<figure class="sj-sticker"><img src="${n.art.src}" alt="${n.art.cap}" loading="lazy"><figcaption>${n.art.cap}</figcaption></figure>` : '';
+      return `<article class="sj-node ${i % 2 ? 'sj-right' : 'sj-left'}">
+        <div class="sj-pin"><span>${n.idx}</span><em>${n.time}</em></div>
+        <div class="sj-sheet">
+          <div class="sj-head">
+            <div><span class="sj-role">${n.role}</span><h4>${n.place}</h4></div>
+            <div class="sj-stamp">${n.stamp.replace('\n', '<br>')}</div>
           </div>
-          <div class="j-sec j-save">
-            <h5>【站上细节】</h5>
-            <div class="j-cmp"><span class="j-ring">${p.saveSlow}</span><span class="j-vs">${p.saveAlt}</span></div>
-            <small>${p.saveSrc}</small>
+          <div class="sj-meta">${n.meta.map(m => `<span>${m}</span>`).join('')}</div>
+          <div class="sj-body">
+            <div class="sj-col-a">
+              <p class="sj-hand">${n.note}</p>
+              ${n.miniElev ? miniElevSvg : ''}
+              ${n.receipt ? renderReceipt(n.receiptTitle, n.receipt) : ''}
+              ${n.sticky ? renderSticky(n.sticky) : ''}
+            </div>
+            <div class="sj-col-b">
+              <div class="sj-collage">${photosHtml}${artHtml}</div>
+              ${renderTicket(n.ticket)}
+            </div>
           </div>
         </div>
-        <div class="leaf leaf-r">
-          <div class="memo">${times}</div>
-          <div class="j-sec j-memo">
-            <h5>【${p.memoTitle}】</h5>
-            <ul>${p.memoLines.map(l => `<li>${l}</li>`).join('')}</ul>
-          </div>
-          ${artBlock}
-        </div></div>`;
-    }
-    listen(box, turn);
-    turn(null, 0);
+      </article>`;
+    }).join('');
+    box.innerHTML = `<div class="sj-scroll">
+      <header class="sj-banner">
+        <div class="sj-bn-tag">V6533 列车长随车工作手账 · 模拟拼贴长卷</div>
+        <h4>07:15 普雄 → 13:22 西昌返程：一趟慢车的五站运转台账</h4>
+        <p>按“时刻 × 海拔 × 里程 × 票价 × 车厢”统一口径还原车长一日值乘记录（结合 11 月 22 日跟车实拍、12306 时刻与公开报道）</p>
+      </header>
+      <div class="sj-track">
+        <svg class="sj-spine" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M60 0 C110 100, 10 200, 60 300 C110 400, 10 500, 60 600 C110 700, 10 800, 60 900 L60 1000" fill="none" stroke="#c8b896" stroke-width="10" stroke-linecap="round"/>
+          <path d="M60 0 C110 100, 10 200, 60 300 C110 400, 10 500, 60 600 C110 700, 10 800, 60 900 L60 1000" fill="none" stroke="#1f4436" stroke-width="2.6" stroke-dasharray="9 7"/>
+        </svg>
+        ${cards}
+      </div>
+      <p class="sj-foot-note">* 说明：本手账长卷以“95 后”列车长吉布日哈视角模拟还原，内含 2026 年 11 月 22 日跟车实拍照片与 12306、公开权威报道核实数据，非车长本人原件扫描。</p>
+    </div>`;
   };
 
   INTER.ticket = box => {
@@ -375,86 +425,101 @@
       .catch(() => { status.textContent = '票面素材未能加载，请刷新重试。'; });
   };
 
-  /* ---------- 图 4：出版级 SVG 组合图——北段四县市 2025 年三次产业结构 × GDP 体量 ---------- */
+  /* ---------- 图 4：澎湃·美数课风《四县海拔×产业水位卡片图＋双向物产流》 ---------- */
   INTER.produce = (box, N) => {
     const t29 = D.t29;
     if (!t29) return;
-    const { T, svg, hit } = window.KIT;
-    const W = Math.max(300, Math.round(box.clientWidth || (N ? 350 : 940)));
-    const rows = t29.counties;
-    const rh = N ? 62 : 56, top = N ? 54 : 58, bot = N ? 46 : 52;
-    const H = top + rows.length * rh + bot;
-    const L = N ? 80 : 128;
-    const barW = N ? W - L - 10 : Math.round((W - L) * 0.56);
-    const gdpL = L + barW + 34, gdpW = Math.max(100, W - gdpL - 54);
-    const xPct = p => L + p / 100 * barW;
-    const xGdp = g => gdpL + g / 900 * gdpW;
-    let s = '';
-    // 图例与副标题栏（出版级顶栏）
-    const lgY = 16;
-    const lgItems = N
-      ? [['#2f5a45', '一产(农牧)'], ['#b9842a', '二产(工业)'], ['#c8d2d6', '三产(服务)']]
-      : [['#2f5a45', '第一产业（农牧）'], ['#b9842a', '第二产业（工业建筑）'], ['#c8d2d6', '第三产业（商贸服务）']];
-    let lx = 0;
-    lgItems.forEach(([col, txt]) => {
-      s += `<rect x="${lx}" y="${lgY - 9}" width="10" height="10" rx="1.5" fill="${col}"/>`;
-      s += T(lx + 14, lgY, txt, { s: N ? 11 : 12.5, f: C.ink, w: 500 });
-      lx += (N ? 96 : 138);
-    });
-    if (!N) s += T(W, lgY, '按海拔由高到低排列 · 2025 年公报同口径', { a: 'end', s: 12, f: C.muted });
-    // 顶轴刻度与竖向细网格
-    s += `<path d="M0 ${top - 10}H${W}" stroke="${C.ink}" stroke-width="1.2"/>`;
-    [0, 25, 50, 75, 100].forEach(p => {
-      const X = xPct(p);
-      s += `<path d="M${X.toFixed(1)} ${top - 10}V${top + rows.length * rh}" stroke="${C.line}" stroke-dasharray="2 3" opacity=".8"/>`;
-      s += T(X, top - 16, p + '%', { a: p === 0 ? 'start' : p === 100 ? 'end' : 'middle', s: 11, f: C.muted });
-    });
-    if (!N) {
-      s += T(gdpL, top - 16, '2025 年 GDP（亿元）', { s: 11.5, f: C.muted, w: 600 });
-      [0, 400, 800].forEach(v => {
-        const X = xGdp(v);
-        s += `<path d="M${X.toFixed(1)} ${top - 10}V${top + rows.length * rh}" stroke="${C.line}" stroke-dasharray="2 3" opacity=".65"/>`;
-      });
-    }
-    rows.forEach((c, i) => {
-      const y0 = top + i * rh, cy = y0 + rh * 0.48, bh = 22;
-      if (i) s += `<path d="M0 ${y0}H${W}" stroke="${C.line}" opacity=".5"/>`;
-      const hi = i < 2;
-      s += T(0, cy - 2, c.n, { s: N ? 14 : 15.5, w: 700, f: hi ? C.green2 : C.ink });
-      s += T(0, cy + 14, N ? c.elev.replace(' 米', 'm') : c.elev, { s: N ? 10 : 11.5, f: hi ? C.red : C.muted });
-      // 三次产业堆叠条
-      const w1 = c.s1 / 100 * barW, w2 = c.s2 / 100 * barW, w3 = barW - w1 - w2;
-      s += `<rect x="${L}" y="${cy - bh / 2}" width="${w1.toFixed(1)}" height="${bh}" fill="#2f5a45"/>`;
-      s += `<rect x="${(L + w1).toFixed(1)}" y="${cy - bh / 2}" width="${w2.toFixed(1)}" height="${bh}" fill="#b9842a"/>`;
-      s += `<rect x="${(L + w1 + w2).toFixed(1)}" y="${cy - bh / 2}" width="${w3.toFixed(1)}" height="${bh}" fill="#c8d2d6"/>`;
-      if (w1 > 30) s += T(L + w1 / 2, cy + 4, c.s1 + '%', { a: 'middle', s: 11, w: 600, f: '#fffaf0' });
-      else s += T(L + w1 / 2, cy - bh / 2 - 4, c.s1 + '%', { a: 'middle', s: 10.5, w: 700, f: C.green2 });
-      if (w2 > 28) s += T(L + w1 + w2 / 2, cy + 4, c.s2 + '%', { a: 'middle', s: 11, w: 600, f: '#fffaf0' });
-      else s += T(L + w1 + w2 / 2, cy - bh / 2 - 4, c.s2 + '%', { a: 'middle', s: 10.5, w: 700, f: '#8f6218' });
-      if (w3 > 34) s += T(L + w1 + w2 + w3 / 2, cy + 4, c.s3 + '%', { a: 'middle', s: 11, w: 600, f: '#36454f' });
-      // 右侧 GDP 柱（桌面端）
-      if (!N) {
-        const gw = Math.max(6, c.gdp / 900 * gdpW);
-        s += `<rect x="${gdpL}" y="${cy - 8}" width="${gdpW}" height="16" fill="#ebe1cb" opacity=".6"/>`;
-        s += `<rect x="${gdpL}" y="${cy - 8}" width="${gw.toFixed(1)}" height="16" fill="${i === 3 ? C.green2 : hi ? C.red : C.bar}"/>`;
-        s += T(gdpL + gw + 6, cy + 4, c.gdp.toFixed(1) + ' 亿', { s: 12.5, w: 700, f: hi ? C.red : C.ink });
-      } else {
-        s += T(W, cy + 20, `GDP ${c.gdp.toFixed(1)} 亿 · ${c.goods.slice(0, 2).join(' / ')}`, { a: 'end', s: 10.5, f: C.muted });
-      }
-      s += hit(0, y0, W, rh, `<b>${c.n}（${c.elev}）</b> · 2025 年 GDP ${c.gdp} 亿元<br>一产 ${c.s1}% · 二产 ${c.s2}% · 三产 ${c.s3}%<br>${c.note}`);
-    });
-    // 底边线 + 注记图层
-    const yEnd = top + rows.length * rh;
-    s += `<path d="M0 ${yEnd}H${W}" stroke="${C.ink}" stroke-width="1"/>`;
-    s += T(0, yEnd + 20, N ? '注：越西/喜德二产仅 8.9%/12.4%，南下冕宁/西昌跃升至 34.8%/34.9%' : '注记：高海拔越西、喜德工业占比仅 8.9%、12.4%，以农牧为主；南下安宁河谷冕宁、西昌二产跃升至 34.8%、34.9%，形成互补市场。', { s: N ? 11 : 12, f: C.earth, w: 500 });
+    const spotImg = ['pr-yuexi.webp', 'v-goat.webp', 'pr-valley.webp', 'v-eggs.webp'];
+    const cards = t29.counties.map((c, i) => `
+      <article class="pw-card${i < 2 ? ' pw-hi' : ''}">
+        <div class="pw-top">
+          <img class="pw-art" src="img/gm/${spotImg[i]}" alt="${c.n}代表物产" loading="lazy">
+          <span class="pw-no">NO.${i + 1} · ${i < 2 ? '高海拔山坡' : '安宁河谷'}</span>
+          <h4>${c.n}</h4>
+          <em class="pw-elev">${c.elev}</em>
+        </div>
+        <div class="pw-tank" aria-label="${c.n} 2025 年三次产业结构：一产 ${c.s1}%，二产 ${c.s2}%，三产 ${c.s3}%">
+          <div class="pw-lv s3" style="height:${c.s3}%"><span>三产 ${c.s3}%</span></div>
+          <div class="pw-lv s2" style="height:${c.s2}%"><span>${c.s2 >= 12 ? '二产 ' + c.s2 + '%' : c.s2 + '%'}</span></div>
+          <div class="pw-lv s1" style="height:${c.s1}%"><span>一产 ${c.s1}%</span></div>
+        </div>
+        <div class="pw-gdp"><b>${c.gdp.toFixed(1)}</b><span>亿元（2025 GDP）</span></div>
+        <div class="pw-goods">${c.goods.slice(0, 3).map(g => `<i>${g}</i>`).join('')}</div>
+      </article>`).join('');
     const tabs = t29.produceCards.map((p, i) => `
       <button type="button" class="pc-pill" data-i="${i}" aria-pressed="${i === 0}">
         <img src="img/gm/${p.icon}" alt="" loading="lazy"><span>${p.name}</span>
       </button>`).join('');
-    box.innerHTML = `<div class="pr-wrap">
-      <div class="pr-svg">${svg(W, H, s)}</div>
+    // RUC《霍尔木兹海峡》风格三列双向铁轨物产桑基流向图
+    const sankeySvg = `<div class="pw-sankey">
+      <div class="pw-sk-head">
+        <span>高海拔产地（2000m+）</span>
+        <span>铁轨双向走廊</span>
+        <span>安宁河谷集市（1500m）</span>
+      </div>
+      <svg viewBox="0 0 880 188" aria-label="高海拔山地农牧带与安宁河谷商贸带通过 V6533 慢车形成的双向物产流通图">
+        <defs>
+          <linearGradient id="skDown1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2f5a45" stop-opacity=".75"/><stop offset="100%" stop-color="#1f4436" stop-opacity=".85"/></linearGradient>
+          <linearGradient id="skDown2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#a92c22" stop-opacity=".68"/><stop offset="100%" stop-color="#c44536" stop-opacity=".76"/></linearGradient>
+          <linearGradient id="skUp" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="#b9842a" stop-opacity=".76"/><stop offset="100%" stop-color="#d49e3e" stop-opacity=".62"/></linearGradient>
+        </defs>
+        <!-- 南下流带：越西/喜德 → 铁轨枢纽 → 泸沽/西昌 -->
+        <path d="M210 34 C300 34, 315 58, 366 58 L514 58 C565 58, 580 38, 670 38" fill="none" stroke="url(#skDown1)" stroke-width="26" opacity=".82"/>
+        <path d="M210 88 C300 88, 315 84, 366 84 L514 84 C565 84, 580 96, 670 96" fill="none" stroke="url(#skDown2)" stroke-width="22" opacity=".78"/>
+        <!-- 北上回流带：河谷物资 → 返程车厢 → 高寒村寨 -->
+        <path d="M670 148 C580 148, 565 138, 514 138 L366 138 C315 138, 300 148, 210 148" fill="none" stroke="url(#skUp)" stroke-width="22" opacity=".86"/>
+        <!-- 方向小箭头标注 -->
+        <text x="288" y="42" font-size="11.5" font-weight="700" fill="#1f4436" text-anchor="middle">山货南下 →</text>
+        <text x="594" y="42" font-size="11.5" font-weight="700" fill="#1f4436" text-anchor="middle">直达变现 →</text>
+        <text x="594" y="152" font-size="11.5" font-weight="700" fill="#6b4a12" text-anchor="middle">← 返程采购</text>
+        <text x="288" y="152" font-size="11.5" font-weight="700" fill="#6b4a12" text-anchor="middle">← 物资回山</text>
+        <!-- 左列：高海拔产地 -->
+        <rect x="8" y="12" width="202" height="46" rx="4" fill="#fffaf0" stroke="#1f4436" stroke-width="1.6"/>
+        <rect x="8" y="12" width="6" height="46" rx="2" fill="#1f4436"/>
+        <text x="24" y="31" font-size="13.5" font-weight="700" fill="#1f4436">越西 · 山地果蔬</text>
+        <text x="24" y="48" font-size="11.2" fill="#6b5e50">甜樱桃 · 贡椒 · 红皮土豆</text>
+        <rect x="8" y="66" width="202" height="46" rx="4" fill="#fffaf0" stroke="#a92c22" stroke-width="1.6"/>
+        <rect x="8" y="66" width="6" height="46" rx="2" fill="#a92c22"/>
+        <text x="24" y="85" font-size="13.5" font-weight="700" fill="#a92c22">喜德 · 农牧活畜</text>
+        <text x="24" y="102" font-size="11.2" fill="#6b5e50">黑山羊 · 阉鸡 · 土鸡蛋</text>
+        <rect x="8" y="124" width="202" height="48" rx="4" fill="#fbf3df" stroke="#b9842a" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="22" y="144" font-size="13" font-weight="700" fill="#8f6218">↑ 普雄与高寒村寨</text>
+        <text x="22" y="161" font-size="11.2" fill="#6b5e50">补足山上紧缺蔬菜与农资</text>
+        <!-- 中列：慢车通道 -->
+        <rect x="366" y="28" width="148" height="134" rx="6" fill="#1f4436"/>
+        <text x="440" y="56" font-size="11.5" font-weight="600" fill="#e2bc72" text-anchor="middle" letter-spacing="1">老成昆铁轨通道</text>
+        <text x="440" y="84" font-size="20" font-weight="900" fill="#fffaf0" text-anchor="middle" font-family="TitleSerif,serif">V6533/4</text>
+        <line x1="386" y1="96" x2="494" y2="96" stroke="#e2bc72" stroke-width="1" opacity=".5"/>
+        <text x="440" y="116" font-size="11.5" fill="#f3ecdb" text-anchor="middle">背篓直入车厢</text>
+        <text x="440" y="135" font-size="11.5" fill="#f3ecdb" text-anchor="middle">14号专厢活畜免费</text>
+        <text x="440" y="152" font-size="10.8" fill="#e2bc72" text-anchor="middle">票价 2–12.5 元</text>
+        <!-- 右列：河谷市场 -->
+        <rect x="670" y="14" width="202" height="50" rx="4" fill="#fffaf0" stroke="#1f4436" stroke-width="1.6"/>
+        <rect x="866" y="14" width="6" height="50" rx="2" fill="#1f4436"/>
+        <text x="684" y="34" font-size="13.5" font-weight="700" fill="#1f4436">冕宁 · 泸沽大集</text>
+        <text x="684" y="52" font-size="11.2" fill="#6b5e50">出站走 10 分 · 天天开市</text>
+        <rect x="670" y="72" width="202" height="50" rx="4" fill="#fffaf0" stroke="#a92c22" stroke-width="1.6"/>
+        <rect x="866" y="72" width="6" height="50" rx="2" fill="#a92c22"/>
+        <text x="684" y="92" font-size="13.5" font-weight="700" fill="#a92c22">西昌 · 州府大市</text>
+        <text x="684" y="110" font-size="11.2" fill="#6b5e50">农贸批发 · 132 分钟周转</text>
+        <rect x="670" y="128" width="202" height="46" rx="4" fill="#fbf3df" stroke="#b9842a" stroke-width="1.6"/>
+        <text x="684" y="148" font-size="13" font-weight="700" fill="#8f6218">河谷平价日用供应</text>
+        <text x="684" y="164" font-size="11.2" fill="#6b5e50">米面油 · 鲜菜 · 饲料化肥</text>
+      </svg>
+    </div>`;
+    box.innerHTML = `<div class="pw-wrap">
+      <div class="pw-guide">
+        <div class="pw-lg">
+          <span><i class="s1"></i>第一产业（农牧）</span>
+          <span><i class="s2"></i>第二产业（工业建筑）</span>
+          <span><i class="s3"></i>第三产业（商贸服务）</span>
+        </div>
+        <em class="pw-callout">越西、喜德二产仅 8.9% / 12.4%，南下冕宁、西昌跃升至 34.8% / 34.9%</em>
+      </div>
+      <div class="pw-grid">${cards}</div>
+      ${sankeySvg}
       <div class="pc-strip">
-        <div class="pc-tabs" role="group" aria-label="沿线双向物产注记">${tabs}</div>
+        <div class="pc-tabs" role="group" aria-label="点击查看沿线风物细节">${tabs}</div>
         <div class="pc-detail" aria-live="polite"></div>
       </div>
     </div>`;
@@ -471,38 +536,35 @@
     show(0);
   };
 
-  /* ---------- 图 6：出版级 SVG Marey 列车双向运行图 × 沿线集市往返窗口 ＋ 四站手账 ---------- */
+  /* ---------- 图 6：强化版 Marey 列车运行图 ＋ 方案 B S 型列车长拼贴手账长卷 ---------- */
   INTER.markets = (box, N) => {
     const t29 = D.t29;
     if (!t29) return;
     const { T, svg, P, hit } = window.KIT;
     const W = Math.max(300, Math.round(box.clientWidth || (N ? 350 : 940)));
-    const H = N ? 430 : 480;
-    const L = N ? 62 : 98, R = W - (N ? 14 : 26), top = 54, bot = H - 36;
-    const t0 = 420, t1 = 1080; // 07:00 → 18:00
+    const H = N ? 430 : 492;
+    const L = N ? 62 : 98, R = W - (N ? 14 : 30), top = 56, bot = H - 36;
+    const t0 = 420, t1 = 1080;
     const x = m => L + (m - t0) / (t1 - t0) * (R - L);
     const y = km => top + km / 376 * (bot - top);
     const stops = D.stops;
     const byName = n => stops.find(s => s.n === n);
     let s = '';
-    // 顶部图例（出版级单行）
-    s += `<line x1="${L}" y1="16" x2="${L + 22}" y2="16" stroke="${C.green2}" stroke-width="2.6"/>`
-      + T(L + 28, 20, '南下 V6533（07:15 普雄发）', { s: N ? 10.5 : 12, w: 600, f: C.green2 });
-    const l2x = N ? L + 168 : L + 215;
-    s += `<line x1="${l2x}" y1="16" x2="${l2x + 22}" y2="16" stroke="${C.red}" stroke-width="2.4"/>`
-      + T(l2x + 28, 20, '北上 V6534', { s: N ? 10.5 : 12, w: 600, f: C.red });
+    s += `<line x1="${L}" y1="18" x2="${L + 24}" y2="18" stroke="${C.green2}" stroke-width="3.2"/>`
+      + T(L + 30, 22, '南下 V6533（07:15 普雄发）', { s: N ? 10.5 : 12.5, w: 700, f: C.green2 });
+    const l2x = N ? L + 168 : L + 224;
+    s += `<line x1="${l2x}" y1="18" x2="${l2x + 24}" y2="18" stroke="${C.red}" stroke-width="2.8"/>`
+      + T(l2x + 30, 22, '北上 V6534', { s: N ? 10.5 : 12.5, w: 700, f: C.red });
     if (!N) {
-      s += `<rect x="${L + 332}" y="10" width="16" height="11" fill="#e6b451" opacity=".32" stroke="#b9842a" stroke-width=".8"/>`
-        + T(L + 354, 20, '当天可往返赶集时间窗（交叉点以北）', { s: 12, f: C.earth, w: 500 });
+      s += `<rect x="${L + 344}" y="11" width="18" height="12" fill="#e6b451" opacity=".38" stroke="#b9842a" stroke-width="1"/>`
+        + T(L + 368, 22, '当天可往返赶集时间窗（交叉点以北）', { s: 12, f: C.earth, w: 600 });
     }
-    // 竖向时间网格线
     const hrs = N ? [7, 9, 11, 13, 15, 17] : [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
     hrs.forEach(h => {
       const X = x(h * 60);
-      s += `<path d="M${X.toFixed(1)} ${top}V${bot}" stroke="${C.line}" stroke-dasharray="2 3" opacity=".75"/>`;
-      s += T(X, top - 10, `${String(h).padStart(2, '0')}:00`, { a: 'middle', s: N ? 10.5 : 11.5, f: C.muted });
+      s += `<path d="M${X.toFixed(1)} ${top}V${bot}" stroke="${C.line}" stroke-dasharray="2 3" opacity=".8"/>`;
+      s += T(X, top - 11, `${String(h).padStart(2, '0')}:00`, { a: 'middle', s: N ? 10.5 : 11.5, f: C.muted, w: 500 });
     });
-    // 关键站点横向网格线与纵轴标签
     const keyNames = N
       ? ['普雄', '尼波', '喜德', '冕宁', '西昌', '德昌', '米易', '攀枝花南']
       : ['普雄', '尼波', '红峰', '喜德', '冕宁', '西昌', '德昌', '米易', '攀枝花南'];
@@ -510,14 +572,13 @@
       const st = byName(n);
       if (!st) return;
       const Y = y(st.km), isMkt = ['喜德', '冕宁', '西昌'].includes(n);
-      s += `<path d="M${L} ${Y.toFixed(1)}H${R}" stroke="${isMkt ? '#d5b97d' : C.line}" stroke-width="${isMkt ? 1 : 0.7}" opacity="${isMkt ? .85 : .55}"/>`;
+      s += `<path d="M${L} ${Y.toFixed(1)}H${R}" stroke="${isMkt ? '#cba65d' : C.line}" stroke-width="${isMkt ? 1.1 : 0.7}" opacity="${isMkt ? .9 : .55}"/>`;
       const lbl = n === '冕宁' ? (N ? '冕宁·泸沽' : '冕宁（泸沽）') : n;
-      s += T(L - 8, Y + 4, lbl, { a: 'end', s: N ? 10.5 : 12, w: isMkt ? 700 : 500, f: isMkt ? C.ink : C.muted });
-      if (!N && st.km % 100 !== 999 && ['普雄', '喜德', '西昌', '德昌', '攀枝花南'].includes(n)) {
-        s += T(R + 4, Y + 4, `${st.km}km`, { a: 'start', s: 10, f: C.muted });
+      s += T(L - 8, Y + 4, lbl, { a: 'end', s: N ? 10.5 : 12.5, w: isMkt ? 700 : 500, f: isMkt ? C.ink : C.muted });
+      if (!N && ['普雄', '喜德', '西昌', '德昌', '攀枝花南'].includes(n)) {
+        s += T(R + 5, Y + 4, `${st.km}km`, { a: 'start', s: 10, f: C.muted });
       }
     });
-    // 构建南下/北上精确折线点（含每一站的到站与发车，停站显示为真实水平短线段）
     const southPts = [], northPts = [];
     stops.forEach(st => {
       if (st.sa != null) southPts.push([x(st.sa), y(st.km)]);
@@ -527,39 +588,37 @@
       if (st.na != null) northPts.push([x(st.na), y(st.km)]);
       if (st.nd != null) northPts.push([x(st.nd), y(st.km)]);
     });
-    // 交叉点以北（普雄→西昌南）金色往返窗口阴影多边形
     const northSeg = stops.slice(0, 16);
     const poly = [
       ...northSeg.map(st => [x(st.sa ?? st.sd), y(st.km)]),
       ...[...northSeg].reverse().map(st => [x(st.nd ?? st.na), y(st.km)])
     ];
-    s += `<path d="${P(poly)}Z" fill="#e6b451" opacity=".17"/>`;
-    // 高亮三条核心集市横带（喜德、冕宁/泸沽、西昌）
+    s += `<path d="${P(poly)}Z" fill="#e6b451" opacity=".25"/>`;
     [['喜德', '305 分 · 喜德小集', C.green2], ['冕宁', '235 分 · 泸沽大集', C.green2], ['西昌', '132 分钟间隔', C.red]].forEach(([n, txt, col]) => {
       const st = byName(n), x1 = x(st.sa), x2 = x(st.nd), Y = y(st.km);
-      s += `<line x1="${x1.toFixed(1)}" y1="${Y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${Y.toFixed(1)}" stroke="${col}" stroke-width="${n === '西昌' ? 6 : 4.5}" opacity=".28"/>`;
-      s += `<circle cx="${x1.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.2" fill="${C.green2}"/>`;
-      s += `<circle cx="${x2.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.2" fill="${C.red}"/>`;
-      s += T((x1 + x2) / 2, Y - 6, N && n !== '西昌' ? `${st.nd - st.sa}分` : txt, { a: 'middle', s: N ? 10 : 11.5, w: 700, f: col, h: 4 });
+      s += `<line x1="${x1.toFixed(1)}" y1="${Y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${Y.toFixed(1)}" stroke="${col}" stroke-width="${n === '西昌' ? 7 : 5}" opacity=".34"/>`;
+      s += `<circle cx="${x1.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.6" fill="${C.green2}" stroke="#fffaf0" stroke-width="1"/>`;
+      s += `<circle cx="${x2.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.6" fill="${C.red}" stroke="#fffaf0" stroke-width="1"/>`;
+      s += T((x1 + x2) / 2, Y - 7, N && n !== '西昌' ? `${st.nd - st.sa}分` : txt, { a: 'middle', s: N ? 10 : 12, w: 700, f: col, h: 5 });
     });
-    // 画出南下、北上两条主运行线
-    s += `<path d="${P(southPts)}" fill="none" stroke="${C.green2}" stroke-width="2.5" stroke-linejoin="round"/>`;
-    s += `<path d="${P(northPts)}" fill="none" stroke="${C.red}" stroke-width="2.3" stroke-linejoin="round"/>`;
-    // 标注两车交会点（西昌南 166km 与德昌 222km 之间，约 12:25 / 192km）
+    s += `<path d="${P(southPts)}" fill="none" stroke="${C.green2}" stroke-width="3" stroke-linejoin="round"/>`;
+    s += `<path d="${P(northPts)}" fill="none" stroke="${C.red}" stroke-width="2.7" stroke-linejoin="round"/>`;
     const crossX = x(748), crossY = y(198);
-    s += `<circle cx="${crossX.toFixed(1)}" cy="${crossY.toFixed(1)}" r="5" fill="#fffaf0" stroke="${C.ink}" stroke-width="2"/>`;
-    s += `<line x1="${(crossX + 6).toFixed(1)}" y1="${crossY.toFixed(1)}" x2="${(crossX + (N ? 22 : 42)).toFixed(1)}" y2="${(crossY + 14).toFixed(1)}" stroke="${C.ink}" stroke-width="1"/>`;
-    s += T(crossX + (N ? 25 : 46), crossY + 14, N ? '两车交会 · 以南当天难返' : '两车在西昌南—德昌间交会', { s: N ? 10.5 : 12, w: 700, f: C.ink, h: 4 });
-    if (!N) s += T(crossX + 46, crossY + 30, '以南各站北上车已先开走，从普雄当天无法往返', { s: 11.5, f: C.muted, h: 4 });
-    // 标注西昌南长停 24 分钟
+    s += `<circle cx="${crossX.toFixed(1)}" cy="${crossY.toFixed(1)}" r="5.5" fill="#fffaf0" stroke="${C.ink}" stroke-width="2.2"/>`;
     if (!N) {
+      const bx = crossX + 34, by = crossY - 12;
+      s += `<line x1="${(crossX + 6).toFixed(1)}" y1="${crossY.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${(by + 18).toFixed(1)}" stroke="${C.ink}" stroke-width="1.2"/>`;
+      s += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="256" height="44" rx="2" fill="#fffaf0" stroke="#241c16" stroke-width="1.1"/>`;
+      s += T(bx + 10, by + 17, '▶ 两车在西昌南—德昌间交会', { s: 12, w: 700, f: C.red });
+      s += T(bx + 10, by + 34, '以南各站北上车已先开走，当天无法往返', { s: 11.2, f: C.ink });
       const xcn = byName('西昌南');
-      s += T(x(xcn.sa) - 8, y(xcn.km) + 14, '西昌南停 24 分', { a: 'end', s: 11, f: C.green2, h: 4 });
+      s += T(x(xcn.sa) - 8, y(xcn.km) + 15, '西昌南长停 24 分', { a: 'end', s: 11.5, w: 600, f: C.green2, h: 4 });
+    } else {
+      s += `<line x1="${(crossX + 6).toFixed(1)}" y1="${crossY.toFixed(1)}" x2="${(crossX + 22).toFixed(1)}" y2="${(crossY + 14).toFixed(1)}" stroke="${C.ink}" stroke-width="1"/>`;
+      s += T(crossX + 25, crossY + 14, '两车交会 · 以南当天难返', { s: 10.5, w: 700, f: C.ink, h: 4 });
     }
-    // 底部边框与提示
-    s += `<path d="M${L} ${top}H${R}M${L} ${bot}H${R}" stroke="${C.ink}" stroke-width="1.1"/>`;
+    s += `<path d="M${L} ${top}H${R}M${L} ${bot}H${R}" stroke="${C.ink}" stroke-width="1.3"/>`;
     s += T(L, H - 10, N ? '点击站点行查看精确到发时刻 · 横轴时间 / 纵轴里程' : '提示：悬停或点击任意站点行，查看南下 V6533 与北上 V6534 精确到发时刻与往返间隔', { s: N ? 10 : 11.5, f: C.muted });
-    // 交互热区
     stops.forEach(st => {
       const Y = y(st.km);
       const stay = st.sa != null && st.nd != null ? st.nd - st.sa : null;
@@ -570,81 +629,83 @@
     if (INTER.journal) INTER.journal(box.querySelector('.mk-journal'), N);
   };
 
-  /* ---------- 图 7：出版级 SVG 双联图——1995 定价基准 × 十年沿线收入增长 & 每公里单价对比 ---------- */
+  /* ---------- 图 7：暖纸档案段·1995 红头电报文物展陈 × 十年收入与红墨笔触运价图 ---------- */
   INTER.archive = (box, N) => {
     const a = D.t29 && D.t29.archive1995;
     if (!a) return;
     const { T, svg, P, hit } = window.KIT;
-    const W = Math.max(300, Math.round(box.clientWidth || (N ? 350 : 940)));
-    // 左联：2016–2025 越西农村居民年人均可支配收入折线 + 底部 31 年 12.5 元基准注记
-    // 右联：0–0.55 元/公里单价对比条形图（窄屏上下排布）
-    const p1W = N ? W : Math.round(W * 0.58), p2X = N ? 0 : p1W + 32, p2W = N ? W : W - p2X;
-    const p1H = N ? 248 : 276, p2Y0 = N ? p1H + 34 : 0, p2H = N ? 196 : p1H;
-    const H = N ? p1H + 34 + p2H : p1H;
+    const W = Math.max(280, Math.round((N ? box.clientWidth : (box.clientWidth || 940) * 0.56) || 460));
+    const p1H = 228, p2Y0 = p1H + 24, p2H = 168, H = p2Y0 + p2H;
     let s = '';
-    // === 面板 A：十年沿线收入（0 基线）vs 纹丝不动的 12.5 元票价 ===
-    const L1 = 48, R1 = p1W - 18, T1 = 36, B1 = p1H - 42;
+    const L1 = 44, R1 = W - 14, T1 = 34, B1 = p1H - 36;
     const yrs = Object.keys(D.inc).map(Number).sort((u, v) => u - v);
     const xY = yr => L1 + (yr - 2016) / 9 * (R1 - L1);
     const yV = v => B1 - v / 18000 * (B1 - T1);
     s += T(0, 16, '沿线农村收入十年翻倍（越西，元/年）', { s: N ? 12.5 : 13.5, w: 700, f: C.ink });
     [0, 5000, 10000, 15000].forEach(v => {
       const Y = yV(v);
-      s += `<path d="M${L1} ${Y.toFixed(1)}H${R1}" stroke="${v === 0 ? C.ink : C.line}" stroke-width="${v === 0 ? 1.2 : 0.8}"${v ? ' stroke-dasharray="2 3"' : ''}/>`;
+      s += `<path d="M${L1} ${Y.toFixed(1)}H${R1}" stroke="${v === 0 ? C.ink : C.line}" stroke-width="${v === 0 ? 1.2 : 0.85}"${v ? ' stroke-dasharray="2 3"' : ''}/>`;
       s += T(L1 - 6, Y + 4, v ? (v / 1000) + 'k' : '0', { a: 'end', s: 11, f: C.muted });
     });
-    // 2016–2022 实线 + 2022–2024 虚线（缺 2023 公报点，不强行插值）+ 2024–2025 实线
     const pts1 = yrs.filter(yr => yr <= 2022).map(yr => [xY(yr), yV(D.inc[yr])]);
     const pts2 = yrs.filter(yr => yr >= 2024).map(yr => [xY(yr), yV(D.inc[yr])]);
-    s += `<path d="${P(pts1)}L${pts1[pts1.length - 1][0].toFixed(1)} ${B1}L${L1} ${B1}Z" fill="#2f5a45" opacity=".09"/>`;
-    s += `<path d="${P(pts1)}" fill="none" stroke="${C.green2}" stroke-width="2.6"/>`;
+    s += `<path d="${P(pts1)}L${pts1[pts1.length - 1][0].toFixed(1)} ${B1}L${L1} ${B1}Z" fill="${C.green2}" opacity=".12"/>`;
+    s += `<path d="${P(pts1)}" fill="none" stroke="${C.green2}" stroke-width="2.8"/>`;
     s += `<line x1="${xY(2022).toFixed(1)}" y1="${yV(D.inc[2022]).toFixed(1)}" x2="${xY(2024).toFixed(1)}" y2="${yV(D.inc[2024]).toFixed(1)}" stroke="${C.green2}" stroke-width="2" stroke-dasharray="4 4"/>`;
-    s += `<path d="${P(pts2)}" fill="none" stroke="${C.green2}" stroke-width="2.6"/>`;
+    s += `<path d="${P(pts2)}" fill="none" stroke="${C.green2}" stroke-width="2.8"/>`;
     yrs.forEach(yr => {
       const X = xY(yr), Y = yV(D.inc[yr]);
-      s += `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${yr === 2016 || yr === 2025 ? 4.2 : 2.8}" fill="${C.hi}" stroke="${C.green2}" stroke-width="2"/>`;
+      s += `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${yr === 2016 || yr === 2025 ? 4.4 : 3}" fill="#fffaf0" stroke="${C.green2}" stroke-width="2.2"/>`;
       s += hit(X - 10, T1, 20, B1 - T1, `<b>${yr} 年 · 越西县</b><br>农村居民年人均可支配收入：<b>${D.inc[yr].toLocaleString('en-US')} 元</b>`);
     });
-    s += T(xY(2016) + 2, yV(D.inc[2016]) - 14, '7,757 元', { s: 11.5, w: 700, f: C.green2, h: 4 });
-    s += T(xY(2025) - 2, yV(D.inc[2025]) - 10, '16,135 元', { a: 'end', s: 12, w: 700, f: C.green2, h: 4 });
+    s += T(xY(2016) + 2, yV(D.inc[2016]) - 13, '7,757 元', { s: 11.5, w: 700, f: C.green2, h: 3 });
+    s += T(xY(2025) - 2, yV(D.inc[2025]) - 11, '16,135 元', { a: 'end', s: 12.5, w: 700, f: C.green2, h: 3 });
     [2016, 2018, 2020, 2022, 2025].forEach(yr => { s += T(xY(yr), B1 + 16, yr, { a: 'middle', s: 11, f: C.muted }); });
-    // 底部 31 年 12.5 元纹丝不动水平线 + 1995 档案注记
     const yFare = B1 - 5;
-    s += `<line x1="${L1}" y1="${yFare}" x2="${R1}" y2="${yFare}" stroke="${C.red}" stroke-width="2.4"/>`;
-    s += T(R1, yFare - 9, '普雄—西昌硬座 12.5 元（1995 年至今 31 年未变）', { a: 'end', s: N ? 10.5 : 11.5, w: 700, f: C.red, h: 4 });
-    s += T(L1, B1 + 33, '虚线为 2023 年公报缺失段（未插值）', { s: 10.5, f: C.muted });
+    s += `<line x1="${L1}" y1="${yFare}" x2="${R1}" y2="${yFare}" stroke="${C.red}" stroke-width="2.8"/>`;
+    s += T(R1, yFare - 9, '普雄—西昌硬座 12.5 元（31 年纹丝不动）', { a: 'end', s: N ? 10.5 : 11.5, w: 700, f: C.red, h: 3 });
+    s += T(L1, B1 + 31, '虚线为 2023 年公报缺失段（未插值）', { s: 10.5, f: C.muted });
 
-    // === 面板 B：同一把尺子——0–0.55 元/公里运价标准对比 ===
-    const L2 = p2X, R2 = p2X + p2W - 10, xR = v => L2 + v / 0.55 * (R2 - L2);
-    const by1 = p2Y0 + 74, by2 = p2Y0 + 148, axisY = p2Y0 + (N ? 172 : 206);
+    const L2 = 0, R2 = W - 12, xR = v => L2 + v / 0.55 * (R2 - L2);
+    const by1 = p2Y0 + 54, by2 = p2Y0 + 114, axisY = p2Y0 + 154;
+    const brush = (x0, y0, w, h, col, op = 1) => {
+      const r = Math.max(8, w);
+      return `<path d="M${x0} ${y0 + 2} Q${x0 + r * .35} ${y0 - 1.5} ${x0 + r * .7} ${y0 + 1} L${x0 + r} ${y0 + 3} Q${x0 + r + 3} ${y0 + h * .5} ${x0 + r - 2} ${y0 + h - 1} Q${x0 + r * .55} ${y0 + h + 1.5} ${x0} ${y0 + h - 2} Z" fill="${col}" opacity="${op}"/>`;
+    };
     s += T(L2, p2Y0 + 16, '每公里运价标尺（元 / 人公里）', { s: N ? 12.5 : 13.5, w: 700, f: C.ink });
     [0, 0.1, 0.2, 0.3, 0.4, 0.5].forEach(v => {
       const X = xR(v);
-      s += `<path d="M${X.toFixed(1)} ${p2Y0 + 34}V${axisY - 14}" stroke="${v === 0 ? C.ink : C.line}" stroke-width="${v === 0 ? 1.2 : 0.8}"${v ? ' stroke-dasharray="2 3"' : ''}/>`;
+      s += `<path d="M${X.toFixed(1)} ${p2Y0 + 30}V${axisY - 14}" stroke="${v === 0 ? C.ink : C.line}" stroke-width="${v === 0 ? 1.2 : 0.85}"${v ? ' stroke-dasharray="2 3"' : ''}/>`;
       s += T(X, axisY, v === 0 ? '0' : v.toFixed(1), { a: v === 0 ? 'start' : 'middle', s: 11, f: C.muted });
     });
-    // 慢车条
-    s += T(L2, by1 - 12, 'V6533 普速慢车（计电〔1995〕126 号）', { s: 12, w: 700, f: C.red });
     const wS = xR(a.rateSlow) - L2;
-    s += `<rect x="${L2}" y="${by1}" width="${wS.toFixed(1)}" height="22" fill="${C.red}"/>`;
-    s += T(L2 + wS + 8, by1 + 15, '0.05861 元/公里', { s: 12.5, w: 700, f: C.red });
-    // 高铁条（区间：0.42 实心 + 0.42–0.51 浅蓝区间）
-    s += T(L2, by2 - 12, '当代高铁二等座（约为慢车 7.2–8.7 倍）', { s: 12, w: 700, f: C.blue });
+    s += T(L2, by1 - 9, 'V6533 普速慢车（1995 年至今未调）', { s: 12, w: 700, f: C.red });
+    s += brush(L2, by1, wS, 20, '#a92c22');
+    s += T(L2 + wS + 10, by1 + 14, '0.05861 元/公里', { s: 12.5, w: 700, f: C.red });
     const wF1 = xR(a.rateFastMin) - L2, wF2 = xR(a.rateFastMax) - L2;
-    s += `<rect x="${L2}" y="${by2}" width="${wF1.toFixed(1)}" height="22" fill="${C.blue}"/>`;
-    s += `<rect x="${(L2 + wF1).toFixed(1)}" y="${by2}" width="${(wF2 - wF1).toFixed(1)}" height="22" fill="${C.blue}" opacity=".38"/>`;
-    s += T(L2 + wF1 - 6, by2 + 15, '0.42–0.51', { a: 'end', s: 12, w: 700, f: '#fffaf0' });
-    if (!N) {
-      s += T(L2, axisY + 26, '1995 年全国城镇/农村人均收入：3,893 / 1,578 元', { s: 11, f: C.muted });
-      s += T(L2, axisY + 44, '2025 年全国居民人均可支配收入：43,377 元（口径不同，仅作年代参照）', { s: 11, f: C.muted });
-    }
-    box.innerHTML = `<div class="ar-pub">
-      <div class="ar-svg">${svg(W, H, s)}</div>
-      <details class="ar-doc-inline">
-        <summary><span class="s-open">收起 1995 年《计电〔1995〕126 号》档案原句</span><span class="s-closed">展开 1995 年《计电〔1995〕126 号》档案原句（1995 年 10 月 1 日执行）</span></summary>
-        <blockquote>${a.quote}</blockquote>
-        ${N ? `<p class="ar-era-m">年代参照（口径不同不做换算）：1995 年全国城镇/农村人均收入 3,893 / 1,578 元 → 2025 年全国居民人均可支配收入 43,377 元。</p>` : ''}
-      </details>
+    s += T(L2, by2 - 9, '当代高铁二等座（约为慢车 7.2–8.7 倍）', { s: 12, w: 700, f: C.blue });
+    s += brush(L2, by2, wF2, 20, '#4d6f88', .32);
+    s += brush(L2, by2, wF1, 20, '#4d6f88', .9);
+    s += T(L2 + wF1 - 8, by2 + 14, '0.42–0.51', { a: 'end', s: 12, w: 700, f: '#fffaf0' });
+
+    box.innerHTML = `<div class="ar-stage">
+      <article class="ar-relic">
+        <div class="ar-relic-bar"><span>计电〔一九九五〕一二六号</span></div>
+        <div class="ar-relic-body">
+          <div class="ar-relic-top">
+            <span class="ar-relic-org">国家计委 · 铁道部联合签发</span>
+            <span class="ar-relic-seal">原始档案</span>
+          </div>
+          <div class="ar-relic-date">1995 年 10 月 1 日起执行</div>
+          <div class="ar-relic-num"><b>5.861</b><span>分 / 人公里</span></div>
+          <blockquote class="ar-relic-quote">${a.quote}</blockquote>
+          <div class="ar-relic-eras">
+            <div><em>1995 年</em><span>全国城镇 / 农村人均收入 3,893 / 1,578 元</span></div>
+            <div><em>2025 年</em><span>全国居民人均可支配收入 43,377 元（口径不同，仅作年代参照）</span></div>
+          </div>
+        </div>
+      </article>
+      <div class="ar-svg-warm">${svg(W, H, s)}</div>
     </div>`;
   };
 
@@ -760,20 +821,21 @@
       c.fillStyle = '#241c16'; c.fillRect(sbx, sby, sbw, 2); c.fillRect(sbx, sby - 4, 2, 6); c.fillRect(sbx + sbw - 2, sby - 4, 2, 6);
       c.font = '600 11px "PingFang SC",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'bottom';
       c.fillText('10 公里', sbx + sbw / 2, sby - 3);
-      // 图例条（手机端叠加规划时自动双行排布，绝不裁切）
+      // 图例条（贴齐底边并带细顶线，杜绝底图铁轨线头从下方探出）
       const twoRow = N && showPlan;
-      const lgH = twoRow ? 40 : 22, lgY = H - lgH - 8;
-      c.fillStyle = 'rgba(243,236,219,.92)'; c.fillRect(8, lgY, W - 16, lgH);
+      const lgH = twoRow ? 46 : 28, lgY = H - lgH;
+      c.fillStyle = 'rgba(243,236,219,.96)'; c.fillRect(0, lgY, W, lgH);
+      c.fillStyle = '#d7cab0'; c.fillRect(0, lgY, W, 1);
       c.font = `600 ${N ? 11 : 11.5}px "PingFang SC",sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle';
-      c.fillStyle = '#1f4436'; c.fillText('━ 老慢车（15 站）', 16, lgY + 11);
-      c.fillStyle = '#a92c22'; c.fillText('━ 新成昆动车（4 站）', N ? 140 : 132, lgY + 11);
+      c.fillStyle = '#1f4436'; c.fillText('━ 老慢车（15 站）', 12, lgY + 14);
+      c.fillStyle = '#a92c22'; c.fillText('━ 新成昆动车（4 站）', N ? 136 : 132, lgY + 14);
       if (showPlan) {
         if (twoRow) {
-          c.fillStyle = '#8f6218'; c.fillText('┅ 在建金西高速示意', 16, lgY + 29);
-          c.fillStyle = '#6b5e50'; c.fillText('┅ 乐西高速（东侧背景）', 140, lgY + 29);
+          c.fillStyle = '#8f6218'; c.fillText('┅ 在建金西高速示意', 12, lgY + 33);
+          c.fillStyle = '#6b5e50'; c.fillText('┅ 乐西高速（东侧背景）', 136, lgY + 33);
         } else {
-          c.fillStyle = '#8f6218'; c.fillText('┅ 在建金西高速示意', 266, lgY + 11);
-          if (W > 460) { c.fillStyle = '#6b5e50'; c.fillText('┅ 乐西高速（东侧背景）', 392, lgY + 11); }
+          c.fillStyle = '#8f6218'; c.fillText('┅ 在建金西高速示意', 266, lgY + 14);
+          if (W > 460) { c.fillStyle = '#6b5e50'; c.fillText('┅ 乐西高速（东侧背景）', 392, lgY + 14); }
         }
       }
     };
@@ -826,6 +888,11 @@
         <p>${c.detail}</p>
       </div>`;
     };
+    const TASK_ICO = [
+      '<svg class="mx-tico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8h10l-1.2 8H6.2L5 8zm2-3a3 3 0 0 1 6 0v3H7V5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+      '<svg class="mx-tico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H16v12H5.5A1.5 1.5 0 0 1 4 14.5v-9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 7.5h6M7 10.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+      '<svg class="mx-tico" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="6" width="12" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 6V4.5A1.5 1.5 0 0 1 9 3h2a1.5 1.5 0 0 1 1.5 1.5V6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+    ];
     const renderTable = () => {
       wrap.innerHTML = `<table class="mx-tbl">
         <thead><tr>
@@ -834,7 +901,7 @@
         </tr></thead>
         <tbody>
           ${mx.tasks.map((t, ti) => `<tr>
-            <th scope="row" class="mx-col-task"><b>${t.label}</b><span>${t.sub}</span></th>
+            <th scope="row" class="mx-col-task"><div class="mx-th-in">${TASK_ICO[ti] || ''}<div><b>${t.label}</b><span>${t.sub}</span></div></div></th>
             ${t.cells.map((c, ci) => {
               const [sym] = SYM[c.st], on = sel.ti === ti && sel.ci === ci;
               return `<td class="st-${c.st}${on ? ' on' : ''}">

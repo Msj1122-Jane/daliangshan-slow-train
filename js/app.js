@@ -49,9 +49,15 @@
   };
 
   /* ---------- 舞台 ---------- */
-  const stages = $$('.stage').map(el => ({ el, pin: $('.pin', el), k: el.dataset.stage, g: $('.gfx', el), li: $$('.steps li', el), up: null, n: $$('.steps li', el).length, i: -1 }));
-  const travel = s => s.el.offsetHeight - s.pin.offsetHeight;
+  const stages = $$('.stage').map(el => ({ el, pin: $('.pin', el), k: el.dataset.stage, g: $('.gfx', el), li: $$('.steps li', el), up: null, n: $$('.steps li', el).length, i: -1, su: el.classList.contains('st-scrollup'), lane: el.classList.contains('st-cars') || el.classList.contains('st-marey') }));
+  const travel = s => Math.max(1, s.el.offsetHeight - s.pin.offsetHeight);
+  const focusOf = s => s.lane ? VH * .80 : VH * .56;
   const stepTo = (s, i) => {
+    if (s.su && s.li[i]) {
+      const r = s.li[i].getBoundingClientRect();
+      const top = scrollY + r.top - focusOf(s) + r.height / 2;
+      return scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
+    }
     // 让跳转落在每步稳定的读数区间，首步保留两车同时起跑的画面。
     const fraction = { hour: [.18, .58, .88], door: [.81, .65, .55, .88] }[s.k]?.[i]
       ?? (i === s.n - 1 ? .88 : .5);
@@ -81,7 +87,34 @@
   const build = s => { const r = s.g.getBoundingClientRect(); if (r.width < 10 || r.height < 10) return; s.up = window.STAGE[s.k](s.g, Math.round(r.width), Math.round(r.height), r.width <= 760); s.i = -1; };
   const drawStages = () => stages.forEach(s => {
     const r = s.el.getBoundingClientRect(); if (r.bottom < -VH || r.top > VH * 2) return; if (!s.up) build(s); if (!s.up) return;
-    const p = clamp(-r.top / travel(s), 0, .9999) * s.n, i = Math.floor(p); s.p = p; s.up(p);
+    let p, i;
+    if (s.su) {
+      const fy = focusOf(s);
+      const cs = s.li.map(l => { const lr = l.getBoundingClientRect(); return lr.top + lr.height * .5; });
+      // 用每张卡片中心相对焦点线的位置直接计算连续进度 p，确保卡片 i 停在焦点时 p 精确等于 i + 0.5（绝不图文错位）
+      if (cs[0] >= fy) {
+        p = clamp(.5 - (cs[0] - fy) / Math.max(120, VH * .45) * .5, 0, .5);
+      } else if (cs[cs.length - 1] <= fy) {
+        p = clamp(s.n - .5 + (fy - cs[cs.length - 1]) / Math.max(120, VH * .35) * .49, s.n - .5, s.n - .001);
+      } else {
+        p = 0;
+        for (let k = 0; k < cs.length - 1; k++) {
+          if (cs[k] <= fy && fy <= cs[k + 1]) {
+            p = k + .5 + (fy - cs[k]) / Math.max(1, cs[k + 1] - cs[k]);
+            break;
+          }
+        }
+      }
+      i = clamp(Math.floor(p), 0, s.n - 1);
+      // 底部阅读槽舞台：滚过焦点区进入上方画面的旧卡自动淡出，永不遮挡车厢与图表
+      if (s.lane) {
+        s.li.forEach((l, k) => l.classList.toggle('past', cs[k] < fy - Math.max(76, VH * .11)));
+      }
+    } else {
+      p = clamp(-r.top / travel(s), 0, .9999) * s.n;
+      i = Math.floor(p);
+    }
+    s.p = p; s.up(p);
     if (i === s.i) return;
     s.li.forEach((l, k) => l.classList.toggle('on', k === i));
     s.i = i;

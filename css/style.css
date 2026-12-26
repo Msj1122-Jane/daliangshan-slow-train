@@ -13,7 +13,15 @@
 @supports (height: 1svh) { :root { --vh: 1svh; } }
 * { box-sizing: border-box; }
 html { background: var(--paper); -webkit-text-size-adjust: 100%; }
-body { margin: 0; font-family: var(--serif); color: var(--ink); background: linear-gradient(rgba(243,236,219,.72), rgba(243,236,219,.72)), var(--paper) url(../img/ui/grain.png); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; font-family: var(--serif); color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(143,98,56,.048) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143,98,56,.048) 1px, transparent 1px),
+    linear-gradient(rgba(243,236,219,.74), rgba(243,236,219,.74)),
+    url(../img/ui/grain.png);
+  background-size: 28px 28px, 28px 28px, auto, auto;
+  -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; }
 a { color: var(--red); }
 h1, h2, h3, p, ol, dl, dd, figure { margin: 0; padding: 0; }
@@ -86,7 +94,10 @@ sup.ref i { font-style: normal; color: #b09a85; }
 .fig, .stage { margin: clamp(56px, 9vh, 92px) auto clamp(20px, 3vh, 28px); }
 .fig { max-width: calc(var(--wide) + 48px); padding: 0 24px; margin-bottom: clamp(56px, 9vh, 92px); }
 .ft { font: 700 clamp(21px, 2.15vw, 29px)/1.45 var(--serif); color: var(--ink); text-align: center; letter-spacing: .01em; }
-.fn { display: table; margin: 0 auto 10px; font: 600 13px/1 var(--sans); letter-spacing: .12em; color: #f6ead0; background: var(--red); padding: 6px 10px; }
+.fn { display: inline-flex; align-items: center; gap: 8px; margin: 0 auto 12px; font: 700 12.5px/1 var(--sans); letter-spacing: .16em; color: #fffaf0; background: var(--green2); padding: 6px 14px; border-radius: 2px; position: relative; }
+.ft .fn { display: table; }
+.ft .fn::before, .ft .fn::after { content: "◆"; font-size: 8px; color: var(--gold2); margin: 0 8px; vertical-align: 1px; }
+.fn.fn-i { background: var(--red); }
 .unit { margin: 10px auto 0; max-width: 720px; font: 400 14px/1.7 var(--sans); color: var(--muted); text-align: center; text-wrap: balance; }
 .fig .gfx { margin-top: 22px; }
 .foot { max-width: calc(var(--col) + 48px); margin: 0 auto; padding: 0 24px; font: 400 13px/1.75 var(--sans); color: var(--muted); }
@@ -637,6 +648,8 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 .mx-tbl thead th.mx-col-task { text-align: left; }
 .mx-tbl tbody tr + tr { border-top: 1px solid #d7cab0; }
 .mx-tbl tbody th.mx-col-task { text-align: left; padding: 14px 12px 14px 0; vertical-align: middle; width: 32%; }
+.mx-th-in { display: flex; align-items: flex-start; gap: 8px; }
+.mx-tico { width: 20px; height: 20px; flex: none; color: var(--green2); margin-top: 2px; }
 .mx-tbl tbody th.mx-col-task b { display: block; font-size: 14.5px; color: var(--ink); }
 .mx-tbl tbody th.mx-col-task span { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); margin-top: 2px; line-height: 1.45; }
 .mx-tbl tbody td { padding: 6px 2px; text-align: center; vertical-align: middle; transition: background .15s; }
@@ -657,9 +670,961 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
 @media (max-width: 680px) {
   .mx-legend em { margin-left: 0; width: 100%; }
   .mx-tbl tbody th.mx-col-task { width: 26%; padding: 10px 6px 10px 0; }
+  .mx-tico { display: none; }
   .mx-tbl tbody th.mx-col-task b { font-size: 12.5px; }
   .mx-tbl tbody th.mx-col-task span { display: none; }
   .mx-tbl thead th { font-size: 11.5px; padding: 8px 2px; }
   .mx-ic { width: 22px; height: 22px; }
   .mx-dot em { font-size: 10px; }
+}
+
+/* ==========================================================================
+   出版级暖纸视觉全面升级：滚动上滑浮卡 · 人物气泡 · 水位图+桑基 · S型手账 · 1995文物
+   ========================================================================== */
+
+/* ---------- 暖砂纸色温和节奏切换（第三程：1995 年的 12.5 元，全程保持人文暖调） ---------- */
+.ch-warm {
+  position: relative;
+  padding-bottom: 48px;
+  background: linear-gradient(180deg, rgba(243,236,219,0) 0, rgba(226,212,182,.42) 140px, rgba(226,212,182,.42) calc(100% - 140px), rgba(243,236,219,0) 100%);
+}
+.ch-warm .open::after { background: linear-gradient(180deg, rgba(236,225,200,0), rgba(236,225,200,.92) 92%); }
+
+/* ---------- 《算力之渴》风格：图钉住 100vh，紧凑纸卡随滚动向上滑过 ---------- */
+.stage.st-scrollup {
+  height: auto;
+  overflow: visible;
+  margin-bottom: 18px;
+}
+.st-scrollup .pin {
+  position: sticky;
+  top: 0;
+  height: calc(100 * var(--vh));
+  z-index: 1;
+  padding: clamp(18px, 3.2vh, 34px) 0 clamp(14px, 2.4vh, 24px);
+}
+.st-scrollup .live-kpi {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 10px auto 0;
+  padding: 5px 16px;
+  background: rgba(255,250,240,.92);
+  border: 1px solid #d7c7a5;
+  border-left: 3.5px solid var(--red);
+  border-radius: 3px;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 3px 12px rgba(36,28,22,.08);
+}
+.st-scrollup .live-kpi b {
+  font: 900 clamp(18px, 2vw, 26px)/1.15 var(--title);
+  color: var(--red);
+}
+.st-scrollup .live-kpi span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green2);
+}
+.st-scrollup .steps {
+  display: block;
+  position: relative;
+  z-index: 6;
+  margin-top: calc(-100 * var(--vh));
+  padding: 46vh 20px 36vh;
+  max-width: 500px;
+  margin-inline: auto;
+  pointer-events: none;
+}
+.st-scrollup .steps li {
+  grid-area: auto;
+  visibility: visible;
+  opacity: .56;
+  transform: translateY(0);
+  transition: opacity .28s ease, box-shadow .28s ease, border-color .28s ease;
+  pointer-events: auto;
+  margin-bottom: 54vh;
+  padding: 16px 20px 18px;
+  background: rgba(255,250,240,.93);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid #d5c5a3;
+  border-left: 4px solid var(--green2);
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(36,28,22,.11);
+  font: 400 16.5px/1.75 var(--serif);
+  color: var(--ink);
+}
+.st-scrollup .steps li:last-child { margin-bottom: 0; }
+.st-scrollup .steps li.on {
+  opacity: 1;
+  border-left-color: var(--red);
+  box-shadow: 0 14px 34px rgba(36,28,22,.18);
+}
+.st-scrollup .steps li .st-badge {
+  display: inline-block;
+  margin-bottom: 7px;
+  padding: 2px 8px;
+  background: rgba(31,68,54,.09);
+  color: var(--green2);
+  border-radius: 2px;
+  font: 700 11.5px/1.4 var(--sans);
+  letter-spacing: .08em;
+}
+.st-scrollup .steps li.on .st-badge {
+  background: rgba(169,44,34,.11);
+  color: var(--red);
+}
+.st-scrollup .steps li p { margin: 0; }
+.st-scrollup .steps li mark {
+  background: rgba(185,132,42,.24);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 2px;
+}
+/* 桌面端：图 2 地图把标题、动态指标、上滑卡片全部稳稳留在左栏，完全不遮挡右侧地图 */
+@media (min-width: 900px) {
+  .st-map.st-scrollup .pin { justify-content: flex-start; padding-top: clamp(32px, 6vh, 64px); }
+  .st-map.st-scrollup .ft { text-align: left; }
+  .st-map.st-scrollup .live-kpi {
+    width: min(390px, 32vw);
+    margin-left: max(56px, calc(50vw - 600px));
+    margin-right: 0;
+    margin-top: 16px;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 14px;
+  }
+  .st-map.st-scrollup .steps {
+    width: min(390px, 32vw);
+    max-width: none;
+    margin-left: max(56px, calc(50vw - 600px));
+    margin-right: 0;
+    padding: 48vh 0 34vh;
+  }
+  .st-cars.st-scrollup .gfx {
+    flex: 0 0 auto;
+    height: clamp(270px, 44vh, 360px);
+  }
+  .st-marey.st-scrollup .gfx {
+    flex: 0 0 auto;
+    height: clamp(300px, 46vh, 390px);
+  }
+  .st-cars.st-scrollup .steps,
+  .st-marey.st-scrollup .steps {
+    max-width: 680px;
+    margin-inline: auto;
+    padding-top: 76vh;
+    padding-bottom: 18vh;
+  }
+  .st-cars.st-scrollup .steps li,
+  .st-marey.st-scrollup .steps li {
+    padding: 13px 18px;
+    font-size: 15.5px;
+    line-height: 1.65;
+    margin-bottom: 52vh;
+  }
+}
+.st-cars.st-scrollup .steps li.past,
+.st-marey.st-scrollup .steps li.past {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+}
+@media (max-width: 899px) {
+  .st-scrollup .pin { padding-top: 46px; }
+  .st-scrollup .live-kpi { max-width: calc(100vw - 28px); padding: 4px 12px; gap: 6px; }
+  .st-scrollup .live-kpi b { font-size: 15.5px; }
+  .st-scrollup .live-kpi span { font-size: 11px; }
+  .st-cars.st-scrollup .gfx { flex: 0 0 auto; height: clamp(205px, 31vh, 260px); }
+  .st-marey.st-scrollup .gfx { flex: 0 0 auto; height: clamp(255px, 37vh, 315px); }
+  .st-cars.st-scrollup .steps,
+  .st-marey.st-scrollup .steps { padding: 74vh 14px 18vh; max-width: 440px; }
+  .st-map.st-scrollup .steps { padding: 54vh 14px 28vh; max-width: 440px; }
+  .st-scrollup .steps li { padding: 12px 14px; font-size: 14.5px; line-height: 1.6; margin-bottom: 48vh; }
+}
+.st-marey .gfx { padding: 0 12px; }
+.i-journal-scroll { margin-top: 12px; }
+.i-journal-scroll .ibox { margin-top: 8px; }
+
+/* ---------- 澎湃《大白菜》风格：手绘人物头像对话气泡 ---------- */
+.voice {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: calc(var(--col) + 48px);
+  margin: 26px auto;
+  padding: 0 24px;
+}
+.split .voice { padding: 0; margin: 18px 0 0; }
+.voice img {
+  width: 68px;
+  height: 68px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #fffaf0;
+  box-shadow: 0 0 0 1.5px var(--gold), 0 4px 12px rgba(36,28,22,.14);
+  background: #f5ebd4;
+}
+.voice blockquote {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: 14px 18px 12px;
+  background: #fffaf0;
+  border: 1px solid #d9c9a6;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(36,28,22,.07);
+}
+.voice blockquote::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  background: #fffaf0;
+  border-left: 1px solid #d9c9a6;
+  border-bottom: 1px solid #d9c9a6;
+  transform: rotate(45deg);
+}
+.voice blockquote p {
+  font: 500 16.5px/1.75 var(--serif);
+  color: var(--ink);
+  text-align: left;
+}
+.voice cite {
+  display: block;
+  margin-top: 7px;
+  font: 600 12px/1.4 var(--sans);
+  font-style: normal;
+  color: var(--earth);
+  letter-spacing: .04em;
+}
+@media (max-width: 640px) {
+  .voice { gap: 12px; padding: 0 18px; }
+  .voice img { width: 54px; height: 54px; }
+  .voice blockquote { padding: 11px 14px; }
+  .voice blockquote p { font-size: 15.5px; }
+}
+
+/* ---------- 宏观数字呼吸条 & 浅色现场水印国家规模横幅 ---------- */
+.stat-band {
+  max-width: 960px;
+  margin: clamp(30px, 5vh, 48px) auto;
+  padding: 22px 24px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.stat-warm {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  background: rgba(255,250,240,.74);
+  text-align: center;
+}
+.stat-warm > div + div { border-left: 1px dashed var(--line); }
+.stat-band b {
+  display: block;
+  font: 900 clamp(28px, 3.4vw, 44px)/1.1 var(--title);
+  color: var(--red);
+}
+.stat-band b i {
+  font-style: normal;
+  font: 700 0.42em/1 var(--sans);
+  margin-left: 3px;
+  color: var(--ink);
+}
+.stat-band span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.stat-nation {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d5c5a3;
+  border-top: 3px solid var(--green2);
+  border-radius: 4px;
+  padding: 22px 24px 24px;
+  background:
+    linear-gradient(135deg, rgba(247,241,226,.91), rgba(243,236,219,.86)),
+    url(../img/photos/10-green-carriage.jpg) center / cover no-repeat;
+  box-shadow: 0 8px 24px rgba(36,28,22,.08);
+}
+.sn-iso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(31,68,54,.24);
+  color: var(--green2);
+}
+.sn-iso .iso-tr { width: 28px; height: 14px; opacity: .85; }
+.sn-iso span {
+  margin-left: 8px;
+  font: 700 12px/1.3 var(--sans);
+  letter-spacing: .08em;
+  color: var(--green2);
+}
+.sn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  text-align: center;
+}
+.sn-grid > div + div { border-left: 1px solid rgba(31,68,54,.16); }
+.stat-nation .sn-grid b { color: var(--green2); }
+.stat-nation .sn-grid > div:first-child b { color: var(--red); }
+@media (max-width: 720px) {
+  .stat-warm { grid-template-columns: 1fr; gap: 14px; margin-inline: 16px; }
+  .stat-warm > div + div { border-left: 0; border-top: 1px dashed var(--line); padding-top: 12px; }
+  .stat-nation { margin-inline: 16px; padding: 18px 14px; }
+  .sn-grid { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; }
+  .sn-grid > div + div { border-left: 0; }
+  .sn-iso .iso-tr:nth-child(n+6) { display: none; }
+}
+
+/* ---------- 图 4：澎湃·美数课风水位卡片图 ＋ 破框水彩风物 ＋ RUC 双向桑基 ---------- */
+.pw-wrap { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.pw-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 42px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.pw-lg { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--ink); }
+.pw-lg span { display: inline-flex; align-items: center; gap: 6px; }
+.pw-lg i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+.pw-lg i.s1, .pw-lv.s1 { background: #2f5a45; }
+.pw-lg i.s2, .pw-lv.s2 { background: #c58e28; }
+.pw-lg i.s3, .pw-lv.s3 { background: #4d6f88; }
+.pw-callout {
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--red);
+  background: rgba(169,44,34,.08);
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+.pw-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.pw-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fffaf0;
+  border: 1px solid #d9cbb0;
+  border-top: 3px solid var(--blue);
+  border-radius: 4px;
+  padding: 0 14px 14px;
+  box-shadow: 0 5px 16px rgba(36,28,22,.06);
+}
+.pw-card.pw-hi { border-top-color: var(--green2); background: #fcf7eb; }
+.pw-top { text-align: center; padding-bottom: 10px; }
+.pw-art {
+  width: 82px;
+  height: 82px;
+  margin: -34px auto 4px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(36,28,22,.16));
+}
+.pw-no {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+.pw-top h4 {
+  margin: 3px 0 2px;
+  font: 900 20px/1.2 var(--title);
+  color: var(--ink);
+}
+.pw-elev {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--earth);
+}
+.pw-tank {
+  display: flex;
+  flex-direction: column;
+  height: 152px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(36,28,22,.14);
+  background: #eee4cf;
+}
+.pw-lv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fffaf0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  border-bottom: 1px solid rgba(255,250,240,.35);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.pw-lv:last-child { border-bottom: 0; }
+.pw-gdp {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+.pw-gdp b { font: 900 20px/1.1 var(--title); color: var(--ink); }
+.pw-gdp span { font-size: 11px; color: var(--muted); }
+.pw-goods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 8px;
+}
+.pw-goods i {
+  font-style: normal;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: rgba(47,90,69,.09);
+  color: var(--green2);
+}
+.pw-sankey {
+  background: #fbf6ea;
+  border: 1px solid #d8cab0;
+  border-radius: 4px;
+  padding: 14px 16px 10px;
+  margin-bottom: 14px;
+}
+.pw-sk-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--earth);
+  margin-bottom: 6px;
+}
+.pw-sk-head span:first-child { text-align: left; padding-left: 8px; color: var(--green2); }
+.pw-sk-head span:last-child { text-align: right; padding-right: 8px; color: var(--red); }
+.pw-sankey svg { display: block; width: 100%; height: auto; }
+@media (max-width: 840px) {
+  .pw-grid { grid-template-columns: repeat(2, 1fr); gap: 38px 12px; }
+  .pw-guide { margin-bottom: 36px; }
+}
+@media (max-width: 500px) {
+  .pw-card { padding: 0 10px 12px; }
+  .pw-art { width: 66px; height: 66px; margin-top: -28px; }
+  .pw-tank { height: 126px; }
+  .pw-lv { font-size: 10.5px; }
+  .pw-sankey { padding: 10px 8px 6px; overflow-x: auto; }
+  .pw-sk-head { font-size: 10.5px; white-space: nowrap; }
+  .pw-sankey svg { min-width: 560px; }
+}
+
+/* ---------- 方案 B：S 型蜿蜒《07:15–13:22 列车长一日值乘数据手账长卷》 ---------- */
+.sj-scroll {
+  position: relative;
+  background-color: #fbf5e6;
+  background-image:
+    linear-gradient(rgba(143,98,56,.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143,98,56,.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid #d5c4a1;
+  border-top: 4px solid var(--green2);
+  border-radius: 6px;
+  padding: 26px 26px 20px;
+  box-shadow: 0 10px 30px rgba(36,28,22,.1), inset 0 0 0 4px rgba(255,250,240,.65);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.sj-banner {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 28px;
+  padding-bottom: 18px;
+  border-bottom: 2px dashed #ccb88f;
+}
+.sj-bn-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--red);
+  color: var(--red);
+  background: rgba(169,44,34,.06);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  border-radius: 2px;
+}
+.sj-banner h4 {
+  margin: 10px 0 6px;
+  font: 900 clamp(19px, 2.2vw, 26px)/1.35 var(--title);
+  color: var(--green2);
+}
+.sj-banner p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.sj-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 8px 0 12px;
+}
+.sj-spine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 110px;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: .72;
+}
+.sj-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  width: 92%;
+}
+.sj-node.sj-left { align-self: flex-start; }
+.sj-node.sj-right { align-self: flex-end; }
+.sj-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 6px;
+  background: var(--green2);
+  color: #fffaf0;
+  border-radius: 6px;
+  border: 2px solid #fffaf0;
+  box-shadow: 0 4px 14px rgba(31,68,54,.26);
+}
+.sj-node.sj-right .sj-pin { background: var(--red); box-shadow: 0 4px 14px rgba(169,44,34,.24); }
+.sj-pin span {
+  font: 900 22px/1 var(--title);
+  color: var(--gold2);
+}
+.sj-pin em {
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.sj-sheet {
+  background: #fffcf4;
+  border: 1px solid #d9c8a6;
+  border-radius: 5px;
+  padding: 18px 20px;
+  box-shadow: 0 6px 20px rgba(36,28,22,.09);
+  position: relative;
+}
+.sj-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eadec4;
+}
+.sj-role {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--earth);
+  letter-spacing: .08em;
+}
+.sj-head h4 {
+  margin: 3px 0 0;
+  font: 900 clamp(19px, 2vw, 24px)/1.25 var(--title);
+  color: var(--ink);
+}
+.sj-stamp {
+  flex: none;
+  padding: 4px 10px;
+  border: 2px double var(--red);
+  border-radius: 4px;
+  color: var(--red);
+  font: 800 11.5px/1.3 var(--serif);
+  text-align: center;
+  transform: rotate(-6deg);
+  background: rgba(169,44,34,.04);
+  letter-spacing: .06em;
+}
+.sj-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+.sj-meta span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--green2);
+  background: rgba(47,90,69,.09);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+.sj-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.95fr);
+  gap: 18px;
+  align-items: start;
+}
+.sj-hand {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  font: 500 15px/1.9 "Kaiti SC", "STKaiti", "KaiTi", var(--serif);
+  color: #342920;
+  background: repeating-linear-gradient(transparent 0 27px, rgba(185,132,42,.22) 27px 28px);
+  border-left: 3px solid var(--gold);
+}
+.sj-receipt {
+  background: #f5ebd4;
+  border: 1px dashed #bfa981;
+  padding: 10px 12px;
+  border-radius: 3px;
+  position: relative;
+}
+.sj-rc-h {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--earth);
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #d9c7a4;
+}
+.sj-receipt table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.sj-receipt td {
+  padding: 4px 2px;
+  border-bottom: 1px dotted rgba(143,98,56,.28);
+  color: var(--ink);
+}
+.sj-receipt tr:last-child td { border-bottom: 0; }
+.sj-receipt td:last-child { text-align: right; color: var(--red); white-space: nowrap; }
+.sj-sticky {
+  background: #fbe8a6;
+  padding: 12px 14px;
+  border-radius: 2px;
+  box-shadow: 2px 4px 10px rgba(36,28,22,.12);
+  transform: rotate(-1.2deg);
+  font-size: 12.5px;
+  color: #3d2e14;
+}
+.sj-sticky b { display: block; margin-bottom: 6px; font-size: 13px; color: var(--red); }
+.sj-sticky ul { margin: 0; padding-left: 1.2em; line-height: 1.65; }
+.sj-elev {
+  background: #fffaf0;
+  border: 1px dashed #cbb894;
+  padding: 8px 10px 4px;
+  margin-bottom: 12px;
+  border-radius: 3px;
+}
+.sj-elev-k { font-size: 11px; font-weight: 700; color: var(--earth); margin-bottom: 2px; }
+.sj-elev svg { width: 100%; height: auto; }
+.sj-collage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.sj-polaroid {
+  position: relative;
+  flex: 1 1 120px;
+  max-width: 168px;
+  background: #fff;
+  padding: 7px 7px 10px;
+  border: 1px solid #e2d7c2;
+  box-shadow: 0 5px 14px rgba(36,28,22,.15);
+  transform: rotate(var(--rot, -1.5deg));
+  transition: transform .22s ease;
+}
+.sj-polaroid:hover { transform: rotate(0deg) scale(1.03); z-index: 2; }
+.sj-polaroid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 1px;
+}
+.sj-polaroid figcaption {
+  margin-top: 6px;
+  font: 500 11px/1.35 "Kaiti SC", "STKaiti", var(--sans);
+  color: #544638;
+  text-align: center;
+}
+.sj-tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 52px;
+  height: 15px;
+  transform: translateX(-50%) rotate(-3deg);
+  opacity: .78;
+  pointer-events: none;
+}
+.sj-tape.tape-blue { background: rgba(93,144,173,.65); }
+.sj-tape.tape-gold { background: rgba(212,163,68,.68); }
+.sj-tape.tape-green { background: rgba(65,122,94,.62); }
+.sj-tape.tape-red { background: rgba(186,74,64,.62); }
+.sj-sticker {
+  flex: 1 1 120px;
+  max-width: 160px;
+  text-align: center;
+}
+.sj-sticker img {
+  width: 112px;
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 4px 8px rgba(36,28,22,.16));
+}
+.sj-sticker figcaption {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--earth);
+}
+.sj-ticket {
+  position: relative;
+  background: #f8e5bb;
+  border: 1.5px solid var(--green2);
+  border-radius: 4px;
+  padding: 8px 12px;
+  color: var(--ink);
+  box-shadow: 0 3px 8px rgba(36,28,22,.1);
+}
+.sj-ticket::before, .sj-ticket::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #fffcf4;
+  border: 1.5px solid var(--green2);
+}
+.sj-ticket::before { left: -6px; }
+.sj-ticket::after { right: -6px; }
+.sj-tk-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--green2);
+  border-bottom: 1px dashed rgba(31,68,54,.35);
+  padding-bottom: 4px;
+}
+.sj-tk-top em { font-style: normal; background: var(--green2); color: #fffaf0; padding: 0 5px; border-radius: 2px; }
+.sj-tk-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 4px;
+  font: 900 17px/1.2 var(--title);
+}
+.sj-tk-mid i { font-style: normal; color: var(--red); font-size: 14px; }
+.sj-tk-bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.sj-tk-bot strong { font: 900 18px/1 var(--title); color: var(--red); }
+.sj-foot-note {
+  margin: 18px auto 0;
+  padding-top: 12px;
+  border-top: 1px dashed #ccb88f;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-width: 860px) {
+  .sj-scroll { padding: 18px 14px 16px; }
+  .sj-spine { left: 16px; width: 32px; transform: none; }
+  .sj-node, .sj-node.sj-left, .sj-node.sj-right {
+    width: 100%;
+    align-self: stretch;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-left: 26px;
+  }
+  .sj-pin {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 6px 12px;
+    width: fit-content;
+  }
+  .sj-pin span { font-size: 16px; }
+  .sj-pin em { margin-top: 0; }
+  .sj-sheet { padding: 14px; }
+  .sj-body { grid-template-columns: 1fr; gap: 14px; }
+  .sj-polaroid { max-width: 46%; }
+}
+
+/* ---------- 图 7：暖纸 1995 原始红头档案文物展陈 ＋ 红墨笔触运价图 ---------- */
+.ar-stage {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.9fr) minmax(0, 1.25fr);
+  gap: 22px;
+  align-items: stretch;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.ar-relic {
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  background-color: #f6ecd4;
+  background-image: repeating-linear-gradient(transparent 0 27px, rgba(169,44,34,.09) 27px 28px);
+  border: 1px solid #d4bf96;
+  border-radius: 4px;
+  box-shadow: 0 8px 22px rgba(36,28,22,.1);
+  overflow: hidden;
+}
+.ar-relic-bar {
+  flex: 0 0 42px;
+  background: var(--red);
+  color: #fffaf0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 6px;
+}
+.ar-relic-bar span {
+  writing-mode: vertical-rl;
+  font: 900 16px/1 var(--title);
+  letter-spacing: .24em;
+}
+.ar-relic-body {
+  flex: 1;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.ar-relic-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ar-relic-org {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: .04em;
+}
+.ar-relic-seal {
+  padding: 2px 7px;
+  border: 1.5px solid var(--red);
+  border-radius: 20px;
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 700;
+  transform: rotate(-5deg);
+}
+.ar-relic-date {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.ar-relic-num {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 8px 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--red);
+}
+.ar-relic-num b {
+  font: 900 clamp(36px, 4vw, 48px)/1 var(--title);
+  color: var(--red);
+}
+.ar-relic-num span {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ar-relic-quote {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  background: rgba(255,250,240,.78);
+  border-left: 3px solid var(--red);
+  font: 400 13.5px/1.75 var(--serif);
+  color: var(--ink);
+}
+.ar-relic-eras {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed #c8b38a;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.ar-relic-eras em {
+  display: inline-block;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--green2);
+  margin-right: 6px;
+}
+.ar-svg-warm {
+  background: #fffaf0;
+  border: 1px solid #d9cab0;
+  border-radius: 4px;
+  padding: 18px 18px 12px;
+  box-shadow: 0 6px 18px rgba(36,28,22,.06);
+  display: flex;
+  align-items: center;
+}
+.ar-svg-warm svg { width: 100%; height: auto; }
+@media (max-width: 840px) {
+  .ar-stage { grid-template-columns: 1fr; }
+  .ar-relic-bar { flex-basis: 34px; }
+  .ar-relic-bar span { font-size: 14px; letter-spacing: .16em; }
 }

@@ -375,118 +375,276 @@
       .catch(() => { status.textContent = '票面素材未能加载，请刷新重试。'; });
   };
 
-  /* ---------- 图 4：沿着海拔看凉山——四县产业结构 × 物产流向 ---------- */
-  INTER.produce = box => {
+  /* ---------- 图 4：出版级 SVG 组合图——北段四县市 2025 年三次产业结构 × GDP 体量 ---------- */
+  INTER.produce = (box, N) => {
     const t29 = D.t29;
     if (!t29) return;
-    const rows = t29.counties.map(c => `
-      <div class="pr-row">
-        <div class="pr-head">
-          <b>${c.n}</b><span class="pr-elev">${c.elev}</span>
-          <em class="pr-role">${c.role}</em>
-        </div>
-        <div class="pr-bar" aria-label="${c.n} 2025 年三次产业占比：一产 ${c.s1}%，二产 ${c.s2}%，三产 ${c.s3}%">
-          <i class="s1" style="width:${c.s1}%"><span>${c.s1 >= 14 ? '一产 ' + c.s1 + '%' : c.s1 + '%'}</span></i>
-          <i class="s2" style="width:${c.s2}%"><span>${c.s2 >= 14 ? '二产 ' + c.s2 + '%' : c.s2 + '%'}</span></i>
-          <i class="s3" style="width:${c.s3}%"><span>三产 ${c.s3}%</span></i>
-        </div>
-        <div class="pr-tags">${c.goods.map(g => `<span>${g}</span>`).join('')}</div>
-      </div>`).join('');
+    const { T, svg, hit } = window.KIT;
+    const W = Math.max(300, Math.round(box.clientWidth || (N ? 350 : 940)));
+    const rows = t29.counties;
+    const rh = N ? 62 : 56, top = N ? 54 : 58, bot = N ? 46 : 52;
+    const H = top + rows.length * rh + bot;
+    const L = N ? 80 : 128;
+    const barW = N ? W - L - 10 : Math.round((W - L) * 0.56);
+    const gdpL = L + barW + 34, gdpW = Math.max(100, W - gdpL - 54);
+    const xPct = p => L + p / 100 * barW;
+    const xGdp = g => gdpL + g / 900 * gdpW;
+    let s = '';
+    // 图例与副标题栏（出版级顶栏）
+    const lgY = 16;
+    const lgItems = N
+      ? [['#2f5a45', '一产(农牧)'], ['#b9842a', '二产(工业)'], ['#c8d2d6', '三产(服务)']]
+      : [['#2f5a45', '第一产业（农牧）'], ['#b9842a', '第二产业（工业建筑）'], ['#c8d2d6', '第三产业（商贸服务）']];
+    let lx = 0;
+    lgItems.forEach(([col, txt]) => {
+      s += `<rect x="${lx}" y="${lgY - 9}" width="10" height="10" rx="1.5" fill="${col}"/>`;
+      s += T(lx + 14, lgY, txt, { s: N ? 11 : 12.5, f: C.ink, w: 500 });
+      lx += (N ? 96 : 138);
+    });
+    if (!N) s += T(W, lgY, '按海拔由高到低排列 · 2025 年公报同口径', { a: 'end', s: 12, f: C.muted });
+    // 顶轴刻度与竖向细网格
+    s += `<path d="M0 ${top - 10}H${W}" stroke="${C.ink}" stroke-width="1.2"/>`;
+    [0, 25, 50, 75, 100].forEach(p => {
+      const X = xPct(p);
+      s += `<path d="M${X.toFixed(1)} ${top - 10}V${top + rows.length * rh}" stroke="${C.line}" stroke-dasharray="2 3" opacity=".8"/>`;
+      s += T(X, top - 16, p + '%', { a: p === 0 ? 'start' : p === 100 ? 'end' : 'middle', s: 11, f: C.muted });
+    });
+    if (!N) {
+      s += T(gdpL, top - 16, '2025 年 GDP（亿元）', { s: 11.5, f: C.muted, w: 600 });
+      [0, 400, 800].forEach(v => {
+        const X = xGdp(v);
+        s += `<path d="M${X.toFixed(1)} ${top - 10}V${top + rows.length * rh}" stroke="${C.line}" stroke-dasharray="2 3" opacity=".65"/>`;
+      });
+    }
+    rows.forEach((c, i) => {
+      const y0 = top + i * rh, cy = y0 + rh * 0.48, bh = 22;
+      if (i) s += `<path d="M0 ${y0}H${W}" stroke="${C.line}" opacity=".5"/>`;
+      const hi = i < 2;
+      s += T(0, cy - 2, c.n, { s: N ? 14 : 15.5, w: 700, f: hi ? C.green2 : C.ink });
+      s += T(0, cy + 14, N ? c.elev.replace(' 米', 'm') : c.elev, { s: N ? 10 : 11.5, f: hi ? C.red : C.muted });
+      // 三次产业堆叠条
+      const w1 = c.s1 / 100 * barW, w2 = c.s2 / 100 * barW, w3 = barW - w1 - w2;
+      s += `<rect x="${L}" y="${cy - bh / 2}" width="${w1.toFixed(1)}" height="${bh}" fill="#2f5a45"/>`;
+      s += `<rect x="${(L + w1).toFixed(1)}" y="${cy - bh / 2}" width="${w2.toFixed(1)}" height="${bh}" fill="#b9842a"/>`;
+      s += `<rect x="${(L + w1 + w2).toFixed(1)}" y="${cy - bh / 2}" width="${w3.toFixed(1)}" height="${bh}" fill="#c8d2d6"/>`;
+      if (w1 > 30) s += T(L + w1 / 2, cy + 4, c.s1 + '%', { a: 'middle', s: 11, w: 600, f: '#fffaf0' });
+      else s += T(L + w1 / 2, cy - bh / 2 - 4, c.s1 + '%', { a: 'middle', s: 10.5, w: 700, f: C.green2 });
+      if (w2 > 28) s += T(L + w1 + w2 / 2, cy + 4, c.s2 + '%', { a: 'middle', s: 11, w: 600, f: '#fffaf0' });
+      else s += T(L + w1 + w2 / 2, cy - bh / 2 - 4, c.s2 + '%', { a: 'middle', s: 10.5, w: 700, f: '#8f6218' });
+      if (w3 > 34) s += T(L + w1 + w2 + w3 / 2, cy + 4, c.s3 + '%', { a: 'middle', s: 11, w: 600, f: '#36454f' });
+      // 右侧 GDP 柱（桌面端）
+      if (!N) {
+        const gw = Math.max(6, c.gdp / 900 * gdpW);
+        s += `<rect x="${gdpL}" y="${cy - 8}" width="${gdpW}" height="16" fill="#ebe1cb" opacity=".6"/>`;
+        s += `<rect x="${gdpL}" y="${cy - 8}" width="${gw.toFixed(1)}" height="16" fill="${i === 3 ? C.green2 : hi ? C.red : C.bar}"/>`;
+        s += T(gdpL + gw + 6, cy + 4, c.gdp.toFixed(1) + ' 亿', { s: 12.5, w: 700, f: hi ? C.red : C.ink });
+      } else {
+        s += T(W, cy + 20, `GDP ${c.gdp.toFixed(1)} 亿 · ${c.goods.slice(0, 2).join(' / ')}`, { a: 'end', s: 10.5, f: C.muted });
+      }
+      s += hit(0, y0, W, rh, `<b>${c.n}（${c.elev}）</b> · 2025 年 GDP ${c.gdp} 亿元<br>一产 ${c.s1}% · 二产 ${c.s2}% · 三产 ${c.s3}%<br>${c.note}`);
+    });
+    // 底边线 + 注记图层
+    const yEnd = top + rows.length * rh;
+    s += `<path d="M0 ${yEnd}H${W}" stroke="${C.ink}" stroke-width="1"/>`;
+    s += T(0, yEnd + 20, N ? '注：越西/喜德二产仅 8.9%/12.4%，南下冕宁/西昌跃升至 34.8%/34.9%' : '注记：高海拔越西、喜德工业占比仅 8.9%、12.4%，以农牧为主；南下安宁河谷冕宁、西昌二产跃升至 34.8%、34.9%，形成互补市场。', { s: N ? 11 : 12, f: C.earth, w: 500 });
     const tabs = t29.produceCards.map((p, i) => `
-      <button type="button" class="pc-btn" data-i="${i}" aria-pressed="${i === 0}">
-        <img src="img/gm/${p.icon}" alt="" loading="lazy">
-        <span><b>${p.name}</b><small>${p.dir}</small></span>
+      <button type="button" class="pc-pill" data-i="${i}" aria-pressed="${i === 0}">
+        <img src="img/gm/${p.icon}" alt="" loading="lazy"><span>${p.name}</span>
       </button>`).join('');
-    box.innerHTML = `
-      <div class="pr-wrap">
-        <div class="pr-legend">
-          <span><i class="lg s1"></i>第一产业（农牧）</span>
-          <span><i class="lg s2"></i>第二产业（工业建筑）</span>
-          <span><i class="lg s3"></i>第三产业（商贸服务）</span>
-          <em>2025 年四县市统计公报同口径</em>
-        </div>
-        <div class="pr-list">${rows}</div>
-        <div class="pc-sec">
-          <div class="pc-title">点击风物卡，查看车厢里的双向流向</div>
-          <div class="pc-tabs" role="group" aria-label="沿线物产卡片">${tabs}</div>
-          <div class="pc-detail" aria-live="polite"></div>
-        </div>
-      </div>`;
+    box.innerHTML = `<div class="pr-wrap">
+      <div class="pr-svg">${svg(W, H, s)}</div>
+      <div class="pc-strip">
+        <div class="pc-tabs" role="group" aria-label="沿线双向物产注记">${tabs}</div>
+        <div class="pc-detail" aria-live="polite"></div>
+      </div>
+    </div>`;
     const det = box.querySelector('.pc-detail');
     const show = idx => {
       const p = t29.produceCards[idx];
-      box.querySelectorAll('.pc-btn').forEach((b, k) => b.setAttribute('aria-pressed', String(k === idx)));
-      det.innerHTML = `<div class="pc-card"><div class="pc-meta"><b>${p.name}</b><span>${p.county}</span><em>${p.dir}</em></div><p>${p.text}</p><small>出处：${p.src}</small></div>`;
+      box.querySelectorAll('.pc-pill').forEach((b, k) => b.setAttribute('aria-pressed', String(k === idx)));
+      det.innerHTML = `<div class="pc-note"><b>${p.name}</b><span class="pc-dir">${p.dir}</span><p>${p.text}<em>（${p.county} · ${p.src}）</em></p></div>`;
     };
     box.querySelector('.pc-tabs').addEventListener('click', e => {
-      const b = e.target.closest('.pc-btn');
+      const b = e.target.closest('.pc-pill');
       if (b) show(+b.dataset.i);
     });
     show(0);
   };
 
-  /* ---------- 图 6：三大集市往返时间条 ＋ 四站生活手账本 ---------- */
+  /* ---------- 图 6：出版级 SVG Marey 列车双向运行图 × 沿线集市往返窗口 ＋ 四站手账 ---------- */
   INTER.markets = (box, N) => {
     const t29 = D.t29;
     if (!t29) return;
-    const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
-    const startM = 540, spanM = 480; // 09:00 → 17:00，严格 2 小时等距
-    const bars = t29.markets3.map((m, i) => {
-      const a = toMin(m.arr), d = toMin(m.dep);
-      const left = ((a - startM) / spanM * 100).toFixed(2);
-      const width = ((d - a) / spanM * 100).toFixed(2);
-      return `<div class="mk-row${i === 2 ? ' mk-tight' : ''}">
-        <div class="mk-lbl"><b>${m.n}</b><span>${m.tag}</span></div>
-        <div class="mk-track">
-          <div class="mk-span" style="left:${left}%;width:${width}%"><em>${m.arr} 到</em><b>${m.mins} 分钟</b><em>${m.dep} 返</em></div>
-        </div>
-        <small>${m.note}</small>
-      </div>`;
-    }).join('');
-    box.innerHTML = `<div class="mk-box">
-      <div class="mk-axis"><span>09:00</span><span>11:00</span><span>13:00</span><span>15:00</span><span>17:00</span></div>
-      ${bars}
-    </div><div class="mk-journal"></div>`;
+    const { T, svg, P, hit } = window.KIT;
+    const W = Math.max(300, Math.round(box.clientWidth || (N ? 350 : 940)));
+    const H = N ? 430 : 480;
+    const L = N ? 62 : 98, R = W - (N ? 14 : 26), top = 54, bot = H - 36;
+    const t0 = 420, t1 = 1080; // 07:00 → 18:00
+    const x = m => L + (m - t0) / (t1 - t0) * (R - L);
+    const y = km => top + km / 376 * (bot - top);
+    const stops = D.stops;
+    const byName = n => stops.find(s => s.n === n);
+    let s = '';
+    // 顶部图例（出版级单行）
+    s += `<line x1="${L}" y1="16" x2="${L + 22}" y2="16" stroke="${C.green2}" stroke-width="2.6"/>`
+      + T(L + 28, 20, '南下 V6533（07:15 普雄发）', { s: N ? 10.5 : 12, w: 600, f: C.green2 });
+    const l2x = N ? L + 168 : L + 215;
+    s += `<line x1="${l2x}" y1="16" x2="${l2x + 22}" y2="16" stroke="${C.red}" stroke-width="2.4"/>`
+      + T(l2x + 28, 20, '北上 V6534', { s: N ? 10.5 : 12, w: 600, f: C.red });
+    if (!N) {
+      s += `<rect x="${L + 332}" y="10" width="16" height="11" fill="#e6b451" opacity=".32" stroke="#b9842a" stroke-width=".8"/>`
+        + T(L + 354, 20, '当天可往返赶集时间窗（交叉点以北）', { s: 12, f: C.earth, w: 500 });
+    }
+    // 竖向时间网格线
+    const hrs = N ? [7, 9, 11, 13, 15, 17] : [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+    hrs.forEach(h => {
+      const X = x(h * 60);
+      s += `<path d="M${X.toFixed(1)} ${top}V${bot}" stroke="${C.line}" stroke-dasharray="2 3" opacity=".75"/>`;
+      s += T(X, top - 10, `${String(h).padStart(2, '0')}:00`, { a: 'middle', s: N ? 10.5 : 11.5, f: C.muted });
+    });
+    // 关键站点横向网格线与纵轴标签
+    const keyNames = N
+      ? ['普雄', '尼波', '喜德', '冕宁', '西昌', '德昌', '米易', '攀枝花南']
+      : ['普雄', '尼波', '红峰', '喜德', '冕宁', '西昌', '德昌', '米易', '攀枝花南'];
+    keyNames.forEach(n => {
+      const st = byName(n);
+      if (!st) return;
+      const Y = y(st.km), isMkt = ['喜德', '冕宁', '西昌'].includes(n);
+      s += `<path d="M${L} ${Y.toFixed(1)}H${R}" stroke="${isMkt ? '#d5b97d' : C.line}" stroke-width="${isMkt ? 1 : 0.7}" opacity="${isMkt ? .85 : .55}"/>`;
+      const lbl = n === '冕宁' ? (N ? '冕宁·泸沽' : '冕宁（泸沽）') : n;
+      s += T(L - 8, Y + 4, lbl, { a: 'end', s: N ? 10.5 : 12, w: isMkt ? 700 : 500, f: isMkt ? C.ink : C.muted });
+      if (!N && st.km % 100 !== 999 && ['普雄', '喜德', '西昌', '德昌', '攀枝花南'].includes(n)) {
+        s += T(R + 4, Y + 4, `${st.km}km`, { a: 'start', s: 10, f: C.muted });
+      }
+    });
+    // 构建南下/北上精确折线点（含每一站的到站与发车，停站显示为真实水平短线段）
+    const southPts = [], northPts = [];
+    stops.forEach(st => {
+      if (st.sa != null) southPts.push([x(st.sa), y(st.km)]);
+      if (st.sd != null) southPts.push([x(st.sd), y(st.km)]);
+    });
+    [...stops].reverse().forEach(st => {
+      if (st.na != null) northPts.push([x(st.na), y(st.km)]);
+      if (st.nd != null) northPts.push([x(st.nd), y(st.km)]);
+    });
+    // 交叉点以北（普雄→西昌南）金色往返窗口阴影多边形
+    const northSeg = stops.slice(0, 16);
+    const poly = [
+      ...northSeg.map(st => [x(st.sa ?? st.sd), y(st.km)]),
+      ...[...northSeg].reverse().map(st => [x(st.nd ?? st.na), y(st.km)])
+    ];
+    s += `<path d="${P(poly)}Z" fill="#e6b451" opacity=".17"/>`;
+    // 高亮三条核心集市横带（喜德、冕宁/泸沽、西昌）
+    [['喜德', '305 分 · 喜德小集', C.green2], ['冕宁', '235 分 · 泸沽大集', C.green2], ['西昌', '132 分钟间隔', C.red]].forEach(([n, txt, col]) => {
+      const st = byName(n), x1 = x(st.sa), x2 = x(st.nd), Y = y(st.km);
+      s += `<line x1="${x1.toFixed(1)}" y1="${Y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${Y.toFixed(1)}" stroke="${col}" stroke-width="${n === '西昌' ? 6 : 4.5}" opacity=".28"/>`;
+      s += `<circle cx="${x1.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.2" fill="${C.green2}"/>`;
+      s += `<circle cx="${x2.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.2" fill="${C.red}"/>`;
+      s += T((x1 + x2) / 2, Y - 6, N && n !== '西昌' ? `${st.nd - st.sa}分` : txt, { a: 'middle', s: N ? 10 : 11.5, w: 700, f: col, h: 4 });
+    });
+    // 画出南下、北上两条主运行线
+    s += `<path d="${P(southPts)}" fill="none" stroke="${C.green2}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    s += `<path d="${P(northPts)}" fill="none" stroke="${C.red}" stroke-width="2.3" stroke-linejoin="round"/>`;
+    // 标注两车交会点（西昌南 166km 与德昌 222km 之间，约 12:25 / 192km）
+    const crossX = x(748), crossY = y(198);
+    s += `<circle cx="${crossX.toFixed(1)}" cy="${crossY.toFixed(1)}" r="5" fill="#fffaf0" stroke="${C.ink}" stroke-width="2"/>`;
+    s += `<line x1="${(crossX + 6).toFixed(1)}" y1="${crossY.toFixed(1)}" x2="${(crossX + (N ? 22 : 42)).toFixed(1)}" y2="${(crossY + 14).toFixed(1)}" stroke="${C.ink}" stroke-width="1"/>`;
+    s += T(crossX + (N ? 25 : 46), crossY + 14, N ? '两车交会 · 以南当天难返' : '两车在西昌南—德昌间交会', { s: N ? 10.5 : 12, w: 700, f: C.ink, h: 4 });
+    if (!N) s += T(crossX + 46, crossY + 30, '以南各站北上车已先开走，从普雄当天无法往返', { s: 11.5, f: C.muted, h: 4 });
+    // 标注西昌南长停 24 分钟
+    if (!N) {
+      const xcn = byName('西昌南');
+      s += T(x(xcn.sa) - 8, y(xcn.km) + 14, '西昌南停 24 分', { a: 'end', s: 11, f: C.green2, h: 4 });
+    }
+    // 底部边框与提示
+    s += `<path d="M${L} ${top}H${R}M${L} ${bot}H${R}" stroke="${C.ink}" stroke-width="1.1"/>`;
+    s += T(L, H - 10, N ? '点击站点行查看精确到发时刻 · 横轴时间 / 纵轴里程' : '提示：悬停或点击任意站点行，查看南下 V6533 与北上 V6534 精确到发时刻与往返间隔', { s: N ? 10 : 11.5, f: C.muted });
+    // 交互热区
+    stops.forEach(st => {
+      const Y = y(st.km);
+      const stay = st.sa != null && st.nd != null ? st.nd - st.sa : null;
+      const stayTxt = stay == null ? '始发/终到站' : stay > 0 ? `当天往返时刻表间隔：<b>${dur(stay)}（${stay} 分钟）</b>` : '位于交会点以南，从普雄当天无法往返';
+      s += hit(L, Y - 7, R - L, 14, `<b>${st.n}站</b>（${st.km} 公里 · 海拔 ${Math.round(st.e)} 米）<br>南下 V6533：${st.sa == null ? hm(st.sd) + ' 始发' : hm(st.sa) + ' 到' + (st.sd ? ' / ' + hm(st.sd) + ' 开' : ' 终到')}<br>北上 V6534：${st.na == null ? hm(st.nd) + ' 始发' : hm(st.na) + ' 到' + (st.nd ? ' / ' + hm(st.nd) + ' 开' : ' 终到')}<br>${stayTxt}`);
+    });
+    box.innerHTML = `<div class="mk-marey">${svg(W, H, s)}</div><div class="mk-journal"></div>`;
     if (INTER.journal) INTER.journal(box.querySelector('.mk-journal'), N);
   };
 
-  /* ---------- 图 7：1995 年原始定价档案卡 × 每公里运价对比 ---------- */
-  INTER.archive = box => {
+  /* ---------- 图 7：出版级 SVG 双联图——1995 定价基准 × 十年沿线收入增长 & 每公里单价对比 ---------- */
+  INTER.archive = (box, N) => {
     const a = D.t29 && D.t29.archive1995;
     if (!a) return;
-    const maxR = 0.55;
-    const wSlow = (a.rateSlow / maxR * 100).toFixed(2);
-    const wMin = (a.rateFastMin / maxR * 100).toFixed(2);
-    const wMax = (a.rateFastMax / maxR * 100).toFixed(2);
-    box.innerHTML = `<div class="ar-grid">
-      <article class="ar-doc">
-        <div class="ar-seal">原始档案</div>
-        <div class="ar-head">${a.docNo}</div>
-        <div class="ar-date">${a.date}</div>
-        <div class="ar-big"><b>5.861</b><span>分 / 人公里</span></div>
-        <p class="ar-sub">折合 <b>0.05861 元/公里</b>，至今三十一年未调整</p>
-        <details class="ar-more" open>
-          <summary><span class="s-open">收起 1995 年文件原句</span><span class="s-closed">展开 1995 年文件原句</span></summary>
-          <blockquote>${a.quote}</blockquote>
-        </details>
-        <div class="ar-link"><span>1995 定价基准</span><i></i><b>2026 硬座 ¥12.5（普雄—西昌）</b></div>
-      </article>
-      <div class="ar-cmp">
-        <h4>同一把尺子：每公里单价对比</h4>
-        <div class="ar-bar-row">
-          <div class="ar-bar-lbl"><b>V6533 普速慢车</b><span>0.05861 元/公里（1995 至今）</span></div>
-          <div class="ar-track"><i class="ar-fill slow" style="width:${wSlow}%"></i></div>
-        </div>
-        <div class="ar-bar-row">
-          <div class="ar-bar-lbl"><b>当代高铁二等座</b><span>0.42–0.51 元/公里（约为慢车的 7.2–8.7 倍）</span></div>
-          <div class="ar-track"><i class="ar-fill fast" style="width:${wMin}%"></i><i class="ar-fill fast2" style="left:${wMin}%;width:${(wMax - wMin).toFixed(2)}%"></i></div>
-        </div>
-        <div class="ar-ticks" aria-hidden="true"><span>0</span><span>0.1</span><span>0.2</span><span>0.3</span><span>0.4</span><span>0.5 元/公里</span></div>
-        <div class="ar-eras">
-          <h5>时代刻度并置（统计口径不同，不做倍数换算）</h5>
-          ${a.eras.map(e => `<div class="ar-era"><b>${e.yr}</b><div><p>${e.k}</p><em>${e.v}</em></div></div>`).join('')}
-        </div>
-      </div>
+    const { T, svg, P, hit } = window.KIT;
+    const W = Math.max(300, Math.round(box.clientWidth || (N ? 350 : 940)));
+    // 左联：2016–2025 越西农村居民年人均可支配收入折线 + 底部 31 年 12.5 元基准注记
+    // 右联：0–0.55 元/公里单价对比条形图（窄屏上下排布）
+    const p1W = N ? W : Math.round(W * 0.58), p2X = N ? 0 : p1W + 32, p2W = N ? W : W - p2X;
+    const p1H = N ? 248 : 276, p2Y0 = N ? p1H + 34 : 0, p2H = N ? 196 : p1H;
+    const H = N ? p1H + 34 + p2H : p1H;
+    let s = '';
+    // === 面板 A：十年沿线收入（0 基线）vs 纹丝不动的 12.5 元票价 ===
+    const L1 = 48, R1 = p1W - 18, T1 = 36, B1 = p1H - 42;
+    const yrs = Object.keys(D.inc).map(Number).sort((u, v) => u - v);
+    const xY = yr => L1 + (yr - 2016) / 9 * (R1 - L1);
+    const yV = v => B1 - v / 18000 * (B1 - T1);
+    s += T(0, 16, '沿线农村收入十年翻倍（越西，元/年）', { s: N ? 12.5 : 13.5, w: 700, f: C.ink });
+    [0, 5000, 10000, 15000].forEach(v => {
+      const Y = yV(v);
+      s += `<path d="M${L1} ${Y.toFixed(1)}H${R1}" stroke="${v === 0 ? C.ink : C.line}" stroke-width="${v === 0 ? 1.2 : 0.8}"${v ? ' stroke-dasharray="2 3"' : ''}/>`;
+      s += T(L1 - 6, Y + 4, v ? (v / 1000) + 'k' : '0', { a: 'end', s: 11, f: C.muted });
+    });
+    // 2016–2022 实线 + 2022–2024 虚线（缺 2023 公报点，不强行插值）+ 2024–2025 实线
+    const pts1 = yrs.filter(yr => yr <= 2022).map(yr => [xY(yr), yV(D.inc[yr])]);
+    const pts2 = yrs.filter(yr => yr >= 2024).map(yr => [xY(yr), yV(D.inc[yr])]);
+    s += `<path d="${P(pts1)}L${pts1[pts1.length - 1][0].toFixed(1)} ${B1}L${L1} ${B1}Z" fill="#2f5a45" opacity=".09"/>`;
+    s += `<path d="${P(pts1)}" fill="none" stroke="${C.green2}" stroke-width="2.6"/>`;
+    s += `<line x1="${xY(2022).toFixed(1)}" y1="${yV(D.inc[2022]).toFixed(1)}" x2="${xY(2024).toFixed(1)}" y2="${yV(D.inc[2024]).toFixed(1)}" stroke="${C.green2}" stroke-width="2" stroke-dasharray="4 4"/>`;
+    s += `<path d="${P(pts2)}" fill="none" stroke="${C.green2}" stroke-width="2.6"/>`;
+    yrs.forEach(yr => {
+      const X = xY(yr), Y = yV(D.inc[yr]);
+      s += `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${yr === 2016 || yr === 2025 ? 4.2 : 2.8}" fill="${C.hi}" stroke="${C.green2}" stroke-width="2"/>`;
+      s += hit(X - 10, T1, 20, B1 - T1, `<b>${yr} 年 · 越西县</b><br>农村居民年人均可支配收入：<b>${D.inc[yr].toLocaleString('en-US')} 元</b>`);
+    });
+    s += T(xY(2016) + 2, yV(D.inc[2016]) - 14, '7,757 元', { s: 11.5, w: 700, f: C.green2, h: 4 });
+    s += T(xY(2025) - 2, yV(D.inc[2025]) - 10, '16,135 元', { a: 'end', s: 12, w: 700, f: C.green2, h: 4 });
+    [2016, 2018, 2020, 2022, 2025].forEach(yr => { s += T(xY(yr), B1 + 16, yr, { a: 'middle', s: 11, f: C.muted }); });
+    // 底部 31 年 12.5 元纹丝不动水平线 + 1995 档案注记
+    const yFare = B1 - 5;
+    s += `<line x1="${L1}" y1="${yFare}" x2="${R1}" y2="${yFare}" stroke="${C.red}" stroke-width="2.4"/>`;
+    s += T(R1, yFare - 9, '普雄—西昌硬座 12.5 元（1995 年至今 31 年未变）', { a: 'end', s: N ? 10.5 : 11.5, w: 700, f: C.red, h: 4 });
+    s += T(L1, B1 + 33, '虚线为 2023 年公报缺失段（未插值）', { s: 10.5, f: C.muted });
+
+    // === 面板 B：同一把尺子——0–0.55 元/公里运价标准对比 ===
+    const L2 = p2X, R2 = p2X + p2W - 10, xR = v => L2 + v / 0.55 * (R2 - L2);
+    const by1 = p2Y0 + 74, by2 = p2Y0 + 148, axisY = p2Y0 + (N ? 172 : 206);
+    s += T(L2, p2Y0 + 16, '每公里运价标尺（元 / 人公里）', { s: N ? 12.5 : 13.5, w: 700, f: C.ink });
+    [0, 0.1, 0.2, 0.3, 0.4, 0.5].forEach(v => {
+      const X = xR(v);
+      s += `<path d="M${X.toFixed(1)} ${p2Y0 + 34}V${axisY - 14}" stroke="${v === 0 ? C.ink : C.line}" stroke-width="${v === 0 ? 1.2 : 0.8}"${v ? ' stroke-dasharray="2 3"' : ''}/>`;
+      s += T(X, axisY, v === 0 ? '0' : v.toFixed(1), { a: v === 0 ? 'start' : 'middle', s: 11, f: C.muted });
+    });
+    // 慢车条
+    s += T(L2, by1 - 12, 'V6533 普速慢车（计电〔1995〕126 号）', { s: 12, w: 700, f: C.red });
+    const wS = xR(a.rateSlow) - L2;
+    s += `<rect x="${L2}" y="${by1}" width="${wS.toFixed(1)}" height="22" fill="${C.red}"/>`;
+    s += T(L2 + wS + 8, by1 + 15, '0.05861 元/公里', { s: 12.5, w: 700, f: C.red });
+    // 高铁条（区间：0.42 实心 + 0.42–0.51 浅蓝区间）
+    s += T(L2, by2 - 12, '当代高铁二等座（约为慢车 7.2–8.7 倍）', { s: 12, w: 700, f: C.blue });
+    const wF1 = xR(a.rateFastMin) - L2, wF2 = xR(a.rateFastMax) - L2;
+    s += `<rect x="${L2}" y="${by2}" width="${wF1.toFixed(1)}" height="22" fill="${C.blue}"/>`;
+    s += `<rect x="${(L2 + wF1).toFixed(1)}" y="${by2}" width="${(wF2 - wF1).toFixed(1)}" height="22" fill="${C.blue}" opacity=".38"/>`;
+    s += T(L2 + wF1 - 6, by2 + 15, '0.42–0.51', { a: 'end', s: 12, w: 700, f: '#fffaf0' });
+    if (!N) {
+      s += T(L2, axisY + 26, '1995 年全国城镇/农村人均收入：3,893 / 1,578 元', { s: 11, f: C.muted });
+      s += T(L2, axisY + 44, '2025 年全国居民人均可支配收入：43,377 元（口径不同，仅作年代参照）', { s: 11, f: C.muted });
+    }
+    box.innerHTML = `<div class="ar-pub">
+      <div class="ar-svg">${svg(W, H, s)}</div>
+      <details class="ar-doc-inline">
+        <summary><span class="s-open">收起 1995 年《计电〔1995〕126 号》档案原句</span><span class="s-closed">展开 1995 年《计电〔1995〕126 号》档案原句（1995 年 10 月 1 日执行）</span></summary>
+        <blockquote>${a.quote}</blockquote>
+        ${N ? `<p class="ar-era-m">年代参照（口径不同不做换算）：1995 年全国城镇/农村人均收入 3,893 / 1,578 元 → 2025 年全国居民人均可支配收入 43,377 元。</p>` : ''}
+      </details>
     </div>`;
   };
 
@@ -631,7 +789,7 @@
     draw();
   };
 
-  /* ---------- 图 9：重互动 3 ·《同一趟事，换条路办不办得成？》替代条件矩阵 ---------- */
+  /* ---------- 图 9：出版级符号矩阵图（Matrix Dot-Plot，经济学人/NYT 表格细线风） ---------- */
   INTER.matrix = box => {
     const mx = D.t29 && D.t29.matrix;
     if (!mx) return;
@@ -647,66 +805,55 @@
       no: [ICON.no, '办不成'],
       unk: [ICON.unk, '缺公开数据']
     };
-    let activeTask = 'all', sel = { ti: 0, ci: 1 }; // 默认高亮依火达拉·尼波站
-    box.innerHTML = `<div class="mx-wrap">
-      <div class="mx-top">
-        <div class="mx-tabs" role="group" aria-label="按出行任务筛选">
-          <button type="button" data-t="all" aria-pressed="true">全部三类任务</button>
-          ${mx.tasks.map(t => `<button type="button" data-t="${t.id}" aria-pressed="false">${t.label}</button>`).join('')}
-        </div>
-        <div class="mx-legend" aria-label="图例说明">
-          <span class="st-ok"><i>${ICON.ok}</i>新路已接住</span>
-          <span class="st-cond"><i>${ICON.cond}</i>有条件可行</span>
-          <span class="st-no"><i>${ICON.no}</i>办不成</span>
-          <span class="st-unk"><i>${ICON.unk}</i>缺公开数据</span>
-        </div>
+    let sel = { ti: 0, ci: 1 }; // 默认高亮依火达拉·尼波站
+    box.innerHTML = `<div class="mx-pub">
+      <div class="mx-legend" aria-label="图例说明">
+        <span class="st-ok"><i>${ICON.ok}</i>新路已接住</span>
+        <span class="st-cond"><i>${ICON.cond}</i>有条件可行</span>
+        <span class="st-no"><i>${ICON.no}</i>办不成</span>
+        <span class="st-unk"><i>${ICON.unk}</i>缺公开数据</span>
+        <em>点击任意站点符号，查看卡点与核查依据</em>
       </div>
-      <div class="mx-grid"></div>
+      <div class="mx-tbl-wrap"></div>
       <div class="mx-detail" aria-live="polite"></div>
     </div>`;
-    const grid = box.querySelector('.mx-grid'), detail = box.querySelector('.mx-detail');
+    const wrap = box.querySelector('.mx-tbl-wrap'), detail = box.querySelector('.mx-detail');
     const renderDetail = () => {
       const t = mx.tasks[sel.ti], c = t.cells[sel.ci], [sym, txt] = SYM[c.st];
-      detail.innerHTML = `<div class="mx-card st-${c.st}">
-        <div class="mx-ch"><span class="mx-badge"><i>${sym}</i>${txt}</span><b>${c.s}站 · ${t.label}</b></div>
+      detail.innerHTML = `<div class="mx-note st-${c.st}">
+        <span class="mx-badge"><i>${sym}</i>${txt}</span>
+        <b>${c.s}站 · ${t.label}</b>
         <p>${c.detail}</p>
       </div>`;
     };
-    const renderGrid = () => {
-      const list = activeTask === 'all' ? mx.tasks.map((t, ti) => ({ t, ti })) : mx.tasks.map((t, ti) => ({ t, ti })).filter(x => x.t.id === activeTask);
-      grid.innerHTML = list.map(({ t, ti }) => `
-        <div class="mx-task">
-          <div class="mx-th"><b>${t.label}</b><span>${t.sub}</span></div>
-          <div class="mx-cells">
+    const renderTable = () => {
+      wrap.innerHTML = `<table class="mx-tbl">
+        <thead><tr>
+          <th scope="col" class="mx-col-task">出行任务</th>
+          ${mx.stations.map(st => `<th scope="col">${st}</th>`).join('')}
+        </tr></thead>
+        <tbody>
+          ${mx.tasks.map((t, ti) => `<tr>
+            <th scope="row" class="mx-col-task"><b>${t.label}</b><span>${t.sub}</span></th>
             ${t.cells.map((c, ci) => {
               const [sym] = SYM[c.st], on = sel.ti === ti && sel.ci === ci;
-              return `<button type="button" class="mx-cell st-${c.st}${on ? ' on' : ''}" data-ti="${ti}" data-ci="${ci}" aria-pressed="${on}">
-                <span class="mx-st">${c.s}</span>
-                <i class="mx-ic">${sym}</i>
-                <em class="mx-sh">${c.short}</em>
-              </button>`;
+              return `<td class="st-${c.st}${on ? ' on' : ''}">
+                <button type="button" class="mx-dot" data-ti="${ti}" data-ci="${ci}" aria-pressed="${on}" aria-label="${c.s}站 ${t.label}：${c.short}">
+                  <i class="mx-ic">${sym}</i><em>${c.short}</em>
+                </button>
+              </td>`;
             }).join('')}
-          </div>
-        </div>`).join('');
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
       renderDetail();
     };
-    box.querySelector('.mx-tabs').addEventListener('click', e => {
-      const b = e.target.closest('button');
+    wrap.addEventListener('click', e => {
+      const b = e.target.closest('.mx-dot');
       if (!b) return;
-      activeTask = b.dataset.t;
-      box.querySelectorAll('.mx-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      if (activeTask !== 'all') {
-        const ti = mx.tasks.findIndex(t => t.id === activeTask);
-        if (ti >= 0) sel = { ti, ci: sel.ci };
-      }
-      renderGrid();
+      sel = { ti: +b.dataset.ti, ci: +b.dataset.ci };
+      renderTable();
     });
-    grid.addEventListener('click', e => {
-      const c = e.target.closest('.mx-cell');
-      if (!c) return;
-      sel = { ti: +c.dataset.ti, ci: +c.dataset.ci };
-      renderGrid();
-    });
-    renderGrid();
+    renderTable();
   };
 })();

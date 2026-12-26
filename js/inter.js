@@ -101,17 +101,14 @@
     render();
   };
 
-  /* ---------- 方案 B（美学减法版）：S 型蜿蜒《07:15–13:22 列车长一日值乘手账》 ---------- */
+  /* ---------- 方案 B（纯手绘统一风格＋极简留白）：S 型《07:15–13:22 列车长一日值乘手账》 ---------- */
   INTER.journal = box => {
-    // 每站严格克制：1 件主角信物 + 1 枚缺口票根 + 1 段楷体车长手写 + 1 张精简清账
+    // 全部采用统一手绘水彩插画，零实拍风格割裂；每站只突出 1 件手绘信物 + 1 枚车票 + 1 段车长手写
     const nodes = [
       {
         idx: '01', time: '07:15', place: '普雄始发', role: '早市山货台账',
-        meta: ['海拔 1881m', '0 km', '至西昌 ¥12.5'],
         ticket: { from: '普雄', to: '西昌', price: '12.5', km: '161km', code: '5633 / V6533' },
-        photos: [
-          { src: 'img/photos/01-stairs-buckets.jpg', cap: '清晨站台窄楼梯上的大红桶与竹背篓', tape: 'tape-blue', rot: '-2deg' }
-        ],
+        art: { src: 'img/gm/v-stairs.webp', cap: '清晨寒雾里的红桶与竹背篓', tape: 'tape-blue', rot: '-1.8deg' },
         stamp: '普雄始发\n07:15 开',
         note: '“今天彝历新年，普雄雾厚，窄楼梯上全是大红桶和竹背篓。慢点吹哨，等背大背篓的阿妈上完再关门。”',
         receiptTitle: '早班载货记事 · 11.22',
@@ -122,20 +119,16 @@
       },
       {
         idx: '02', time: '07:56–08:25', place: '尼波 → 红峰', role: '深山活畜专运台账',
-        meta: ['海拔 2141→2290m', '绕动车站 46.5–53.7km', '14 号专厢'],
         ticket: { from: '尼波', to: '喜德', price: '5.0', km: '65km', code: '14 号专厢免票' },
-        art: { src: 'img/gm/v-goat.webp', cap: '依火达拉牵羊上车 · 人畜分离' },
+        art: { src: 'img/gm/v-goat.webp', cap: '依火达拉牵羊上车 · 人畜分离', tape: 'tape-red', rot: '1.6deg' },
         miniElev: true,
         stamp: '14 号专厢\n牲口免票',
         note: '“爬过 2100 米山垭口，69 岁的依火达拉牵着羊去喜德。通风口和拴栏昨晚冲净了，帮扶一把上台阶。”'
       },
       {
         idx: '03', time: '09:48', place: '喜德站', role: '周末通学台账',
-        meta: ['海拔 1845m', '至西昌 ¥5.0', '1–3 号学习车厢'],
         ticket: { from: '喜德', to: '西昌', price: '5.0', km: '74km', code: '学习车厢 1–3 号' },
-        photos: [
-          { src: 'img/photos/13-bookshelf.jpg', cap: '学习车厢书柜累计 8800 册', tape: 'tape-green', rot: '1.8deg' }
-        ],
+        art: { src: 'img/gm/car2.webp', cap: '1–3 号学习车厢 · 8800 册图书', tape: 'tape-green', rot: '-1.4deg', wide: true },
         stamp: '周末通学\n700+ 学生',
         note: '“周五下午最热闹，光喜德站每周就有 700 多个娃坐这趟车往返家校。小站乘降所的孩子先坐下写作业，等会走过来再补现金票。”',
         sticky: {
@@ -148,9 +141,8 @@
       },
       {
         idx: '04', time: '10:22', place: '冕宁站 · 泸沽镇', role: '双向商贸大集台账',
-        meta: ['海拔 1653m', '普雄来 ¥8.5', '往返窗 235 分'],
         ticket: { from: '普雄', to: '冕宁', price: '8.5', km: '113km', code: '站在泸沽镇' },
-        art: { src: 'img/gm/pr-valley.webp', cap: '返程装满鲜菜、米面油与农资' },
+        art: { src: 'img/gm/pr-valley.webp', cap: '返程装满鲜菜、米面油与农资', tape: 'tape-gold', rot: '1.5deg' },
         stamp: '泸沽大集\n天天开市',
         note: '“出站走十分钟就是天天开的大集。沙马拉达下来的乡亲卖完山货，下午 14:17 返程前背篓又装满米面油和化肥——一趟车，两头都不空。”',
         receiptTitle: '泸沽双向流转单',
@@ -161,11 +153,8 @@
       },
       {
         idx: '05', time: '11:10 → 13:22', place: '西昌 · 西昌南', role: '132 分钟赶集窗口台账',
-        meta: ['海拔 1518m', '时刻表间隔 132 分', '西昌南停 24 分'],
         ticket: { from: '西昌', to: '普雄', price: '12.5', km: '161km', code: '北上 V6534 返程' },
-        photos: [
-          { src: 'img/photos/12-study-car-window.jpg', cap: '车厢窗外安宁河谷与正午日光', tape: 'tape-gold', rot: '-1.6deg' }
-        ],
+        art: { src: 'img/gm/v-eggs.webp', cap: '一篮土鸡蛋进城变现与回山采购', tape: 'tape-blue', rot: '-1.5deg' },
         stamp: '13:22 返程\n切勿误点',
         note: '“上午 11:10 到西昌，11:28 到西昌南长停 24 分钟。赶西昌大市的乡亲节奏最紧，必须卡准 13:22 北上 V6534，才能天黑前回山。”',
         receiptTitle: '132 分钟周转节拍',
@@ -199,12 +188,11 @@
       <b>${st.title}</b><ul>${st.lines.map(l => `<li>${l}</li>`).join('')}</ul>
     </div>`;
     const cards = nodes.map((n, i) => {
-      const photosHtml = (n.photos || []).map(ph => `<figure class="sj-polaroid" style="--rot:${ph.rot}">
-        <i class="sj-tape ${ph.tape}"></i>
-        <img src="${ph.src}" alt="${ph.cap}" loading="lazy">
-        <figcaption>${ph.cap}</figcaption>
-      </figure>`).join('');
-      const artHtml = n.art ? `<figure class="sj-sticker"><img src="${n.art.src}" alt="${n.art.cap}" loading="lazy"><figcaption>${n.art.cap}</figcaption></figure>` : '';
+      const artHtml = n.art ? `<figure class="sj-polaroid${n.art.wide ? ' sj-wide-art' : ''}" style="--rot:${n.art.rot || '0deg'}">
+        <i class="sj-tape ${n.art.tape || 'tape-gold'}"></i>
+        <img src="${n.art.src}" alt="${n.art.cap}" loading="lazy">
+        <figcaption>${n.art.cap}</figcaption>
+      </figure>` : '';
       return `<article class="sj-node ${i % 2 ? 'sj-right' : 'sj-left'}">
         <div class="sj-pin"><span>${n.idx}</span><em>${n.time}</em></div>
         <div class="sj-sheet">
@@ -212,7 +200,6 @@
             <div><span class="sj-role">${n.role}</span><h4>${n.place}</h4></div>
             <div class="sj-stamp">${n.stamp.replace('\n', '<br>')}</div>
           </div>
-          <div class="sj-meta">${n.meta.map(m => `<span>${m}</span>`).join('')}</div>
           <div class="sj-body">
             <div class="sj-col-a">
               <p class="sj-hand">${n.note}</p>
@@ -221,7 +208,7 @@
               ${n.sticky ? renderSticky(n.sticky) : ''}
             </div>
             <div class="sj-col-b">
-              <div class="sj-collage">${photosHtml}${artHtml}</div>
+              <div class="sj-collage">${artHtml}</div>
               ${renderTicket(n.ticket)}
             </div>
           </div>
@@ -230,18 +217,16 @@
     }).join('');
     box.innerHTML = `<div class="sj-scroll">
       <header class="sj-banner">
-        <div class="sj-bn-tag">V6533 列车长随车工作手账 · 模拟拼贴长卷</div>
-        <h4>07:15 普雄 → 13:22 西昌返程：一趟慢车的五站运转台账</h4>
-        <p>按“时刻 × 海拔 × 里程 × 票价 × 车厢”统一口径还原车长一日值乘记录（结合 11 月 22 日跟车实拍、12306 时刻与公开报道）</p>
+        <div class="sj-bn-tag">V6533 列车长随车手账 · 模拟长卷</div>
+        <h4>07:15 普雄 → 13:22 西昌返程：一趟慢车的五站运转手账</h4>
       </header>
       <div class="sj-track">
         <svg class="sj-spine" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M60 0 C110 100, 10 200, 60 300 C110 400, 10 500, 60 600 C110 700, 10 800, 60 900 L60 1000" fill="none" stroke="#c8b896" stroke-width="10" stroke-linecap="round"/>
-          <path d="M60 0 C110 100, 10 200, 60 300 C110 400, 10 500, 60 600 C110 700, 10 800, 60 900 L60 1000" fill="none" stroke="#1f4436" stroke-width="2.6" stroke-dasharray="9 7"/>
+          <path d="M60 0 C110 100, 10 200, 60 300 C110 400, 10 500, 60 600 C110 700, 10 800, 60 900 L60 1000" fill="none" stroke="#d8cfc0" stroke-width="10" stroke-linecap="round"/>
+          <path d="M60 0 C110 100, 10 200, 60 300 C110 400, 10 500, 60 600 C110 700, 10 800, 60 900 L60 1000" fill="none" stroke="#1b4332" stroke-width="2.6" stroke-dasharray="9 7"/>
         </svg>
         ${cards}
       </div>
-      <p class="sj-foot-note">* 说明：本手账长卷以“95 后”列车长吉布日哈视角模拟还原，内含 2026 年 11 月 22 日跟车实拍照片与 12306、公开权威报道核实数据，非车长本人原件扫描。</p>
     </div>`;
   };
 
@@ -499,26 +484,11 @@
           <span><i class="s2"></i>第二产业（工业建筑）</span>
           <span><i class="s3"></i>第三产业（商贸服务）</span>
         </div>
-        <em class="pw-callout">越西、喜德二产仅 8.9% / 12.4%，南下冕宁、西昌跃升至 34.8% / 34.9%</em>
+        <em class="pw-callout">越西、喜德二产仅 8.9% / 12.4% · 冕宁、西昌跃升至 34.8% / 34.9%</em>
       </div>
       <div class="pw-grid">${cards}</div>
       ${sankeySvg}
-      <div class="pc-strip">
-        <div class="pc-tabs" role="group" aria-label="点击查看沿线风物细节">${tabs}</div>
-        <div class="pc-detail" aria-live="polite"></div>
-      </div>
     </div>`;
-    const det = box.querySelector('.pc-detail');
-    const show = idx => {
-      const p = t29.produceCards[idx];
-      box.querySelectorAll('.pc-pill').forEach((b, k) => b.setAttribute('aria-pressed', String(k === idx)));
-      det.innerHTML = `<div class="pc-note"><b>${p.name}</b><span class="pc-dir">${p.dir}</span><p>${p.text}<em>（${p.county} · ${p.src}）</em></p></div>`;
-    };
-    box.querySelector('.pc-tabs').addEventListener('click', e => {
-      const b = e.target.closest('.pc-pill');
-      if (b) show(+b.dataset.i);
-    });
-    show(0);
   };
 
   /* ---------- 图 6：强化版 Marey 列车运行图 ＋ 方案 B S 型列车长拼贴手账长卷 ---------- */
@@ -619,8 +589,8 @@
     const a = D.t29 && D.t29.archive1995;
     if (!a) return;
     const { T, svg, P, hit } = window.KIT;
-    const W = Math.max(280, Math.round((N ? box.clientWidth : (box.clientWidth || 940) * 0.56) || 460));
-    const p1H = 228, p2Y0 = p1H + 24, p2H = 168, H = p2Y0 + p2H;
+    const W = Math.max(280, Math.round((N ? box.clientWidth : (box.clientWidth || 1120) * 0.58) || 560));
+    const p1H = 266, p2Y0 = p1H + 28, p2H = 196, H = p2Y0 + p2H;
     let s = '';
     const L1 = 44, R1 = W - 14, T1 = 34, B1 = p1H - 36;
     const yrs = Object.keys(D.inc).map(Number).sort((u, v) => u - v);
@@ -719,7 +689,7 @@
     im.src = 'img/ui/relief-hi.webp';
     const HB = [28.84467, 27.68353, 101.95312, 103.00781];
     const draw = () => {
-      const W = Math.max(280, Math.round(wrap.clientWidth)), isN = W < 540, H = Math.round(isN ? W * 0.96 : Math.min(460, W * 0.48));
+      const W = Math.max(280, Math.round(wrap.clientWidth)), isN = W < 540, H = Math.round(isN ? W * 0.96 : Math.min(560, W * 0.52));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = `width:${W}px;height:${H}px`;
       const c = cv.getContext('2d');

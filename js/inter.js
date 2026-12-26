@@ -101,91 +101,76 @@
     render();
   };
 
-  /* ---------- 方案 B：S 型蜿蜒《07:15–14:53 列车长一日值乘数据手账长卷》 ---------- */
+  /* ---------- 方案 B（美学减法版）：S 型蜿蜒《07:15–13:22 列车长一日值乘手账》 ---------- */
   INTER.journal = box => {
+    // 每站严格克制：1 件主角信物 + 1 枚缺口票根 + 1 段楷体车长手写 + 1 张精简清账
     const nodes = [
       {
         idx: '01', time: '07:15', place: '普雄始发', role: '早市山货台账',
-        meta: ['海拔 1881m', '0 km', '至西昌 ¥12.5', '普通车厢'],
+        meta: ['海拔 1881m', '0 km', '至西昌 ¥12.5'],
         ticket: { from: '普雄', to: '西昌', price: '12.5', km: '161km', code: '5633 / V6533' },
         photos: [
-          { src: 'img/photos/01-stairs-buckets.jpg', cap: '站台台阶上的大红桶与竹背篓', tape: 'tape-blue', rot: '-2.5deg' },
-          { src: 'img/photos/08-nian-pork.jpg', cap: '彝历新年红桶装满年肉', tape: 'tape-gold', rot: '2.2deg' }
+          { src: 'img/photos/01-stairs-buckets.jpg', cap: '清晨站台窄楼梯上的大红桶与竹背篓', tape: 'tape-blue', rot: '-2deg' }
         ],
         stamp: '普雄始发\n07:15 开',
-        note: '“今天彝历新年，普雄雾厚，窄楼梯上看不见拉杆箱，全是大红桶和竹背篓。记住慢点吹哨，等背大背篓的阿妈上完再关门。”',
-        receiptTitle: '早班载货记事单 · 11.22',
+        note: '“今天彝历新年，普雄雾厚，窄楼梯上全是大红桶和竹背篓。慢点吹哨，等背大背篓的阿妈上完再关门。”',
+        receiptTitle: '早班载货记事 · 11.22',
         receipt: [
-          ['阿尔阿支（常客）', '土鸡蛋 2 筐 → 西昌', '免运费'],
-          ['吉克惹沙木', '空背篓 → 泸沽进菜', '¥8.5'],
-          ['普雄圩日', '阳历逢 1、6 赶集', '客流旺']
+          ['阿尔阿支', '土鸡蛋 2 筐 → 西昌', '免运费'],
+          ['吉克惹沙木', '空背篓 → 泸沽进菜', '¥8.5']
         ]
       },
       {
         idx: '02', time: '07:56–08:25', place: '尼波 → 红峰', role: '深山活畜专运台账',
-        meta: ['海拔 2141→2290m', '22–38 km', '绕动车站 46.5–53.7km', '14 号活畜专厢'],
+        meta: ['海拔 2141→2290m', '绕动车站 46.5–53.7km', '14 号专厢'],
         ticket: { from: '尼波', to: '喜德', price: '5.0', km: '65km', code: '14 号专厢免票' },
-        art: { src: 'img/gm/v-goat.webp', cap: '牵羊上车 · 人畜分离' },
+        art: { src: 'img/gm/v-goat.webp', cap: '依火达拉牵羊上车 · 人畜分离' },
         miniElev: true,
         stamp: '14 号专厢\n牲口免票',
-        note: '“爬过 2100 米山垭口，这几个小站去越西动车站要绕四五十公里盘山路。69 岁的依火达拉牵羊去喜德，乐武还有老乡一次带过 50 只羊——通风口和拴畜栏杆昨晚冲净了，帮扶一把上台阶。”',
-        receiptTitle: '14 号专厢巡查清账',
-        receipt: [
-          ['车厢设施', '排泄沟 · 通风口 · 拴栏', '已检查'],
-          ['活畜政策', '鸡鸭牛羊小猪免费入住', '¥0'],
-          ['换乘对照', '红峰绕动车反晚 96 分', '慢车直达']
-        ]
+        note: '“爬过 2100 米山垭口，69 岁的依火达拉牵着羊去喜德。通风口和拴栏昨晚冲净了，帮扶一把上台阶。”'
       },
       {
         idx: '03', time: '09:48', place: '喜德站', role: '周末通学台账',
-        meta: ['海拔 1845m', '87 km', '至西昌 ¥5.0', '往返窗 305 分', '1–3 号学习车厢'],
+        meta: ['海拔 1845m', '至西昌 ¥5.0', '1–3 号学习车厢'],
         ticket: { from: '喜德', to: '西昌', price: '5.0', km: '74km', code: '学习车厢 1–3 号' },
         photos: [
-          { src: 'img/photos/12-study-car-window.jpg', cap: '3 号学习车厢贴窗木桌', tape: 'tape-green', rot: '1.8deg' },
-          { src: 'img/photos/13-bookshelf.jpg', cap: '车厢书柜累计 8800 册', tape: 'tape-red', rot: '-2.2deg' }
+          { src: 'img/photos/13-bookshelf.jpg', cap: '学习车厢书柜累计 8800 册', tape: 'tape-green', rot: '1.8deg' }
         ],
         stamp: '周末通学\n700+ 学生',
-        note: '“周五下午最热闹，光喜德站每周就有 700 多个娃坐这趟车往返家校，瓦尔学校专门按咱们的时刻表调了放学时间。小站乘降所的孩子先坐下写作业，等会走过来再补现金票。”',
+        note: '“周五下午最热闹，光喜德站每周就有 700 多个娃坐这趟车往返家校。小站乘降所的孩子先坐下写作业，等会走过来再补现金票。”',
         sticky: {
           title: '周五 / 周日校车备忘',
           lines: [
-            '南下上学：喜德 09:53 开 → 西昌 11:10 到',
-            '周五返家：西昌 13:22 开 → 喜德 14:47 到',
-            '沿线不售票乘降所：先上车、后补现金票'
+            '喜德 09:53 开 → 西昌 11:10 到',
+            '周五返家：西昌 13:22 开 → 喜德 14:47 到'
           ]
         }
       },
       {
         idx: '04', time: '10:22', place: '冕宁站 · 泸沽镇', role: '双向商贸大集台账',
-        meta: ['海拔 1653m', '113 km', '普雄来 ¥8.5', '往返窗 235 分', '步行 10 分到集'],
+        meta: ['海拔 1653m', '普雄来 ¥8.5', '往返窗 235 分'],
         ticket: { from: '普雄', to: '冕宁', price: '8.5', km: '113km', code: '站在泸沽镇' },
-        photos: [
-          { src: 'img/photos/07-vendor-fruit.jpg', cap: '车厢过道里的流动小生意', tape: 'tape-gold', rot: '-1.8deg' }
-        ],
-        art: { src: 'img/gm/pr-valley.webp', cap: '返程装满米面油与农资' },
+        art: { src: 'img/gm/pr-valley.webp', cap: '返程装满鲜菜、米面油与农资' },
         stamp: '泸沽大集\n天天开市',
-        note: '“冕宁站就在泸沽镇上，出站走十分钟就是天天开的大集。沙马拉达、新凉下来的乡亲卖完山货，下午 14:17 返程车发车前，背篓又装满米面油、饲料和化肥扛回山上——一趟车，两头都不空。”',
-        receiptTitle: '泸沽双向流转供销单',
+        note: '“出站走十分钟就是天天开的大集。沙马拉达下来的乡亲卖完山货，下午 14:17 返程前背篓又装满米面油和化肥——一趟车，两头都不空。”',
+        receiptTitle: '泸沽双向流转单',
         receipt: [
           ['↓ 南下变现', '土鸡蛋 · 高山土豆 · 党参', '河谷大集'],
-          ['↑ 北上回山', '鲜菜瓜果 · 米面油 · 化肥', '返程车厢'],
-          ['停留窗口', '10:22 到 → 14:17 返程', '235 分钟']
+          ['↑ 北上回山', '鲜菜瓜果 · 米面油 · 化肥', '返程车厢']
         ]
       },
       {
         idx: '05', time: '11:10 → 13:22', place: '西昌 · 西昌南', role: '132 分钟赶集窗口台账',
-        meta: ['海拔 1518m', '161–166 km', '普雄来 ¥12.5', '时刻表间隔 132 分', '西昌南停 24 分'],
+        meta: ['海拔 1518m', '时刻表间隔 132 分', '西昌南停 24 分'],
         ticket: { from: '西昌', to: '普雄', price: '12.5', km: '161km', code: '北上 V6534 返程' },
         photos: [
-          { src: 'img/photos/11-rust-sign.jpg', cap: '车壁生锈的 5633/4 铁牌', tape: 'tape-red', rot: '2.4deg' },
-          { src: 'img/photos/09-valley.jpg', cap: '安宁河谷窗外的村寨', tape: 'tape-blue', rot: '-1.6deg' }
+          { src: 'img/photos/12-study-car-window.jpg', cap: '车厢窗外安宁河谷与正午日光', tape: 'tape-gold', rot: '-1.6deg' }
         ],
         stamp: '13:22 返程\n切勿误点',
-        note: '“上午 11:10 到西昌，11:28 到西昌南长停 24 分钟。赶西昌大市的乡亲节奏最紧——扣掉出站、去菜市、卖完土鸡蛋买好米油、再回站安检，必须卡准 13:22 北上 V6534，才能天黑前回山。”',
-        receiptTitle: '132 分钟极速赶集节拍',
+        note: '“上午 11:10 到西昌，11:28 到西昌南长停 24 分钟。赶西昌大市的乡亲节奏最紧，必须卡准 13:22 北上 V6534，才能天黑前回山。”',
+        receiptTitle: '132 分钟周转节拍',
         receipt: [
-          ['11:10', 'V6533 抵达西昌站', '下车出站'],
-          ['11:25–13:00', '农贸市场卖蛋＋采买日用', '紧凑周转'],
+          ['11:10', 'V6533 抵达西昌站', '下车进集'],
           ['13:22', 'V6534 准点北上返程', '天黑前归']
         ]
       }
@@ -666,7 +651,7 @@
     s += T(R1, yFare - 9, '普雄—西昌硬座 12.5 元（31 年纹丝不动）', { a: 'end', s: N ? 10.5 : 11.5, w: 700, f: C.red, h: 3 });
     s += T(L1, B1 + 31, '虚线为 2023 年公报缺失段（未插值）', { s: 10.5, f: C.muted });
 
-    const L2 = 0, R2 = W - 12, xR = v => L2 + v / 0.55 * (R2 - L2);
+    const L2 = 8, R2 = W - 14, xR = v => L2 + v / 0.55 * (R2 - L2);
     const by1 = p2Y0 + 54, by2 = p2Y0 + 114, axisY = p2Y0 + 154;
     const brush = (x0, y0, w, h, col, op = 1) => {
       const r = Math.max(8, w);
@@ -709,7 +694,7 @@
     </div>`;
   };
 
-  /* ---------- 图 8：新旧路网与接驳叠加地图（与图 2 共用底图，可切在建规划） ---------- */
+  /* ---------- 图 8：宽幅清透新旧路网图 ＋ 底部三组极简接驳大数字（彻底去冗余文字框） ---------- */
   INTER.netmap = (box, N) => {
     const na = D.t29 && D.t29.netAccess;
     if (!na) return;
@@ -717,40 +702,30 @@
     box.innerHTML = `<div class="nm-wrap">
       <div class="nm-bar">
         <div class="nm-tabs" role="group" aria-label="切换路网图层">
-          <button type="button" data-m="0" aria-pressed="true">当前已运营路网与接驳</button>
-          <button type="button" data-m="1" aria-pressed="false">叠加在建与背景高速规划</button>
+          <button type="button" data-m="0" aria-pressed="true">当前已运营路网</button>
+          <button type="button" data-m="1" aria-pressed="false">叠加 2031 金西高速与乐西高速</button>
         </div>
+        <span class="nm-plan-tag" hidden>金西高速 2025 年开工 · 预计 2031 通车（走向示意）</span>
       </div>
-      <div class="nm-body">
-        <div class="nm-canvas-wrap"><canvas></canvas></div>
-        <aside class="nm-info">
-          <div class="nm-grp">
-            <h5>北段四县已运营网络</h5>
-            ${na.north.map(x => `<p><b>${x.k}：</b>${x.v}</p>`).join('')}
-          </div>
-          <div class="nm-grp nm-pref">
-            <h5>凉山全州毛细血管（州级口径参照）</h5>
-            ${na.prefecture.map(x => `<p><b>${x.k}：</b>${x.v}</p>`).join('')}
-          </div>
-          <div class="nm-grp nm-plan" hidden>
-            <h5>在建与东侧背景高速</h5>
-            ${na.planned.map(x => `<p><b>${x.k}：</b>${x.v}</p>`).join('')}
-          </div>
-        </aside>
+      <div class="nm-canvas-wrap"><canvas></canvas></div>
+      <div class="nm-kpis" aria-label="沿线与全州乡村接驳网络规模">
+        <div><em>越西农村客运</em><b>36<i>条线</i> / 253<i>车</i></b><span>覆盖 20 个乡镇；喜德西站配 6 辆新能源公交</span></div>
+        <div><em>凉山全州小黄车</em><b>3,096<i>辆</i></b><span>“金通工程”覆盖 299 个乡镇、2,147 个建制村</span></div>
+        <div><em>凉山全州村级物流</em><b>1,527<i>个</i></b><span>客货邮融合村级寄递综合服务站</span></div>
       </div>
     </div>`;
-    const wrap = box.querySelector('.nm-canvas-wrap'), cv = wrap.querySelector('canvas'), planPanel = box.querySelector('.nm-plan');
+    const wrap = box.querySelector('.nm-canvas-wrap'), cv = wrap.querySelector('canvas'), planTag = box.querySelector('.nm-plan-tag');
     const im = new Image();
     im.src = 'img/ui/relief-hi.webp';
     const HB = [28.84467, 27.68353, 101.95312, 103.00781];
     const draw = () => {
-      const W = Math.max(280, Math.round(wrap.clientWidth)), H = Math.round(N ? W * 0.96 : Math.min(500, W * 0.78));
+      const W = Math.max(280, Math.round(wrap.clientWidth)), isN = W < 540, H = Math.round(isN ? W * 0.96 : Math.min(460, W * 0.48));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = `width:${W}px;height:${H}px`;
       const c = cv.getContext('2d');
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.clearRect(0, 0, W, H);
-      const [Nn, Ss, Ww, Ee] = N ? [28.76, 27.62, 101.96, 102.92] : [28.72, 27.80, 102.04, 102.86];
+      const [Nn, Ss, Ww, Ee] = isN ? [28.76, 27.62, 101.96, 102.92] : [28.74, 27.78, 101.86, 103.06];
       const me = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
       const m0 = me(Nn), m1 = me(Ss);
       const sx = lo => (lo - Ww) / (Ee - Ww) * W;
@@ -764,88 +739,88 @@
         c.lineWidth = w; c.strokeStyle = col; c.setLineDash(dash || []); c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); c.setLineDash([]);
       };
       // 老慢车（墨绿）
-      strokeLine(D.geo.S, 5.5, '#fffaf0');
-      strokeLine(D.geo.S, 3.2, '#1f4436');
+      strokeLine(D.geo.S, 5.5, '#faf7f0');
+      strokeLine(D.geo.S, 3.2, '#1b4332');
       // 新成昆（朱红）
-      D.geo.neu.forEach(l => { strokeLine(l, 5, '#fffaf0'); strokeLine(l, 2.8, '#a92c22'); });
+      D.geo.neu.forEach(l => { strokeLine(l, 5, '#faf7f0'); strokeLine(l, 2.8, '#b22d22'); });
       // 在建金西高速与东侧乐西高速示意
       if (showPlan) {
-        strokeLine(na.jinxiLine, 3.4, '#b9842a', [7, 5]);
-        strokeLine(na.lexiLine, 2.6, '#7a6c5a', [4, 5]);
+        strokeLine(na.jinxiLine, 3.6, '#b9842a', [7, 5]);
+        strokeLine(na.lexiLine, 2.6, '#7a7064', [4, 5]);
       }
-      // 标注核心站点
       const lab = (txt, lo, la, col, dx = 9, dy = 0, align = 'left') => {
         const u = sx(lo) + dx, v = sy(la) + dy;
-        c.font = `700 ${N ? 11.5 : 13}px "PingFang SC",sans-serif`;
+        c.font = `700 ${isN ? 11.5 : 13}px "PingFang SC",sans-serif`;
         c.textAlign = align; c.textBaseline = 'middle';
-        c.lineWidth = 3.5; c.strokeStyle = 'rgba(243,236,219,.92)'; c.strokeText(txt, u, v);
+        c.lineWidth = 3.5; c.strokeStyle = 'rgba(250,247,240,.92)'; c.strokeText(txt, u, v);
         c.fillStyle = col; c.fillText(txt, u, v);
       };
       D.stops.slice(0, 15).forEach(s => {
         const hi = s.e >= 2000;
         c.beginPath(); c.arc(sx(s.ll[1]), sy(s.ll[0]), hi ? 4.5 : 3.2, 0, 7);
-        c.fillStyle = hi ? '#a92c22' : '#fffaf0'; c.fill();
-        c.lineWidth = 1.6; c.strokeStyle = hi ? '#fffaf0' : '#1f4436'; c.stroke();
+        c.fillStyle = hi ? '#b22d22' : '#ffffff'; c.fill();
+        c.lineWidth = 1.6; c.strokeStyle = hi ? '#ffffff' : '#1b4332'; c.stroke();
       });
-      [['普雄', 102.6485, 28.5182, '#1f4436', 9, 0, 'left'],
-       ['尼波', 102.6267, 28.3442, '#a92c22', 9, 0, 'left'],
-       ['红峰', 102.6194, 28.2862, '#a92c22', 9, 6, 'left'],
-       ['喜德', 102.398, 28.3128, '#1f4436', 0, -14, 'center'],
-       ['冕宁（共用）', 102.1927, 28.2892, '#a92c22', N ? 8 : -9, N ? 14 : 0, N ? 'left' : 'right'],
-       ['西昌', 102.2223, 27.8804, '#1f4436', 9, 0, 'left']].forEach(q => lab(...q));
+      [['普雄', 102.6485, 28.5182, '#1b4332', 9, 0, 'left'],
+       ['尼波', 102.6267, 28.3442, '#b22d22', 9, 0, 'left'],
+       ['红峰', 102.6194, 28.2862, '#b22d22', 9, 6, 'left'],
+       ['喜德', 102.398, 28.3128, '#1b4332', 0, -14, 'center'],
+       ['冕宁（共用）', 102.1927, 28.2892, '#b22d22', isN ? 8 : -9, isN ? 14 : 0, isN ? 'left' : 'right'],
+       ['西昌', 102.2223, 27.8804, '#1b4332', 9, 0, 'left']].forEach(q => lab(...q));
       D.geo.fast.forEach(f => {
         if (!['越西', '喜德西', '西昌西'].includes(f[0])) return;
         c.beginPath(); c.rect(sx(f[2]) - 4.5, sy(f[1]) - 4.5, 9, 9);
-        c.fillStyle = '#fffaf0'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#a92c22'; c.stroke();
-        if (N && f[0] === '西昌西') {
-          lab('西昌西站', f[2], f[1], '#a92c22', -2, -14, 'left');
+        c.fillStyle = '#ffffff'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#b22d22'; c.stroke();
+        if (isN && f[0] === '西昌西') {
+          lab('西昌西站', f[2], f[1], '#b22d22', -2, -14, 'left');
         } else {
-          lab(f[0] + '站', f[2], f[1], '#a92c22', f[0] === '越西' ? 10 : -10, f[0] === '西昌西' ? -11 : 0, f[0] === '越西' ? 'left' : 'right');
+          lab(f[0] + '站', f[2], f[1], '#b22d22', f[0] === '越西' ? 10 : -10, f[0] === '西昌西' ? -11 : 0, f[0] === '越西' ? 'left' : 'right');
         }
       });
       if (showPlan) {
-        if (N) {
+        if (isN) {
           c.font = '700 11px "PingFang SC",sans-serif'; c.textAlign = 'left'; c.textBaseline = 'top';
-          c.lineWidth = 3.5; c.strokeStyle = 'rgba(243,236,219,.92)';
+          c.lineWidth = 3.5; c.strokeStyle = 'rgba(250,247,240,.92)';
           c.strokeText('金西高速（在建示意 · 预计2031）', 12, 10);
           c.fillStyle = '#8f6218'; c.fillText('金西高速（在建示意 · 预计2031）', 12, 10);
         } else {
           lab('金西高速（在建示意 · 预计2031）', 102.51, 28.64, '#8f6218', -8, -12, 'right');
         }
-        lab('乐西高速（东侧背景）', 102.82, 28.12, '#6b5e50', -4, 0, 'right');
+        lab('乐西高速（东侧背景）', 102.82, 28.12, '#6e655c', -4, 0, 'right');
       }
-      // 比例尺（10 公里，与图 2 制图规范统一）
+      // 比例尺
       const kmpx = (W / (Ee - Ww)) / (111.32 * Math.cos(28.25 * Math.PI / 180));
       const sbw = 10 * kmpx, sbx = W - 18 - sbw, sby = 26;
-      c.fillStyle = 'rgba(243,236,219,.88)'; c.fillRect(sbx - 8, sby - 16, sbw + 16, 24);
-      c.fillStyle = '#241c16'; c.fillRect(sbx, sby, sbw, 2); c.fillRect(sbx, sby - 4, 2, 6); c.fillRect(sbx + sbw - 2, sby - 4, 2, 6);
+      c.fillStyle = 'rgba(250,247,240,.9)'; c.fillRect(sbx - 8, sby - 16, sbw + 16, 24);
+      c.fillStyle = '#1e1915'; c.fillRect(sbx, sby, sbw, 2); c.fillRect(sbx, sby - 4, 2, 6); c.fillRect(sbx + sbw - 2, sby - 4, 2, 6);
       c.font = '600 11px "PingFang SC",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'bottom';
       c.fillText('10 公里', sbx + sbw / 2, sby - 3);
-      // 图例条（贴齐底边并带细顶线，杜绝底图铁轨线头从下方探出）
-      const twoRow = N && showPlan;
+      // 贴底图例条
+      const twoRow = isN && showPlan;
       const lgH = twoRow ? 46 : 28, lgY = H - lgH;
-      c.fillStyle = 'rgba(243,236,219,.96)'; c.fillRect(0, lgY, W, lgH);
-      c.fillStyle = '#d7cab0'; c.fillRect(0, lgY, W, 1);
-      c.font = `600 ${N ? 11 : 11.5}px "PingFang SC",sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle';
-      c.fillStyle = '#1f4436'; c.fillText('━ 老慢车（15 站）', 12, lgY + 14);
-      c.fillStyle = '#a92c22'; c.fillText('━ 新成昆动车（4 站）', N ? 136 : 132, lgY + 14);
+      c.fillStyle = 'rgba(250,247,240,.96)'; c.fillRect(0, lgY, W, lgH);
+      c.fillStyle = '#ddd5c7'; c.fillRect(0, lgY, W, 1);
+      c.font = `600 ${isN ? 11 : 11.5}px "PingFang SC",sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.fillStyle = '#1b4332'; c.fillText('━ 老慢车（15 站）', 12, lgY + 14);
+      c.fillStyle = '#b22d22'; c.fillText('━ 新成昆动车（4 站）', isN ? 136 : 132, lgY + 14);
       if (showPlan) {
         if (twoRow) {
           c.fillStyle = '#8f6218'; c.fillText('┅ 在建金西高速示意', 12, lgY + 33);
-          c.fillStyle = '#6b5e50'; c.fillText('┅ 乐西高速（东侧背景）', 136, lgY + 33);
+          c.fillStyle = '#6e655c'; c.fillText('┅ 乐西高速（东侧背景）', 136, lgY + 33);
         } else {
           c.fillStyle = '#8f6218'; c.fillText('┅ 在建金西高速示意', 266, lgY + 14);
-          if (W > 460) { c.fillStyle = '#6b5e50'; c.fillText('┅ 乐西高速（东侧背景）', 392, lgY + 14); }
+          if (W > 460) { c.fillStyle = '#6e655c'; c.fillText('┅ 乐西高速（东侧背景）', 392, lgY + 14); }
         }
       }
     };
     im.onload = draw;
+    new ResizeObserver(() => draw()).observe(wrap);
     box.querySelector('.nm-tabs').addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b) return;
       showPlan = b.dataset.m === '1';
       box.querySelectorAll('.nm-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      planPanel.hidden = !showPlan;
+      planTag.hidden = !showPlan;
       draw();
     });
     draw();
@@ -882,9 +857,15 @@
     const wrap = box.querySelector('.mx-tbl-wrap'), detail = box.querySelector('.mx-detail');
     const renderDetail = () => {
       const t = mx.tasks[sel.ti], c = t.cells[sel.ci], [sym, txt] = SYM[c.st];
+      const stInfo = station(c.s);
+      const rk = stInfo ? stInfo.rk : 0, rm = stInfo ? stInfo.rm : 0, fastN = stInfo ? stInfo.f : '';
+      const pct = Math.min(100, Math.round(rk / 55 * 100));
+      const meter = rk > 0
+        ? `<div class="mx-meter"><span>去最近动车站（${fastN}站）盘山公路</span><div class="mx-bar"><b style="width:${pct}%"></b></div><strong>${rk} 公里 · 约 ${rm} 分</strong></div>`
+        : `<div class="mx-meter is-same"><span>与新成昆同站</span><div class="mx-bar"><b style="width:4%"></b></div><strong>0 公里 · 无需山路接驳</strong></div>`;
       detail.innerHTML = `<div class="mx-note st-${c.st}">
-        <span class="mx-badge"><i>${sym}</i>${txt}</span>
-        <b>${c.s}站 · ${t.label}</b>
+        <div class="mx-note-top"><span class="mx-badge"><i>${sym}</i>${txt}</span><b>${c.s}站 · ${t.label}</b></div>
+        ${meter}
         <p>${c.detail}</p>
       </div>`;
     };

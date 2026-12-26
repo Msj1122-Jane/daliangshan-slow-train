@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   const D = window.DATA;
-  const C = { red: '#a92c22', green: '#2f5a45', green2: '#1f4436', blue: '#4d6f88', gold: '#b9842a', earth: '#8f6238', ink: '#241c16', muted: '#6b5e50', line: '#d3c5a8', paper: '#f3ecdb', pale: '#cbbd9f',
-        hi: '#fffaf0', bar: '#a58a63', prof: '#b9842a', t1: '#55807a', t2: '#3c5f52', drive: '#9a6b3d', wait: '#d9cdb1', band: '#e6b451', hatch: '#eadfc6', hatch2: '#cdbb95', road: '#6d4c33', relief: '#7f9f9a' };
+  const C = { red: '#b22d22', green: '#265441', green2: '#1b4332', blue: '#4a6b82', gold: '#b9842a', earth: '#8a623c', ink: '#1e1915', muted: '#6e655c', line: '#ddd5c7', paper: '#faf7f0', pale: '#d4cab8',
+        hi: '#ffffff', bar: '#b8a992', prof: '#b9842a', t1: '#537b74', t2: '#395a4f', drive: '#9a6b3d', wait: '#ded6c5', band: '#e6b451', hatch: '#efe9db', hatch2: '#d5cab6', road: '#6d4c33', relief: '#7f9f9a' };
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
   const sm = t => (t = clamp(t, 0, 1), t * t * (3 - 2 * t));
   const hm = m => {
@@ -29,15 +29,15 @@
 
   /* ---------- 图 1：对称双翼装备对照图（新潮战机对比 × CGTN分段点阵条） ---------- */
   FIG.dual = (g, W, N) => {
-    const cx = W / 2, midW = N ? 104 : 138, gap = N ? 10 : 18;
-    const wing = Math.max(70, (W - midW) / 2 - gap - (N ? 6 : 24));
+    const cx = W / 2, midW = N ? 84 : 138, gap = N ? 6 : 18;
+    const wing = Math.max(70, (W - midW) / 2 - gap - (N ? 4 : 24));
     const headY = N ? 76 : 88, rowH = N ? 46 : 48;
     const rows = [
       { k: '运行速度', lv: '160 km/h', rv: '~40 km/h', lf: 10, rf: 3, tip: '新成昆线设计时速 160 公里；V6533 站站停，普雄至西昌均速约 41 公里/小时' },
-      { k: '北段设站', lv: '仅落 4 站', rv: '逢站停 15 站', lf: 3, rf: 10, tip: '普雄至西昌 161 公里区段：新线仅越西、喜德西、冕宁、西昌西 4 站；慢车停 15 站（含 7 座海拔 2000 米以上小站）' },
-      { k: '运行耗时', lv: '约 46 分钟', rv: '3 小时 55 分', lf: 2, rf: 10, tip: '动车从越西至西昌西最快 46 分钟；V6533 07:15 普雄始发、11:10 到西昌，耗时 3 小时 55 分' },
+      { k: '北段设站', lv: N ? '仅 4 站' : '仅落 4 站', rv: N ? '停 15 站' : '逢站停 15 站', lf: 3, rf: 10, tip: '普雄至西昌 161 公里区段：新线仅越西、喜德西、冕宁、西昌西 4 站；慢车停 15 站（含 7 座海拔 2000 米以上小站）' },
+      { k: '运行耗时', lv: N ? '约46分' : '约 46 分钟', rv: N ? '3时55分' : '3 小时 55 分', lf: 2, rf: 10, tip: '动车从越西至西昌西最快 46 分钟；V6533 07:15 普雄始发、11:10 到西昌，耗时 3 小时 55 分' },
       { k: '单程票价', lv: '32 元起', rv: '12.5 元', lf: 10, rf: 4, rc: C.red, tip: '越西至西昌西二等座 32 元起（不含 35.4 公里山路接驳）；V6533 普雄至西昌硬座 12.5 元，31 年未变' },
-      { k: '活畜与背篓', lv: '严禁携带', rv: '14 号专厢免费', pill: true, tip: '按铁路携带规定，动车严禁活体禽畜、大竹背篓难进过道；V6533 专设 14 号活畜专厢免费承运' }
+      { k: '活畜与背篓', lv: '严禁携带', rv: N ? '14号厢免费' : '14 号专厢免费', pill: true, tip: '按铁路携带规定，动车严禁活体禽畜、大竹背篓难进过道；V6533 专设 14 号活畜专厢免费承运' }
     ];
     const footY = headY + rows.length * rowH + 26;
     const H = footY + (N ? 64 : 68);
@@ -53,41 +53,43 @@
     if (!N) s += T(cx + midW / 2 + gap + 92, headY - 12, '贴山慢行', { a: 'start', s: 12, f: C.muted });
     // 中央竖虚线脊
     s += `<line x1="${cx}" y1="${headY + 6}" x2="${cx}" y2="${headY + rows.length * rowH - 16}" stroke="${C.ink}" stroke-width="1.2" stroke-dasharray="3 4" opacity=".38"/>`;
-    // 5 行对称分段点阵对比
-    const segs = 10, barMax = N ? Math.min(72, wing * .64) : Math.min(168, wing * .58);
-    const sw = (barMax - (segs - 1) * 3) / segs;
+    // 5 行对称分段点阵对比（统一象牙暖纸杂志语法：去黑胶囊，用极简细线字标）
+    const segs = 10, barMax = N ? Math.min(54, wing * .46) : Math.min(168, wing * .58);
+    const sw = (barMax - (segs - 1) * (N ? 2 : 3)) / segs;
+    const stepGap = N ? 2 : 3;
     rows.forEach((r, i) => {
       const cy = headY + i * rowH + 22;
-      // 中央深色胶囊指标名
-      s += `<rect x="${(cx - midW / 2).toFixed(1)}" y="${(cy - 13).toFixed(1)}" width="${midW}" height="26" rx="13" fill="#241c16"/>`;
-      s += T(cx, cy + 4.5, r.k, { a: 'middle', s: N ? 11.5 : 12.5, w: 600, f: '#f3ecdb' });
+      // 中央极简暖纸杂志标尺
+      s += `<rect x="${(cx - midW / 2).toFixed(1)}" y="${(cy - 13).toFixed(1)}" width="${midW}" height="26" rx="2" fill="#faf7f0" stroke="${C.line}" stroke-width="1"/>`;
+      s += T(cx, cy + 4.5, r.k, { a: 'middle', s: N ? 11 : 12.5, w: 700, f: C.ink });
       const lx0 = cx - midW / 2 - gap, rx0 = cx + midW / 2 + gap;
       if (r.pill) {
-        s += `<rect x="${(lx0 - (N ? 76 : 112)).toFixed(1)}" y="${(cy - 12).toFixed(1)}" width="${N ? 76 : 112}" height="24" rx="12" fill="none" stroke="${C.red}" stroke-width="1.5" stroke-dasharray="3 2"/>`;
-        s += T(lx0 - (N ? 38 : 56), cy + 4, r.lv, { a: 'middle', s: N ? 11 : 12.5, w: 700, f: C.red });
-        s += `<rect x="${rx0.toFixed(1)}" y="${(cy - 12).toFixed(1)}" width="${N ? 96 : 128}" height="24" rx="12" fill="${C.green2}"/>`;
-        s += T(rx0 + (N ? 48 : 64), cy + 4, r.rv, { a: 'middle', s: N ? 11 : 12.5, w: 700, f: '#fffaf0' });
+        const pwL = N ? 72 : 112, pwR = N ? 84 : 128;
+        s += `<rect x="${(lx0 - pwL).toFixed(1)}" y="${(cy - 12).toFixed(1)}" width="${pwL}" height="24" rx="2" fill="none" stroke="${C.red}" stroke-width="1.3" stroke-dasharray="3 2"/>`;
+        s += T(lx0 - pwL / 2, cy + 4, r.lv, { a: 'middle', s: N ? 10.5 : 12.5, w: 700, f: C.red });
+        s += `<rect x="${rx0.toFixed(1)}" y="${(cy - 12).toFixed(1)}" width="${pwR}" height="24" rx="2" fill="${C.green2}"/>`;
+        s += T(rx0 + pwR / 2, cy + 4, r.rv, { a: 'middle', s: N ? 10.5 : 12.5, w: 700, f: '#ffffff' });
       } else {
-        // 左翼分段点阵（自中向左右延伸）
+        // 左翼分段点阵（石板青 + 极浅暖灰底格）
         for (let k = 0; k < segs; k++) {
-          const xk = lx0 - (k + 1) * sw - k * 3;
-          s += `<rect x="${xk.toFixed(1)}" y="${(cy - 7).toFixed(1)}" width="${sw.toFixed(1)}" height="14" rx="2" fill="${k < r.lf ? C.blue : '#d7dde0'}" opacity="${k < r.lf ? .92 : .55}"/>`;
+          const xk = lx0 - (k + 1) * sw - k * stepGap;
+          s += `<rect x="${xk.toFixed(1)}" y="${(cy - 6.5).toFixed(1)}" width="${sw.toFixed(1)}" height="13" rx="1.5" fill="${k < r.lf ? C.blue : '#e5dfd3'}" opacity="${k < r.lf ? .88 : .75}"/>`;
         }
-        s += T(lx0 - barMax - (N ? 5 : 10), cy + 4.5, r.lv, { a: 'end', s: N ? 11 : 13.5, w: 700, f: C.blue });
-        // 右翼分段点阵
+        s += T(lx0 - barMax - (N ? 5 : 10), cy + 4.5, r.lv, { a: 'end', s: N ? 10.5 : 13.5, w: 700, f: C.blue });
+        // 右翼分段点阵（深铁道绿，12.5 元点睛朱红）
         const rcol = r.rc || C.green2;
         for (let k = 0; k < segs; k++) {
-          const xk = rx0 + k * (sw + 3);
-          s += `<rect x="${xk.toFixed(1)}" y="${(cy - 7).toFixed(1)}" width="${sw.toFixed(1)}" height="14" rx="2" fill="${k < r.rf ? rcol : '#dfd6c2'}" opacity="${k < r.rf ? .94 : .6}"/>`;
+          const xk = rx0 + k * (sw + stepGap);
+          s += `<rect x="${xk.toFixed(1)}" y="${(cy - 6.5).toFixed(1)}" width="${sw.toFixed(1)}" height="13" rx="1.5" fill="${k < r.rf ? rcol : '#e5dfd3'}" opacity="${k < r.rf ? .94 : .75}"/>`;
         }
-        s += T(rx0 + barMax + (N ? 5 : 10), cy + 4.5, r.rv, { a: 'start', s: N ? 11 : 13.5, w: 700, f: rcol });
+        s += T(rx0 + barMax + (N ? 5 : 10), cy + 4.5, r.rv, { a: 'start', s: N ? 10.5 : 13.5, w: 700, f: rcol });
       }
       s += hit(0, cy - 20, W, 40, `<b>${r.k}对比</b><br>${r.tip}`);
     });
     // 底部 161 公里设站密度缩略轨（4 蓝点 vs 15 站，红点为海拔 2000m+ 7 站）
-    const L = N ? 14 : 68, R = W - (N ? 14 : 68), x = km => L + km / 161 * (R - L);
+    const L = N ? 10 : 68, R = W - (N ? 10 : 68), x = km => L + km / 161 * (R - L);
     s += `<path d="M${L} ${footY - 10}H${R}" stroke="${C.line}" stroke-width="1"/>`;
-    s += T(L, footY + 6, '设站密度对照（普雄—西昌 161 公里）：上为新线 4 站 · 下为慢车 15 站（红点海拔 ≥2000 米）', { s: N ? 10 : 11.5, f: C.muted });
+    s += T(L, footY + 6, N ? '161km 设站密度：上新线 4 站 · 下慢车 15 站（红点≥2000m）' : '设站密度对照（普雄—西昌 161 公里）：上为新线 4 站 · 下为慢车 15 站（红点海拔 ≥2000 米）', { s: N ? 10 : 11.5, f: C.muted });
     const yR1 = footY + 24, yR2 = footY + 42;
     s += `<path d="M${L} ${yR1}H${R}" stroke="${C.blue}" stroke-width="2" opacity=".45"/>`;
     [26, 82, 113, 155].forEach(km => { s += `<circle cx="${x(km).toFixed(1)}" cy="${yR1}" r="4.5" fill="${C.hi}" stroke="${C.blue}" stroke-width="2"/>`; });

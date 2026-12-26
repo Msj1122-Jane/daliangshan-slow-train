@@ -178,7 +178,7 @@
       // 1970/2026 两枚年代刻度 + 右上区位小地图示意（避开右上角“隐藏道路”按钮与右侧悬浮站牌条）
       if (!N) {
         const bx = W - 294, by0 = 64;
-        c.fillStyle = 'rgba(243,236,219,.88)'; c.strokeStyle = '#c9b896'; c.lineWidth = 1;
+        c.fillStyle = 'rgba(250,247,240,.9)'; c.strokeStyle = '#ddd5c7'; c.lineWidth = 1;
         c.fillRect(bx, by0, 148, 54); c.strokeRect(bx, by0, 148, 54);
         c.fillStyle = C.muted; c.font = '600 11px "PingFang SC",sans-serif'; c.textAlign = 'left'; c.textBaseline = 'top';
         c.fillText('区位示意 · 四川凉山', bx + 8, by0 + 7);
@@ -348,7 +348,7 @@
     const svgH = (CH + topPad) * sc;
     const top = Math.max(36, Math.round((H - svgH) / 2 + 12));
     const y0 = top + topPad * sc;
-    const ground = `<defs><pattern id="cslp" width="24" height="14" patternUnits="userSpaceOnUse"><rect width="12" height="14" fill="#5b4634"/><rect x="12" width="12" height="14" fill="#a08561"/></pattern><linearGradient id="cgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c8762"/><stop offset=".45" stop-color="#b8a47c" stop-opacity=".8"/><stop offset="1" stop-color="#f3ecdb" stop-opacity="0"/></linearGradient></defs><rect x="-6000" y="436" width="${tot + 12000}" height="560" fill="url(#cgr)"/><rect x="-6000" y="423" width="${tot + 12000}" height="14" fill="url(#cslp)"/><path d="M-6000 422H${tot + 6000}" stroke="#3b342d" stroke-width="4"/>`;
+    const ground = `<defs><pattern id="cslp" width="24" height="14" patternUnits="userSpaceOnUse"><rect width="12" height="14" fill="#5b4634"/><rect x="12" width="12" height="14" fill="#a08561"/></pattern><linearGradient id="cgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c8762"/><stop offset=".45" stop-color="#b8a47c" stop-opacity=".75"/><stop offset="1" stop-color="#faf7f0" stop-opacity="0"/></linearGradient></defs><rect x="-6000" y="436" width="${tot + 12000}" height="560" fill="url(#cgr)"/><rect x="-6000" y="423" width="${tot + 12000}" height="14" fill="url(#cslp)"/><path d="M-6000 422H${tot + 6000}" stroke="#3b342d" stroke-width="4"/>`;
     g.innerHTML = `<div class="c-sky"><img src="img/scenes/anning-far.webp" alt=""></div><div class="c-tag" style="top:${Math.max(4, top - 32)}px"></div><div class="c-train"><svg viewBox="0 -${topPad} ${tot} ${CH + topPad}" width="${tot * sc}" height="${svgH}" aria-hidden="true">${ground}${cs.map((c, k) => `<g transform="translate(${c.left},0)">${c.s}${skin(c)}${callouts(c, k)}</g>`).join('')}</svg></div>`;
     const tr = g.querySelector('.c-train'), skyb = g.querySelector('.c-sky'), sky = g.querySelector('.c-sky img'), tag = g.querySelector('.c-tag'), sk = g.querySelectorAll('.skin'), TAG = ['普通车厢 · 集市通与彝绣展馆', '1–3 号学习车厢 · 移动的教室', '14 号活畜专厢 · 人畜分离'];
     const stg = g.closest('.stage'), pre = stg && stg.querySelector('.steps li.pre') ? 1 : 0, ft = stg && stg.querySelector('.ft'), opn = stg && stg.querySelector('.open-in');

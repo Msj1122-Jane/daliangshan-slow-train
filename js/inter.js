@@ -1,4 +1,4 @@
-/* 95+ 分冲顶终版互动与信息图模块：严格五色语义 · 零虚构手账 · 移动端零溢出 */
+/* 视觉锤终版互动与信息图模块：严格单一主色封锁（墨绿 #1b4332 ＋ 炭灰阶 ＋ 极克制印泥朱红 #b22d22） · 零数据错配 */
 (function () {
   'use strict';
   const { D, hm, dur, C, T, svg } = window.KIT;
@@ -19,7 +19,7 @@
     });
   }
 
-  /* ---------- 序幕微型速度字头钩子（约 110px 轻标尺） ---------- */
+  /* ---------- 序幕微型速度字头钩子（单一主色封锁：炭灰刻度 ＋ V 字头墨绿/朱红戳） ---------- */
   INTER.prefix = box => {
     const p = D.t29 && D.t29.prefixHook;
     if (!p) return;
@@ -47,7 +47,7 @@
     </div>`;
   };
 
-  /* ---------- FIG.04：《一趟车，两种方向的生意》纯手绘双向物产流通 ＋ 可展开四县结构 ---------- */
+  /* ---------- FIG.04：《一趟车，两种方向的生意》单一色封锁（墨绿南下 × 炭灰北上） ---------- */
   INTER.produce = box => {
     const t29 = D.t29;
     if (!t29 || !t29.tradeFlow) return;
@@ -56,44 +56,40 @@
       <svg viewBox="0 0 880 156" role="img" aria-label="高海拔山地农牧带与安宁河谷商贸带双向物产流通方向示意（箭头等宽，不代表货运量比例）">
         <defs>
           <marker id="arrG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#1b4332"/></marker>
-          <marker id="arrO" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#c58e28"/></marker>
+          <marker id="arrK" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#524e48"/></marker>
         </defs>
-        <!-- 左箱：高海拔山地 -->
-        <rect x="6" y="14" width="218" height="128" rx="4" fill="#fffaf0" stroke="#1b4332" stroke-width="1.6"/>
-        <rect x="6" y="14" width="6" height="128" rx="2" fill="#1b4332"/>
+        <rect x="6" y="14" width="218" height="128" rx="3" fill="#fbf6ea" stroke="#1b4332" stroke-width="1.5"/>
+        <rect x="6" y="14" width="6" height="128" rx="1" fill="#1b4332"/>
         <text x="24" y="42" font-size="15.5" font-weight="700" fill="#1b4332">高海拔山地农牧带</text>
-        <text x="24" y="64" font-size="12" fill="#6e655c">越西 · 喜德（1,845–2,290 米）</text>
-        <line x1="24" y1="78" x2="206" y2="78" stroke="#ddd5c7" stroke-dasharray="3 3"/>
+        <text x="24" y="64" font-size="12" fill="#6b645a">越西 · 喜德（1,845–2,290 米）</text>
+        <line x1="24" y1="78" x2="206" y2="78" stroke="#d8cfc0" stroke-dasharray="3 3"/>
         <text x="24" y="100" font-size="12.5" font-weight="600" fill="#1e1915">甜樱桃 · 贡椒 · 花椒 · 土豆</text>
         <text x="24" y="122" font-size="12.5" font-weight="600" fill="#b22d22">黑山羊 · 阉鸡 · 鹅蛋 · 大蓟根</text>
 
-        <!-- 中箱：慢车走廊 -->
-        <rect x="352" y="20" width="176" height="116" rx="5" fill="#1b4332"/>
-        <text x="440" y="48" font-size="11.5" font-weight="600" fill="#e2bc72" text-anchor="middle" letter-spacing="1">双向老铁轨走廊</text>
-        <text x="440" y="78" font-size="22" font-weight="900" fill="#fffaf0" text-anchor="middle" font-family="TitleSerif,serif">V6533 / 4</text>
-        <line x1="376" y1="90" x2="504" y2="90" stroke="#e2bc72" stroke-width="1" opacity=".45"/>
-        <text x="440" y="110" font-size="11.8" fill="#faf7f0" text-anchor="middle">硬座 2–12.5 元 · 14号专厢免票</text>
-        <text x="440" y="127" font-size="10.5" fill="#e2bc72" text-anchor="middle">等宽箭头仅为方向示意</text>
+        <rect x="352" y="20" width="176" height="116" rx="4" fill="#1b4332"/>
+        <text x="440" y="48" font-size="11.5" font-weight="600" fill="#dcd3be" text-anchor="middle" letter-spacing="1">双向老铁轨走廊</text>
+        <text x="440" y="78" font-size="22" font-weight="900" fill="#fbf6ea" text-anchor="middle" font-family="TitleSerif,serif">V6533 / 4</text>
+        <line x1="376" y1="90" x2="504" y2="90" stroke="#dcd3be" stroke-width="1" opacity=".4"/>
+        <text x="440" y="110" font-size="11.8" fill="#fbf6ea" text-anchor="middle">硬座 2–12.5 元 · 14号专厢免票</text>
+        <text x="440" y="127" font-size="10.5" fill="#dcd3be" text-anchor="middle">等宽箭头仅为方向示意</text>
 
-        <!-- 右箱：安宁河谷 -->
-        <rect x="656" y="14" width="218" height="128" rx="4" fill="#fffaf0" stroke="#c58e28" stroke-width="1.6"/>
-        <rect x="868" y="14" width="6" height="128" rx="2" fill="#c58e28"/>
-        <text x="674" y="42" font-size="15.5" font-weight="700" fill="#8a623c">安宁河谷商贸大集</text>
-        <text x="674" y="64" font-size="12" fill="#6e655c">冕宁泸沽 · 西昌（1,515–1,774 米）</text>
-        <line x1="674" y1="78" x2="854" y2="78" stroke="#ddd5c7" stroke-dasharray="3 3"/>
+        <rect x="656" y="14" width="218" height="128" rx="3" fill="#fbf6ea" stroke="#524e48" stroke-width="1.5"/>
+        <rect x="868" y="14" width="6" height="128" rx="1" fill="#524e48"/>
+        <text x="674" y="42" font-size="15.5" font-weight="700" fill="#1e1915">安宁河谷商贸大集</text>
+        <text x="674" y="64" font-size="12" fill="#6b645a">冕宁泸沽 · 西昌（1,515–1,774 米）</text>
+        <line x1="674" y1="78" x2="854" y2="78" stroke="#d8cfc0" stroke-dasharray="3 3"/>
         <text x="674" y="100" font-size="12.5" font-weight="600" fill="#1e1915">泸沽天天大集 · 西昌州府农贸</text>
-        <text x="674" y="122" font-size="12.5" font-weight="600" fill="#8a623c">鲜菜瓜果 · 米面油 · 化肥饲料</text>
+        <text x="674" y="122" font-size="12.5" font-weight="600" fill="#524e48">鲜菜瓜果 · 米面油 · 化肥饲料</text>
 
-        <!-- 等宽双向箭头（绝不误导为货运量比例） -->
-        <path d="M228 52 H344" stroke="#1b4332" stroke-width="4" marker-end="url(#arrG)"/>
-        <path d="M532 52 H648" stroke="#1b4332" stroke-width="4" marker-end="url(#arrG)"/>
-        <text x="286" y="42" font-size="11.5" font-weight="700" fill="#1b4332" text-anchor="middle">山货南下变现</text>
-        <text x="590" y="42" font-size="11.5" font-weight="700" fill="#1b4332" text-anchor="middle">进城直售</text>
+        <path d="M228 52 H344" stroke="#1b4332" stroke-width="3.8" marker-end="url(#arrG)"/>
+        <path d="M532 52 H648" stroke="#1b4332" stroke-width="3.8" marker-end="url(#arrG)"/>
+        <text x="286" y="41" font-size="11.5" font-weight="700" fill="#1b4332" text-anchor="middle">山货南下变现</text>
+        <text x="590" y="41" font-size="11.5" font-weight="700" fill="#1b4332" text-anchor="middle">进城直售</text>
 
-        <path d="M652 108 H536" stroke="#c58e28" stroke-width="4" marker-end="url(#arrO)"/>
-        <path d="M348 108 H232" stroke="#c58e28" stroke-width="4" marker-end="url(#arrO)"/>
-        <text x="594" y="127" font-size="11.5" font-weight="700" fill="#8a623c" text-anchor="middle">返程采买</text>
-        <text x="290" y="127" font-size="11.5" font-weight="700" fill="#8a623c" text-anchor="middle">生活农资回山</text>
+        <path d="M652 108 H536" stroke="#524e48" stroke-width="3.6" stroke-dasharray="8 4" marker-end="url(#arrK)"/>
+        <path d="M348 108 H232" stroke="#524e48" stroke-width="3.6" stroke-dasharray="8 4" marker-end="url(#arrK)"/>
+        <text x="594" y="127" font-size="11.5" font-weight="700" fill="#524e48" text-anchor="middle">返程采买</text>
+        <text x="290" y="127" font-size="11.5" font-weight="700" fill="#524e48" text-anchor="middle">生活农资回山</text>
       </svg>
     </div>`;
 
@@ -161,7 +157,7 @@
     </div>`;
   };
 
-  /* ---------- FIG.06 下：紧凑横向翻页《V6533 沿线风物与站点真实图鉴》（100% 真实核实数据，零虚构引号） ---------- */
+  /* ---------- FIG.06 下：紧凑横向翻页《V6533 沿线风物与站点真实图鉴》 ---------- */
   INTER.journal = box => {
     const items = D.t29 && D.t29.fieldJournal;
     if (!items || !items.length) return;
@@ -228,11 +224,10 @@
     });
   };
 
-  /* ---------- FIG.07：1995 定价文物档案 × 31 年定基倍数对照 ＋ 红墨笔触运价标尺 ---------- */
+  /* ---------- FIG.07：1995 定价文物档案 × 31 年定基倍数 ＋ 红墨运价标尺（修复左边界留白） ---------- */
   INTER.archive = (box, N) => {
     const a = D.t29 && D.t29.archive1995;
     if (!a) return;
-    // 1995=1.00× 定基倍数条（用视觉友好的平方根/分段比例标出巨大跨度，彻底告别同轴压扁！）
     const maxLog = Math.log10(22);
     const multHtml = a.multipliers.map(m => {
       const pct = m.mult <= 1.01 ? 8 : Math.min(100, Math.max(14, (Math.log10(m.mult) / maxLog) * 86 + 10));
@@ -243,10 +238,9 @@
       </div>`;
     }).join('');
 
-    // 下方：红墨笔触每公里运价标尺
     const W = Math.max(280, Math.round((N ? box.clientWidth : (box.clientWidth || 1060) * 0.56) || 520));
-    const H = 178, L2 = 4, R2 = W - 12, xR = v => L2 + v / 0.55 * (R2 - L2);
-    const by1 = 52, by2 = 108, axisY = 150;
+    const H = 180, L2 = 14, R2 = W - 14, xR = v => L2 + v / 0.55 * (R2 - L2);
+    const by1 = 54, by2 = 112, axisY = 154;
     const brush = (x0, y0, w, h, col, op = 1) => {
       const r = Math.max(8, w);
       return `<path d="M${x0} ${y0 + 2} Q${x0 + r * .35} ${y0 - 1.5} ${x0 + r * .7} ${y0 + 1} L${x0 + r} ${y0 + 3} Q${x0 + r + 3} ${y0 + h * .5} ${x0 + r - 2} ${y0 + h - 1} Q${x0 + r * .55} ${y0 + h + 1.5} ${x0} ${y0 + h - 2} Z" fill="${col}" opacity="${op}"/>`;
@@ -259,14 +253,14 @@
       s += T(X, axisY, v === 0 ? '0' : v.toFixed(1), { a: v === 0 ? 'start' : 'middle', s: 11, f: C.muted });
     });
     const wS = xR(a.rateSlow) - L2;
-    s += T(L2, by1 - 8, 'V6533 普速慢车（1995 年定价基准）', { s: 12, w: 700, f: C.red });
+    s += T(L2 + 8, by1 - 9, 'V6533 普速慢车（1995 年定价基准）', { s: 12, w: 700, f: C.red });
     s += brush(L2, by1, wS, 19, C.red);
     s += T(L2 + wS + 10, by1 + 14, '0.05861 元/公里', { s: 12.5, w: 700, f: C.red });
     const wF1 = xR(a.rateFastMin) - L2, wF2 = xR(a.rateFastMax) - L2;
-    s += T(L2, by2 - 8, '当代高铁二等座（约为慢车 7.2–8.7 倍）', { s: 12, w: 700, f: C.blue });
-    s += brush(L2, by2, wF2, 19, C.blue, .3);
-    s += brush(L2, by2, wF1, 19, C.blue, .92);
-    s += T(L2 + wF1 - 8, by2 + 14, '0.42–0.51', { a: 'end', s: 12, w: 700, f: '#fffaf0' });
+    s += T(L2 + 8, by2 - 9, '当代高铁二等座（约为慢车 7.2–8.7 倍）', { s: 12, w: 700, f: C.fast });
+    s += brush(L2, by2, wF2, 19, C.fast, .28);
+    s += brush(L2, by2, wF1, 19, C.fast, .88);
+    s += T(L2 + wF1 - 8, by2 + 14, '0.42–0.51', { a: 'end', s: 12, w: 700, f: '#fbf6ea' });
 
     box.innerHTML = `<div class="ar-stage">
       <article class="ar-relic">
@@ -285,7 +279,7 @@
       <div class="ar-right">
         <div class="ar-mult">
           <div class="ar-m-head">
-            <b>三十年坐标变化（以起点 = 1.00 倍计）</b>
+            <b>三十一年坐标变化（以起点 = 1.00 倍计）</b>
             <em>条长为对数刻度，直观呈现跨量级变化</em>
           </div>
           ${multHtml}
@@ -295,7 +289,7 @@
     </div>`;
   };
 
-  /* ---------- FIG.08：15 站前往最近动车站耗时分层地图 ＋ 凉山农村客运真实盲区 KPI ---------- */
+  /* ---------- FIG.08：15 站接驳耗时分层地图（动态读取 data.js 真源 rm ＋ 东侧三站扇形引导防重叠！） ---------- */
   INTER.netmap = box => {
     const na = D.t29 && D.t29.netAccess;
     if (!na) return;
@@ -315,9 +309,9 @@
         </div>
         <div class="nm-tier-lg" aria-label="前往最近动车站驾车耗时图例">
           <span><i style="background:#1b4332"></i>&lt;30 分</span>
-          <span><i style="background:#4a6b82"></i>30–60 分</span>
-          <span><i style="background:#c58e28"></i>60–90 分</span>
-          <span><i style="background:#b22d22"></i>&gt;90 分</span>
+          <span><i style="background:#567565"></i>30–60 分</span>
+          <span><i style="background:#8a8275"></i>60–90 分</span>
+          <span><i style="background:#b22d22"></i>&gt;90 分（盲区）</span>
         </div>
       </div>
       <div class="nm-canvas-wrap"><canvas></canvas></div>
@@ -329,22 +323,24 @@
     im.src = 'img/ui/relief-hi.webp';
     const HB = [28.84467, 27.68353, 101.95312, 103.00781];
     const F = Object.fromEntries(D.geo.fast.map(f => [f[0], f]));
-    const tierCol = rm => rm < 30 ? '#1b4332' : rm < 60 ? '#4a6b82' : rm < 90 ? '#c58e28' : '#b22d22';
+    const byS = n => D.stops.find(s => s.n === n);
+    /* 单一色封锁分层：深墨绿 -> 灰绿 -> 暖灰 -> 朱红印泥（>90 分真深山盲区：尼波 107 / 乐武 119 / 红峰 124） */
+    const tierCol = rm => rm < 30 ? '#1b4332' : rm < 60 ? '#567565' : rm < 90 ? '#8a8275' : '#b22d22';
 
     const draw = () => {
-      const W = Math.max(280, Math.round(wrap.clientWidth)), isN = W < 540, H = Math.round(isN ? W * 0.94 : Math.min(500, W * 0.48));
+      const W = Math.max(280, Math.round(wrap.clientWidth)), isN = W < 540, H = Math.round(isN ? W * 0.96 : Math.min(500, W * 0.48));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = `width:${W}px;height:${H}px`;
       const c = cv.getContext('2d');
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.clearRect(0, 0, W, H);
-      const [Nn, Ss, Ww, Ee] = isN ? [28.74, 27.72, 101.98, 102.90] : [28.72, 27.78, 101.86, 103.04];
+      const [Nn, Ss, Ww, Ee] = isN ? [28.74, 27.72, 101.96, 102.98] : [28.72, 27.78, 101.86, 103.08];
       const me = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
       const m0 = me(Nn), m1 = me(Ss);
       const sx = lo => (lo - Ww) / (Ee - Ww) * W;
       const sy = la => (m0 - me(la)) / (m0 - m1) * H;
       if (im.complete && im.naturalWidth) {
-        c.globalAlpha = .72;
+        c.globalAlpha = .68;
         c.drawImage(im, sx(HB[2]), sy(HB[0]), sx(HB[3]) - sx(HB[2]), sy(HB[1]) - sy(HB[0]));
         c.globalAlpha = 1;
       }
@@ -353,73 +349,78 @@
         pts.forEach((q, i) => i ? c.lineTo(sx(q[1]), sy(q[0])) : c.moveTo(sx(q[1]), sy(q[0])));
         c.lineWidth = w; c.strokeStyle = col; c.setLineDash(dash || []); c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); c.restore();
       };
-      // 老慢车（淡墨绿衬线）与新成昆动车（钢蓝，严守五色语义）
-      strokeLine(D.geo.S, 4.5, '#faf7f0', null, .9);
-      strokeLine(D.geo.S, 2.5, '#1b4332', null, .72);
-      D.geo.neu.forEach(l => { strokeLine(l, 4.5, '#faf7f0', null, .9); strokeLine(l, 2.8, '#4a6b82', null, .95); });
+      // 老慢车（墨绿主角）与新成昆动车（炭灰冷线）
+      strokeLine(D.geo.S, 4.6, '#f6efe0', null, .92);
+      strokeLine(D.geo.S, 2.8, '#1b4332', null, .86);
+      D.geo.neu.forEach(l => { strokeLine(l, 4.4, '#f6efe0', null, .9); strokeLine(l, 2.6, '#4a4742', null, .92); });
       if (showPlan) {
-        strokeLine(na.jinxiLine, 3.4, '#c58e28', [7, 5], .95);
-        strokeLine(na.lexiLine, 2.4, '#6e655c', [4, 5], .85);
+        strokeLine(na.jinxiLine, 3.2, '#7a7266', [7, 5], .95);
+        strokeLine(na.lexiLine, 2.2, '#9c9487', [4, 5], .82);
       }
-      // 接驳虚线连向最近动车站（突出 >60 分钟的漫长接驳）
+      // 接驳虚线连向最近动车站（突出 >90 分钟盲区，轻轻弧向左西侧绕开右侧扇形文字）
       D.stops.slice(0, 15).forEach(s => {
-        if (!s.rm || s.rm < 60 || !F[s.f]) return;
+        if (!s.rm || s.rm < 90 || !F[s.f]) return;
         const u1 = sx(s.ll[1]), v1 = sy(s.ll[0]), u2 = sx(F[s.f][2]), v2 = sy(F[s.f][1]);
-        c.save(); c.beginPath(); c.moveTo(u1, v1); c.lineTo(u2, v2);
-        c.strokeStyle = tierCol(s.rm); c.lineWidth = s.rm >= 90 ? 1.8 : 1.3; c.setLineDash([3, 4]); c.globalAlpha = .72; c.stroke(); c.restore();
+        c.save(); c.beginPath(); c.moveTo(u1, v1);
+        c.quadraticCurveTo((u1 + u2) / 2 - 22, (v1 + v2) / 2 - 6, u2, v2);
+        c.strokeStyle = '#b22d22'; c.lineWidth = 1.6; c.setLineDash([3, 4]); c.globalAlpha = .68; c.stroke(); c.restore();
       });
-      // 15 座慢车站按驾车耗时分层着色
+      // 15 座慢车站按真实 data.js rm 分层着色
       D.stops.slice(0, 15).forEach(s => {
         const col = tierCol(s.rm || 0), big = s.rm >= 90;
-        c.beginPath(); c.arc(sx(s.ll[1]), sy(s.ll[0]), big ? (isN ? 6 : 7.5) : (isN ? 4.5 : 5.5), 0, 7);
+        c.beginPath(); c.arc(sx(s.ll[1]), sy(s.ll[0]), big ? (isN ? 5.2 : 6.8) : (isN ? 4.2 : 5.2), 0, 7);
         c.fillStyle = col; c.fill();
-        c.lineWidth = 1.8; c.strokeStyle = '#fffaf0'; c.stroke();
+        c.lineWidth = 1.8; c.strokeStyle = '#fbf6ea'; c.stroke();
       });
-      const lab = (txt, lo, la, col, dx = 9, dy = 0, align = 'left', sz = isN ? 11 : 12.5) => {
+      const lab = (txt, lo, la, col, dx = 9, dy = 0, align = 'left', sz = isN ? 10.5 : 12.5) => {
         const u = sx(lo) + dx, v = sy(la) + dy;
         c.font = `700 ${sz}px "PingFang SC",sans-serif`;
         c.textAlign = align; c.textBaseline = 'middle';
-        c.lineWidth = 3.8; c.strokeStyle = 'rgba(250,247,240,.94)'; c.strokeText(txt, u, v);
+        c.lineWidth = 4; c.strokeStyle = 'rgba(246,239,224,.96)'; c.strokeText(txt, u, v);
         c.fillStyle = col; c.fillText(txt, u, v);
       };
-      // 关键分层标注
-      [
-        ['普雄 · 64分', 102.6485, 28.5182, '#c58e28', 10, 0, 'left'],
-        ['尼波 · 87分', 102.6267, 28.3442, '#c58e28', 10, -2, 'left'],
-        ['乐武 · 97分', 102.621, 28.316, '#b22d22', 10, 0, 'left'],
-        ['红峰 · 102分', 102.6194, 28.2862, '#b22d22', 10, 8, 'left'],
-        ['喜德 · 25分', 102.398, 28.3128, '#1b4332', 0, -14, 'center'],
-        ['冕宁 · 同站', 102.1927, 28.2892, '#1b4332', isN ? 8 : -10, isN ? 14 : 0, isN ? 'left' : 'right'],
-        ['西昌', 102.2223, 27.8804, '#1b4332', 10, 0, 'left']
-      ].forEach(q => {
-        if (isN && q[0].startsWith('乐武')) return;
-        lab(...q);
-      });
-      // 新成昆动车站（钢蓝方块）
+      const callout = (name, dx, dy) => {
+        const st = byS(name);
+        if (!st) return;
+        const u0 = sx(st.ll[1]), v0 = sy(st.ll[0]), u1 = u0 + dx, v1 = v0 + dy;
+        const col = tierCol(st.rm);
+        c.save(); c.beginPath(); c.moveTo(u0 + 5, v0); c.lineTo(u1 - 3, v1);
+        c.strokeStyle = col; c.lineWidth = 1.1; c.globalAlpha = .72; c.stroke(); c.restore();
+        lab(`${st.n} · ${st.rm}分`, st.ll[1], st.ll[0], col, dx, dy, 'left');
+      };
+      // 东侧三座 >90 分深山盲区站：扇形引导错位排布，双端全展示且零碰撞！
+      callout('尼波', isN ? 22 : 28, isN ? -18 : -20);
+      callout('乐武', isN ? 26 : 34, isN ? 2 : 2);
+      callout('红峰', isN ? 22 : 28, isN ? 22 : 24);
+
+      // 其余关键站全部动态读取 data.js 真源 rm
+      const px = byS('普雄'), xd = byS('喜德'), mn = byS('冕宁'), xc = byS('西昌');
+      lab(`普雄 · ${px.rm}分`, px.ll[1], px.ll[0], tierCol(px.rm), 10, -2, 'left');
+      lab(`喜德 · ${xd.rm}分`, xd.ll[1], xd.ll[0], tierCol(xd.rm), 8, 14, 'left');
+      lab('冕宁 · 同站', mn.ll[1], mn.ll[0], tierCol(0), isN ? 8 : -10, isN ? 15 : 0, isN ? 'left' : 'right');
+      lab(`西昌 · ${xc.rm}分`, xc.ll[1], xc.ll[0], tierCol(xc.rm), 10, 0, 'left');
+
+      // 新成昆动车站（炭灰方块，喜德西往左上拉远彻底避开喜德点）
       D.geo.fast.forEach(f => {
         if (!['越西', '喜德西', '西昌西'].includes(f[0])) return;
-        c.beginPath(); c.rect(sx(f[2]) - 4.8, sy(f[1]) - 4.8, 9.6, 9.6);
-        c.fillStyle = '#ffffff'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = '#4a6b82'; c.stroke();
-        lab(f[0] + '站', f[2], f[1], '#4a6b82', f[0] === '越西' ? 10 : -10, f[0] === '西昌西' ? -12 : 0, f[0] === '越西' ? 'left' : 'right');
+        c.beginPath(); c.rect(sx(f[2]) - 4.6, sy(f[1]) - 4.6, 9.2, 9.2);
+        c.fillStyle = '#fbf6ea'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#4a4742'; c.stroke();
+        const dx = f[0] === '越西' ? -10 : -11;
+        const dy = f[0] === '喜德西' ? -16 : f[0] === '西昌西' ? -12 : 0;
+        lab(f[0] + '站', f[2], f[1], '#4a4742', dx, dy, 'right');
       });
       if (showPlan) {
-        if (isN) {
-          c.font = '700 11px "PingFang SC",sans-serif'; c.textAlign = 'left'; c.textBaseline = 'top';
-          c.lineWidth = 3.5; c.strokeStyle = 'rgba(250,247,240,.92)';
-          c.strokeText('┅ 金西高速在建示意（预计 2031）', 10, 10);
-          c.fillStyle = '#8a623c'; c.fillText('┅ 金西高速在建示意（预计 2031）', 10, 10);
-        } else {
-          lab('┅ 金西高速在建示意（预计 2031）', 102.51, 28.64, '#8a623c', -8, -10, 'right');
-          lab('┅ 乐西高速（东侧背景）', 102.82, 28.12, '#6e655c', -4, 0, 'right');
-        }
+        c.font = `700 ${isN ? 10.5 : 12}px "PingFang SC",sans-serif`; c.textAlign = 'left'; c.textBaseline = 'top';
+        c.lineWidth = 3.5; c.strokeStyle = 'rgba(246,239,224,.94)';
+        const pTxt = '┅ 金西高速在建示意（预计 2031） · 东侧为乐西高速';
+        c.strokeText(pTxt, 10, 10); c.fillStyle = '#6b645a'; c.fillText(pTxt, 10, 10);
       }
-      // 贴底简明比例尺与线型注记
       const lgH = 28, lgY = H - lgH;
-      c.fillStyle = 'rgba(250,247,240,.95)'; c.fillRect(0, lgY, W, lgH);
-      c.fillStyle = '#ddd5c7'; c.fillRect(0, lgY, W, 1);
+      c.fillStyle = 'rgba(246,239,224,.96)'; c.fillRect(0, lgY, W, lgH);
+      c.fillStyle = '#d8cfc0'; c.fillRect(0, lgY, W, 1);
       c.font = `600 ${isN ? 10.5 : 11.5}px "PingFang SC",sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle';
       c.fillStyle = '#1b4332'; c.fillText('━ 老成昆慢车', 10, lgY + 14);
-      c.fillStyle = '#4a6b82'; c.fillText('━ 新成昆动车（□动车站）', isN ? 102 : 116, lgY + 14);
+      c.fillStyle = '#4a4742'; c.fillText('━ 新成昆动车（□动车站）', isN ? 102 : 116, lgY + 14);
     };
     im.onload = draw;
     new ResizeObserver(() => draw()).observe(wrap);
@@ -433,7 +434,7 @@
     draw();
   };
 
-  /* ---------- FIG.09：“如果明天没有这趟慢火车” 场景模拟器 ＋ 4×5 严谨矩阵（手机端切换卡片绝不溢出） ---------- */
+  /* ---------- FIG.09：“如果明天没有这趟慢火车”模拟器 ＋ 4×5 矩阵（单一色封锁＋移动端零溢出） ---------- */
   INTER.matrix = box => {
     const mx = D.t29 && D.t29.matrix;
     if (!mx) return;
@@ -450,8 +451,7 @@
       unk: { name: '公开资料不足', cls: 'st-unk' }
     };
 
-    let selT = 0, selS = 1; // 默认展示：牵活畜赶集 × 尼波站（依火达拉）
-
+    let selT = 0, selS = 1;
     const taskBtns = mx.tasks.map((t, ti) =>
       `<button type="button" data-ti="${ti}" aria-pressed="${ti === selT}">${t.shortLabel}</button>`).join('');
     const stopBtns = mx.stations.map((s, si) =>
@@ -518,14 +518,12 @@
         ${meter}
       </div>`;
 
-      // 同步按钮与桌面表格激活态
       box.querySelectorAll('[data-role="task"] button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === selT)));
       box.querySelectorAll('[data-role="stop"] button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === selS)));
       box.querySelectorAll('.mx-tbl td').forEach(td => td.classList.remove('on'));
       const activeDot = box.querySelector(`.mx-tbl button[data-ti="${selT}"][data-si="${selS}"]`);
       if (activeDot) activeDot.closest('td').classList.add('on');
 
-      // 移动端五站纵向卡片（彻底消除 412px 表格截断，宽度严格 ≤ 100%）
       mobList.innerHTML = `<div class="mx-m-head">当前任务“<b>${t.label}</b>”五站总览（点选切换）：</div>` +
         t.cells.map((cell, si) => {
           const cm = META[cell.st];
@@ -554,23 +552,21 @@
   INTER.nation81 = box => {
     const n81 = D.t29 && D.t29.national81;
     if (!n81) return;
-    // 展开 81 个精确点位（index 0 为大凉山 V6533 朱红点亮）
     const dots = [];
     n81.bureaus.forEach((b, bi) => {
       for (let k = 0; k < b.count; k++) {
         dots.push({ bi, color: b.color, isV6533: bi === 0 && k === 0, name: b.name });
       }
     });
-    let activeBi = 0;
     const cells = dots.map((d, idx) => {
       const col = idx % 9, row = Math.floor(idx / 9);
       const x = 8 + col * 34, y = 8 + row * 24;
       const fill = d.isV6533 ? '#b22d22' : d.color;
       return `<g class="n81-dot${d.isV6533 ? ' is-v' : ''}" data-bi="${d.bi}" transform="translate(${x},${y})">
         <rect x="0" y="2" width="26" height="14" rx="3" fill="${fill}"/>
-        <rect x="4" y="5" width="4.5" height="4" rx=".8" fill="#fffaf0"/>
-        <rect x="10.8" y="5" width="4.5" height="4" rx=".8" fill="#fffaf0"/>
-        <rect x="17.5" y="5" width="4.5" height="4" rx=".8" fill="#fffaf0"/>
+        <rect x="4" y="5" width="4.5" height="4" rx=".8" fill="#fbf6ea"/>
+        <rect x="10.8" y="5" width="4.5" height="4" rx=".8" fill="#fbf6ea"/>
+        <rect x="17.5" y="5" width="4.5" height="4" rx=".8" fill="#fbf6ea"/>
         <circle cx="6.5" cy="17.5" r="1.7" fill="${fill}"/><circle cx="19.5" cy="17.5" r="1.7" fill="${fill}"/>
       </g>`;
     }).join('');
@@ -602,7 +598,6 @@
 
     const det = box.querySelector('.n81-detail');
     const sync = bi => {
-      activeBi = bi;
       const b = n81.bureaus[bi];
       box.querySelectorAll('.n81-pill').forEach((p, i) => p.setAttribute('aria-pressed', String(i === bi)));
       box.querySelectorAll('.n81-dot').forEach(g => g.classList.toggle('is-dim', +g.dataset.bi !== bi));

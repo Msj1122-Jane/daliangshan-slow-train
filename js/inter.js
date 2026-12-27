@@ -784,8 +784,10 @@
     </div>`;
 
     const wrap = box.querySelector('.nm-canvas-wrap'), cv = wrap.querySelector('canvas');
-    const im = new Image();
-    im.src = 'img/ui/relief-hi.webp';
+    const imBase = new Image(), im = new Image();
+    imBase.src = 'img/ui/relief-atlas.webp';
+    im.src = 'img/ui/relief-atlas-hi.webp';
+    const [bN, bS, bW, bE] = D.geo.box;
     const HB = [28.84467, 27.68353, 101.95312, 103.00781];
     const F = Object.fromEntries(D.geo.fast.map(f => [f[0], f]));
     const byS = n => D.stops.find(s => s.n === n);
@@ -798,13 +800,20 @@
       const c = cv.getContext('2d');
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.clearRect(0, 0, W, H);
+      c.fillStyle = '#f4efe2';
+      c.fillRect(0, 0, W, H);
       const [Nn, Ss, Ww, Ee] = isN ? [28.74, 27.72, 101.96, 102.98] : [28.72, 27.78, 101.86, 103.08];
       const me = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
       const m0 = me(Nn), m1 = me(Ss);
       const sx = lo => (lo - Ww) / (Ee - Ww) * W;
       const sy = la => (m0 - me(la)) / (m0 - m1) * H;
+      if (imBase.complete && imBase.naturalWidth) {
+        c.globalAlpha = .78;
+        c.drawImage(imBase, sx(bW), sy(bN), sx(bE) - sx(bW), sy(bS) - sy(bN));
+        c.globalAlpha = 1;
+      }
       if (im.complete && im.naturalWidth) {
-        c.globalAlpha = .62;
+        c.globalAlpha = .88;
         c.drawImage(im, sx(HB[2]), sy(HB[0]), sx(HB[3]) - sx(HB[2]), sy(HB[1]) - sy(HB[0]));
         c.globalAlpha = 1;
       }
@@ -894,15 +903,83 @@
         const dy = f[0] === '喜德西' ? -16 : f[0] === '西昌西' ? -12 : 0;
         lab(f[0] + '站', f[2], f[1], '#595249', dx, dy, 'right');
       });
-      const lgH = 28, lgY = H - lgH;
-      c.fillStyle = 'rgba(247,242,231,.94)'; c.fillRect(0, lgY, W, lgH);
-      c.font = `600 ${isN ? 10.5 : 11.5}px "PingFang SC",sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle';
-      c.fillStyle = '#1e4637'; c.fillText('━ 老成昆慢车', 10, lgY + 14);
-      c.fillStyle = '#595249'; c.fillText('━ 新成昆动车（□动车站）', isN ? 102 : 116, lgY + 14);
+      const lgH = 30, lgY = H - lgH;
+      c.fillStyle = 'rgba(248,244,234,.95)'; c.fillRect(0, lgY, W, lgH);
+      c.strokeStyle = '#d4cab8'; c.lineWidth = .9;
+      c.beginPath(); c.moveTo(0, lgY); c.lineTo(W, lgY); c.stroke();
+      c.font = `600 ${isN ? 10 : 11.5}px "PingFang SC",sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.fillStyle = '#1e4637'; c.fillText('━ 老成昆慢车', 10, lgY + 15);
+      c.fillStyle = '#595249'; c.fillText('━ 新成昆动车（□动车站）', isN ? 96 : 116, lgY + 15);
+      // 比例尺（1°经度 ≈ 98km，20km ≈ 0.204°）+ 指北针 + 图廓外框
+      const km20 = (0.204 / (Ee - Ww)) * W;
+      const scX = W - km20 - 12, scY = lgY + 16;
+      c.fillStyle = '#2d261f'; c.fillRect(scX, scY, km20 / 2, 3);
+      c.fillStyle = '#f8f4e9'; c.fillRect(scX + km20 / 2, scY, km20 / 2, 3);
+      c.strokeStyle = '#2d261f'; c.lineWidth = .8; c.strokeRect(scX, scY, km20, 3);
+      c.font = '600 8.5px "SF Mono",Menlo,monospace'; c.fillStyle = '#4a433b'; c.textBaseline = 'bottom';
+      c.textAlign = 'left'; c.fillText('0', scX, scY - 2);
+      c.textAlign = 'right'; c.fillText('20 km', scX + km20, scY - 2);
+      // 指北针（右上）
+      const nx = W - 22, ny = 24;
+      c.fillStyle = '#3a332b';
+      c.beginPath(); c.moveTo(nx, ny - 9); c.lineTo(nx + 4, ny + 4); c.lineTo(nx, ny + 1); c.closePath(); c.fill();
+      c.strokeStyle = '#3a332b'; c.lineWidth = .9;
+      c.beginPath(); c.moveTo(nx, ny - 9); c.lineTo(nx - 4, ny + 4); c.lineTo(nx, ny + 1); c.closePath(); c.stroke();
+      c.font = '700 9px "SF Mono",Menlo,monospace'; c.textAlign = 'center'; c.textBaseline = 'bottom';
+      c.fillText('N', nx, ny - 10);
+      c.strokeStyle = '#8d8375'; c.lineWidth = 1; c.strokeRect(0.5, 0.5, W - 1, H - 1);
     };
+    imBase.onload = draw;
     im.onload = draw;
     new ResizeObserver(() => draw()).observe(wrap);
     draw();
+  };
+
+  /* ---------- 第一程补充图文视觉：动车安检清单 vs V6533 慢火车 14 号专厢与宽过道 ---------- */
+  INTER.carry = box => {
+    const ITEMS = [
+      {
+        img: 'goat.webp',
+        name: '活体山羊 · 年猪 · 土鸡',
+        fast: '严禁随身携带活体禽畜进站上车（导盲犬除外）',
+        slow: '14 号“慢车牧歌”专厢免费入住，配拴栏、通风口与排水沟，人畜分离'
+      },
+      {
+        img: 'pepper.webp',
+        name: '百余公斤花椒 · 四五个大背篓',
+        fast: '单件长宽高之和限 130 cm、免费重量限 20 kg，过道窄难安放',
+        slow: '每节车厢撤掉两排座椅腾出大件堆放区，背篓直接放脚边，票价不到 10 元'
+      },
+      {
+        img: 'dajigen.webp',
+        name: '带泥大蓟根 · 100 个鲜鹅蛋',
+        fast: '须先绕几十公里盘山路转车进站，过安检拆装易损易脏',
+        slow: '竹背篓直上 14 座简易乘降所，乘务员在 1.2 米台阶协助托举上车'
+      },
+      {
+        img: 'rice_oil.webp',
+        name: '春耕化肥 · 种子 · 玉米粉碎机',
+        fast: '超规超重农资与农机具无法通过高铁安检与车门通道',
+        slow: '冕宁泸沽站配直升电梯与高站台，赶完集整袋农资搭返程慢车回山'
+      }
+    ];
+    box.innerHTML = `<div class="cy-wrap">
+      <div class="cy-head">
+        <span class="cy-h-fast">✕ 动车 / 高铁通用规章</span>
+        <span class="cy-h-slow">✓ V6533 公益慢火车实况</span>
+      </div>
+      <div class="cy-grid">${ITEMS.map(it => `
+        <article class="cy-card">
+          <div class="cy-top">
+            <img src="img/produce/${it.img}" alt="${it.name}" loading="lazy">
+            <h4>${it.name}</h4>
+          </div>
+          <div class="cy-pair">
+            <div class="cy-no"><b>✕ 动车受限</b><p>${it.fast}</p></div>
+            <div class="cy-ok"><b>✓ 慢车接住</b><p>${it.slow}</p></div>
+          </div>
+        </article>`).join('')}</div>
+    </div>`;
   };
 
   /* ---------- 图 9：间断性过渡模式《四个大凉山人的出门路，为何殊途同归？》 ---------- */

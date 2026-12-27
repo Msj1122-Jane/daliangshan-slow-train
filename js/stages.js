@@ -30,7 +30,7 @@
     const c = cv.getContext('2d'), im = new Image();
     let last = -1;
     im.onload = () => { const p = last; last = -1; upd(p < 0 ? 0 : p); };
-    im.src = 'img/ui/relief2.webp';
+    im.src = 'img/ui/relief-atlas.webp';
 
     const legend = document.createElement('span');
     legend.className = 'road-key';
@@ -61,7 +61,7 @@
     });
 
     const HB = [28.84467, 27.68353, 101.95312, 103.00781], hiIm = new Image();
-    hiIm.onload = im.onload; hiIm.src = 'img/ui/relief-hi.webp';
+    hiIm.onload = im.onload; hiIm.src = 'img/ui/relief-atlas-hi.webp';
     const area = N ? [8, 8, W - 16, H * .72] : [Math.max(W * .36, 440), 40, W - Math.max(W * .36, 440) - 116, H - 80];
     const cam = (n, s, w, e) => { const z = Math.min(area[2] / (X(e) - X(w)), area[3] / (Y(s) - Y(n))); return { z, x: (X(w) + X(e)) / 2, y: (Y(n) + Y(s)) / 2 }; };
     const A = cam(29.66, 26.42, 101.6, 103.6), B = cam(28.70, 27.84, 102.05, 102.78);
@@ -101,8 +101,8 @@
       const ax = area[0] + area[2] / 2, ay = area[1] + area[3] / 2;
       const sx = u => ax + (u - cx) * z, sy = v => ay + (v - cy) * z;
       c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.lineJoin = c.lineCap = 'round';
-      if (im.complete && im.naturalWidth) { c.globalAlpha = .80; c.drawImage(im, sx(0), sy(0), IW * z, IH * z); }
-      if (k > .01 && hiIm.complete && hiIm.naturalWidth) { c.globalAlpha = Math.min(.82, k * 3.6); c.drawImage(hiIm, sx(X(HB[2])), sy(Y(HB[0])), (X(HB[3]) - X(HB[2])) * z, (Y(HB[1]) - Y(HB[0])) * z); }
+      if (im.complete && im.naturalWidth) { c.globalAlpha = .88; c.drawImage(im, sx(0), sy(0), IW * z, IH * z); }
+      if (k > .01 && hiIm.complete && hiIm.naturalWidth) { c.globalAlpha = Math.min(.92, k * 3.6); c.drawImage(hiIm, sx(X(HB[2])), sy(Y(HB[0])), (X(HB[3]) - X(HB[2])) * z, (Y(HB[1]) - Y(HB[0])) * z); }
       c.globalAlpha = 1;
 
       const st = (l, w, col, d, al = 1) => {
@@ -123,7 +123,7 @@
         }
         c.restore();
       }
-      RIV.forEach(r => st(r, lerp(1.4, 2.4, k), '#9eb0ad', null, .75));
+      RIV.forEach(r => st(r, lerp(1.6, 2.6, k), '#6e9cae', null, .82));
       const a1 = seg(p, 0, .28), a2 = seg(p, .2, .52), a3 = seg(p, .5, .88), w = N ? 3.6 : 4.8;
       const n1 = part(LN, 0, a1), n2 = part(LS, 0, a2);
       st(n1, w + 3, C.paper); st(n1, w, '#6e8c7b');
@@ -184,8 +184,13 @@
           if (s.n === '瓦祖') { o.a = 'left'; o.dx = -4; o.dy = 18; }
           lab(h && !N ? `${s.n} ${Math.round(s.e)}m` : s.n === '冕宁' ? (W < 1250 ? '冕宁站' : '冕宁站（共用）') : s.n, s.ll[1], s.ll[0], o);
         });
-        [['越西', 12, 0, 0, '12趟/日'], ['喜德西', -12, -8, 1, '4趟/日'], ['西昌西', -12, 0, 1, '']].forEach(q =>
+        [['越西', 12, 0, 0, '12趟/日'], ['喜德西', -10, 16, 1, '4趟/日'], ['西昌西', -12, 0, 1, '']].forEach(q =>
           lab(q[0] + '站' + (!N && q[4] ? ' · ' + q[4] : ''), F[q[0]][2], F[q[0]][1], { al: zin, s: N ? 13 : 15.5, w: 700, f: C.fast, dx: q[1], dy: q[2], a: q[3] ? 'right' : 'left' }));
+        // 地貌特征轻标：河谷平坝 vs 2000m+ 深山褶皱带（避开第 3 步红峰接驳引线）
+        if (!N) {
+          lab('安宁河谷平坝 · ≈1,500m', 102.07, 28.04, { al: zin * .84, s: 12, w: 600, f: '#4a6b5d', a: 'right' });
+          lab('大凉山深山褶皱 · 2,000–3,600m', 102.71, 28.56, { al: zin * (1 - hi * .55) * .86, s: 12, w: 600, f: '#8a5534', a: 'left' });
+        }
       }
       if (hi > 0) ['尼波', '乐武', '红峰'].forEach((n, i) => {
         const s = by(n), u = sx(X(s.ll[1])), v = sy(Y(s.ll[0])), u2 = sx(X(F['越西'][2])), v2 = sy(Y(F['越西'][1]));
@@ -197,25 +202,47 @@
           a: 'right', s: N ? 12.5 : 14.5, w: 700, f: C.red, al: hi
         }));
       });
-      // 无框宣纸半透明柔底图例（零硬边框）
+      // 专业分层设色图例（置于地图区左上空旷山地，完全避开西昌西站）＋指北针
       if (!N) {
-        const bx = area[0] + 18, by0 = H - 102;
-        c.fillStyle = 'rgba(247,242,231,.88)';
-        c.fillRect(bx, by0, 162, 66);
-        c.fillStyle = C.muted; c.font = '600 11px "PingFang SC",sans-serif'; c.textAlign = 'left'; c.textBaseline = 'top';
-        c.fillText('区位 · 四川大凉山北段', bx + 9, by0 + 7);
-        c.fillStyle = C.green2; c.font = '700 11.5px "PingFang SC",sans-serif';
-        c.fillText('━ 老成昆慢车（1970）', bx + 9, by0 + 25);
+        const bx = area[0] + 10, by0 = area[1] + 12, bw0 = 196, bh0 = 100;
+        c.save();
+        c.fillStyle = 'rgba(248,244,234,.93)';
+        c.fillRect(bx, by0, bw0, bh0);
+        c.strokeStyle = '#b9b0a0'; c.lineWidth = .9;
+        c.strokeRect(bx, by0, bw0, bh0);
+        c.fillStyle = C.ink; c.font = '700 11px "PingFang SC",sans-serif'; c.textAlign = 'left'; c.textBaseline = 'top';
+        c.fillText('图例 · SRTM 分层设色地形', bx + 10, by0 + 8);
+        const gx0 = bx + 10, gy0 = by0 + 26, gw = bw0 - 20;
+        const ramp = c.createLinearGradient(gx0, 0, gx0 + gw, 0);
+        ramp.addColorStop(0, '#d6e4c8'); ramp.addColorStop(.35, '#f1e9d1'); ramp.addColorStop(.68, '#ecd8b8'); ramp.addColorStop(1, '#e1c5a8');
+        c.fillStyle = ramp; c.fillRect(gx0, gy0, gw, 7);
+        c.strokeStyle = '#b4a998'; c.lineWidth = .6; c.strokeRect(gx0, gy0, gw, 7);
+        c.font = '600 8.5px "SF Mono",Menlo,monospace'; c.fillStyle = '#6f6559';
+        c.fillText('1,000m', gx0, gy0 + 9);
+        c.textAlign = 'center'; c.fillText('2,000m+', gx0 + gw * .54, gy0 + 9);
+        c.textAlign = 'right'; c.fillText('3,600m', gx0 + gw, gy0 + 9);
+        c.textAlign = 'left';
+        c.fillStyle = C.green2; c.font = '700 11px "PingFang SC",sans-serif';
+        c.fillText('━ 老成昆慢车（1970）', bx + 10, by0 + 56);
         c.fillStyle = C.fast;
-        c.fillText('━ 新成昆动车（2022）', bx + 9, by0 + 44);
+        c.fillText('━ 新成昆动车（2022）', bx + 10, by0 + 75);
+        // 指北针（地图区右上）
+        const nx = area[0] + area[2] - 18, ny = area[1] + 24;
+        c.fillStyle = '#3a332b';
+        c.beginPath(); c.moveTo(nx, ny - 10); c.lineTo(nx + 4.5, ny + 4); c.lineTo(nx, ny + 1); c.closePath(); c.fill();
+        c.strokeStyle = '#3a332b'; c.lineWidth = .9;
+        c.beginPath(); c.moveTo(nx, ny - 10); c.lineTo(nx - 4.5, ny + 4); c.lineTo(nx, ny + 1); c.closePath(); c.stroke();
+        c.font = '700 9.5px "SF Mono",Menlo,monospace'; c.textAlign = 'center'; c.textBaseline = 'bottom';
+        c.fillText('N', nx, ny - 11);
+        c.restore();
       }
       if (!N) { const f = c.createLinearGradient(0, H - 90, 0, H); f.addColorStop(0, C.paper + '00'); f.addColorStop(1, C.paper); c.fillStyle = f; c.fillRect(0, H - 90, W, 91); }
       {
         const kmpx = 1 / (111.32 * Math.cos(28.2 * Math.PI / 180) / (IW / (Ee - Ww)) / z);
-        const L = k > .5 ? 10 : 50, bw = L * kmpx, bx = N ? W - 14 - bw : W - 120 - bw, yy = H - (N ? 18 : 60);
+        const L = k > .5 ? 10 : 50, bw = L * kmpx, bx = N ? W - 14 - bw : W - 120 - bw, yy = H - (N ? 18 : 26);
         c.fillStyle = C.ink; c.fillRect(bx, yy, bw, 2); c.fillRect(bx, yy - 5, 2, 7); c.fillRect(bx + bw - 2, yy - 5, 2, 7);
-        c.font = '600 12.5px "PingFang SC",sans-serif'; c.textAlign = 'center'; c.lineWidth = 3; c.strokeStyle = 'rgba(247,242,231,.92)';
-        c.strokeText(`${L} 公里`, bx + bw / 2, yy - 10); c.fillText(`${L} 公里`, bx + bw / 2, yy - 10);
+        c.font = '600 12px "PingFang SC",sans-serif'; c.textAlign = 'center'; c.lineWidth = 3; c.strokeStyle = 'rgba(247,242,231,.94)';
+        c.strokeText(`${L} 公里`, bx + bw / 2, yy - 9); c.fillText(`${L} 公里`, bx + bw / 2, yy - 9);
       }
     };
     return upd;

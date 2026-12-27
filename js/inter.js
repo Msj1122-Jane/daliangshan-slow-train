@@ -641,7 +641,7 @@
     </div>`;
   };
 
-  /* ---------- 全国 81 对公益慢火车：《标准中国版图上的 81 对公益慢火车地理分布图》 ---------- */
+  /* ---------- 全国 81 对公益慢火车：《全国铁路网 × 81 对公益慢火车轨交分布图》（CityFlow 轨交制图风格） ---------- */
   INTER.nation81 = box => {
     const folds = [
       {
@@ -676,32 +676,95 @@
       }
     ];
 
-    // 真实核实的 22 条全国公益慢火车经纬度走廊（覆盖全部 12 个铁路局、21 省区市）
+    // 全部 44 条可核实经纬度公益慢火车走廊（覆盖全部 12 个铁路局，直接取自《五表数据底表》表 1）
     const ROUTES = [
-      { id: 'v6533', lbl: '大凉山 V6533', sub: '普雄—攀枝花南', pts: [[102.65, 28.52], [102.22, 27.88], [101.75, 26.47]], hi: true, dx: -12, dy: 14, align: 'right' },
-      { lbl: '', pts: [[103.48, 29.59], [102.65, 28.52]] }, // V6531 峨眉-普雄
-      { lbl: '', pts: [[106.71, 26.57], [108.92, 27.23]] }, // 5640 贵阳-玉屏
-      { lbl: '', pts: [[106.55, 29.56], [108.98, 28.45]] }, // 5609 重庆-秀山
-      { lbl: '乌蒙 7452', pts: [[102.71, 25.04], [104.58, 25.78]], dx: 8, dy: 14, align: 'left' },
-      { lbl: '秦岭 V7001', pts: [[107.14, 34.36], [106.52, 33.42], [105.84, 32.44]], dx: 10, dy: -6, align: 'left' },
-      { lbl: '', pts: [[109.02, 32.68], [107.47, 31.21]] }, // V7003 安康-达州
-      { lbl: '', pts: [[108.94, 34.26], [109.73, 38.29]] }, // V7546 西安-榆林
+      // 成都局（8）
+      { lbl: '大凉山 V6533', pts: [[102.65, 28.52], [102.42, 28.31], [102.22, 27.88], [102.18, 27.40], [101.75, 26.47]], hi: true, dx: -14, dy: 4, align: 'right', mobDx: -12, mobDy: -6, mobAlign: 'right' },
+      { lbl: '', pts: [[103.48, 29.59], [103.05, 29.02], [102.65, 28.52]] }, // V6531 峨眉-普雄
+      { lbl: '', pts: [[106.55, 29.56], [107.75, 29.32], [108.98, 28.45]] }, // 5609 重庆-秀山
+      { lbl: '', pts: [[106.55, 29.56], [106.82, 28.60], [106.93, 27.73]] }, // 5629 重庆-遵义
+      { lbl: '', pts: [[106.55, 29.56], [105.06, 29.58]] }, // 5611 重庆-内江
+      { lbl: '', pts: [[105.06, 29.58], [104.64, 28.75], [103.72, 27.34]] }, // 5635 内江-昭通
+      { lbl: '', pts: [[106.71, 26.57], [104.83, 26.59], [103.72, 27.34]] }, // 5645 贵阳-昭通
+      { lbl: '黔东南 5640', pts: [[106.71, 26.57], [107.98, 26.58], [108.92, 27.23]], dx: 8, dy: 14, align: 'left' },
+      // 昆明局（4）
+      { lbl: '乌蒙 7452', pts: [[102.71, 25.04], [103.80, 25.49], [104.58, 25.78]], dx: 8, dy: 15, align: 'left' },
+      { lbl: '', pts: [[102.71, 25.04], [104.78, 24.98], [104.58, 25.78]] }, // 7452 经威舍
+      { lbl: '', pts: [[102.71, 25.04], [102.15, 25.15], [101.87, 25.70]] }, // 7465 昆明-元谋西
+      { lbl: '', pts: [[104.78, 24.98], [104.83, 26.59]] }, // 6081 威舍-六盘水
+      // 西安局（7）
+      { lbl: '秦岭 V7001', pts: [[107.14, 34.36], [106.52, 33.42], [105.84, 32.44]], dx: -10, dy: -6, align: 'right' },
+      { lbl: '', pts: [[109.02, 32.68], [108.05, 31.95], [107.47, 31.21]] }, // V7003 安康-达州
+      { lbl: '', pts: [[107.14, 34.36], [106.67, 35.54]] }, // V7006 宝鸡-平凉
+      { lbl: '', pts: [[108.94, 34.26], [110.89, 33.53]] }, // V7548 西安-商南
+      { lbl: '陕北 V7546', pts: [[108.94, 34.26], [109.49, 36.59], [109.73, 38.29]], dx: -10, dy: -6, align: 'right' },
+      { lbl: '', pts: [[108.94, 34.26], [107.80, 35.20]] }, // V7550 西安-长武
       { lbl: '', pts: [[107.03, 33.07], [105.75, 32.98]] }, // V7551 汉中-阳平关
-      { lbl: '湘西 7272', pts: [[110.00, 27.56], [109.18, 27.73], [109.00, 28.44]], dx: 10, dy: 10, align: 'left' },
-      { lbl: '太行 8171', pts: [[112.55, 37.87], [113.11, 36.20]], dx: 10, dy: 4, align: 'left' },
+      // 广铁（4）
+      { lbl: '湘西 7272', pts: [[110.00, 27.56], [109.18, 27.73], [109.00, 28.44]], dx: 10, dy: 4, align: 'left' },
+      { lbl: '', pts: [[110.00, 27.56], [110.48, 29.12], [111.75, 29.63]] }, // 7266 怀化-澧县
+      { lbl: '', pts: [[110.00, 27.56], [109.68, 26.25]] }, // 7269 怀化-塘豹
+      { lbl: '', pts: [[113.02, 25.77], [112.92, 25.35]] }, // 太平里-郴州
+      // 济南局（1）
+      { lbl: '泰山 V7553', pts: [[118.05, 36.81], [117.66, 36.22], [117.08, 36.20]], dx: 12, dy: 6, align: 'left' },
+      // 太原局 & 北京局（7）
+      { lbl: '', pts: [[112.55, 37.87], [113.28, 38.72], [114.23, 39.44]] }, // 8818 太原-灵丘
+      { lbl: '太行 8171', pts: [[112.55, 37.87], [112.88, 36.84], [113.11, 36.20]], dx: 9, dy: 12, align: 'left' },
+      { lbl: '', pts: [[112.55, 37.87], [112.73, 38.42]] }, // 8822 太原-忻州
       { lbl: '', pts: [[111.57, 38.71], [112.30, 39.00]] }, // 8834 岢岚-宁武
       { lbl: '', pts: [[114.49, 36.61], [113.11, 36.20]] }, // 6043 邯郸-长治
-      { lbl: '燕山 6433', pts: [[117.50, 40.42], [117.96, 40.95]], dx: 10, dy: 6, align: 'left' },
-      { lbl: '泰山 V7553', pts: [[118.05, 36.81], [117.08, 36.20]], dx: 10, dy: 8, align: 'left' },
+      { lbl: '燕山 6433', pts: [[117.50, 40.42], [117.96, 40.95]], dx: 10, dy: 4, align: 'left' },
+      { lbl: '', pts: [[114.49, 36.61], [114.18, 36.57]] }, // 57125 邯郸-磁山
+      // 呼和浩特局（1）
       { lbl: '草原 6856', pts: [[111.67, 40.82], [111.98, 43.65], [116.05, 43.93]], dx: -8, dy: -10, align: 'right' },
-      { lbl: '大兴安岭 6245', pts: [[124.12, 50.42], [122.36, 52.97]], dx: -10, dy: -8, align: 'right' },
-      { lbl: '', pts: [[130.32, 46.80], [129.45, 48.59]] }, // 6272 佳木斯-乌伊岭
-      { lbl: '', pts: [[119.76, 49.21], [122.05, 52.05]] }, // 4181 海拉尔-满归
-      { lbl: '长白林海 V6511', pts: [[125.93, 41.72], [127.62, 42.40]], dx: 10, dy: 8, align: 'left', mobAlign: 'right', mobDx: -8, mobDy: 14 },
+      // 哈尔滨局（5）
+      { lbl: '大兴安岭 6245', pts: [[124.12, 50.42], [123.58, 52.04], [122.36, 52.97]], dx: -10, dy: -6, align: 'right' },
+      { lbl: '林区 6272', pts: [[130.32, 46.80], [129.45, 48.59]], dx: 8, dy: 4, align: 'left' },
+      { lbl: '', pts: [[129.63, 44.55], [129.10, 44.45]] }, // 6286 牡丹江-长汀
+      { lbl: '', pts: [[130.32, 46.80], [133.15, 47.34]] }, // 4135 佳木斯-前进镇
+      { lbl: '', pts: [[119.76, 49.21], [121.52, 50.78], [122.05, 52.05]] }, // 4181 海拉尔-满归
+      // 沈阳局（6）
+      { lbl: '长白林海 V6511', mobLbl: '长白 V6511', pts: [[125.93, 41.72], [126.91, 41.81], [127.62, 42.40]], dx: 10, dy: 6, align: 'left', mobAlign: 'center', mobDx: 2, mobDy: 15 },
       { lbl: '', pts: [[125.93, 41.72], [124.38, 40.13]] }, // 4318 通化-丹东
-      { lbl: '', pts: [[119.65, 41.38], [122.26, 43.62]] }, // 4327 叶柏寿-通辽
-      { lbl: '南疆 7556', pts: [[87.62, 43.82], [82.96, 41.72], [75.99, 39.47], [79.92, 37.11]], dx: 8, dy: 12, align: 'left' },
-      { lbl: '青藏 7583', pts: [[101.78, 36.62], [97.37, 37.37], [94.22, 38.48]], dx: -8, dy: -8, align: 'right' }
+      { lbl: '', pts: [[123.43, 41.80], [124.38, 40.13]] }, // 4325 沈阳-丹东
+      { lbl: '', pts: [[119.65, 41.38], [118.89, 42.26], [122.26, 43.62]] }, // 4327 叶柏寿-通辽
+      { lbl: '', pts: [[125.93, 41.72], [126.19, 41.12]] }, // 4347 通化-集安
+      { lbl: '', pts: [[122.26, 43.62], [121.77, 42.73]] }, // 4370 通辽-库伦
+      // 乌鲁木齐 / 兰州 / 青藏（4）
+      { lbl: '南疆 7556', pts: [[87.62, 43.82], [86.15, 41.76], [82.96, 41.72], [75.99, 39.47], [79.92, 37.11]], dx: 8, dy: 12, align: 'left' },
+      { lbl: '甘宁 7509', pts: [[103.83, 36.06], [104.53, 37.45]], dx: -10, dy: -6, align: 'right' },
+      { lbl: '青藏 7581', pts: [[101.78, 36.62], [97.37, 37.37], [94.90, 36.41]], dx: -8, dy: 14, align: 'right' },
+      { lbl: '', pts: [[97.37, 37.37], [94.22, 38.48]] } // 7583 德令哈-马海
+    ];
+
+    // CityFlow 风格主要省会/直辖市双圈枢纽 ◎
+    const CAPITALS = [
+      ['北京', 116.40, 39.90, -10, -8, 'right', 1],
+      ['上海', 121.47, 31.23, 8, 2, 'left', 1],
+      ['广州', 113.26, 23.13, -10, 8, 'right', 1],
+      ['武汉', 114.30, 30.59, 8, -4, 'left', 0],
+      ['郑州', 113.65, 34.76, 8, 4, 'left', 0],
+      ['西安', 108.94, 34.26, 9, 8, 'left', 0],
+      ['成都', 104.07, 30.67, -10, -5, 'right', 1],
+      ['重庆', 106.55, 29.56, 8, 8, 'left', 0],
+      ['南京', 118.78, 32.04, 8, -5, 'left', 0],
+      ['杭州', 120.15, 30.28, 8, 6, 'left', 0],
+      ['长沙', 112.94, 28.23, 8, 2, 'left', 0],
+      ['南昌', 115.86, 28.68, 8, 4, 'left', 0],
+      ['福州', 119.30, 26.08, 8, 2, 'left', 0],
+      ['济南', 117.00, 36.67, -8, -8, 'right', 0],
+      ['沈阳', 123.43, 41.80, -10, 7, 'right', 0],
+      ['长春', 125.32, 43.88, -10, -6, 'right', 0],
+      ['哈尔滨', 126.64, 45.75, 9, -6, 'left', 1],
+      ['昆明', 102.71, 25.04, -10, 8, 'right', 0],
+      ['贵阳', 106.71, 26.57, 0, 14, 'center', 0],
+      ['南宁', 108.37, 22.82, -8, 6, 'right', 0],
+      ['兰州', 103.83, 36.06, -10, 8, 'right', 0],
+      ['西宁', 101.78, 36.62, 0, -12, 'center', 0],
+      ['呼和浩特', 111.67, 40.82, -8, 8, 'right', 0],
+      ['太原', 112.55, 37.87, -9, -6, 'right', 0],
+      ['乌鲁木齐', 87.62, 43.82, 8, -8, 'left', 1],
+      ['拉萨', 91.11, 29.65, 8, 4, 'left', 1]
     ];
 
     const SLOW_PROVS = new Set(['130000', '140000', '150000', '210000', '220000', '230000', '370000', '410000', '420000', '430000', '450000', '500000', '510000', '520000', '530000', '610000', '620000', '630000', '640000', '650000', '540000']);
@@ -709,19 +772,18 @@
     box.innerHTML = `<div class="n81-wrap">
       <div class="n81-kpis n81-kpis-3">
         <div class="is-red"><b>81<i>对</i></b><span>全国开行公益性慢火车</span></div>
-        <div><b>21<i>省区市</i></b><span>穿行山地、林海与边疆褶皱</span></div>
+        <div><b>21<i>省区市</i></b><span>嵌在高铁网边缘的山地与林海</span></div>
         <div><b>530+<i>车站</i></b><span>每天准点兑现的公益停靠</span></div>
       </div>
       <div class="cn-map-wrap">
-        <div class="cn-map-head">
-          <div class="cn-lg">
-            <span><i class="lg-prov"></i>公益慢火车覆盖省区（21 省区市）</span>
-            <span><i class="lg-line"></i>已核实代表性慢火车线路</span>
-            <span><i class="lg-v"></i>大凉山 V6533/4</span>
-          </div>
-          <em>中国标准地理边界底图（等角圆锥投影 · 含南海诸岛附图）</em>
+        <div class="cn-mob-leg" aria-label="图例">
+          <span><i class="lg-hsr"></i>高速铁路主干网</span>
+          <span><i class="lg-std"></i>普速干线</span>
+          <span><i class="lg-slow"></i>公益慢火车（44条）</span>
+          <span><i class="lg-v"></i>大凉山 V6533</span>
         </div>
         <div class="cn-canvas-box"><canvas></canvas></div>
+        <p class="cn-sub-cap">底图叠加真实全国铁路网矢量（高铁客专＋国家铁路干线）与《五表底表》已核实 44 条代表性公益慢火车走廊；等角圆锥投影，含标准南海诸岛附图。</p>
       </div>
       <div class="n81-folds-grid">${folds.map(f => `
         <article class="n81-fold${f.hi ? ' is-v' : ''}">
@@ -734,28 +796,23 @@
     const cbox = box.querySelector('.cn-canvas-box'), cv = cbox.querySelector('canvas');
     const drawMap = () => {
       if (!window.CHINA_GEO) return;
-      const W = Math.max(300, Math.round(cbox.clientWidth)), isN = W < 560;
-      const H = Math.round(W * (isN ? 0.78 : 0.62));
+      const W = Math.max(300, Math.round(cbox.clientWidth)), isN = W < 580;
+      const H = Math.round(W * (isN ? 0.84 : 0.70));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = `width:${W}px;height:${H}px`;
       const c = cv.getContext('2d');
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.clearRect(0, 0, W, H);
-      c.fillStyle = '#f3eee2';
+      c.fillStyle = '#f8f5ec';
       c.fillRect(0, 0, W, H);
 
-      // 专业中国等角圆锥近似投影（中经 104°E，标准纬线 35°N，保持中国雄鸡经典舒展比例）
-      const padL = isN ? 22 : 42, padR = isN ? 16 : 30, padT = isN ? 18 : 26, padB = isN ? 22 : 30;
+      const padL = isN ? 16 : 42, padR = isN ? 12 : 28, padT = isN ? 16 : 26, padB = isN ? 18 : 28;
       const mW = W - padL - padR, mH = H - padT - padB;
       const projRaw = (lo, la) => {
-        const rad = Math.PI / 180;
-        const dLon = (lo - 104.5) * rad;
-        const latR = la * rad;
-        const k = 0.62; // 圆锥收敛系数
+        const rad = Math.PI / 180, dLon = (lo - 104.5) * rad, latR = la * rad, k = 0.62;
         const r = 1.62 - (latR - 35 * rad);
         return [r * Math.sin(dLon * k), 1.62 - r * Math.cos(dLon * k)];
       };
-      // 预标定中国陆地主框（73°E..135°E, 17.5°N..53.8°N）
       const corners = [[73.5, 53.6], [135.1, 53.6], [73.5, 18.0], [135.1, 18.0], [104.5, 53.6], [104.5, 18.0]].map(p => projRaw(p[0], p[1]));
       const minX = Math.min(...corners.map(p => p[0])), maxX = Math.max(...corners.map(p => p[0]));
       const minY = Math.min(...corners.map(p => p[1])), maxY = Math.max(...corners.map(p => p[1]));
@@ -766,147 +823,196 @@
         return [ox + (rx - minX) * sc, oy + (maxY - ry) * sc];
       };
 
-      // 图廓内框与经纬网
       c.save();
       c.beginPath(); c.rect(padL, padT, mW, mH); c.clip();
-      c.strokeStyle = 'rgba(138,100,52,.15)'; c.lineWidth = .8; c.setLineDash([3, 4]);
+
+      // 1. 细腻经纬网
+      c.strokeStyle = 'rgba(138,100,52,.13)'; c.lineWidth = .75; c.setLineDash([3, 4]);
       [80, 90, 100, 110, 120, 130].forEach(lo => {
         c.beginPath();
-        for (let la = 16; la <= 55; la += 2) {
-          const [x, y] = P(lo, la);
-          la === 16 ? c.moveTo(x, y) : c.lineTo(x, y);
-        }
+        for (let la = 16; la <= 55; la += 2) { const [x, y] = P(lo, la); la === 16 ? c.moveTo(x, y) : c.lineTo(x, y); }
         c.stroke();
       });
       [20, 30, 40, 50].forEach(la => {
         c.beginPath();
-        for (let lo = 72; lo <= 136; lo += 2) {
-          const [x, y] = P(lo, la);
-          lo === 72 ? c.moveTo(x, y) : c.lineTo(x, y);
-        }
+        for (let lo = 72; lo <= 136; lo += 2) { const [x, y] = P(lo, la); lo === 72 ? c.moveTo(x, y) : c.lineTo(x, y); }
         c.stroke();
       });
       c.setLineDash([]);
 
-      // 绘制各省矢量多边形
+      // 2. 各省行政底图（清透纸白＋21慢车省区极轻冷绿底）
       const jdFeature = window.CHINA_GEO.find(f => f.c === '100000_JD');
       window.CHINA_GEO.forEach(f => {
         if (f.c === '100000_JD') return;
         const hasSlow = SLOW_PROVS.has(f.c);
-        c.fillStyle = f.c === '510000' ? '#d4decb' : hasSlow ? '#e5eadf' : '#f7f3e8';
-        c.strokeStyle = '#bcb3a2';
-        c.lineWidth = .9;
+        c.fillStyle = f.c === '510000' ? '#e1e8db' : hasSlow ? '#eef1e9' : '#fbf9f2';
+        c.strokeStyle = '#cbc4b6';
+        c.lineWidth = .85;
         f.r.forEach(ring => {
           c.beginPath();
-          ring.forEach(([lo, la], i) => {
-            const [x, y] = P(lo, la);
-            i === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
-          });
+          ring.forEach(([lo, la], i) => { const [x, y] = P(lo, la); i === 0 ? c.moveTo(x, y) : c.lineTo(x, y); });
           c.closePath(); c.fill(); c.stroke();
         });
       });
 
-      // 绘制 22 条真实经纬度公益慢火车线路
+      // 3. 真实全国铁路网（来自《全国铁路网/铁路.shp》：1,919 条国铁干线＋209 条高铁主干）
+      if (window.CHINA_RAIL) {
+        const { origin, std, hsr } = window.CHINA_RAIL;
+        const drawRail = (segs, w, col, al) => {
+          c.save(); c.strokeStyle = col; c.lineWidth = w; c.globalAlpha = al; c.lineCap = 'round'; c.lineJoin = 'round';
+          c.beginPath();
+          for (const seg of segs) {
+            let lo = origin[0], la = origin[1];
+            for (let i = 0; i < seg.length; i += 2) {
+              lo += seg[i] / 100; la += seg[i + 1] / 100;
+              const [x, y] = P(lo, la);
+              i === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+            }
+          }
+          c.stroke(); c.restore();
+        };
+        drawRail(std, isN ? .55 : .85, '#8c9eb0', .48);
+        drawRail(hsr, isN ? 1.05 : 1.55, '#3b648c', .76);
+      }
+
+      // 4. CityFlow 风格省会双圈枢纽 ◎
+      CAPITALS.forEach(([name, lo, la, dx, dy, align, showMob]) => {
+        if (isN && !showMob) return;
+        const [x, y] = P(lo, la);
+        c.save();
+        c.beginPath(); c.arc(x, y, isN ? 3.2 : 4.2, 0, 7);
+        c.fillStyle = '#fbf9f2'; c.fill(); c.strokeStyle = '#3b648c'; c.lineWidth = 1.3; c.stroke();
+        c.beginPath(); c.arc(x, y, isN ? 1.3 : 1.7, 0, 7);
+        c.fillStyle = '#3b648c'; c.fill();
+        c.font = `600 ${isN ? 8.5 : 10}px "PingFang SC",sans-serif`;
+        c.textAlign = align; c.textBaseline = 'middle';
+        c.lineWidth = 3; c.strokeStyle = 'rgba(248,245,236,.92)';
+        c.strokeText(name, x + dx, y + dy);
+        c.fillStyle = '#47596b'; c.fillText(name, x + dx, y + dy);
+        c.restore();
+      });
+
+      // 5. 44 条核实公益慢火车走廊（松烟绿高光＋大凉山 V6533 朱砂红脉冲）
       ROUTES.forEach(rt => {
         const pts = rt.pts.map(([lo, la]) => P(lo, la));
         c.save();
         c.beginPath();
         pts.forEach(([x, y], i) => i === 0 ? c.moveTo(x, y) : c.lineTo(x, y));
-        c.strokeStyle = '#f7f2e7'; c.lineWidth = rt.hi ? 6.5 : 3.4; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke();
-        c.strokeStyle = rt.hi ? '#a62c22' : '#1e4637'; c.lineWidth = rt.hi ? 3.8 : 2; c.stroke();
+        c.strokeStyle = '#f8f5ec'; c.lineWidth = rt.hi ? 6.5 : 3.6; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke();
+        c.strokeStyle = rt.hi ? '#a62c22' : '#1e4637'; c.lineWidth = rt.hi ? 3.6 : 2.1; c.stroke();
         pts.forEach(([x, y], i) => {
           if (i !== 0 && i !== pts.length - 1) return;
-          c.beginPath(); c.arc(x, y, rt.hi ? 4.2 : 2.6, 0, 7);
-          c.fillStyle = rt.hi ? '#a62c22' : '#1e4637'; c.fill();
-          c.strokeStyle = '#f7f2e7'; c.lineWidth = 1.2; c.stroke();
+          c.beginPath(); c.arc(x, y, rt.hi ? 4 : 2.3, 0, 7);
+          c.fillStyle = rt.hi ? '#a62c22' : '#f8f5ec'; c.fill();
+          c.strokeStyle = rt.hi ? '#f8f5ec' : '#1e4637'; c.lineWidth = 1.3; c.stroke();
         });
         if (rt.hi) {
-          const [mx, my] = pts[1];
-          c.beginPath(); c.arc(mx, my, 12, 0, 7);
+          const [mx, my] = pts[2];
+          c.beginPath(); c.arc(mx, my, 14, 0, 7);
           c.strokeStyle = 'rgba(166,44,34,.45)'; c.lineWidth = 1.8; c.stroke();
         }
         c.restore();
       });
 
-      // 关键线路清晰标注（防碰撞排布）
+      // 6. 重点慢火车线路铭牌标注
       ROUTES.forEach(rt => {
         if (!rt.lbl) return;
         if (isN && !['大凉山 V6533', '秦岭 V7001', '湘西 7272', '大兴安岭 6245', '南疆 7556', '长白林海 V6511'].includes(rt.lbl)) return;
         const mid = rt.pts[Math.floor(rt.pts.length / 2)];
         const [x, y] = P(mid[0], mid[1]);
-        c.save();
-        c.font = `${rt.hi ? 800 : 700} ${rt.hi ? (isN ? 11.5 : 13.5) : (isN ? 9.5 : 11)}px "PingFang SC",sans-serif`;
+        const txt = (isN && rt.mobLbl) ? rt.mobLbl : rt.lbl;
         const useAlign = (isN && rt.mobAlign) ? rt.mobAlign : (rt.align || 'left');
         const useDx = (isN && rt.mobDx !== undefined) ? rt.mobDx : (rt.dx || 8);
         const useDy = (isN && rt.mobDy !== undefined) ? rt.mobDy : (rt.dy || 0);
+        c.save();
+        c.font = `${rt.hi ? 800 : 700} ${rt.hi ? (isN ? 11 : 13.5) : (isN ? 9 : 10.5)}px "PingFang SC",sans-serif`;
         c.textAlign = useAlign; c.textBaseline = 'middle';
-        c.lineWidth = 4; c.strokeStyle = 'rgba(247,242,231,.95)';
-        c.strokeText(rt.lbl, x + useDx, y + useDy);
+        c.lineWidth = 4.6; c.strokeStyle = 'rgba(248,245,236,.97)';
+        c.strokeText(txt, x + useDx, y + useDy);
         c.fillStyle = rt.hi ? '#a62c22' : '#1e4637';
-        c.fillText(rt.lbl, x + useDx, y + useDy);
+        c.fillText(txt, x + useDx, y + useDy);
         c.restore();
       });
       c.restore();
 
-      // 图廓外框与经纬度刻度字
-      c.strokeStyle = '#8d8476'; c.lineWidth = 1;
+      // 7. 专业图廓外框与经纬度刻度
+      c.strokeStyle = '#7e7568'; c.lineWidth = 1.1;
       c.strokeRect(padL, padT, mW, mH);
       c.font = '600 9.5px "SF Mono",Menlo,monospace'; c.fillStyle = '#7a7165';
       if (!isN) {
         [80, 90, 100, 110, 120, 130].forEach(lo => {
           const [x] = P(lo, 53.5);
-          if (x > padL + 20 && x < W - padR - 20) {
-            c.textAlign = 'center'; c.textBaseline = 'bottom';
-            c.fillText(`${lo}°E`, x, padT - 5);
-          }
+          if (x > padL + 24 && x < W - padR - 24) { c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText(`${lo}°E`, x, padT - 5); }
         });
         [20, 30, 40, 50].forEach(la => {
           const [, y] = P(73.5, la);
-          if (y > padT + 14 && y < H - padB - 14) {
-            c.textAlign = 'right'; c.textBaseline = 'middle';
-            c.fillText(`${la}°N`, padL - 5, y);
-          }
+          if (y > padT + 14 && y < H - padB - 14) { c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(`${la}°N`, padL - 5, y); }
         });
       }
 
-      // 专业指北针（左上角）
-      const nx = padL + (isN ? 20 : 28), ny = padT + (isN ? 24 : 30);
+      // 8. CityFlow 风格左上角图例框（LEGEND）
+      if (!isN) {
+        const lx = padL + 14, ly = padT + 14, lw = 216, lh = 136;
+        c.save();
+        c.fillStyle = 'rgba(248,245,236,.94)'; c.fillRect(lx, ly, lw, lh);
+        c.strokeStyle = '#b9b0a0'; c.lineWidth = 1; c.strokeRect(lx, ly, lw, lh);
+        c.font = '700 11.5px "PingFang SC",sans-serif'; c.fillStyle = '#1f1a17'; c.textAlign = 'left'; c.textBaseline = 'top';
+        c.fillText('图例  LEGEND', lx + 12, ly + 10);
+        c.strokeStyle = '#d8d0c0'; c.beginPath(); c.moveTo(lx + 12, ly + 29); c.lineTo(lx + lw - 12, ly + 29); c.stroke();
+        const items = [
+          ['line', '#3b648c', 2.2, '高速铁路主干网（高铁/客专）'],
+          ['line', '#8c9eb0', 1.2, '全国普速铁路干线网'],
+          ['line', '#1e4637', 2.6, '公益慢火车（已核 44 条走廊）'],
+          ['line', '#a62c22', 3.4, '大凉山 V6533/4（普雄—攀枝花南）'],
+          ['cap', '#3b648c', 0, '省会枢纽 ◎  /  慢车站点 ○']
+        ];
+        items.forEach(([kind, col, w, txt], i) => {
+          const ry = ly + 42 + i * 18;
+          if (kind === 'line') {
+            c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(lx + 12, ry); c.lineTo(lx + 34, ry); c.stroke();
+          } else {
+            c.beginPath(); c.arc(lx + 23, ry, 4, 0, 7); c.fillStyle = '#fbf9f2'; c.fill(); c.strokeStyle = col; c.lineWidth = 1.2; c.stroke();
+            c.beginPath(); c.arc(lx + 23, ry, 1.5, 0, 7); c.fillStyle = col; c.fill();
+          }
+          c.font = '500 10.5px "PingFang SC",sans-serif'; c.fillStyle = '#3a342e'; c.textBaseline = 'middle';
+          c.fillText(txt, lx + 42, ry);
+        });
+        c.restore();
+      }
+
+      // 9. 指北针（右上角）
+      const nx = padL + mW - (isN ? 18 : 26), ny = padT + (isN ? 22 : 28);
       c.save();
-      c.beginPath(); c.moveTo(nx, ny - 13); c.lineTo(nx + 5, ny + 4); c.lineTo(nx, ny); c.closePath();
-      c.fillStyle = '#1f1a17'; c.fill();
-      c.beginPath(); c.moveTo(nx, ny - 13); c.lineTo(nx - 5, ny + 4); c.lineTo(nx, ny); c.closePath();
-      c.fillStyle = '#f7f2e7'; c.fill(); c.strokeStyle = '#1f1a17'; c.lineWidth = .9; c.stroke();
-      c.font = '700 10px "PingFang SC",sans-serif'; c.textAlign = 'center'; c.fillStyle = '#1f1a17';
-      c.fillText('N', nx, ny - 16);
+      c.beginPath(); c.moveTo(nx, ny - 12); c.lineTo(nx + 4.5, ny + 4); c.lineTo(nx, ny); c.closePath(); c.fillStyle = '#1f1a17'; c.fill();
+      c.beginPath(); c.moveTo(nx, ny - 12); c.lineTo(nx - 4.5, ny + 4); c.lineTo(nx, ny); c.closePath(); c.fillStyle = '#f8f5ec'; c.fill(); c.strokeStyle = '#1f1a17'; c.lineWidth = .9; c.stroke();
+      c.font = '700 9.5px "PingFang SC",sans-serif'; c.textAlign = 'center'; c.fillStyle = '#1f1a17'; c.fillText('N', nx, ny - 15);
       c.restore();
 
-      // 比例尺（左下角）
+      // 10. 比例尺（左下角）
       const sx0 = padL + 16, sy0 = H - padB - 14;
-      const [pA] = P(100, 35), [pB] = P(111, 35); // ~1000 km at 35°N
+      const [pA] = P(100, 35), [pB] = P(111, 35);
       const barW = Math.max(46, Math.round(Math.abs(pB - pA)));
       c.save();
-      c.fillStyle = '#1f1a17';
-      c.fillRect(sx0, sy0, barW / 2, 3);
-      c.strokeStyle = '#1f1a17'; c.lineWidth = 1;
-      c.strokeRect(sx0, sy0, barW, 3);
+      c.fillStyle = '#1f1a17'; c.fillRect(sx0, sy0, barW / 2, 3);
+      c.strokeStyle = '#1f1a17'; c.lineWidth = 1; c.strokeRect(sx0, sy0, barW, 3);
       c.font = '600 9.5px "SF Mono",Menlo,monospace'; c.fillStyle = '#595249';
       c.textAlign = 'left'; c.fillText('0', sx0, sy0 - 5);
       if (!isN) { c.textAlign = 'center'; c.fillText('500', sx0 + barW / 2, sy0 - 5); }
       c.textAlign = 'right'; c.fillText('1000 km', sx0 + barW + (isN ? 22 : 12), sy0 - 5);
       c.restore();
 
-      // 标准南海诸岛附图小窗（右下角）
-      const iw = isN ? 66 : 94, ih = isN ? 82 : 114;
+      // 11. 标准南海诸岛附图小窗（右下角）
+      const iw = isN ? 62 : 96, ih = isN ? 78 : 118;
       const ix = padL + mW - iw - 8, iy = padT + mH - ih - 8;
       c.save();
-      c.fillStyle = '#f3eee2'; c.fillRect(ix, iy, iw, ih);
-      c.strokeStyle = '#8d8476'; c.lineWidth = 1; c.strokeRect(ix, iy, iw, ih);
+      c.fillStyle = '#f8f5ec'; c.fillRect(ix, iy, iw, ih);
+      c.strokeStyle = '#7e7568'; c.lineWidth = 1; c.strokeRect(ix, iy, iw, ih);
       c.beginPath(); c.rect(ix, iy, iw, ih); c.clip();
       const sX = lo => ix + (lo - 105.2) / (122.8 - 105.2) * iw;
       const sY = la => iy + (25.2 - la) / (25.2 - 3.0) * ih;
       window.CHINA_GEO.forEach(f => {
         if (!['460000', '710000', '440000', '450000', '350000'].includes(f.c)) return;
-        c.fillStyle = '#e5eadf'; c.strokeStyle = '#9f9686'; c.lineWidth = .7;
+        c.fillStyle = '#eef1e9'; c.strokeStyle = '#9f9686'; c.lineWidth = .7;
         f.r.forEach(ring => {
           c.beginPath();
           ring.forEach(([lo, la], i) => i === 0 ? c.moveTo(sX(lo), sY(la)) : c.lineTo(sX(lo), sY(la)));

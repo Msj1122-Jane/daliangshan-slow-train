@@ -4329,3 +4329,13 @@ body {
 .cn-map-head em { font-style: normal; font-size: 11.5px; color: var(--muted); }
 .cn-canvas-box { width: 100%; overflow: hidden; }
 .cn-canvas-box canvas { display: block; width: 100%; }
+
+.cn-sub-cap { margin: 8px 0 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.cn-mob-leg { display: none; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 8px; padding: 7px 10px; background: #f8f5ec; border: 1px solid #d7cfc0; font-size: 11px; color: #4a433b; }
+.cn-mob-leg span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.cn-mob-leg i { display: inline-block; width: 16px; height: 2.5px; border-radius: 1px; }
+.cn-mob-leg .lg-hsr { background: #3b648c; }
+.cn-mob-leg .lg-std { background: #8c9eb0; height: 1.5px; }
+.cn-mob-leg .lg-slow { background: #1e4637; height: 2.8px; }
+.cn-mob-leg .lg-v { background: #a62c22; height: 3.2px; }
+@media (max-width: 580px) { .cn-mob-leg { display: flex; } }

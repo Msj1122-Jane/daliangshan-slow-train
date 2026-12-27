@@ -4012,3 +4012,202 @@ body {
   .fw-mob-strip span { font-size: 12.5px; line-height: 1.55; color: var(--ink); }
   .fw-notes-2 { grid-template-columns: 1fr; gap: 14px; margin-top: 8px; padding-top: 12px; }
 }
+
+
+/* ==========================================================================
+   真数据库深度升级视觉：6 县市 34 物种地理风物地图 · 12 月四季月历 · T26 真实路网 · 全国地势阶梯
+   ========================================================================== */
+
+/* 图 4：老成昆 376km 六县市真实地理风物地图 + 1-12 月四季日历 */
+.gm-wrap { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.gm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.gm-legend span { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+.gm-legend em { font-style: normal; margin-left: auto; font-weight: 600; color: var(--green2); }
+.gm-legend i, .gm-tag i {
+  display: inline-block;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+.lg-gi, .gm-tag.is-gi i { background: var(--red); color: #f7f2e7; }
+.lg-ich, .gm-tag.is-ich i { background: var(--earth); color: #f7f2e7; }
+.lg-ret, .gm-tag.is-ret i { background: var(--green2); color: #f7f2e7; }
+.gm-tag.is-car i { background: var(--gold); color: #1f1a17; }
+
+.gm-main {
+  display: grid;
+  grid-template-columns: minmax(280px, 38%) minmax(0, 1fr);
+  gap: 24px 28px;
+  align-items: start;
+}
+.gm-map-col { position: sticky; top: 56px; }
+.gm-map-box {
+  border-block: 1px solid var(--line);
+  background: #edeae2;
+  overflow: hidden;
+}
+.gm-map-box canvas { display: block; width: 100%; }
+.gm-map-cap { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+
+.gm-zones-col { display: flex; flex-direction: column; }
+.gm-zone {
+  padding: 14px 0 15px;
+  border-bottom: 1px solid var(--line);
+}
+.gm-zone:first-child { padding-top: 2px; }
+.gm-zone:last-child { border-bottom: 0; }
+.gm-z-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-bottom: 9px;
+}
+.gm-z-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--zc, var(--green2));
+  color: #f7f2e7;
+  font: 700 11px/1 "SF Mono", Menlo, monospace;
+}
+.gm-z-head h4 { margin: 0; font: 700 16.5px/1.25 var(--serif); color: var(--ink); }
+.gm-z-head em { font-style: normal; font: 700 12px/1 var(--sans); color: var(--zc, var(--red)); }
+.gm-z-head small { font-size: 12px; color: var(--muted); }
+.gm-z-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.gm-tags { display: flex; flex-wrap: wrap; gap: 6px 8px; flex: 1; }
+.gm-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  background: rgba(255,252,244,.7);
+  font: 600 12.5px/1.35 var(--sans);
+  color: var(--ink);
+}
+.gm-tag.is-ret { border-color: rgba(30,70,55,.35); background: rgba(30,70,55,.06); color: var(--green2); }
+.gm-z-img { width: 72px; height: 56px; flex: none; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(31,26,23,.08)); }
+.gm-z-note { margin: 8px 0 0; font: 400 12.5px/1.6 var(--serif); color: var(--muted); }
+
+/* 车厢里的四季：1-12 月风物与客流轮转 */
+.gm-cal {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--ink);
+}
+.gm-cal-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 14px;
+}
+.gm-cal-h b { font: 700 16px/1.3 var(--serif); color: var(--ink); }
+.gm-cal-h span { font-size: 12px; color: var(--muted); }
+.gm-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+.gm-m {
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--line);
+}
+.gm-m.is-hi { border-top: 2px solid var(--red); }
+.gm-m b { display: block; font: 900 15px/1.2 var(--title); color: var(--green2); }
+.gm-m.is-hi b { color: var(--red); }
+.gm-m em { display: block; margin-top: 3px; font-style: normal; font: 700 11.5px/1.35 var(--sans); color: var(--ink); }
+.gm-m span { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .gm-main { grid-template-columns: 1fr; gap: 18px; }
+  .gm-map-col { position: static; }
+  .gm-cal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
+  .gm-legend em { margin-left: 0; width: 100%; }
+}
+@media (max-width: 480px) {
+  .gm-cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gm-z-img { width: 58px; height: 48px; }
+}
+
+/* 原版棕皮手帐：4 条真实民生底账紧凑微调，确保不顶出纸缘 */
+.jn-left { gap: .58cqw; }
+.jn-hand { font-size: 1.15cqw; line-height: 1.52; }
+.jn-nline { font-size: .98cqw; line-height: 1.52; }
+.jn-rc-h { font-size: .92cqw; margin-bottom: .25cqw; }
+@media (max-width: 860px) {
+  .jn-hand { font-size: 14.5px; line-height: 1.75; }
+  .jn-nline { font-size: 12.5px; line-height: 1.65; }
+  .jn-rc-h { font-size: 11.5px; }
+}
+
+/* 图 8：T26 真实分级路网图例 ＋ T9 乡村客运班线三栏实录 */
+.nm-ln-lg { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600; }
+.nm-ln-lg i { display: inline-block; width: 18px !important; border-radius: 1px !important; }
+.nm-bus-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.nm-bus-strip b { display: block; font: 700 14px/1.35 var(--serif); color: var(--green2); margin-bottom: 4px; }
+.nm-bus-strip p { margin: 0; font: 400 13px/1.68 var(--serif); color: var(--ink); }
+@media (max-width: 760px) {
+  .nm-bus-strip { grid-template-columns: 1fr; gap: 12px; }
+}
+
+/* 图 9：四角色“殊途同归”收束带 */
+.sc4-converge {
+  margin-top: 22px;
+  padding: 14px 0 4px;
+  border-top: 1.5px solid var(--ink);
+  font: 500 15px/1.75 var(--serif);
+  color: var(--ink);
+}
+.sc4-converge b { color: var(--red); font-weight: 700; }
+
+/* 全国 81 对：中国地势阶梯剖面 ＋ 六大褶皱兄弟慢车 */
+.n81-terrace { margin: 8px 0 22px; }
+.n81-terrace-svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+.n81-folds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.n81-fold { padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+.n81-f-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.n81-f-top b { font: 700 15px/1.3 var(--serif); color: var(--ink); }
+.n81-fold.is-v .n81-f-top b { color: var(--red); }
+.n81-f-top span { font: 700 11.5px/1 "SF Mono", Menlo, monospace; color: var(--green2); }
+.n81-f-meta { margin-top: 3px; font-size: 12px; color: var(--muted); }
+.n81-f-meta em { font-style: normal; font-weight: 700; color: var(--red); }
+.n81-fold p { margin: 6px 0 0; font: 400 13px/1.65 var(--serif); color: var(--ink); }
+@media (max-width: 860px) { .n81-folds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .n81-folds-grid { grid-template-columns: 1fr; } }

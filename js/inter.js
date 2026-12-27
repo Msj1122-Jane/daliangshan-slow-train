@@ -47,196 +47,517 @@
     </div>`;
   };
 
-  /* ---------- 图 4：《老成昆 376 公里·六县市真实地理风物地图》＋《1–12 月四季风物客流月历》 ---------- */
+  /* ---------- 图 4：《老成昆 376 公里·全幅真实地理风物图谱》＋《四季车厢·客流波峰 × 应季风物长卷》 ---------- */
   INTER.produce = box => {
-    const ZONES = [
-      {
-        idx: '01', name: '越西 · 普雄段', elev: '1,881–2,051 米', col: '#a62c22', lat: 28.52, lon: 102.65,
-        tag: '高寒起步 · 南下山货源头', img: 'pr-yuexi.webp',
-        items: [
-          ['越西甜樱桃', '地标'], ['越西贡椒', '地标'], ['越西苹果', '地标'],
-          ['高山红皮土豆'], ['野生蕨菜'], ['普雄土鸡·鹅蛋'], ['呷古村彝绣', '非遗']
-        ],
-        note: '甜樱桃比省内主产区早熟 10–15 天；鹅蛋村收 4 元、西昌卖 4.5–5 元'
-      },
-      {
-        idx: '02', name: '喜德 · 尼波 / 沙马拉达段', elev: '1,845–2,290 米', col: '#a62c22', lat: 28.31, lon: 102.50,
-        tag: '全线海拔脊线 · 畜牧与花椒重镇', img: 'v-goat.webp',
-        items: [
-          ['黑山羊·年猪', '专厢'], ['沙马拉达花椒'], ['大蓟根'], ['凉山黑苦荞', '地标'],
-          ['喜德阉鸡', '地标'], ['牛肝菌·羊肚菌'], ['土蜂蜜·核桃'], ['查尔瓦羊毛'], ['彝族漆器', '非遗']
-        ],
-        note: '百余公斤花椒坐慢车不到 10 元（汽车 200+ 元）；大蓟根 400 元/篓'
-      },
-      {
-        idx: '03', name: '冕宁 · 泸沽段', elev: '1,653 米', col: '#1e4637', lat: 28.31, lon: 102.25,
-        tag: '双向集散枢纽 · 返程补给起点', img: 'pr-valley.webp',
-        items: [
-          ['冕宁火腿', '非遗'], ['泸宁鸡', '地标'], ['建昌板鸭', '地标'], ['河谷柑橘'],
-          ['新鲜蔬菜', '回山'], ['米面油·化肥', '回山'], ['土豆种子·农机', '回山']
-        ],
-        note: '出站步行 10 分钟达泸沽天天大集；马伍呷运 100 斤橘子换尼波土豆'
-      },
-      {
-        idx: '04', name: '西昌段', elev: '1,518 米', col: '#295745', lat: 27.88, lon: 102.22,
-        tag: '安宁河谷州府大市 · 终极变现地', img: 'v-eggs.webp',
-        items: [
-          ['大兴蒜薹', '地标'], ['红皮洋葱'], ['西昌葡萄'], ['西昌钢鹅'],
-          ['马道农贸早市', '回山'], ['日用百货', '回山']
-        ],
-        note: '西昌南站长停 24 分钟、距马道市 200 米；大宗葡萄已走“甬凉号”冷链'
-      },
-      {
-        idx: '05', name: '德昌段', elev: '1,380 米', col: '#8a6434', lat: 27.40, lon: 102.18,
-        tag: '安宁河谷中段 · 果桑与贡米带', img: '',
-        items: [
-          ['德昌桑椹', '地标'], ['德昌香米', '地标'], ['早春枇杷'], ['建昌板鸭', '地标']
-        ],
-        note: '光热充沛，每年 3 月中下旬早熟桑椹与枇杷陆续上市'
-      },
-      {
-        idx: '06', name: '米易 · 攀枝花南段', elev: '1,000–1,200 米', col: '#c48e32', lat: 26.88, lon: 102.05,
-        tag: '攀西干热河谷 · 南亚热带阳光果园', img: '',
-        items: [
-          ['攀枝花晚熟芒果', '地标'], ['早春枇杷', '地标'], ['米易红糖', '地标'],
-          ['米易何首乌', '地标'], ['冬春草莓'], ['反季节早市蔬菜']
-        ],
-        note: '全国纬度最北晚熟芒果带与冬春反季菜园，与北段高寒山坡相差超 1,200 米'
+    const SPECIES = [
+      // ① 越西 · 普雄高寒坡（1,881–2,051m）
+      { id: 'cherry', name: '越西甜樱桃', badge: '地标', tier: 'hi', zone: '越西 · 普雄', img: 'cherry.webp', x: 76.5, y: 9.5, to: [28.52, 102.65], note: '越西甜樱桃比省内主产区早熟 10–15 天，4–5 月顺着老成昆南下进城。' },
+      { id: 'apple', name: '越西苹果', badge: '地标', tier: 'hi', zone: '越西 · 普雄', img: 'apple.webp', x: 89.0, y: 10.5, to: [28.48, 102.66], note: '高海拔昼夜温差大，越西红富士秋季经普雄、上普雄一带背上车厢。' },
+      { id: 'potato', name: '高山红皮土豆', badge: '', tier: 'hi', zone: '越西 · 普雄', img: 'potato.webp', x: 76.5, y: 21.8, to: [28.40, 102.64], note: '越西与沙马拉达主粮与山货，常与河谷柑橘在泸沽—尼波间双向循环。' },
+      { id: 'embroidery', name: '呷古村彝绣', badge: '非遗', tier: 'hi', zone: '越西 · 普雄', img: 'embroidery.webp', x: 89.2, y: 22.4, to: [28.52, 102.65], note: '普雄镇呷古村被誉为“成昆线上彝绣第一村”，2 月年货集市上车展销。' },
+
+      // ② 喜德 · 尼波 / 沙马拉达脊线（1,845–2,290m，全线最高）
+      { id: 'goat', name: '凉山黑山羊', badge: '专厢', tier: 'hi', zone: '喜德脊线', img: 'goat.webp', x: 67.5, y: 35.0, to: [28.34, 102.63], note: '尼波、月华一带老乡牵羊上车，14 号“慢车牧歌”专厢免费托运、人畜分离。' },
+      { id: 'pig', name: '乌金年猪', badge: '专厢', tier: 'hi', zone: '喜德脊线', img: 'pig.webp', x: 78.8, y: 34.8, to: [28.30, 102.62], note: '11 月彝历新年前后，小猪与年猪肉装进编织袋与专厢，走亲访友必不可少。' },
+      { id: 'pepper', name: '沙马拉达花椒', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'pepper.webp', x: 90.0, y: 35.2, to: [28.23, 102.56], note: '“花椒大王”吉克尔正用四五个背篼驮一两百公斤花椒坐慢车不到 10 元（汽车 200+ 元）。' },
+      { id: 'dajigen', name: '大蓟根', badge: '400元/篓', tier: 'hi', zone: '喜德脊线', img: 'dajigen.webp', x: 67.2, y: 47.6, to: [28.34, 102.63], note: '尼波老乡阿依阿呷 6 月背一篓大蓟根去泸沽卖 400 元，“坐汽车光车费就要大几十元”。' },
+      { id: 'buckwheat', name: '凉山黑苦荞', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'buckwheat.webp', x: 78.6, y: 47.6, to: [28.27, 102.46], note: '高寒山坡耐瘠作物，秋收后经尼波、喜德、冕山等小站进入州府与外地市场。' },
+      { id: 'mushrooms', name: '牛肝菌·羊肚菌', badge: '', tier: 'hi', zone: '喜德脊线', img: 'mushrooms.webp', x: 89.8, y: 47.6, to: [28.21, 102.55], note: '7–8 月雨季深山采摘的新鲜菌子，清晨背上慢车直抵县城与西昌早市。' },
+      { id: 'chicken_eggs', name: '喜德土鸡·鹅蛋', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'chicken_eggs.webp', x: 72.5, y: 60.2, to: [28.31, 102.40], note: '68 岁木科达尔莫村里 4 元收鹅蛋、坐慢车去西昌卖 4.5–5 元，一次背 100 个。' },
+      { id: 'lacquer', name: '彝族漆器', badge: '非遗', tier: 'hi', zone: '喜德脊线', img: 'lacquer.webp', x: 86.2, y: 60.2, to: [28.31, 102.40], note: '喜德县为国家级非遗彝族漆器髹饰技艺核心产地，红黑黄三色深入沿线日常器物。' },
+
+      // ③ 冕宁 · 泸沽枢纽（1,653m）＋ 返程回山物资
+      { id: 'ham', name: '冕宁火腿', badge: '非遗', tier: 'mid', zone: '冕宁 · 泸沽', img: 'ham.webp', x: 12.2, y: 26.8, to: [28.29, 102.19], note: '冕宁传统腊味非遗，与泸宁鸡、建昌板鸭共同构成安宁河谷北端集市名产。' },
+      { id: 'duck', name: '建昌板鸭', badge: '地标', tier: 'mid', zone: '冕宁 · 泸沽', img: 'duck.webp', x: 24.4, y: 26.8, to: [28.29, 102.19], note: '国家地理标志产品，泸沽与西昌集市常见年货与伴手礼。' },
+      { id: 'tangerine', name: '河谷柑橘', badge: '', tier: 'mid', zone: '冕宁 · 泸沽', img: 'tangerine.webp', x: 36.4, y: 26.8, to: [28.29, 102.19], note: '商贩马伍呷在泸沽批发 100 斤橘子北上尼波卖，再驮土豆回泸沽，两天一循环。' },
+      { id: 'veg_basket', name: '新鲜蔬菜', badge: '回山', tier: 'ret', zone: '返程北上回山', img: 'veg_basket.webp', x: 15.0, y: 39.2, to: [28.29, 102.19], note: '泸沽综合贸易中心距站步行仅 10 分钟，老乡卖完山货再采购河谷时蔬搭返程车回山。' },
+      { id: 'rice_oil', name: '米面油·农资', badge: '回山', tier: 'ret', zone: '返程北上回山', img: 'rice_oil.webp', x: 29.2, y: 39.2, to: [28.29, 102.19], note: '春耕 3 月最密集：化肥、土豆种子、农膜、玉米粉碎机与米面粮油成袋运回高寒村寨。' },
+
+      // ④ 西昌安宁河谷大市（1,518m）
+      { id: 'garlic', name: '大兴蒜薹', badge: '地标', tier: 'mid', zone: '西昌安宁河谷', img: 'garlic.webp', x: 11.8, y: 53.5, to: [27.88, 102.22], note: '西昌安宁河谷早春标志蔬菜，马道农贸市场距西昌南站仅 200 米。' },
+      { id: 'onion', name: '红皮洋葱', badge: '', tier: 'mid', zone: '西昌安宁河谷', img: 'onion.webp', x: 23.6, y: 53.5, to: [27.88, 102.22], note: '西昌坝区丰产蔬菜，支撑沿线州府与中小站之间的双向鲜菜供给。' },
+      { id: 'grape', name: '西昌葡萄', badge: '地标', tier: 'mid', zone: '西昌安宁河谷', img: 'grape.webp', x: 35.6, y: 53.5, to: [27.88, 102.22], note: '大宗葡萄已走“甬凉号”冷链专列远销华东，但小农零散买卖仍靠慢车衔接山谷集市。' },
+
+      // ⑤ 德昌（1,363m）& ⑥ 米易 · 攀枝花南（1,031–1,163m）
+      { id: 'mulberry', name: '德昌桑椹', badge: '地标', tier: 'low', zone: '德昌河谷中段', img: 'mulberry.webp', x: 63.5, y: 74.2, to: [27.40, 102.19], note: '德昌安宁河谷光热充沛，每年 3 月中下旬早熟桑椹陆续上市。' },
+      { id: 'loquat', name: '早春枇杷', badge: '地标', tier: 'low', zone: '德昌 · 米易', img: 'loquat.webp', x: 79.0, y: 74.2, to: [27.15, 102.25], note: '干热河谷早春鲜果代表，每年 4–5 月沿老成昆南段上市。' },
+      { id: 'mango', name: '攀枝花芒果', badge: '地标', tier: 'low', zone: '米易 · 攀枝花南', img: 'mango.webp', x: 61.5, y: 88.0, to: [26.47, 101.75], note: '全国纬度最北的晚熟芒果带，与北段高寒山坡垂直落差超过 1,200 米。' },
+      { id: 'sugar_pom', name: '米易红糖·石榴', badge: '地标', tier: 'low', zone: '米易 · 攀枝花南', img: 'sugar_pom.webp', x: 78.8, y: 88.0, to: [26.88, 102.11], note: '米易红糖与干热河谷石榴、冬春早市蔬菜，构成老成昆最南端阳光果蔬带。' }
+    ];
+
+    // 1–12 月四季风物与定性客流节奏（节点数字均源自《五表底表》表 4，非逐月统计序列）
+    const MONTHS = [
+      { m: '1月', season: '冬', flow: 66, img: 'chicken_eggs.webp', up: '土鸡·鹅蛋', down: '年货礼盒', tag: '春运年货', sub: '鹅蛋 4→5 元/个' },
+      { m: '2月', season: '冬', flow: 72, img: 'embroidery.webp', up: '年货·彝绣', down: '开学用品', tag: '普雄年货集', sub: '−1℃ 7:15 开市', peak: '返乡＋开学' },
+      { m: '3月', season: '春', flow: 54, img: 'rice_oil.webp', up: '鲜菜·桑椹', down: '化肥·种子', tag: '春耕备播', sub: '农资成袋回山' },
+      { m: '4月', season: '春', flow: 48, img: 'cherry.webp', up: '甜樱桃·蒜薹', down: '果筐包装', tag: '早果上市', sub: '早熟 10–15 天' },
+      { m: '5月', season: '春', flow: 50, img: 'loquat.webp', up: '枇杷·鲜菜', down: '农资建材', tag: '五一短途', sub: '河谷鲜果出山' },
+      { m: '6月', season: '夏', flow: 60, img: 'dajigen.webp', up: '大蓟根·青椒', down: '烘干包装', tag: '山珍采挖', sub: '大蓟根 400元/篓' },
+      { m: '7月', season: '夏', flow: 86, img: 'pepper.webp', up: '沙马拉达花椒', down: '冷鲜冰袋', tag: '火把节高峰', sub: '花椒票不到 10 元', peak: '火把节 · 单趟近 2,000 人', hi: true },
+      { m: '8月', season: '夏', flow: 82, img: 'mushrooms.webp', up: '牛肝菌·羊肚菌', down: '被褥书包', tag: '秋季开学潮', sub: '喜德每周 700+ 生', peak: '上学季 · 学生占七成', hi: true },
+      { m: '9月', season: '秋', flow: 58, img: 'potato.webp', up: '土豆·苹果', down: '冬衣书本', tag: '秋收上车', sub: '开学首个返乡周' },
+      { m: '10月', season: '秋', flow: 62, img: 'buckwheat.webp', up: '黑苦荞·核桃', down: '婚嫁家电', tag: '丰收备年', sub: '国庆与彝年前备货' },
+      { m: '11月', season: '冬', flow: 100, img: 'pig.webp', up: '年猪·黑山羊', down: '红桶肉酒', tag: '彝历新年峰', sub: '大牲畜设专道', peak: '彝历新年 · 日均 2,800+ 人次', hi: true },
+      { m: '12月', season: '冬', flow: 64, img: 'tangerine.webp', up: '柑橘⇄土豆', down: '年货对联', tag: '岁末双循环', sub: '百斤橘子两日一轮' }
+    ];
+
+    const badgeCls = b => b === '地标' ? 'is-gi' : b === '非遗' ? 'is-ich' : b === '回山' ? 'is-ret' : b === '专厢' ? 'is-car' : 'is-price';
+
+    // 桌面端直接叠印在真实地形底图上的 24 枚水彩风物节点（零列表、零表格）
+    const pinsHtml = SPECIES.map((sp, i) => `
+      <button type="button" class="pa-node pa-${sp.tier}" data-idx="${i}" style="left:${sp.x}%;top:${sp.y}%" aria-label="${sp.name}：${sp.note}">
+        <img src="img/produce/${sp.img}" alt="${sp.name}" loading="lazy">
+        <span class="pa-lbl">${sp.name}${sp.badge ? `<i class="${badgeCls(sp.badge)}">${sp.badge}</i>` : ''}</span>
+      </button>`).join('');
+
+    // 手机端：按三大海拔垂直带展示同套 24 枚水彩物种图鉴（不挤缩成蚂蚁点）
+    const MOB_TIERS = [
+      { cls: 'is-hi', title: '高寒脊线带 · 越西与喜德', elev: '1,845–2,290 米', sub: '山货与活畜顺坡南下源头', list: SPECIES.filter(s => s.tier === 'hi') },
+      { cls: 'is-mid', title: '安宁河谷集市带 · 冕宁泸沽与西昌', elev: '1,518–1,653 米', sub: '双向集散与米面鲜菜返程回山', list: SPECIES.filter(s => s.tier === 'mid' || s.tier === 'ret') },
+      { cls: 'is-low', title: '攀西干热河谷带 · 德昌与米易攀枝花', elev: '1,031–1,363 米', sub: '南亚热带早春果蔬带', list: SPECIES.filter(s => s.tier === 'low') }
+    ];
+    const mobGridHtml = MOB_TIERS.map(t => `
+      <div class="pa-mtier ${t.cls}">
+        <div class="pa-mt-h"><b>${t.title}</b><em>${t.elev}</em><span>${t.sub}</span></div>
+        <div class="pa-mt-grid">${t.list.map(sp => `
+          <div class="pa-mitem" data-idx="${SPECIES.indexOf(sp)}">
+            <img src="img/produce/${sp.img}" alt="${sp.name}" loading="lazy">
+            <b>${sp.name}</b>
+            ${sp.badge ? `<i class="${badgeCls(sp.badge)}">${sp.badge}</i>` : ''}
+          </div>`).join('')}</div>
+      </div>`).join('');
+
+    // 1–12 月客流波峰 × 应季风物长卷（SVG 平滑波峰 + 12 枚水彩物种队列）
+    const svgW = 1040, svgH = 246, padL = 44, padR = 44, baseY = 216, topY = 72;
+    const mX = i => padL + (svgW - padL - padR) * (i / 11);
+    const mY = f => baseY - (baseY - topY) * ((f - 28) / 76);
+    const pts = MONTHS.map((d, i) => [mX(i), mY(d.flow)]);
+    let curveD = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+      const cx = ((x0 + x1) / 2).toFixed(1);
+      curveD += ` C ${cx} ${y0.toFixed(1)}, ${cx} ${y1.toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    }
+    const areaD = `${curveD} L ${pts[11][0].toFixed(1)} ${baseY} L ${pts[0][0].toFixed(1)} ${baseY} Z`;
+    const baseLineY = mY(46).toFixed(1);
+    const seasonBands = [
+      { l: '冬 · 严寒备年', i0: 0, i1: 1.5, fill: 'rgba(138,100,52,.05)' },
+      { l: '春 · 耕种早果', i0: 1.5, i1: 4.5, fill: 'rgba(30,70,55,.045)' },
+      { l: '夏 · 采椒火把', i0: 4.5, i1: 7.5, fill: 'rgba(166,44,34,.04)' },
+      { l: '秋 · 开学丰收', i0: 7.5, i1: 9.5, fill: 'rgba(196,142,50,.055)' },
+      { l: '冬 · 彝年杀猪', i0: 9.5, i1: 11, fill: 'rgba(166,44,34,.055)' }
+    ];
+    const bandsSvg = seasonBands.map(b => {
+      const x0 = b.i0 === 0 ? 12 : (mX(b.i0 - 0.5) + mX(b.i0 + 0.5)) / 2;
+      const x1 = b.i1 === 11 ? svgW - 12 : (mX(b.i1 - 0.5) + mX(b.i1 + 0.5)) / 2;
+      return `<rect x="${x0.toFixed(1)}" y="6" width="${(x1 - x0).toFixed(1)}" height="${baseY - 6}" fill="${b.fill}"/>
+        <text x="${((x0 + x1) / 2).toFixed(1)}" y="21" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7a7165">${b.l}</text>`;
+    }).join('');
+    const dotsSvg = MONTHS.map((d, i) => {
+      const [x, y] = pts[i];
+      const col = d.hi ? '#a62c22' : '#1e4637';
+      let call = '';
+      if (d.peak) {
+        let dy = -16, anc = 'middle', tx = x, lx2 = x;
+        if (i === 1) { anc = 'start'; tx = x - 8; dy = -15; }
+        else if (i === 6) { anc = 'end'; tx = x - 8; lx2 = x - 6; dy = -18; }
+        else if (i === 7) { anc = 'start'; tx = x + 8; lx2 = x + 6; dy = -16; }
+        else if (i === 10) { anc = 'end'; tx = x + 18; dy = -16; }
+        call = `<line x1="${x.toFixed(1)}" y1="${(y - 5).toFixed(1)}" x2="${lx2.toFixed(1)}" y2="${(y + dy + 5).toFixed(1)}" stroke="${col}" stroke-width="1" stroke-dasharray="2,2" opacity=".75"/>
+          <text x="${tx.toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anc}" font-size="11.5" font-weight="700" fill="${col}">${d.peak}</text>`;
       }
-    ];
+      return `${call}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${d.hi ? 4.8 : 3.2}" fill="${d.hi ? '#a62c22' : '#f7f2e7'}" stroke="${col}" stroke-width="1.8"/>`;
+    }).join('');
 
-    const SEASONS = [
-      ['1月', '寒假返乡·年货备办', '腊肉·干果·对联'],
-      ['2月', '普雄年货集市', '土鸡·鹅蛋·彝绣'],
-      ['3月', '春耕备播·山菜冒芽', '香椿·折耳根·桑椹'],
-      ['4月', '早果上市', '越西早熟甜樱桃'],
-      ['5月', '河谷鲜果与农资', '早春枇杷·化肥菜苗'],
-      ['6月', '山珍采挖', '大蓟根 400元/篓·蕨菜', true],
-      ['7月', '火把节近2000人/趟', '沙马拉达花椒盛采', true],
-      ['8月', '开学季学生占七成', '牛肝菌·羊肚菌·被褥', true],
-      ['9月', '秋收上车', '红皮土豆·越西苹果'],
-      ['10月', '丰收赶集', '核桃·石榴·黑苦荞'],
-      ['11月', '彝历新年日均2800+', '年猪·黑山羊·红桶肉', true],
-      ['12月', '双向岁末周转', '泸沽橘子换尼波土豆']
-    ];
-
-    const zonesHtml = ZONES.map(z => `
-      <div class="gm-zone" style="--zc:${z.col}">
-        <div class="gm-z-head">
-          <span class="gm-z-idx">${z.idx}</span>
-          <h4>${z.name}</h4>
-          <em>${z.elev}</em>
-          <small>${z.tag}</small>
-        </div>
-        <div class="gm-z-body">
-          <div class="gm-tags">${z.items.map(([n, b]) => `<span class="gm-tag${b === '地标' ? ' is-gi' : b === '非遗' ? ' is-ich' : b === '回山' ? ' is-ret' : b === '专厢' ? ' is-car' : ''}">${n}${b ? `<i>${b}</i>` : ''}</span>`).join('')}</div>
-          ${z.img ? `<img class="gm-z-img" src="img/gm/${z.img}" alt="${z.name}" loading="lazy">` : ''}
-        </div>
-        <p class="gm-z-note">${z.note}</p>
+    const riverColsHtml = MONTHS.map(d => `
+      <div class="sr-m${d.hi ? ' is-hi' : ''}">
+        <span class="sr-mm">${d.m}</span>
+        <img src="img/produce/${d.img}" alt="${d.up}" loading="lazy">
+        <b>${d.tag}</b>
+        <em class="sr-up">↑ ${d.up}</em>
+        <em class="sr-dn">↓ ${d.down}</em>
+        <small>${d.sub}</small>
       </div>`).join('');
 
-    const calHtml = SEASONS.map(([m, ev, goods, hi]) => `
-      <div class="gm-m${hi ? ' is-hi' : ''}">
-        <b>${m}</b>
-        <em>${ev}</em>
-        <span>${goods}</span>
-      </div>`).join('');
+    box.innerHTML = `<div class="pa-wrap">
+      <div class="pa-mob-leg" aria-label="图例">
+        <span><i class="pml-rail"></i>老成昆 V6533</span>
+        <span><i class="pml-dn"></i>山货南下进城</span>
+        <span><i class="pml-up"></i>农资返程回山</span>
+        <span class="pml-ramp"><b>1,000m</b><i></i><b>3,600m</b></span>
+      </div>
+      <div class="pa-atlas-stage">
+        <canvas class="pa-cv"></canvas>
+        <div class="pa-pins">${pinsHtml}</div>
+      </div>
+      <div class="pa-note-bar" aria-live="polite">
+        <span class="pa-nb-tag">全线垂直风物</span>
+        <p class="pa-nb-txt">从 2,290 米高寒脊线降到 1,031 米干热河谷，1,259 米垂直落差把 24 种山货、活畜与河谷米面农资装进同一节车厢——悬停或轻点任意手绘风物可查看核实出处。</p>
+      </div>
+      <div class="pa-mob-atlas">${mobGridHtml}</div>
 
-    box.innerHTML = `<div class="gm-wrap">
-      <div class="gm-legend">
-        <span><i class="lg-gi">地标</i>国家地理标志产品</span>
-        <span><i class="lg-ich">非遗</i>民族与地方非遗</span>
-        <span><i class="lg-ret">回山</i>河谷北上回流物资</span>
-        <em>共收录沿线 6 县市 34 种核实风物</em>
-      </div>
-      <div class="gm-main">
-        <div class="gm-map-col">
-          <div class="gm-map-box"><canvas></canvas></div>
-          <p class="gm-map-cap">老成昆 V6533 全线 376 公里真实走向（28.52°N → 26.47°N）· 红点为海拔 ≥2,000 米深山脊线</p>
+      <div class="sr-season">
+        <div class="sr-sh">
+          <div>
+            <b>车厢里的四季 · 1–12 月客流节奏与应季风物长卷</b>
+            <p>波峰据西昌车务段及公开报道节点定性示意（铁路未公开逐月序列），标注数字均为官方披露实值</p>
+          </div>
+          <div class="sr-sleg">
+            <span><i class="sl-up"></i>山货上车</span>
+            <span><i class="sl-dn"></i>农资回山</span>
+            <span><i class="sl-pk"></i>全年客流高峰</span>
+          </div>
         </div>
-        <div class="gm-zones-col">${zonesHtml}</div>
-      </div>
-      <div class="gm-cal">
-        <div class="gm-cal-h"><b>车厢里的四季 · 1–12 月风物与客流轮转</b><span>底表核实 · 一年十二个月不停档</span></div>
-        <div class="gm-cal-grid">${calHtml}</div>
+        <div class="sr-scroll">
+          <div class="sr-inner">
+            <svg class="sr-wave" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="1至12月客流波峰节奏图">
+              <defs>
+                <linearGradient id="srWaveGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#a62c22" stop-opacity=".26"/>
+                  <stop offset="55%" stop-color="#1e4637" stop-opacity=".14"/>
+                  <stop offset="100%" stop-color="#1e4637" stop-opacity=".02"/>
+                </linearGradient>
+                <linearGradient id="srLineGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#1e4637"/>
+                  <stop offset="55%" stop-color="#8a6434"/>
+                  <stop offset="72%" stop-color="#a62c22"/>
+                  <stop offset="100%" stop-color="#a62c22"/>
+                </linearGradient>
+              </defs>
+              ${bandsSvg}
+              <line x1="12" y1="${baseLineY}" x2="${svgW - 12}" y2="${baseLineY}" stroke="#8a8175" stroke-width="1" stroke-dasharray="4,4" opacity=".55"/>
+              <text x="18" y="${(+baseLineY - 5).toFixed(1)}" font-size="10" fill="#7a7165">平日基准 · 日均约 700–800 人（西昌车务段）</text>
+              <path d="${areaD}" fill="url(#srWaveGrad)"/>
+              <path d="${curveD}" fill="none" stroke="url(#srLineGrad)" stroke-width="2.6" stroke-linecap="round"/>
+              ${dotsSvg}
+              <line x1="12" y1="${baseY}" x2="${svgW - 12}" y2="${baseY}" stroke="#bdb4a4" stroke-width="1"/>
+            </svg>
+            <div class="sr-mgrid">${riverColsHtml}</div>
+          </div>
+        </div>
       </div>
     </div>`;
 
-    const mbox = box.querySelector('.gm-map-box'), cv = mbox.querySelector('canvas');
+    const stage = box.querySelector('.pa-atlas-stage');
+    const cv = stage.querySelector('.pa-cv');
+    const nbTag = box.querySelector('.pa-nb-tag');
+    const nbTxt = box.querySelector('.pa-nb-txt');
+    let activeIdx = -1;
+
     const im = new Image();
-    im.src = 'img/ui/relief2.webp';
-    const [Nn, Ss, Ww, Ee] = D.geo.box;
-    const draw = () => {
-      const W = Math.max(240, Math.round(mbox.clientWidth)), isMob = window.innerWidth <= 860;
-      const H = isMob ? Math.round(W * 0.92) : Math.max(660, Math.round(W * 1.95));
+    im.src = 'img/ui/relief-corridor.webp';
+
+    const drawAtlas = () => {
+      const W = Math.max(300, Math.round(stage.clientWidth));
+      const isMob = W <= 720;
+      const H = isMob ? Math.round(W * 1.14) : Math.round(W * 0.90);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = W * dpr; cv.height = H * dpr; cv.style.cssText = `width:${W}px;height:${H}px`;
+      cv.width = W * dpr; cv.height = H * dpr;
+      cv.style.cssText = `width:${W}px;height:${H}px`;
       const c = cv.getContext('2d');
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.clearRect(0, 0, W, H);
-      const [bN, bS, bW, bE] = [28.76, 26.32, 101.42, 103.05];
+      c.fillStyle = '#f4efe2';
+      c.fillRect(0, 0, W, H);
+
+      const [bN, bS, bW, bE] = [28.78, 26.30, 100.90, 103.55];
       const me = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
       const m0 = me(bN), m1 = me(bS);
       const sx = lo => (lo - bW) / (bE - bW) * W;
       const sy = la => (m0 - me(la)) / (m0 - m1) * H;
 
+      // 1. 真实 SRTM 90m 分层设色＋等高线晕渲底图
       if (im.complete && im.naturalWidth) {
-        c.globalAlpha = .72;
-        const x0 = sx(Ww), y0 = sy(Nn), x1 = sx(Ee), y1 = sy(Ss);
-        c.drawImage(im, x0, y0, x1 - x0, y1 - y0);
+        c.globalAlpha = .88;
+        c.drawImage(im, 0, 0, W, H);
         c.globalAlpha = 1;
       }
+
+      // 2. 细腻经纬网
+      c.save();
+      c.strokeStyle = 'rgba(120,96,68,.15)'; c.lineWidth = .7; c.setLineDash([3, 4]);
+      [101.5, 102.0, 102.5, 103.0].forEach(lo => {
+        const x = sx(lo); c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke();
+      });
+      [26.5, 27.0, 27.5, 28.0, 28.5].forEach(la => {
+        const y = sy(la); c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+      });
+      c.restore();
+
       const stroke = (pts, w, col, dash, al = 1) => {
         c.save(); c.globalAlpha = al; c.beginPath();
         pts.forEach((q, i) => i ? c.lineTo(sx(q[1]), sy(q[0])) : c.moveTo(sx(q[1]), sy(q[0])));
         c.lineWidth = w; c.strokeStyle = col; c.setLineDash(dash || []); c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); c.restore();
       };
-      // 河流（安宁河等）
-      Object.values(D.geo.riv).flat().forEach(r => stroke(r, 1.8, '#8ea6a3', null, .72));
-      // 老成昆全程 376km 铁轨
-      stroke(D.geo.S, 5.2, '#f7f2e7', null, .92);
-      stroke(D.geo.S, 3.2, '#1e4637', null, .95);
-      // 双向流向箭线（西侧南下、东侧北上）
+
+      // 3. 真实水系（安宁河、孙水河、牛日河）
+      Object.values(D.geo.riv).flat().forEach(r => {
+        stroke(r, isMob ? 3.2 : 4.2, 'rgba(247,242,231,.55)', null, .85);
+        stroke(r, isMob ? 1.8 : 2.4, '#6e9cae', null, .88);
+      });
+      // 水系标注
       c.save();
-      c.strokeStyle = '#1e4637'; c.lineWidth = 1.6; c.setLineDash([4, 4]); c.globalAlpha = .78;
-      c.beginPath(); c.moveTo(W * .16, H * .14); c.lineTo(W * .16, H * .72); c.stroke();
-      c.fillStyle = '#1e4637'; c.beginPath(); c.moveTo(W * .16, H * .74); c.lineTo(W * .16 - 4.5, H * .705); c.lineTo(W * .16 + 4.5, H * .705); c.fill();
-      c.strokeStyle = '#c48e32'; c.beginPath(); c.moveTo(W * .88, H * .56); c.lineTo(W * .88, H * .16); c.stroke();
-      c.fillStyle = '#c48e32'; c.beginPath(); c.moveTo(W * .88, H * .14); c.lineTo(W * .88 - 4.5, H * .175); c.lineTo(W * .88 + 4.5, H * .175); c.fill();
+      c.font = `italic 600 ${isMob ? 10 : 11.5}px "Songti SC",serif`;
+      c.fillStyle = '#477688'; c.textAlign = 'center';
+      c.lineWidth = 3; c.strokeStyle = 'rgba(247,242,231,.9)';
+      const [rx, ry] = [sx(102.11), sy(27.62)];
+      c.strokeText('安 宁 河', rx - 14, ry); c.fillText('安 宁 河', rx - 14, ry);
       c.restore();
 
-      const vtxt = (txt, x0, y0, col) => {
-        c.save(); c.font = '700 11px "PingFang SC",sans-serif'; c.fillStyle = col; c.textAlign = 'center';
-        c.lineWidth = 3.5; c.strokeStyle = 'rgba(247,242,231,.94)';
-        [...txt].forEach((ch, k) => { c.strokeText(ch, x0, y0 + k * 14); c.fillText(ch, x0, y0 + k * 14); });
-        c.restore();
-      };
-      vtxt('山货顺坡南下', W * .10, H * .28, '#1e4637');
-      vtxt('农资返程回山', W * .93, H * .24, '#8a6434');
+      // 4. 真实老成昆 V6533 全程 376km 铁轨（铁道双轨质感）
+      stroke(D.geo.S, isMob ? 5.2 : 6.6, '#f8f4e9', null, .95);
+      stroke(D.geo.S, isMob ? 2.8 : 3.6, '#1e4637', null, .98);
+      stroke(D.geo.S, isMob ? 1.0 : 1.2, '#f8f4e9', [5, 7], .8);
 
-      // 关键地理站点与编号标牌
+      // 5. 双向物产流向轻盈箭弧（精巧细箭头，不抢铁路主线）
+      const drawArrowHead = (x, y, ang, col, sz = 7) => {
+        c.save(); c.translate(x, y); c.rotate(ang);
+        c.fillStyle = col; c.beginPath();
+        c.moveTo(0, 0); c.lineTo(-sz * 1.45, -sz * 0.62); c.lineTo(-sz * 1.05, 0); c.lineTo(-sz * 1.45, sz * 0.62);
+        c.closePath(); c.fill(); c.restore();
+      };
+      c.save();
+      // 南下主箭（铁路东侧）
+      c.strokeStyle = '#a62c22'; c.lineWidth = isMob ? 1.4 : 1.8; c.setLineDash([4, 4]); c.globalAlpha = .78;
+      const dnS = [sx(102.47), sy(28.05)], dnC = [sx(102.44), sy(27.58)], dnE = [sx(102.38), sy(27.20)];
+      c.beginPath(); c.moveTo(dnS[0], dnS[1]); c.quadraticCurveTo(dnC[0], dnC[1], dnE[0], dnE[1]); c.stroke();
+      c.setLineDash([]);
+      drawArrowHead(dnE[0], dnE[1], Math.atan2(dnE[1] - dnC[1], dnE[0] - dnC[0]), '#a62c22', isMob ? 5.5 : 7);
+      // 北上回山箭（铁路西侧，从冕宁泸沽指向喜德/普雄）
+      c.strokeStyle = '#1e4637'; c.lineWidth = isMob ? 1.4 : 1.8; c.setLineDash([4, 4]); c.globalAlpha = .80;
+      const upS = [sx(101.98), sy(27.95)], upC = [sx(101.97), sy(28.34)], upE = [sx(102.28), sy(28.53)];
+      c.beginPath(); c.moveTo(upS[0], upS[1]); c.quadraticCurveTo(upC[0], upC[1], upE[0], upE[1]); c.stroke();
+      c.setLineDash([]);
+      drawArrowHead(upE[0], upE[1], Math.atan2(upE[1] - upC[1], upE[0] - upC[0]), '#1e4637', isMob ? 5.5 : 7);
+      c.restore();
+
+      // 6. 桌面端：风物图标到真实产区的轻盈引线与六大区域抬头
+      if (!isMob) {
+        SPECIES.forEach((sp, i) => {
+          const x0 = W * sp.x / 100, y0 = H * sp.y / 100;
+          const x1 = sx(sp.to[1]), y1 = sy(sp.to[0]);
+          const isAct = i === activeIdx;
+          c.save();
+          c.beginPath();
+          const mx = (x0 + x1) / 2, my = y0 + (y1 - y0) * 0.25;
+          c.moveTo(x0, y0); c.quadraticCurveTo(mx, my, x1, y1);
+          c.strokeStyle = isAct ? '#a62c22' : sp.tier === 'ret' ? 'rgba(30,70,55,.42)' : 'rgba(92,74,56,.24)';
+          c.lineWidth = isAct ? 1.9 : 1.0;
+          c.setLineDash(isAct ? [] : [3, 3]);
+          c.stroke();
+          c.restore();
+        });
+
+        // 六大产区地理海拔带铭牌（直接压在地图空间内，零列表）
+        const ZRIBS = [
+          { t: '① 越西 · 普雄高寒坡', s: '1,881–2,051m', x: 82.8, y: 3.4, col: '#a62c22' },
+          { t: '② 喜德 · 尼波 / 沙马拉达脊线', s: '1,845–2,290m · 全线最高', x: 78.6, y: 28.4, col: '#a62c22' },
+          { t: '③ 冕宁 · 泸沽集散枢纽', s: '1,653m · 双向补给', x: 23.6, y: 20.0, col: '#1e4637' },
+          { t: '④ 西昌 · 安宁河谷大市', s: '1,518m', x: 23.6, y: 46.8, col: '#295745' },
+          { t: '⑤ 德昌 · 河谷果桑带', s: '1,363m', x: 71.2, y: 67.2, col: '#8a6434' },
+          { t: '⑥ 米易 · 攀枝花干热河谷', s: '1,031–1,163m', x: 70.2, y: 81.2, col: '#a66b1d' }
+        ];
+        ZRIBS.forEach(z => {
+          const zx = W * z.x / 100, zy = H * z.y / 100;
+          c.save();
+          c.font = '700 12px "PingFang SC",sans-serif';
+          const tw = c.measureText(z.t).width;
+          c.font = '600 10px "SF Mono",Menlo,monospace';
+          const sw = c.measureText(z.s).width;
+          const bw = Math.max(tw, sw) + 20, bh = 31;
+          c.fillStyle = 'rgba(248,244,234,.92)';
+          c.fillRect(zx - bw / 2, zy - bh / 2, bw, bh);
+          c.fillStyle = z.col;
+          c.fillRect(zx - bw / 2, zy - bh / 2, 3.5, bh);
+          c.strokeStyle = 'rgba(138,118,92,.35)'; c.lineWidth = .8;
+          c.strokeRect(zx - bw / 2, zy - bh / 2, bw, bh);
+          c.font = '700 11.5px "PingFang SC",sans-serif'; c.fillStyle = z.col; c.textAlign = 'center'; c.textBaseline = 'top';
+          c.fillText(z.t, zx + 1.5, zy - bh / 2 + 4);
+          c.font = '600 9.5px "SF Mono",Menlo,monospace'; c.fillStyle = '#6f6559';
+          c.fillText(z.s, zx + 1.5, zy - bh / 2 + 18);
+          c.restore();
+        });
+      }
+
+      // 7. 沿线关键车站标点与海拔标注（喜德下移、尼波/红峰/沙马拉达错开，零碰字）
       const PINS = [
-        ['01 普雄 1881m', 28.5182, 102.6485, '#a62c22', -10, -4, 'right'],
-        ['02 尼波·沙马拉达', 28.35, 102.52, '#a62c22', 10, 0, 'left'],
-        ['喜德', 28.30, 102.42, '#a62c22', -10, 8, 'right'],
-        ['03 冕宁·泸沽', 28.31, 102.25, '#1e4637', -10, -4, 'right'],
-        ['04 西昌 1518m', 27.8804, 102.2223, '#295745', 10, 0, 'left'],
-        ['05 德昌', 27.40, 102.18, '#8a6434', 10, 0, 'left'],
-        ['06 米易', 26.89, 102.11, '#c48e32', 10, 0, 'left'],
-        ['攀枝花南', 26.4714, 101.7464, '#c48e32', 10, -2, 'left']
+        ['普雄 1,881m', 28.5182, 102.6485, '#a62c22', -9, -2, 'right', 1],
+        ['尼波 2,141m', 28.3442, 102.6267, '#a62c22', -10, -8, 'right', 0],
+        ['红峰 2,290m ★', 28.2862, 102.6194, '#a62c22', isMob ? 10 : -10, isMob ? 2 : 5, isMob ? 'left' : 'right', 1],
+        ['沙马拉达 2,222m', 28.2302, 102.5641, '#a62c22', -10, 14, 'right', 0],
+        ['喜德 1,845m', 28.3128, 102.3980, '#a62c22', -8, 14, 'right', 1],
+        ['冕宁·泸沽 1,653m', 28.2892, 102.1927, '#1e4637', -10, -10, 'right', 1],
+        ['西昌 1,518m', 27.8804, 102.2223, '#1e4637', 10, -2, 'left', 1],
+        ['德昌 1,363m', 27.3990, 102.1854, '#8a6434', -10, 0, 'right', 1],
+        ['米易 1,111m', 26.8786, 102.1117, '#a66b1d', -10, 0, 'right', 1],
+        ['攀枝花南 1,163m', 26.4714, 101.7464, '#a66b1d', 10, 0, 'left', 1]
       ];
-      PINS.forEach(([txt, la, lo, col, dx, dy, align]) => {
+      PINS.forEach(([txt, la, lo, col, dx, dy, align, showM]) => {
+        if (isMob && !showM) return;
         const u = sx(lo), v = sy(la);
-        c.beginPath(); c.arc(u, v, 5, 0, 7); c.fillStyle = col; c.fill();
-        c.lineWidth = 1.8; c.strokeStyle = '#f7f2e7'; c.stroke();
-        c.font = '700 12px "PingFang SC",sans-serif'; c.textAlign = align; c.textBaseline = 'middle';
-        c.lineWidth = 4; c.strokeStyle = 'rgba(247,242,231,.96)'; c.strokeText(txt, u + dx, v + dy);
+        c.beginPath(); c.arc(u, v, isMob ? 4.2 : 5.0, 0, 7);
+        c.fillStyle = '#f8f4e9'; c.fill();
+        c.lineWidth = 2.2; c.strokeStyle = col; c.stroke();
+        c.beginPath(); c.arc(u, v, isMob ? 1.8 : 2.1, 0, 7);
+        c.fillStyle = col; c.fill();
+        c.font = `700 ${isMob ? 10 : 11.5}px "PingFang SC",sans-serif`;
+        c.textAlign = align; c.textBaseline = 'middle';
+        c.lineWidth = 4; c.strokeStyle = 'rgba(248,244,234,.96)';
+        c.strokeText(txt, u + dx, v + dy);
         c.fillStyle = col; c.fillText(txt, u + dx, v + dy);
       });
+
+      // 8. 桌面端左上角专业图例＋真实分层设色海拔标尺（移动端已抽到画布上方 .pa-mob-leg，释放 100% 地图视野）
+      if (!isMob) {
+        const lx = 18, ly = 16, lw = 254, lh = 134;
+        c.save();
+        c.fillStyle = 'rgba(248,244,234,.94)'; c.fillRect(lx, ly, lw, lh);
+        c.strokeStyle = '#b4a998'; c.lineWidth = 1; c.strokeRect(lx, ly, lw, lh);
+        c.font = '700 11.5px "PingFang SC",sans-serif'; c.fillStyle = '#1f1a17';
+        c.textAlign = 'left'; c.textBaseline = 'top';
+        c.fillText('图例  LEGEND · 真实 SRTM 地形', lx + 10, ly + 8);
+        const gx0 = lx + 10, gy0 = ly + 29, gw = lw - 20, gh = 8;
+        const ramp = c.createLinearGradient(gx0, 0, gx0 + gw, 0);
+        ramp.addColorStop(0, '#d6e4c8');
+        ramp.addColorStop(.32, '#f1e9d1');
+        ramp.addColorStop(.62, '#ecd8b8');
+        ramp.addColorStop(.86, '#e1c5a8');
+        ramp.addColorStop(1, '#f2eee8');
+        c.fillStyle = ramp; c.fillRect(gx0, gy0, gw, gh);
+        c.strokeStyle = '#b4a998'; c.lineWidth = .6; c.strokeRect(gx0, gy0, gw, gh);
+        c.font = '600 8.5px "SF Mono",Menlo,monospace'; c.fillStyle = '#6f6559';
+        c.textAlign = 'left'; c.fillText('1,000m 河谷', gx0, gy0 + 11);
+        c.textAlign = 'center'; c.fillText('2,000m+', gx0 + gw * .55, gy0 + 11);
+        c.textAlign = 'right'; c.fillText('3,600m', gx0 + gw, gy0 + 11);
+        const ry0 = gy0 + 27;
+        const lgRows = [
+          ['#1e4637', 3.0, [], '老成昆 V6533 铁轨（376km）'],
+          ['#a62c22', 1.8, [4, 3], '山货顺坡南下进城（↓）'],
+          ['#1e4637', 1.8, [4, 3], '米面鲜菜农资返程回山（↑）']
+        ];
+        lgRows.forEach(([col, w, dash, label], k) => {
+          const y = ry0 + k * 19;
+          c.save(); c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash);
+          c.beginPath(); c.moveTo(gx0, y + 5); c.lineTo(gx0 + 20, y + 5); c.stroke(); c.restore();
+          c.font = '600 10.5px "PingFang SC",sans-serif'; c.fillStyle = '#3a332b';
+          c.textAlign = 'left'; c.fillText(label, gx0 + 26, y);
+        });
+        c.restore();
+      }
+
+      // 9. 左下角嵌入式【纵断面海拔落差图】（融合 A 全幅地理图 + B 清晰海拔落差 2,290m → 1,031m）
+      const px0 = isMob ? 10 : 18;
+      const pw = isMob ? Math.min(208, W * 0.58) : Math.min(346, W * 0.34);
+      const ph = isMob ? 118 : 168;
+      const py0 = H - ph - (isMob ? 10 : 16);
+      c.save();
+      c.fillStyle = 'rgba(248,244,234,.95)'; c.fillRect(px0, py0, pw, ph);
+      c.strokeStyle = '#b4a998'; c.lineWidth = 1; c.strokeRect(px0, py0, pw, ph);
+      c.font = `700 ${isMob ? 9.5 : 11}px "PingFang SC",sans-serif`; c.fillStyle = '#1f1a17';
+      c.textAlign = 'left'; c.textBaseline = 'top';
+      c.fillText('纵断面 · 376km 海拔落差 1,259m', px0 + 10, py0 + 8);
+      c.font = `600 ${isMob ? 8 : 9.5}px "PingFang SC",sans-serif`; c.fillStyle = '#7a7165';
+      c.fillText('北段高寒山坡 2,290m ↘ 南段干热河谷 1,031m', px0 + 10, py0 + (isMob ? 21 : 24));
+
+      const pl = px0 + (isMob ? 16 : 22), pr = px0 + pw - (isMob ? 14 : 18), pt = py0 + (isMob ? 48 : 54), pb = py0 + ph - (isMob ? 16 : 20);
+      const maxKm = 376, minE = 900, maxE = 2520;
+      const ex = km => pl + (km / maxKm) * (pr - pl);
+      const ey = e => pb - ((e - minE) / (maxE - minE)) * (pb - pt);
+
+      // 2000m 虚线参考
+      const y2k = ey(2000);
+      c.strokeStyle = 'rgba(166,44,34,.45)'; c.lineWidth = .9; c.setLineDash([3, 3]);
+      c.beginPath(); c.moveTo(pl, y2k); c.lineTo(pr, y2k); c.stroke(); c.setLineDash([]);
+      c.font = '600 8px "SF Mono",Menlo,monospace'; c.fillStyle = '#a62c22'; c.textAlign = 'right';
+      c.fillText('2,000m', pr, y2k - 9);
+
+      // 25 站真实高程面积与曲线
+      const pg = c.createLinearGradient(pl, 0, pr, 0);
+      pg.addColorStop(0, 'rgba(166,44,34,.28)');
+      pg.addColorStop(.28, 'rgba(166,44,34,.22)');
+      pg.addColorStop(.52, 'rgba(30,70,55,.20)');
+      pg.addColorStop(1, 'rgba(196,142,50,.22)');
+      c.beginPath();
+      D.stops.forEach((s, i) => {
+        const x = ex(s.km), y = ey(s.e);
+        i === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+      });
+      c.lineTo(ex(376), pb); c.lineTo(ex(0), pb); c.closePath();
+      c.fillStyle = pg; c.fill();
+
+      c.beginPath();
+      D.stops.forEach((s, i) => {
+        const x = ex(s.km), y = ey(s.e);
+        i === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+      });
+      c.strokeStyle = '#1e4637'; c.lineWidth = 2.0; c.stroke();
+
+      // 4 个关键海拔锚点
+      [
+        ['普雄', 0, 1881, 'left', -3],
+        ['红峰 2290', 38, 2290, 'left', -7],
+        ['西昌 1518', 161, 1518, 'center', -7],
+        ['攀枝花南', 376, 1163, 'right', -7]
+      ].forEach(([l, km, e, al, dy]) => {
+        const x = ex(km), y = ey(e);
+        c.beginPath(); c.arc(x, y, km === 38 ? 3.2 : 2.3, 0, 7);
+        c.fillStyle = km === 38 ? '#a62c22' : '#1e4637'; c.fill();
+        c.font = `700 ${isMob ? 7.5 : 8.5}px "PingFang SC",sans-serif`;
+        c.fillStyle = km === 38 ? '#a62c22' : '#3a332b';
+        c.textAlign = al; c.textBaseline = 'bottom';
+        c.fillText(l, km === 0 ? x + 2 : x, y + dy);
+      });
+      c.strokeStyle = '#c9bfb0'; c.lineWidth = .8;
+      c.beginPath(); c.moveTo(pl, pb); c.lineTo(pr, pb); c.stroke();
+      c.restore();
+
+      // 10. 指北针（右上）与比例尺（右下）+ 专业图廓外框
+      c.save();
+      const nx = W - (isMob ? 20 : 28), ny = isMob ? 24 : 30;
+      c.fillStyle = '#3a332b';
+      c.beginPath(); c.moveTo(nx, ny - 10); c.lineTo(nx + 4.5, ny + 4); c.lineTo(nx, ny + 1); c.closePath(); c.fill();
+      c.strokeStyle = '#3a332b'; c.lineWidth = .9;
+      c.beginPath(); c.moveTo(nx, ny - 10); c.lineTo(nx - 4.5, ny + 4); c.lineTo(nx, ny + 1); c.closePath(); c.stroke();
+      c.font = '700 9.5px "SF Mono",Menlo,monospace'; c.textAlign = 'center'; c.textBaseline = 'bottom';
+      c.fillText('N', nx, ny - 11);
+
+      // 比例尺（1°经度 ≈ 98.5km，50km ≈ 0.508°）
+      const km50 = (0.508 / (bE - bW)) * W;
+      const scX = W - km50 - (isMob ? 14 : 22), scY = H - (isMob ? 16 : 20);
+      c.fillStyle = '#2d261f'; c.fillRect(scX, scY, km50 / 2, 3.5);
+      c.fillStyle = '#f8f4e9'; c.fillRect(scX + km50 / 2, scY, km50 / 2, 3.5);
+      c.strokeStyle = '#2d261f'; c.lineWidth = .9; c.strokeRect(scX, scY, km50, 3.5);
+      c.font = '600 9px "SF Mono",Menlo,monospace'; c.fillStyle = '#4a433b'; c.textBaseline = 'bottom';
+      c.textAlign = 'left'; c.fillText('0', scX, scY - 2);
+      c.textAlign = 'right'; c.fillText('50 km', scX + km50, scY - 2);
+
+      c.strokeStyle = '#7e7568'; c.lineWidth = 1.1;
+      c.strokeRect(0.5, 0.5, W - 1, H - 1);
+      c.restore();
     };
-    im.onload = draw;
-    new ResizeObserver(draw).observe(mbox);
-    draw();
+
+    const showNote = idx => {
+      const sp = SPECIES[idx];
+      if (!sp) return;
+      activeIdx = idx;
+      box.querySelectorAll('.pa-node').forEach((el, j) => el.classList.toggle('is-active', j === idx));
+      nbTag.textContent = `${sp.zone} · ${sp.name}`;
+      nbTxt.textContent = sp.note;
+      drawAtlas();
+    };
+
+    box.addEventListener('pointerenter', e => {
+      const b = e.target.closest('.pa-node');
+      if (b) showNote(+b.dataset.idx);
+    }, true);
+    box.addEventListener('click', e => {
+      const b = e.target.closest('.pa-node, .pa-mitem');
+      if (b) showNote(+b.dataset.idx);
+    });
+
+    im.onload = drawAtlas;
+    new ResizeObserver(() => drawAtlas()).observe(stage);
+    drawAtlas();
   };
 
   /* ---------- 图 6 下：原版手绘真皮手帐本（img/gm/journal.webp）× 拼贴风真实手帐内页 ---------- */

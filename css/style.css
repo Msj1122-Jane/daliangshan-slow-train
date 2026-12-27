@@ -4018,139 +4018,211 @@ body {
    真数据库深度升级视觉：6 县市 34 物种地理风物地图 · 12 月四季月历 · T26 真实路网 · 全国地势阶梯
    ========================================================================== */
 
-/* 图 4：老成昆 376km 六县市真实地理风物地图 + 1-12 月四季日历 */
-.gm-wrap { font-family: var(--sans); font-variant-numeric: tabular-nums; }
-.gm-legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-  margin-bottom: 16px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-  font-size: 12px;
-  color: var(--muted);
-}
-.gm-legend span { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
-.gm-legend em { font-style: normal; margin-left: auto; font-weight: 600; color: var(--green2); }
-.gm-legend i, .gm-tag i {
-  display: inline-block;
-  font-style: normal;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.2;
-  padding: 1px 4px;
-  border-radius: 2px;
-}
-.lg-gi, .gm-tag.is-gi i { background: var(--red); color: #f7f2e7; }
-.lg-ich, .gm-tag.is-ich i { background: var(--earth); color: #f7f2e7; }
-.lg-ret, .gm-tag.is-ret i { background: var(--green2); color: #f7f2e7; }
-.gm-tag.is-car i { background: var(--gold); color: #1f1a17; }
-
-.gm-main {
-  display: grid;
-  grid-template-columns: minmax(280px, 38%) minmax(0, 1fr);
-  gap: 24px 28px;
-  align-items: start;
-}
-.gm-map-col { position: sticky; top: 56px; }
-.gm-map-box {
-  border-block: 1px solid var(--line);
-  background: #edeae2;
+/* 图 4：老成昆 376km 全幅真实地理风物图谱（零列表）＋ 四季客流波峰 × 风物长卷 */
+.pa-wrap { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.pa-atlas-stage {
+  position: relative;
+  width: 100%;
+  background: #f4efe2;
   overflow: hidden;
 }
-.gm-map-box canvas { display: block; width: 100%; }
-.gm-map-cap { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+.pa-cv { display: block; width: 100%; height: auto; }
+.pa-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pa-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform .18s ease, filter .18s ease;
+  z-index: 2;
+}
+.pa-node:hover, .pa-node.is-active {
+  transform: translate(-50%, -50%) scale(1.1);
+  z-index: 8;
+}
+.pa-node img {
+  width: clamp(54px, 6.2vw, 76px);
+  height: clamp(46px, 5.2vw, 66px);
+  object-fit: contain;
+  filter: drop-shadow(0 4px 7px rgba(31, 26, 23, .16));
+}
+.pa-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  padding: 1.5px 6px;
+  border-radius: 2px;
+  background: rgba(248, 244, 234, .92);
+  border: 1px solid rgba(138, 118, 92, .28);
+  font: 700 11px/1.3 var(--sans);
+  color: #1f1a17;
+  box-shadow: 0 1px 3px rgba(31, 26, 23, .08);
+}
+.pa-node.is-active .pa-lbl {
+  border-color: var(--red);
+  color: var(--red);
+  background: #fffdf7;
+}
+.pa-lbl i, .pa-mitem i {
+  display: inline-block;
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.15;
+  padding: 1px 3.5px;
+  border-radius: 2px;
+}
+.pa-lbl .is-gi, .pa-mitem .is-gi { background: var(--red); color: #f8f4e9; }
+.pa-lbl .is-ich, .pa-mitem .is-ich { background: var(--earth); color: #f8f4e9; }
+.pa-lbl .is-ret, .pa-mitem .is-ret { background: var(--green2); color: #f8f4e9; }
+.pa-lbl .is-car, .pa-mitem .is-car { background: var(--gold); color: #1f1a17; }
+.pa-lbl .is-price, .pa-mitem .is-price { background: #3b648c; color: #f8f4e9; }
 
-.gm-zones-col { display: flex; flex-direction: column; }
-.gm-zone {
-  padding: 14px 0 15px;
+.pa-note-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-top: 10px;
+  padding: 9px 14px;
+  background: rgba(248, 244, 234, .85);
+  border-left: 3px solid var(--red);
   border-bottom: 1px solid var(--line);
 }
-.gm-zone:first-child { padding-top: 2px; }
-.gm-zone:last-child { border-bottom: 0; }
-.gm-z-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-  margin-bottom: 9px;
+.pa-nb-tag {
+  font: 700 12px/1.3 var(--sans);
+  color: var(--red);
+  white-space: nowrap;
 }
-.gm-z-idx {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--zc, var(--green2));
-  color: #f7f2e7;
-  font: 700 11px/1 "SF Mono", Menlo, monospace;
-}
-.gm-z-head h4 { margin: 0; font: 700 16.5px/1.25 var(--serif); color: var(--ink); }
-.gm-z-head em { font-style: normal; font: 700 12px/1 var(--sans); color: var(--zc, var(--red)); }
-.gm-z-head small { font-size: 12px; color: var(--muted); }
-.gm-z-body {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-.gm-tags { display: flex; flex-wrap: wrap; gap: 6px 8px; flex: 1; }
-.gm-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
-  border: 1px solid var(--line);
-  background: rgba(255,252,244,.7);
-  font: 600 12.5px/1.35 var(--sans);
+.pa-nb-txt {
+  margin: 0;
+  font: 400 13px/1.6 var(--serif);
   color: var(--ink);
+  flex: 1;
 }
-.gm-tag.is-ret { border-color: rgba(30,70,55,.35); background: rgba(30,70,55,.06); color: var(--green2); }
-.gm-z-img { width: 72px; height: 56px; flex: none; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(31,26,23,.08)); }
-.gm-z-note { margin: 8px 0 0; font: 400 12.5px/1.6 var(--serif); color: var(--muted); }
 
-/* 车厢里的四季：1-12 月风物与客流轮转 */
-.gm-cal {
-  margin-top: 26px;
-  padding-top: 18px;
+.pa-mob-atlas { display: none; margin-top: 14px; }
+.pa-mtier { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pa-mtier:last-child { border-bottom: 0; }
+.pa-mt-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 10px; }
+.pa-mt-h b { font: 700 14.5px/1.3 var(--serif); color: var(--ink); }
+.pa-mtier.is-hi .pa-mt-h em { color: var(--red); }
+.pa-mtier.is-mid .pa-mt-h em { color: var(--green2); }
+.pa-mtier.is-low .pa-mt-h em { color: #a66b1d; }
+.pa-mt-h em { font-style: normal; font: 700 11.5px/1 "SF Mono", Menlo, monospace; }
+.pa-mt-h span { font-size: 11.5px; color: var(--muted); }
+.pa-mt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; }
+.pa-mitem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  padding: 6px 4px;
+  background: rgba(255, 252, 244, .65);
+  border: 1px solid rgba(180, 169, 152, .35);
+}
+.pa-mitem img { width: 56px; height: 50px; object-fit: contain; }
+.pa-mitem b { font: 700 11px/1.25 var(--sans); color: var(--ink); }
+
+/* 四季车厢 · 1–12 月客流波峰 × 应季风物长卷 */
+.sr-season {
+  margin-top: 28px;
+  padding-top: 20px;
   border-top: 1.5px solid var(--ink);
 }
-.gm-cal-h {
+.sr-sh {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 6px 14px;
-  margin-bottom: 14px;
+  gap: 8px 16px;
+  margin-bottom: 12px;
 }
-.gm-cal-h b { font: 700 16px/1.3 var(--serif); color: var(--ink); }
-.gm-cal-h span { font-size: 12px; color: var(--muted); }
-.gm-cal-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px 14px;
-}
-.gm-m {
-  padding: 8px 0 10px;
-  border-top: 1px solid var(--line);
-}
-.gm-m.is-hi { border-top: 2px solid var(--red); }
-.gm-m b { display: block; font: 900 15px/1.2 var(--title); color: var(--green2); }
-.gm-m.is-hi b { color: var(--red); }
-.gm-m em { display: block; margin-top: 3px; font-style: normal; font: 700 11.5px/1.35 var(--sans); color: var(--ink); }
-.gm-m span { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+.sr-sh b { display: block; font: 700 16.5px/1.3 var(--serif); color: var(--ink); }
+.sr-sh p { margin: 3px 0 0; font-size: 11.5px; color: var(--muted); }
+.sr-sleg { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 11.5px; color: var(--ink); font-weight: 600; }
+.sr-sleg span { display: inline-flex; align-items: center; gap: 5px; }
+.sr-sleg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.sr-sleg .sl-up { background: var(--green2); }
+.sr-sleg .sl-dn { background: #8a6434; }
+.sr-sleg .sl-pk { background: var(--red); }
 
-@media (max-width: 860px) {
-  .gm-main { grid-template-columns: 1fr; gap: 18px; }
-  .gm-map-col { position: static; }
-  .gm-cal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
-  .gm-legend em { margin-left: 0; width: 100%; }
+.sr-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+.sr-inner { min-width: 1020px; }
+.sr-wave { display: block; width: 100%; height: auto; }
+.sr-mgrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 6px;
 }
-@media (max-width: 480px) {
-  .gm-cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gm-z-img { width: 58px; height: 48px; }
+.sr-m {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 6px 2px 8px;
+  border-top: 1.5px solid var(--line);
+}
+.sr-m.is-hi {
+  border-top: 2.5px solid var(--red);
+  background: rgba(166, 44, 34, .04);
+}
+.sr-mm { font: 900 13.5px/1.2 var(--title); color: var(--green2); }
+.sr-m.is-hi .sr-mm { color: var(--red); }
+.sr-m img {
+  width: 48px;
+  height: 44px;
+  margin: 5px 0 4px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(31, 26, 23, .12));
+}
+.sr-m b { font: 700 11px/1.25 var(--sans); color: var(--ink); white-space: nowrap; }
+.sr-m em { display: block; font-style: normal; font-size: 10px; line-height: 1.35; margin-top: 3px; white-space: nowrap; }
+.sr-up { color: var(--green2); font-weight: 600; }
+.sr-dn { color: #8a6434; }
+.sr-m small { display: block; margin-top: 3px; font-size: 9.5px; line-height: 1.35; color: var(--muted); }
+
+.pa-mob-leg {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  background: #f8f4ea;
+  border: 1px solid #d5ccbc;
+  font-size: 11px;
+  color: #3a332b;
+}
+.pa-mob-leg span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.pa-mob-leg i { display: inline-block; width: 16px; height: 2.5px; border-radius: 1px; }
+.pa-mob-leg .pml-rail { background: #1e4637; height: 3px; }
+.pa-mob-leg .pml-dn { border-top: 2px dashed #a62c22; height: 0; }
+.pa-mob-leg .pml-up { border-top: 2px dashed #1e4637; height: 0; }
+.pa-mob-leg .pml-ramp { gap: 4px; font-size: 10px; color: #6f6559; }
+.pa-mob-leg .pml-ramp b { font-weight: 600; font-family: "SF Mono", Menlo, monospace; }
+.pa-mob-leg .pml-ramp i { width: 42px; height: 7px; border: 1px solid #b4a998; background: linear-gradient(90deg, #d6e4c8, #f1e9d1, #ecd8b8, #e1c5a8, #f2eee8); }
+
+@media (max-width: 720px) {
+  .pa-mob-leg { display: flex; }
+  .pa-pins { display: none; }
+  .pa-mob-atlas { display: block; }
+  .pa-note-bar { padding: 8px 11px; }
+  .sr-sh b { font-size: 15px; }
 }
 
 /* 原版棕皮手帐：4 条真实民生底账紧凑微调，确保不顶出纸缘 */

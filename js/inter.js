@@ -32,7 +32,7 @@
       </div>`).join('');
     box.innerHTML = `<div class="px-hook">
       <div class="px-top">
-        <span class="px-eyebrow">◆ 2026 铁路车次速度字头刻度（km/h）</span>
+        <span class="px-eyebrow">2026 铁路车次速度字头刻度（km/h）</span>
         <div class="px-stats">
           <span>日均客车 <b>${p.growthTrains}</b></span>
           <span>高速动车组 <b>${p.growthEmu}</b></span>
@@ -47,278 +47,209 @@
     </div>`;
   };
 
-  /* ---------- 图 4：无框双向风物长卷（浅砂软底＋弧形松绿/暖姜金双轨） ---------- */
+  /* ---------- 图 4：《大凉山风物长卷》（高山→山坡铁轨→河谷集市，零卡片框） ---------- */
   INTER.produce = box => {
     const t29 = D.t29;
     if (!t29 || !t29.tradeFlow) return;
     const tf = t29.tradeFlow;
-    const flowSvg = `<div class="tf-diagram">
-      <svg viewBox="0 0 880 156" role="img" aria-label="高海拔山地农牧带与安宁河谷商贸带双向物产流通方向示意（箭头等宽，不代表货运量比例）">
-        <defs>
-          <marker id="arrG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#1e4637"/></marker>
-          <marker id="arrO" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L8 5L0 9Z" fill="#c48e32"/></marker>
-        </defs>
-        <!-- 无边框柔砂纸色块（告别硬线方盒） -->
-        <rect x="6" y="14" width="222" height="128" rx="14" fill="#eee6d6"/>
-        <circle cx="26" cy="37" r="4.5" fill="#1e4637"/>
-        <text x="38" y="42" font-size="15.5" font-weight="700" fill="#1e4637">高海拔山地农牧带</text>
-        <text x="24" y="64" font-size="12" fill="#7a7165">越西 · 喜德（1,845–2,290 米）</text>
-        <text x="24" y="96" font-size="12.5" font-weight="600" fill="#1f1a17">甜樱桃 · 贡椒 · 花椒 · 土豆</text>
-        <text x="24" y="118" font-size="12.5" font-weight="600" fill="#a62c22">黑山羊 · 阉鸡 · 鹅蛋 · 大蓟根</text>
 
-        <!-- 中央绿皮松烟绿＋暖姜金腰线 -->
-        <rect x="352" y="20" width="176" height="116" rx="14" fill="#1e4637"/>
-        <rect x="352" y="88" width="176" height="3" fill="#c48e32" opacity=".88"/>
-        <text x="440" y="47" font-size="11.5" font-weight="600" fill="#e6cfa0" text-anchor="middle" letter-spacing="1">老成昆双向走廊</text>
-        <text x="440" y="76" font-size="22" font-weight="900" fill="#f7f2e7" text-anchor="middle" font-family="TitleSerif,serif">V6533 / 4</text>
-        <text x="440" y="110" font-size="11.5" fill="#f7f2e7" text-anchor="middle">硬座 2–12.5 元 · 14号专厢免票</text>
-        <text x="440" y="126" font-size="10.2" fill="#e6cfa0" text-anchor="middle">等宽箭头仅为方向示意</text>
+    const southItems = tf.southGoods.map(g => `
+      <figure class="fw-item">
+        <img src="img/gm/${g.img}" alt="${g.name}" loading="lazy">
+        <figcaption><b>${g.name}</b><span>${g.place}</span><em>${g.fact}</em></figcaption>
+      </figure>`).join('');
 
-        <!-- 右侧柔砂纸色块 -->
-        <rect x="652" y="14" width="222" height="128" rx="14" fill="#eee6d6"/>
-        <circle cx="672" cy="37" r="4.5" fill="#c48e32"/>
-        <text x="684" y="42" font-size="15.5" font-weight="700" fill="#8a6434">安宁河谷商贸大集</text>
-        <text x="670" y="64" font-size="12" fill="#7a7165">冕宁泸沽 · 西昌（1,515–1,774 米）</text>
-        <text x="670" y="96" font-size="12.5" font-weight="600" fill="#1f1a17">泸沽天天大集 · 西昌州府农贸</text>
-        <text x="670" y="118" font-size="12.5" font-weight="600" fill="#8a6434">鲜菜瓜果 · 米面油 · 化肥饲料</text>
+    const northItems = tf.northGoods.map(g => `
+      <figure class="fw-item">
+        <img src="img/gm/${g.img}" alt="${g.name}" loading="lazy">
+        <figcaption><b>${g.name}</b><span>${g.place}</span><em>${g.fact}</em></figcaption>
+      </figure>`).join('');
 
-        <path d="M234 52 C275 44, 305 44, 344 52" fill="none" stroke="#1e4637" stroke-width="3.6" marker-end="url(#arrG)"/>
-        <path d="M534 52 C574 44, 604 44, 644 52" fill="none" stroke="#1e4637" stroke-width="3.6" marker-end="url(#arrG)"/>
-        <text x="288" y="38" font-size="11.5" font-weight="700" fill="#1e4637" text-anchor="middle">山货南下变现</text>
-        <text x="590" y="38" font-size="11.5" font-weight="700" fill="#1e4637" text-anchor="middle">进城直售</text>
-
-        <path d="M646 108 C606 116, 576 116, 536 108" fill="none" stroke="#c48e32" stroke-width="3.6" marker-end="url(#arrO)"/>
-        <path d="M346 108 C306 116, 276 116, 236 108" fill="none" stroke="#c48e32" stroke-width="3.6" marker-end="url(#arrO)"/>
-        <text x="592" y="130" font-size="11.5" font-weight="700" fill="#8a6434" text-anchor="middle">返程采买</text>
-        <text x="290" y="130" font-size="11.5" font-weight="700" fill="#8a6434" text-anchor="middle">生活农资回山</text>
+    const slopeSvg = `<div class="fw-slope" aria-hidden="true">
+      <svg viewBox="0 0 920 128" preserveAspectRatio="xMidYMid meet">
+        <path d="M0 24 C210 26, 330 46, 510 74 C670 98, 790 104, 920 106 L920 128 L0 128 Z" fill="#1e4637" opacity=".07"/>
+        <path d="M16 26 C220 28, 340 48, 520 76 C680 100, 790 106, 904 108" fill="none" stroke="#1e4637" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M16 30 C220 32, 340 52, 520 80 C680 104, 790 110, 904 112" fill="none" stroke="#c48e32" stroke-width="1.2" opacity=".75"/>
+        <circle cx="36" cy="26" r="4.5" fill="#a62c22" stroke="#f7f2e7" stroke-width="1.8"/>
+        <text x="48" y="21" font-size="12" font-weight="700" fill="#a62c22">红峰 · 尼波（2,141–2,290 米）</text>
+        <g transform="translate(432, 60) rotate(9)">
+          <image href="img/art/train.webp" x="-118" y="-22" width="160" height="24" preserveAspectRatio="xMaxYMid slice"/>
+        </g>
+        <text x="460" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e4637">V6533 / V6534 · 山货南下进城 ⇄ 鲜菜农资回山</text>
+        <circle cx="884" cy="108" r="4.5" fill="#1e4637" stroke="#f7f2e7" stroke-width="1.8"/>
+        <text x="872" y="96" text-anchor="end" font-size="12" font-weight="700" fill="#8a6434">冕宁泸沽 · 西昌（1,518–1,653 米）</text>
       </svg>
     </div>`;
 
-    const southCards = tf.southGoods.map(g => `
-      <article class="tf-item tf-south">
-        <img src="img/gm/${g.img}" alt="${g.name}" loading="lazy">
-        <div class="tf-txt">
-          <div class="tf-head"><b>${g.name}</b><span>${g.place}</span></div>
-          <p>${g.fact}</p>
-        </div>
-      </article>`).join('');
-
-    const northCards = tf.northGoods.map(g => `
-      <article class="tf-item tf-north">
-        <img src="img/gm/${g.img}" alt="${g.name}" loading="lazy">
-        <div class="tf-txt">
-          <div class="tf-head"><b>${g.name}</b><span>${g.place}</span></div>
-          <p>${g.fact}</p>
-        </div>
-      </article>`).join('');
-
-    const countyRows = t29.counties.map(c => `
-      <tr>
-        <td><b>${c.n}</b><em>${c.elev}</em></td>
-        <td>${c.gdp.toFixed(1)} 亿</td>
-        <td>
-          <div class="tf-bar" aria-label="一产${c.s1}% 二产${c.s2}% 三产${c.s3}%">
-            <i class="s1" style="width:${c.s1}%"></i>
-            <i class="s2" style="width:${c.s2}%"></i>
-            <i class="s3" style="width:${c.s3}%"></i>
-          </div>
-          <small>一产 ${c.s1}% · 二产 ${c.s2}% · 三产 ${c.s3}%</small>
-        </td>
-      </tr>`).join('');
-
-    box.innerHTML = `<div class="tf-wrap">
-      ${flowSvg}
-      <div class="tf-cols">
-        <div class="tf-lane">
-          <div class="tf-lane-h is-south"><span>↓ 南下 · 高海拔山货进城变现</span><em>实测运费与售价差</em></div>
-          <div class="tf-list">${southCards}</div>
-        </div>
-        <div class="tf-lane">
-          <div class="tf-lane-h is-north"><span>↑ 北上 · 河谷鲜菜与农资回山</span><em>双向周转不空篓</em></div>
-          <div class="tf-list">${northCards}</div>
-          <div class="tf-cold">
-            <b>对照 · “甬凉号”冷链专列</b>
-            <p>${tf.coldChainContrast}</p>
-          </div>
-        </div>
+    box.innerHTML = `<div class="fw-scroll">
+      <div class="fw-zone fw-high">
+        <div class="fw-zh"><span>高海拔山地 · 越西与喜德</span><em>顺着山坡带下来</em></div>
+        <div class="fw-grid fw-grid-4">${southItems}</div>
       </div>
-      <details class="tf-counties">
-        <summary>展开查看北段四县市 2025 年三次产业结构与 GDP 对照（辅助背景）</summary>
-        <div class="tf-c-body">
-          <div class="tf-c-lg">
-            <span><i class="s1"></i>第一产业</span><span><i class="s2"></i>第二产业</span><span><i class="s3"></i>第三产业</span>
-            <em>越西、喜德二产仅 8.9% / 12.4%，与冕宁、西昌形成明显梯度互补</em>
-          </div>
-          <table class="tf-ctbl">
-            <thead><tr><th>县市与海拔</th><th>2025 GDP</th><th>三次产业结构比例</th></tr></thead>
-            <tbody>${countyRows}</tbody>
-          </table>
-        </div>
-      </details>
+      ${slopeSvg}
+      <div class="fw-zone fw-low">
+        <div class="fw-zh is-low"><span>安宁河谷 · 冕宁泸沽与西昌</span><em>搭着返程车带回山</em></div>
+        <div class="fw-grid fw-grid-2">${northItems}</div>
+      </div>
     </div>`;
   };
 
-  /* ---------- 图 6 下：真数据 × 双页拼贴手帐本（和纸胶带·楷体手写·撕边小票·海拔涂鸦·邮戳·票根，零虚构引号） ---------- */
+  /* ---------- 图 6 下：原版手绘真皮手帐本（img/gm/journal.webp）× 拼贴风真实手帐内页 ---------- */
   INTER.journal = box => {
     const items = D.t29 && D.t29.fieldJournal;
     if (!items || !items.length) return;
     let cur = 0;
 
     const TAPE_CLS = ['tape-green', 'tape-red', 'tape-gold', 'tape-ink', 'tape-green'];
-    const ROTS = ['-1.6deg', '1.4deg', '-1.2deg', '1.5deg', '-1.4deg'];
-    const RECEIPTS = [
-      { h: '普雄站 · 实测行情便签', rows: [['鹅蛋村收 / 城卖', '¥4.0 → ¥4.5–5.0'], ['9 号车厢台阶高', '约 1.2 米（乘务搭手）'], ['13 号彝绣展馆', '阿候热曲 · 8 年推介']] },
-      { h: '尼波·沙马拉达 · 实测底账', rows: [['0–14 岁儿童占比', '36.72% / 36.64%'], ['百斤花椒运费', '慢车 <¥10 vs 汽车 ¥200+'], ['大蓟根卖价', '¥400 / 篓（去泸沽）']] },
-      { h: '喜德站 · 通学与赶集账单', rows: [['每周往返学生', '超 700 名（占客流七成）'], ['1–3 号学习车厢', '累计图书 8,000–8,800 册'], ['当天赶集时间窗', '305 分钟（5 小时 05 分）']] },
-      { h: '冕宁·泸沽 · 双向周转小票', rows: [['出站到泸沽大集', '步行约 10 分钟'], ['马伍呷两天循环', '运 100 斤橘子换土豆'], ['平日 / 节日上下', '100–400 人 / 节庆上千']] },
-      { h: '西昌·西昌南 · 返程时刻便签', rows: [['西昌赶集时刻窗', '132 分钟（11:10–13:22）'], ['西昌南站长停', '24 分钟（200 米到马道市）'], ['2024 彝历新年', '日均 2,800+ 人次']] }
+    const ROTS = ['-2.2deg', '1.8deg', '-1.8deg', '2.0deg', '-1.6deg'];
+    const STICKY = [
+      { l1: '普雄站 · 1,881m', l2: '07:15 始发' },
+      { l1: '尼波站 · 2,141m', l2: '07:56 到 · 07:58 开' },
+      { l1: '喜德站 · 1,845m', l2: '09:48 到 · 305分窗' },
+      { l1: '冕宁站 · 1,653m', l2: '10:22 到 · 235分窗' },
+      { l1: '西昌站 · 1,518m', l2: '11:10 到 · 132分窗' }
     ];
-    const miniElevSvg = `<div class="nb-elev">
-      <span>手绘海拔爬坡记（普雄 → 红峰）</span>
-      <svg viewBox="0 0 260 66" width="260" height="66" aria-hidden="true">
-        <path d="M16 48 Q70 36 96 29 T176 16 L240 10" fill="none" stroke="#a62c22" stroke-width="2" stroke-dasharray="4 3"/>
-        <circle cx="16" cy="48" r="3.5" fill="#1e4637"/><circle cx="96" cy="29" r="4" fill="#a62c22"/><circle cx="176" cy="16" r="4" fill="#a62c22"/><circle cx="240" cy="10" r="4.5" fill="#a62c22"/>
-        <text x="12" y="62" font-size="9.2" fill="#595249">普雄 1881m</text>
-        <text x="92" y="45" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="middle">尼波 2141m</text>
-        <text x="164" y="36" font-size="9.2" fill="#7a7165" text-anchor="middle">乐武 2232m</text>
-        <text x="252" y="24" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="end">红峰 2290m</text>
+    const RECEIPTS = [
+      { h: '实测行情便签', rows: [['鹅蛋村收 → 城卖', '¥4.0 → ¥4.5–5.0'], ['9 号车厢台阶高', '约 1.2 米（搭手上车）']] },
+      { h: '尼波·沙马拉达底账', rows: [['0–14 岁儿童占比', '36.72% / 36.64%'], ['百斤花椒运费', '慢车 <¥10 vs 汽车 ¥200+']] },
+      { h: '周末通学账单', rows: [['喜德每周往返学生', '超 700 名（占客流七成）'], ['1–3 号学习车厢', '图书 8,000–8,800 册']] },
+      { h: '泸沽双向周转', rows: [['出站步行到大集', '约 10 分钟（天天开市）'], ['马伍呷两天循环', '运 100 斤橘子换土豆']] },
+      { h: '西昌返程节拍', rows: [['西昌南站长停', '24 分钟（近马道市）'], ['2024 彝历新年', '日均 2,800+ 人次']] }
+    ];
+    const miniElevSvg = `<div class="jn-elev">
+      <span>手绘爬坡记 · 普雄 → 红峰</span>
+      <svg viewBox="0 0 260 62" width="260" height="62" aria-hidden="true">
+        <path d="M14 45 Q68 34 92 27 T164 15 L242 9" fill="none" stroke="#a62c22" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="14" cy="45" r="3.4" fill="#1e4637"/><circle cx="92" cy="27" r="3.8" fill="#a62c22"/><circle cx="164" cy="15" r="3.8" fill="#a62c22"/><circle cx="242" cy="9" r="4.2" fill="#a62c22"/>
+        <text x="12" y="59" font-size="9.2" fill="#595249">普雄 1881m</text>
+        <text x="92" y="42" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="middle">尼波 2141m</text>
+        <text x="164" y="33" font-size="9.2" fill="#7a7165" text-anchor="middle">乐武 2232m</text>
+        <text x="252" y="23" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="end">红峰 2290m</text>
       </svg>
     </div>`;
 
     const tabsHtml = items.map((it, i) => `
-      <button type="button" class="nb-tab" data-i="${i}" aria-pressed="${i === 0}">
-        <em>${it.idx}</em><b>${it.place.split(/[（ ]/)[0]}</b>
+      <button type="button" data-i="${i}" aria-pressed="${i === 0}">
+        <em>${it.idx}</em><span>${it.place.split(/[（ →]/)[0]}</span>
       </button>`).join('');
 
+    const SKETCHES = [
+      `<div class="jn-elev"><span>清晨站台记 · 07:15 始发</span><svg viewBox="0 0 260 58" width="260" height="58" aria-hidden="true"><path d="M12 42 H248" stroke="#1e4637" stroke-width="2"/><path d="M12 45 H248" stroke="#c48e32" stroke-width="1" stroke-dasharray="5 4"/><circle cx="38" cy="42" r="4" fill="#a62c22"/><circle cx="130" cy="42" r="3.2" fill="#1e4637"/><circle cx="222" cy="42" r="3.2" fill="#1e4637"/><text x="38" y="28" font-size="9.5" font-weight="700" fill="#a62c22" text-anchor="middle">普雄 07:15</text><text x="130" y="28" font-size="9.2" fill="#7a7165" text-anchor="middle">13号彝绣车厢</text><text x="222" y="28" font-size="9.2" fill="#1e4637" text-anchor="middle">西昌 11:10</text></svg></div>`,
+      miniElevSvg,
+      `<div class="jn-elev"><span>每周通学节拍 · 喜德站</span><svg viewBox="0 0 260 58" width="260" height="58" aria-hidden="true"><path d="M26 22 C88 8, 172 8, 234 22" fill="none" stroke="#1e4637" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M234 38 C172 52, 88 52, 26 38" fill="none" stroke="#a62c22" stroke-width="1.8"/><circle cx="26" cy="30" r="4" fill="#1e4637"/><circle cx="234" cy="30" r="4" fill="#a62c22"/><text x="130" y="13" font-size="9.2" font-weight="700" fill="#1e4637" text-anchor="middle">周五 14:53 · 放学回家</text><text x="130" y="54" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="middle">周日 09:48 · 背书包返校</text></svg></div>`,
+      `<div class="jn-elev"><span>两天一循环 · 泸沽 ⇄ 尼波</span><svg viewBox="0 0 260 58" width="260" height="58" aria-hidden="true"><path d="M36 22 H224" stroke="#c48e32" stroke-width="2"/><path d="M224 38 H36" stroke="#1e4637" stroke-width="2"/><circle cx="36" cy="30" r="4" fill="#8a6434"/><circle cx="224" cy="30" r="4" fill="#1e4637"/><text x="130" y="16" font-size="9.2" font-weight="700" fill="#8a6434" text-anchor="middle">第 1 天 · 运 100 斤橘子进尼波</text><text x="130" y="52" font-size="9.2" font-weight="700" fill="#1e4637" text-anchor="middle">第 2 天 · 带高山土豆回泸沽</text></svg></div>`,
+      `<div class="jn-elev"><span>赶集返程缝隙 · 132 分钟</span><svg viewBox="0 0 260 58" width="260" height="58" aria-hidden="true"><path d="M20 34 H240" stroke="#e2d9c8" stroke-width="4" stroke-linecap="round"/><path d="M20 34 H240" stroke="#a62c22" stroke-width="4" stroke-dasharray="150 220" stroke-linecap="round"/><circle cx="20" cy="34" r="4" fill="#1e4637"/><circle cx="240" cy="34" r="4" fill="#a62c22"/><text x="20" y="20" font-size="9.5" font-weight="700" fill="#1e4637">11:10 到西昌</text><text x="130" y="52" font-size="9.5" font-weight="700" fill="#a62c22" text-anchor="middle">卖鹅蛋 · 买米油 · 132 分钟</text><text x="240" y="20" font-size="9.5" font-weight="700" fill="#a62c22" text-anchor="end">13:22 北返</text></svg></div>`
+    ];
+    const STOP_NAMES = ['普雄', '尼波', '喜德', '冕宁', '西昌'];
     const renderSpread = (it, i) => {
-      const rc = RECEIPTS[i];
-      return `<div class="nb-spread">
-        <div class="nb-page nb-left">
-          <div class="nb-pg-top">
-            <span class="nb-time">${it.time}</span>
-            <span class="nb-elev-tag">海拔 ${it.elev} · ${it.km}</span>
-          </div>
+      const rc = RECEIPTS[i], st = STICKY[i];
+      return `<div class="paper jn-paper">
+        <div class="leaf leaf-l jn-left">
+          <div class="jn-meta"><b>${it.idx}</b><span>${it.township.split(' · ')[0]}</span></div>
           <h4>${it.place}${it.yi ? `<span class="fj-yi" lang="ii">${it.yi}</span>` : ''}</h4>
-          <p class="nb-town">${it.township} · 常住 <b>${it.pop}</b></p>
-          <div class="nb-hand-box">
-            <span class="nb-hand-k">✦ ${it.ledgerTitle}</span>
-            <p class="nb-hand"><mark>${it.realQuote}</mark></p>
+          <p class="jn-pop">常住 ${it.pop}</p>
+          <div class="jn-hand-wrap">
+            <span class="jn-k">${it.ledgerTitle}</span>
+            <p class="jn-hand"><mark>${it.realQuote}</mark></p>
           </div>
-          <div class="nb-receipt">
-            <div class="nb-rc-h">${rc.h}</div>
-            <table>${rc.rows.map(r => `<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</table>
+          <div class="jn-notes">
+            <div class="jn-rc-h">${rc.h}</div>
+            ${rc.rows.map(r => `<div class="jn-nline"><span>${r[0]}</span><i></i><b>${r[1]}</b></div>`).join('')}
           </div>
-          ${i === 1 ? miniElevSvg : `<p class="nb-footnote">✦ ${it.facts[2][0]}：${it.facts[2][1]}</p>`}
+          ${SKETCHES[i]}
         </div>
-        <div class="nb-page nb-right">
-          <div class="nb-stamp">${it.stamp.replace('\n', '<br>')}</div>
-          <figure class="nb-polaroid" style="--rot:${ROTS[i]}">
-            <i class="nb-tape ${TAPE_CLS[i]}"></i>
+        <div class="leaf leaf-r jn-right">
+          <div class="memo jn-memo"><div><b>${st.l1}</b><span>${st.l2}</span></div></div>
+          <div class="jn-stamp">${it.stamp.replace('\n', '<br>')}</div>
+          <figure class="jn-pic" style="--rot:${ROTS[i]}">
+            <i class="jn-tape ${TAPE_CLS[i]}"></i>
             <img src="img/gm/${it.art}" alt="${it.artCap}" loading="lazy">
             <figcaption>${it.artCap}</figcaption>
           </figure>
-          <div class="nb-ticket">
-            <div class="nb-tk-top"><span>${it.ticket.code}</span><em>实查硬座</em></div>
-            <div class="nb-tk-mid"><b>${it.ticket.from}</b><i>→</i><b>${it.ticket.to}</b></div>
-            <div class="nb-tk-bot"><span>${it.ticket.km}</span><strong>¥${it.ticket.price}</strong></div>
+          <div class="jn-stub">
+            <div class="jn-st-top"><span>${it.ticket.code}</span><em>¥${it.ticket.price}</em></div>
+            <div class="jn-st-mid"><b>${it.ticket.from}</b><i>→</i><b>${it.ticket.to}</b><small>${it.ticket.km}</small></div>
           </div>
         </div>
       </div>`;
     };
 
-    box.innerHTML = `<div class="nb-wrap">
-      <div class="nb-intro">
-        <span class="nb-eyebrow">◆ 翻开一本真手帐 · 100% 真实核实素材拼贴</span>
-        <h4>从普雄到西昌：沿着铁轨翻看五站真实手帐</h4>
-      </div>
-      <div class="nb-desk">
-        <div class="nb-book" aria-live="polite">${renderSpread(items[0], 0)}</div>
-        <div class="nb-tabs" role="tablist" aria-label="翻阅五站手帐书签">${tabsHtml}</div>
-      </div>
+    box.innerHTML = `<div class="jn-head">
+      <span class="nb-eyebrow">沿线手帐 · 翻开五站书签</span>
+      <h4>从普雄到西昌：五站风物与真实运转手帐</h4>
+    </div>
+    <div class="jn-stage">
+      <div class="choices jn-tabs" role="tablist" aria-label="翻阅五站手帐书签">${tabsHtml}</div>
+      <div class="book" aria-live="polite">${renderSpread(items[0], 0)}</div>
     </div>`;
 
-    const book = box.querySelector('.nb-book');
-    box.querySelector('.nb-tabs').addEventListener('click', e => {
-      const b = e.target.closest('.nb-tab');
+    const book = box.querySelector('.book');
+    box.dataset.stop = STOP_NAMES[0];
+    box.querySelector('.jn-tabs').addEventListener('click', e => {
+      const b = e.target.closest('button');
       if (!b) return;
       const idx = +b.dataset.i;
       if (idx === cur) return;
       cur = idx;
-      box.querySelectorAll('.nb-tab').forEach((x, j) => x.setAttribute('aria-pressed', String(j === idx)));
+      box.dataset.stop = STOP_NAMES[idx];
+      box.querySelectorAll('.jn-tabs button').forEach((x, j) => x.setAttribute('aria-pressed', String(j === idx)));
       book.innerHTML = renderSpread(items[idx], idx);
+      window.dispatchEvent(new CustomEvent('journal-station', { detail: { name: STOP_NAMES[idx] } }));
     });
   };
 
-  /* ---------- 图 7：1995 红头档案文物 × 无框 31 年倍数条与红墨运价标尺 ---------- */
+  /* ---------- 图 7：1995 ↔ 2026 跨越三十一年的纸张拼贴（泛黄红头文件 × 今日 12.5 元硬板车票） ---------- */
   INTER.archive = (box, N) => {
     const a = D.t29 && D.t29.archive1995;
     if (!a) return;
-    const maxLog = Math.log10(22);
-    const multHtml = a.multipliers.map(m => {
-      const pct = m.mult <= 1.01 ? 8 : Math.min(100, Math.max(14, (Math.log10(m.mult) / maxLog) * 86 + 10));
-      return `<div class="ar-m-row${m.hi ? ' is-hi' : ''}">
-        <div class="ar-m-top"><b>${m.k}</b><strong style="color:${m.col}">${m.txt}</strong></div>
-        <div class="ar-m-bar"><i style="width:${pct.toFixed(1)}%;background:${m.col}"></i></div>
-        <span>${m.sub}</span>
-      </div>`;
-    }).join('');
-
-    const W = Math.max(280, Math.round((N ? box.clientWidth : (box.clientWidth || 1060) * 0.56) || 520));
-    const H = 180, L2 = 14, R2 = W - 14, xR = v => L2 + v / 0.55 * (R2 - L2);
-    const by1 = 54, by2 = 112, axisY = 154;
-    const brush = (x0, y0, w, h, col, op = 1) => {
-      const r = Math.max(8, w);
-      return `<path d="M${x0} ${y0 + 2} Q${x0 + r * .35} ${y0 - 1.5} ${x0 + r * .7} ${y0 + 1} L${x0 + r} ${y0 + 3} Q${x0 + r + 3} ${y0 + h * .5} ${x0 + r - 2} ${y0 + h - 1} Q${x0 + r * .55} ${y0 + h + 1.5} ${x0} ${y0 + h - 2} Z" fill="${col}" opacity="${op}"/>`;
-    };
+    const W = Math.max(280, Math.round((N ? box.clientWidth : Math.min(box.clientWidth || 960, 960)) || 640));
+    const H = 148, L2 = 12, R2 = W - 12, xR = v => L2 + v / 9.2 * (R2 - L2);
+    const bars = [
+      { label: '普速硬座基准（1995–2026 未调）', val: 1.0, txt: '1.00 倍（5.861 分/公里）', col: C.red },
+      { label: '全国居民消费价格 CPI（30 年连乘）', val: 1.79, txt: '1.79 倍', col: C.gold },
+      { label: '当代高铁二等座运价（对比慢车基准）', val: 7.95, txt: '7.2–8.7 倍（0.42–0.51 元/公里）', col: C.fast }
+    ];
     let s = '';
-    s += T(L2, 16, '每公里硬座 / 二等座运价标尺（元 / 人公里）', { s: N ? 12 : 13, w: 700, f: C.ink });
-    [0, 0.1, 0.2, 0.3, 0.4, 0.5].forEach(v => {
-      const X = xR(v);
-      s += `<path d="M${X.toFixed(1)} 28V${axisY - 14}" stroke="${v === 0 ? C.ink : C.line}" stroke-width="${v === 0 ? 1.1 : 0.8}" opacity=".65"${v ? ' stroke-dasharray="2 4"' : ''}/>`;
-      s += T(X, axisY, v === 0 ? '0' : v.toFixed(1), { a: v === 0 ? 'start' : 'middle', s: 11, f: C.muted });
+    bars.forEach((b, idx) => {
+      const y = 26 + idx * 44;
+      const bw = Math.max(18, xR(b.val) - L2);
+      s += T(L2, y - 8, b.label, { s: N ? 11.5 : 12.5, w: idx === 0 ? 700 : 500, f: idx === 0 ? C.red : C.ink });
+      s += `<rect x="${L2}" y="${y}" width="${bw.toFixed(1)}" height="12" rx="2" fill="${b.col}" opacity="${idx === 0 ? 1 : .82}"/>`;
+      const tx = L2 + bw + 8;
+      const fitsRight = tx + 150 < W;
+      s += T(fitsRight ? tx : R2, fitsRight ? y + 10.5 : y - 8, b.txt, { a: fitsRight ? 'start' : 'end', s: N ? 11 : 12, w: 700, f: b.col });
     });
-    const wS = xR(a.rateSlow) - L2;
-    s += T(L2 + 8, by1 - 9, 'V6533 普速慢车（1995 年定价基准）', { s: 12, w: 700, f: C.red });
-    s += brush(L2, by1, wS, 19, C.red);
-    s += T(L2 + wS + 10, by1 + 14, '0.05861 元/公里', { s: 12.5, w: 700, f: C.red });
-    const wF1 = xR(a.rateFastMin) - L2, wF2 = xR(a.rateFastMax) - L2;
-    s += T(L2 + 8, by2 - 9, '当代高铁二等座（约为慢车 7.2–8.7 倍）', { s: 12, w: 700, f: C.fast });
-    s += brush(L2, by2, wF2, 19, C.fast, .26);
-    s += brush(L2, by2, wF1, 19, C.fast, .84);
-    s += T(L2 + wF1 - 8, by2 + 14, '0.42–0.51', { a: 'end', s: 12, w: 700, f: '#f7f2e7' });
 
-    box.innerHTML = `<div class="ar-stage">
-      <article class="ar-relic">
-        <div class="ar-relic-bar"><span>${a.docNo}</span></div>
-        <div class="ar-relic-body">
-          <div class="ar-relic-top">
-            <span class="ar-relic-org">${a.org}</span>
-            <span class="ar-relic-seal">原始档案</span>
+    box.innerHTML = `<div class="ar-collage">
+      <div class="ar-pair">
+        <article class="ar-relic">
+          <div class="ar-relic-bar"><span>${a.docNo}</span></div>
+          <div class="ar-relic-body">
+            <div class="ar-relic-top">
+              <span class="ar-relic-org">${a.org}</span>
+              <span class="ar-relic-seal">1995</span>
+            </div>
+            <div class="ar-relic-date">${a.date}</div>
+            <div class="ar-relic-num"><b>5.861</b><span>分 / 人公里</span></div>
+            <blockquote class="ar-relic-quote">${a.quote}</blockquote>
           </div>
-          <div class="ar-relic-date">${a.date}</div>
-          <div class="ar-relic-num"><b>5.861</b><span>分 / 人公里</span></div>
-          <blockquote class="ar-relic-quote">${a.quote}</blockquote>
-          <p class="ar-relic-note">现行 12.5 元（普雄—西昌）按同一普速里程区段核定；全程 26.5 元系终点延伸至攀枝花南（口径详见文末）。</p>
-        </div>
-      </article>
-      <div class="ar-right">
-        <div class="ar-mult">
-          <div class="ar-m-head">
-            <b>三十一年坐标变化（以起点 = 1.00 倍计）</b>
-            <em>对数刻度直观呈现跨量级变化</em>
-          </div>
-          ${multHtml}
-        </div>
-        <div class="ar-ruler-box">${svg(W, H, s)}</div>
+        </article>
+        <div class="ar-span" aria-hidden="true"><span>三十一年</span><i></i></div>
+        <article class="ar-ticket-now">
+          <div class="ar-tk-head"><span>V6533 · 普速硬座</span><em>2026</em></div>
+          <div class="ar-tk-route"><b>普雄</b><i>→</i><b>西昌</b></div>
+          <div class="ar-tk-price"><strong>¥12.5</strong><span>161 公里 · 邻站最低 2 元</span></div>
+          <p class="ar-tk-sub">三十一年间，全国物价与交通速度早已换了坐标，唯独这张硬座票稳稳按住了山里人出门的门槛。</p>
+        </article>
       </div>
+      <div class="ar-simple-bars">${svg(W, H, s)}</div>
     </div>`;
   };
 
-  /* ---------- 图 8：15 站接驳耗时分层地图（动态真源 107/119/124/27 分 ＋ 扇形零遮挡 ＋ 无框留白 KPI） ---------- */
+  /* ---------- 图 8：15 站接驳耗时分层静态精装地图（默认叠加 2031 规划高速 · 零按钮切换） ---------- */
   INTER.netmap = box => {
     const na = D.t29 && D.t29.netAccess;
     if (!na) return;
-    let showPlan = false;
     const kpisHtml = na.kpis.map((k, idx) => `
       <div class="${idx === 2 ? 'is-alert' : ''}">
         <em>${k.k}</em>
@@ -328,19 +259,15 @@
 
     box.innerHTML = `<div class="nm-wrap">
       <div class="nm-bar">
-        <div class="nm-tabs" role="group" aria-label="切换路网图层">
-          <button type="button" data-m="0" aria-pressed="true">15 站接驳耗时分层</button>
-          <button type="button" data-m="1" aria-pressed="false">叠加 2031 金西 / 乐西高速示意</button>
-        </div>
         <div class="nm-tier-lg" aria-label="前往最近动车站驾车耗时图例">
           <span><i style="background:#1e4637"></i>&lt;30 分</span>
           <span><i style="background:#567867"></i>30–60 分</span>
           <span><i style="background:#c48e32"></i>60–90 分</span>
-          <span><i style="background:#a62c22"></i>&gt;90 分（盲区）</span>
+          <span><i style="background:#a62c22"></i>&gt;90 分（深山盲区）</span>
+          <span class="nm-dash-lg"><i></i>2031 在建金西高速示意</span>
         </div>
       </div>
       <div class="nm-canvas-wrap"><canvas></canvas></div>
-      <div class="nm-kpis" aria-label="凉山农村客运真实运营数字">${kpisHtml}</div>
     </div>`;
 
     const wrap = box.querySelector('.nm-canvas-wrap'), cv = wrap.querySelector('canvas');
@@ -373,13 +300,11 @@
         pts.forEach((q, i) => i ? c.lineTo(sx(q[1]), sy(q[0])) : c.moveTo(sx(q[1]), sy(q[0])));
         c.lineWidth = w; c.strokeStyle = col; c.setLineDash(dash || []); c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); c.restore();
       };
+      strokeLine(na.jinxiLine, 2.4, '#c48e32', [6, 5], .72);
+      strokeLine(na.lexiLine, 1.8, '#8a8275', [4, 5], .62);
       strokeLine(D.geo.S, 4.6, '#f7f2e7', null, .92);
       strokeLine(D.geo.S, 2.8, '#1e4637', null, .88);
       D.geo.neu.forEach(l => { strokeLine(l, 4.4, '#f7f2e7', null, .9); strokeLine(l, 2.6, '#595249', null, .92); });
-      if (showPlan) {
-        strokeLine(na.jinxiLine, 3.2, '#c48e32', [7, 5], .95);
-        strokeLine(na.lexiLine, 2.2, '#8a8275', [4, 5], .82);
-      }
       D.stops.slice(0, 15).forEach(s => {
         if (!s.rm || s.rm < 90 || !F[s.f]) return;
         const u1 = sx(s.ll[1]), v1 = sy(s.ll[0]), u2 = sx(F[s.f][2]), v2 = sy(F[s.f][1]);
@@ -427,12 +352,6 @@
         const dy = f[0] === '喜德西' ? -16 : f[0] === '西昌西' ? -12 : 0;
         lab(f[0] + '站', f[2], f[1], '#595249', dx, dy, 'right');
       });
-      if (showPlan) {
-        c.font = `700 ${isN ? 10.5 : 12}px "PingFang SC",sans-serif`; c.textAlign = 'left'; c.textBaseline = 'top';
-        c.lineWidth = 3.5; c.strokeStyle = 'rgba(247,242,231,.94)';
-        const pTxt = '┅ 金西高速在建示意（预计 2031） · 东侧为乐西高速';
-        c.strokeText(pTxt, 10, 10); c.fillStyle = '#8a6434'; c.fillText(pTxt, 10, 10);
-      }
       const lgH = 28, lgY = H - lgH;
       c.fillStyle = 'rgba(247,242,231,.94)'; c.fillRect(0, lgY, W, lgH);
       c.font = `600 ${isN ? 10.5 : 11.5}px "PingFang SC",sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle';
@@ -441,192 +360,111 @@
     };
     im.onload = draw;
     new ResizeObserver(() => draw()).observe(wrap);
-    box.querySelector('.nm-tabs').addEventListener('click', e => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      showPlan = b.dataset.m === '1';
-      box.querySelectorAll('.nm-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      draw();
-    });
     draw();
   };
 
-  /* ---------- 图 9：无框“漆器圆点检验盘”＋ 场景模拟器 ---------- */
+  /* ---------- 图 9：《同在大凉山，四趟不同的出门》（零按钮 · 沿铁轨串联的四幅手绘生活场景） ---------- */
   INTER.matrix = box => {
-    const mx = D.t29 && D.t29.matrix;
-    if (!mx) return;
-    const ICONS = {
-      ok: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4l3.1 3.1 6.5-6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      cost: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 2.4A5.6 5.6 0 0 1 8 13.6Z" fill="currentColor"/></svg>',
-      rule: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-      unk: '<svg viewBox="0 0 16 16" aria-hidden="true"><text x="8" y="12.2" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">?</text></svg>'
-    };
-    const META = {
-      ok: { name: '可直接替代', cls: 'st-ok' },
-      cost: { name: '可替代但成本或耗时大增', cls: 'st-cost' },
-      rule: { name: '现有规则限制', cls: 'st-rule' },
-      unk: { name: '公开资料不足', cls: 'st-unk' }
-    };
+    const scenes = [
+      {
+        num: '01',
+        title: '轻装去西昌办事',
+        badge: '新成昆动车已接住',
+        cls: 'is-fast',
+        img: 'emu1.webp',
+        who: '不带大件行李，去州府看病、办事或转车去成都',
+        fact: '冕宁站新老同站，24 分钟直达西昌西；喜德县城也可乘新能源公交转动车，轻装赶时间比慢车快得多。'
+      },
+      {
+        num: '02',
+        title: '牵着羊去喜德',
+        badge: '慢车 14 号专厢免票',
+        cls: 'is-slow',
+        img: 'v-goat.webp',
+        who: '69 岁的依火达拉牵着黑山羊，从尼波站去喜德县城送给亲戚',
+        fact: '按现行铁路规章，活体禽畜严禁带上动车；只有 V6533 留出了人畜分离的 14 号专厢，鸡鸭牛羊免费同行。'
+      },
+      {
+        num: '03',
+        title: '背着山货去赶集',
+        badge: '不绕山路 · 运费不到十元',
+        cls: 'is-slow',
+        img: 'v-eggs.webp',
+        who: '沙马拉达的花椒农、尼波背大蓟根的阿妈，清晨带着百斤山货出山',
+        fact: '从红峰绕 53.7 公里盘山路去换动车反而比慢车晚到 96 分钟；坐慢车背篓直接上车，花椒运费不到 10 元。'
+      },
+      {
+        num: '04',
+        title: '周五放学回家',
+        badge: '每周 700+ 学生准点往返',
+        cls: 'is-slow',
+        img: 'car2.webp',
+        who: '山里娃周五傍晚从县城回家，周日清晨再坐慢车回校',
+        fact: '喜德西站动车全天仅 4 趟，而 V6533 不仅有 1–3 号学习车厢与 8,800 册图书，连沿线学校也按它的时刻调整周五放学。'
+      }
+    ];
 
-    let selT = 0, selS = 1;
-    const taskBtns = mx.tasks.map((t, ti) =>
-      `<button type="button" data-ti="${ti}" aria-pressed="${ti === selT}">${t.shortLabel}</button>`).join('');
-    const stopBtns = mx.stations.map((s, si) =>
-      `<button type="button" data-si="${si}" aria-pressed="${si === selS}">${s}站</button>`).join('');
-
-    const tbody = mx.tasks.map((t, ti) => `<tr>
-      <th scope="row" class="mx-col-task"><b>${t.label}</b><span>${t.sub}</span></th>
-      ${t.cells.map((c, si) => {
-        const m = META[c.st];
-        return `<td class="${m.cls}${ti === selT && si === selS ? ' on' : ''}">
-          <button type="button" class="mx-dot" data-ti="${ti}" data-si="${si}">
-            <i class="mx-ic">${ICONS[c.st]}</i><em>${c.short}</em>
-          </button>
-        </td>`;
-      }).join('')}
-    </tr>`).join('');
-
-    box.innerHTML = `<div class="mx-pub">
-      <div class="mx-sim">
-        <div class="mx-sim-bar">
-          <div class="mx-ctrl"><span>① 选一趟事</span><div class="mx-pills" data-role="task">${taskBtns}</div></div>
-          <div class="mx-ctrl"><span>② 选出发站</span><div class="mx-pills" data-role="stop">${stopBtns}</div></div>
-        </div>
-        <div class="mx-sim-card" aria-live="polite"></div>
-      </div>
-
-      <div class="mx-legend" aria-label="四级替代判定图例">
-        <span class="st-ok"><i>${ICONS.ok}</i>可直接替代</span>
-        <span class="st-cost"><i>${ICONS.cost}</i>成本或耗时大增</span>
-        <span class="st-rule"><i>${ICONS.rule}</i>现有规则限制</span>
-        <span class="st-unk"><i>${ICONS.unk}</i>公开资料不足</span>
-        <em>点选下方圆点切换对照</em>
-      </div>
-
-      <table class="mx-tbl mx-desk-only" aria-label="四类出行任务在五座车站的新路替代检验总览">
-        <thead><tr><th class="mx-col-task">具体出行任务</th>${mx.stations.map(s => `<th>${s}</th>`).join('')}</tr></thead>
-        <tbody>${tbody}</tbody>
-      </table>
-
-      <div class="mx-mob-only" aria-label="移动端五站替代结果列表"></div>
+    box.innerHTML = `<div class="sc4-wrap">
+      <div class="sc4-rail" aria-hidden="true"></div>
+      <div class="sc4-grid">${scenes.map(sc => `
+        <article class="sc4-card ${sc.cls}">
+          <div class="sc4-top"><span class="sc4-num">${sc.num}</span><em class="sc4-tag">${sc.badge}</em></div>
+          <figure class="sc4-art"><img src="img/gm/${sc.img}" alt="${sc.title}" loading="lazy"></figure>
+          <h4>${sc.title}</h4>
+          <p class="sc4-who">${sc.who}</p>
+          <p class="sc4-fact">${sc.fact}</p>
+        </article>`).join('')}</div>
     </div>`;
-
-    const simCard = box.querySelector('.mx-sim-card');
-    const mobList = box.querySelector('.mx-mob-only');
-
-    const render = () => {
-      const t = mx.tasks[selT], c = t.cells[selS], m = META[c.st];
-      const stObj = D.stops.find(x => x.n === c.s);
-      const km = stObj ? stObj.rk : 0, mins = stObj ? stObj.rm : 0, pct = Math.min(100, Math.round(km / 55 * 100));
-      const meter = km > 0
-        ? `<div class="mx-meter"><span>去最近动车站（${stObj.f}站）</span><div class="mx-bar"><b style="width:${pct}%"></b></div><strong>${km} 公里 · 开车 ${dur(mins)}</strong></div>`
-        : `<div class="mx-meter is-same"><span>去最近动车站</span><div class="mx-bar"><b style="width:4%"></b></div><strong>新老同站 · 0 公里接驳</strong></div>`;
-
-      simCard.innerHTML = `<div class="mx-verdict ${m.cls}">
-        <div class="mx-v-head">
-          <span class="mx-badge"><i>${ICONS[c.st]}</i>${m.name}</span>
-          <h4>${c.s}站 · ${t.label}</h4>
-        </div>
-        <div class="mx-vs-grid">
-          <div class="mx-vs-col is-slow"><em>坐 V6533 慢车</em><b>${c.slowT}</b></div>
-          <div class="mx-vs-col is-alt"><em>换乘现有新路网</em><b>${c.altT}</b></div>
-        </div>
-        <p>${c.detail}</p>
-        ${meter}
-      </div>`;
-
-      box.querySelectorAll('[data-role="task"] button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === selT)));
-      box.querySelectorAll('[data-role="stop"] button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === selS)));
-      box.querySelectorAll('.mx-tbl td').forEach(td => td.classList.remove('on'));
-      const activeDot = box.querySelector(`.mx-tbl button[data-ti="${selT}"][data-si="${selS}"]`);
-      if (activeDot) activeDot.closest('td').classList.add('on');
-
-      mobList.innerHTML = `<div class="mx-m-head">当前任务“<b>${t.label}</b>”五站总览（点选切换）：</div>` +
-        t.cells.map((cell, si) => {
-          const cm = META[cell.st];
-          return `<button type="button" class="mx-m-row ${cm.cls}${si === selS ? ' on' : ''}" data-si="${si}">
-            <span class="mx-m-st">${cell.s}站</span>
-            <span class="mx-m-tag"><i class="mx-ic-sm">${ICONS[cell.st]}</i>${cell.short}</span>
-            <span class="mx-m-alt">${cell.altT}</span>
-          </button>`;
-        }).join('');
-    };
-
-    box.addEventListener('click', e => {
-      const tb = e.target.closest('[data-role="task"] button');
-      if (tb) { selT = +tb.dataset.ti; return render(); }
-      const sb = e.target.closest('[data-role="stop"] button');
-      if (sb) { selS = +sb.dataset.si; return render(); }
-      const dot = e.target.closest('.mx-dot');
-      if (dot) { selT = +dot.dataset.ti; selS = +dot.dataset.si; return render(); }
-      const mrow = e.target.closest('.mx-m-row');
-      if (mrow) { selS = +mrow.dataset.si; return render(); }
-    });
-    render();
   };
 
-  /* ---------- 全国 81 对公益慢火车无框 9×9=81 列车剪影阵 ---------- */
+  /* ---------- 全国 81 对公益慢火车静态 9×9=81 剪影阵 ＋ 4 条代表线路（零筛选按钮） ---------- */
   INTER.nation81 = box => {
     const n81 = D.t29 && D.t29.national81;
     if (!n81) return;
     const dots = [];
     n81.bureaus.forEach((b, bi) => {
       for (let k = 0; k < b.count; k++) {
-        dots.push({ bi, color: b.color, isV6533: bi === 0 && k === 0, name: b.name });
+        dots.push({ color: bi === 0 && k === 0 ? '#a62c22' : '#295745', isV6533: bi === 0 && k === 0 });
       }
     });
     const cells = dots.map((d, idx) => {
       const col = idx % 9, row = Math.floor(idx / 9);
       const x = 8 + col * 34, y = 8 + row * 24;
-      const fill = d.isV6533 ? '#a62c22' : d.color;
-      return `<g class="n81-dot${d.isV6533 ? ' is-v' : ''}" data-bi="${d.bi}" transform="translate(${x},${y})">
-        <rect x="0" y="2" width="26" height="14" rx="3" fill="${fill}"/>
+      return `<g class="n81-dot${d.isV6533 ? ' is-v' : ''}" transform="translate(${x},${y})">
+        <rect x="0" y="2" width="26" height="14" rx="3" fill="${d.color}" opacity="${d.isV6533 ? 1 : .78}"/>
         <rect x="4" y="5" width="4.5" height="4" rx=".8" fill="#f7f2e7"/>
         <rect x="10.8" y="5" width="4.5" height="4" rx=".8" fill="#f7f2e7"/>
         <rect x="17.5" y="5" width="4.5" height="4" rx=".8" fill="#f7f2e7"/>
-        <circle cx="6.5" cy="17.5" r="1.7" fill="${fill}"/><circle cx="19.5" cy="17.5" r="1.7" fill="${fill}"/>
+        <circle cx="6.5" cy="17.5" r="1.7" fill="${d.color}"/><circle cx="19.5" cy="17.5" r="1.7" fill="${d.color}"/>
       </g>`;
     }).join('');
 
-    const pills = n81.bureaus.map((b, bi) => `
-      <button type="button" class="n81-pill" data-bi="${bi}" aria-pressed="${bi === 0}">
-        <i style="background:${bi === 0 ? '#a62c22' : b.color}"></i>
-        <span>${b.name.split('（')[0]}</span><b>${b.count} 对</b>
-      </button>`).join('');
+    const samples = [
+      ['大凉山 · 彝乡情', 'V6533/4 · 普雄—攀枝花南', '硬座 2–26.5 元 · 14 号专厢免票运牲口', true],
+      ['秦岭深处 · 通学车', 'V7001/2 · 宝鸡—广元', '穿行秦岭 33 站 · 沿线山乡孩子的移动教室'],
+      ['湘西武陵 · 赶集车', '7272/1 · 怀化—梅江', '起步 2 元 · 挑担卖菜的跨省流动集市'],
+      ['长白林海 · 雪原车', '4245/6 · 通化—长白山', '穿行林区小站 · 青沟子站“一个人也要等”']
+    ];
 
     box.innerHTML = `<div class="n81-wrap">
-      <div class="n81-kpis">
-        <div class="is-red"><b>1,000+<i>万元</i></b><span>单车年公益补贴（2018 披露）</span></div>
-        <div><b>81<i>对</i></b><span>全国开行公益性慢火车</span></div>
-        <div><b>21<i>省区市</i></b><span>覆盖偏远山区与林海戈壁</span></div>
+      <div class="n81-kpis n81-kpis-3">
+        <div class="is-red"><b>81<i>对</i></b><span>全国开行公益性慢火车</span></div>
+        <div><b>21<i>省区市</i></b><span>穿行偏远山区与林海戈壁</span></div>
         <div><b>530+<i>车站</i></b><span>每天准点兑现的公益停靠</span></div>
       </div>
       <div class="n81-body">
         <div class="n81-grid-box">
-          <div class="n81-sub">每一枚小绿皮代表全国 1 对公益性慢火车（9×9 = 81 对 · 朱砂红为大凉山 V6533）</div>
+          <div class="n81-sub">每一枚小绿皮代表全国 1 对公益慢火车（9×9 = 81 对 · 朱砂红为大凉山 V6533）</div>
           <svg viewBox="0 0 320 226" role="img" aria-label="全国 81 对公益性慢火车 9乘9 真实点阵图">${cells}</svg>
         </div>
-        <div class="n81-side">
-          <div class="n81-pills">${pills}</div>
-          <div class="n81-detail" aria-live="polite"></div>
-        </div>
+        <ul class="n81-samples" aria-label="全国代表性公益慢火车">
+          ${samples.map(([title, code, desc, hi]) => `<li${hi ? ' class="is-v"' : ''}>
+            <div class="n81-s-top"><b>${title}</b><span>${code}</span></div>
+            <p>${desc}</p>
+          </li>`).join('')}
+        </ul>
       </div>
     </div>`;
-
-    const det = box.querySelector('.n81-detail');
-    const sync = bi => {
-      const b = n81.bureaus[bi];
-      box.querySelectorAll('.n81-pill').forEach((p, i) => p.setAttribute('aria-pressed', String(i === bi)));
-      box.querySelectorAll('.n81-dot').forEach(g => g.classList.toggle('is-dim', +g.dataset.bi !== bi));
-      det.innerHTML = `<b>${b.name} · ${b.count} 对</b><p>代表线路：${b.sample}</p>`;
-    };
-    box.addEventListener('click', e => {
-      const p = e.target.closest('.n81-pill');
-      if (p) return sync(+p.dataset.bi);
-      const d = e.target.closest('.n81-dot');
-      if (d) return sync(+d.dataset.bi);
-    });
-    sync(0);
   };
 
   /* ---------- 尾声互动：纪念硬板车票 ---------- */
@@ -777,6 +615,8 @@
     }
     save.addEventListener('click', e => {
       if (!issued) return e.preventDefault();
+      const desktopDirect = matchMedia('(pointer: fine)').matches && 'download' in save;
+      if (desktopDirect) return;
       if (preview.showModal) preview.showModal();
       else preview.setAttribute('open', '');
       if (!('download' in save)) e.preventDefault();

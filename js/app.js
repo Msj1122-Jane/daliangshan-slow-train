@@ -79,9 +79,16 @@
     e.preventDefault();
     if (!e.repeat) stepTo(s, next);
   });
+  const STAGE_NAV = {
+    map: ['老成昆', '新成昆', '七座小站'],
+    cars: ['普通车厢', '学习车厢', '活畜专厢'],
+    marey: ['南下', '北上', '往返窗口']
+  };
   stages.forEach(s => {
     const real = s.li.map((l, i) => i).filter(i => !s.li[i].classList.contains('pre')); if (real.length < 2) return;
-    const d = document.createElement('div'); d.className = 'sdots'; d.innerHTML = real.map((i, k) => `<button type="button" data-i="${i}" title="第 ${k + 1}/${real.length} 步 · 点击跳转" aria-label="第 ${k + 1} 步，共 ${real.length} 步"></button>`).join('');
+    const navLbls = STAGE_NAV[s.k] || [];
+    const d = document.createElement('div'); d.className = 'sdots';
+    d.innerHTML = real.map((i, k) => `<button type="button" data-i="${i}" aria-label="${navLbls[k] || `第 ${k + 1} 步`}"><span>${navLbls[k] || `0${k + 1}`}</span></button>`).join('');
     $('.pin', s.el).appendChild(d); s.dots = d; s.db = $$('button', d);
     d.addEventListener('click', e => { const b = e.target.closest('button'); if (b) stepTo(s, +b.dataset.i); });
   });
@@ -150,8 +157,16 @@
   const photoRatio = name => name.startsWith('00-') ? '1400/790' : /^(01|05|07|10|13)-/.test(name) ? '3/4' : '4/3';
   const renderFilm = dup => `<div class="film-group"${dup ? ' aria-hidden="true"' : ''}>` + PH.map((p, i) => `<button type="button" class="film-frame" data-ph="${i}"${dup ? ' tabindex="-1"' : ''} aria-label="查看大图：${p[1]}"><span class="film-img"><img src="img/photos/${p[0]}.jpg" alt="${dup ? '' : p[1]}" style="aspect-ratio:${photoRatio(p[0])}"${!dup && i < 6 ? '' : ' loading="lazy"'} decoding="async"></span><span class="film-cap"><b>${String(i + 1).padStart(2, '0')}</b>${p[1]}</span></button>`).join('') + '</div>';
   const phGrid = $('.ph-grid');
-  phGrid.innerHTML = `<div class="film-wrap"><div class="film-track">${renderFilm(false)}${renderFilm(true)}</div></div><p class="film-hint">${calm ? '左右滑动浏览胶片 · 点击任意一帧查看大图' : '悬停或按住可暂停 · 点击任意一帧查看大图'}</p><dialog class="film-lightbox" aria-label="现场照片大图"><button type="button" class="lb-close" aria-label="关闭大图">×</button><figure><img alt=""><figcaption><span class="lb-idx"></span><span class="lb-txt" aria-live="polite"></span></figcaption></figure><div class="lb-nav"><button type="button" class="lb-prev" aria-label="上一张">‹ 上一张</button><button type="button" class="lb-next" aria-label="下一张">下一张 ›</button></div></dialog>`;
+  phGrid.innerHTML = `<div class="film-wrap"><div class="film-track">${renderFilm(false)}${renderFilm(true)}</div></div><div class="film-ctrl"><p class="film-hint">${calm ? '左右滑动浏览胶片 · 点击任意一帧查看大图' : '点击任意一帧查看大图'}</p>${calm ? '' : '<button type="button" class="film-pause" aria-pressed="false">暂停滚动</button>'}</div><dialog class="film-lightbox" aria-label="现场照片大图"><button type="button" class="lb-close" aria-label="关闭大图">×</button><figure><img alt=""><figcaption><span class="lb-idx"></span><span class="lb-txt" aria-live="polite"></span></figcaption></figure><div class="lb-nav"><button type="button" class="lb-prev" aria-label="上一张">‹ 上一张</button><button type="button" class="lb-next" aria-label="下一张">下一张 ›</button></div></dialog>`;
   const filmWrap = $('.film-wrap', phGrid), lb = $('.film-lightbox', phGrid), lbImg = $('img', lb), lbIdx = $('.lb-idx', lb), lbTxt = $('.lb-txt', lb);
+  const pauseBtn = $('.film-pause', phGrid);
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      const paused = filmWrap.classList.toggle('manual-pause');
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      pauseBtn.textContent = paused ? '继续滚动' : '暂停滚动';
+    });
+  }
   let lbCur = 0, lbFrom = null;
   const openLb = i => {
     lbCur = (i + PH.length) % PH.length;
@@ -215,18 +230,35 @@
   const rail = $('#rail'), st = D.stops; let marks = [];
   const chapters = ['cover', ...$$('.ch').map(c => c.id), 'photos', 'i-ticket', 'notes'].map(id => $('#' + id));
   const names = {
-    cover: '封面', ch0: '序幕 · 普雄清晨', ch1: '第一程 · 针眼与褶皱', ch2: '第二程 · 慢下来的车厢',
-    ch3: '第三程 · 12.5 元定价标准', ch4: '第四程 · 新路与旧车',
+    cover: '封面', ch0: '序幕 · 普雄清晨', ch1: '第一程 · 针眼与褶皱', ch2: '第二程 · 大山的日子',
+    ch3: '第三程 · 一张车票，三十年光阴', ch4: '第四程 · 窗外，又多了一条路',
     ch5: '尾声 · 攀枝花南', photos: '现场胶片', 'i-ticket': '纪念车票', notes: '数据说明'
   };
   const labels = chapters.map(el => names[el.id] || ['.yf-k', '.yf-t'].map(sel =>
     $(sel, el).textContent.replace(/[\u00a0\u2060]/g, ch => ch === '\u2060' ? '' : ' ').trim()).join(' · '));
-  let toggle, drawer, current;
+  let toggle, drawer, current, jumpFixTimer;
   function menu(open) {
     if (!drawer) return;
     $('.scrim', rail).hidden = drawer.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
   }
+  const jumpToEl = target => {
+    if (!target) return;
+    const offset = drawer ? 44 : 12;
+    const go = smooth => {
+      const top = Math.max(0, Math.round(target.getBoundingClientRect().top + scrollY - offset));
+      scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+    };
+    const far = Math.abs(target.getBoundingClientRect().top) > VH * 1.5;
+    go(!calm && !far);
+    clearTimeout(jumpFixTimer);
+    jumpFixTimer = setTimeout(() => {
+      if (Math.abs(target.getBoundingClientRect().top - offset) > 10) go(false);
+      jumpFixTimer = setTimeout(() => {
+        if (Math.abs(target.getBoundingClientRect().top - offset) > 10) go(false);
+      }, 280);
+    }, far || calm ? 80 : 480);
+  };
   document.addEventListener('click', e => {
     if (!drawer) return;
     if (toggle.contains(e.target)) return menu(drawer.hidden);
@@ -234,7 +266,10 @@
     if (link) {
       e.preventDefault();
       toggle.focus({ preventScroll: true });
-      $(link.hash).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+      menu(false);
+      if (history.replaceState) history.replaceState(null, '', link.hash);
+      jumpToEl($(link.hash));
+      return;
     }
     menu(false);
   });
@@ -261,27 +296,56 @@
   rail.addEventListener('pointerover', e => { const h = e.target.closest('.hit'), t = $('.rtip', rail); if (!h) { t.hidden = true; return; } t.textContent = h.dataset.name; t.style.top = h.dataset.y + 'px'; t.style.right = 92 - h.dataset.x + 16 + 'px'; t.hidden = false; });
   rail.addEventListener('pointerout', e => { const to = e.relatedTarget; if (!to || !to.closest || !to.closest('.hit')) $('.rtip', rail).hidden = true; });
   rail.addEventListener('click', e => { const h = e.target.closest('.hit'); if (h) scrollTo({ top: $('#' + h.dataset.to).offsetTop, behavior: calm ? 'auto' : 'smooth' }); });
-  const setMarks = () => { marks = [...$$('.ch').map(c => [c.offsetTop, +c.dataset.km])]; const e = $('#notes').offsetTop - VH; marks.push([Math.max(e, marks[marks.length - 1][0] + 1), 376]); };
+  const stopByName = n => st.find(s => s.n === n) || st[0];
+  let journalStop = '普雄';
+  window.addEventListener('journal-station', e => {
+    if (e.detail && e.detail.name) { journalStop = e.detail.name; dirty = true; kick(); }
+  });
+  const ANCHOR_SPEC = [
+    ['#ch0', '普雄'],
+    ['#s-map', '尼波'],
+    ['#f-road', '红峰'],
+    ['#ch2', '喜德'],
+    ['#i-produce', '冕宁'],
+    ['#s-cars', '喜德'],
+    ['#s-marey', '西昌'],
+    ['#i-journal', '__JOURNAL__'],
+    ['#ch3', '西昌南'],
+    ['#ch4', '德昌'],
+    ['#i-matrix', '__POLICY__'],
+    ['#i-nation81', '__POLICY__'],
+    ['#ch5', '攀枝花南']
+  ];
+  const setMarks = () => {
+    marks = ANCHOR_SPEC.map(([sel, key]) => {
+      const el = $(sel);
+      return el ? [el, key] : null;
+    }).filter(Boolean);
+  };
   const moveRail = () => {
-    const Y = scrollY + VH * .35; rail.classList.toggle('on', !!drawer || scrollY > VH * .8 && scrollY < $('#notes').offsetTop - VH * .3);
+    rail.classList.toggle('on', !!drawer || scrollY > VH * .8 && scrollY < $('#notes').offsetTop - VH * .3);
     if (drawer) {
-      const active = chapters.filter(el => el.getBoundingClientRect().top <= VH * .25).pop();
+      const active = chapters.filter(el => el.getBoundingClientRect().top <= VH * .25).pop() || chapters[0];
       if (active !== current) {
         current = active;
         $$('a', drawer).forEach(a => a.hash === '#' + active.id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
       }
     }
-    let km = 0; for (let i = 0; i < marks.length - 1; i++) if (Y >= marks[i][0]) km = lerp(marks[i][1], marks[i + 1][1], clamp((Y - marks[i][0]) / (marks[i + 1][0] - marks[i][0]), 0, 1));
-    let k = 0; st.forEach((s, i) => { if (s.km <= km + .5) k = i; }); const a = st[k], b = st[Math.min(k + 1, 24)], f = b === a ? 0 : clamp((km - a.km) / (b.km - a.km), 0, 1), e = lerp(a.e, b.e, f), y = rail._y(km);
-    $('.mk', rail).setAttribute('transform', `translate(${rail._x(e)},${y})`); const now = $('.now', rail); now.style.top = y + 'px'; now.style.right = 92 - rail._x(e) + 14 + 'px';
-    const stage = stages.find(s => {
-      if (!['hour', 'door'].includes(s.k)) return false;
-      const r = s.el.getBoundingClientRect();
-      return r.top <= VH * .5 && r.bottom >= VH * .5;
-    });
-    const progress = scrollY / Math.max(1, document.documentElement.scrollHeight - VH);
-    $('span', now).innerHTML = stage
-      ? `<b>${$('.yf-k', stage.el.closest('.ch')).textContent}</b> 已读 ${Math.round(progress * 100)}%`
+    let activeKey = '普雄';
+    for (const [el, key] of marks) {
+      if (el.getBoundingClientRect().top <= VH * .42) activeKey = key;
+    }
+    const progress = clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - VH), 0, 1);
+    const isPolicy = activeKey === '__POLICY__';
+    const stName = activeKey === '__JOURNAL__' ? journalStop : isPolicy ? '德昌' : activeKey;
+    const a = stopByName(stName);
+    const y = rail._y(a.km);
+    $('.mk', rail).setAttribute('transform', `translate(${rail._x(a.e)},${y})`);
+    const now = $('.now', rail);
+    now.style.top = y + 'px';
+    now.style.right = 92 - rail._x(a.e) + 14 + 'px';
+    $('span', now).innerHTML = isPolicy
+      ? `<b>第四程</b> 已读 ${Math.round(progress * 100)}%`
       : `<b>${hm(a.sa === null ? a.sd : a.sa)}</b> ${a.n}站`;
     $('.bar', rail).style.width = progress * 100 + '%';
   };

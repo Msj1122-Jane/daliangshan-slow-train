@@ -104,20 +104,13 @@
     s += `<circle cx="${L + 5}" cy="${H - 10}" r="4.2" fill="${C.red}"/>`
       + T(L + 15, H - 6, '海拔 ≥2000 米深山小站（7 座，多为不售票乘降所）', { s: N ? 10.5 : 12, f: C.red, w: 600 });
 
-    const cards = [
-      { k: '门到门耗时', fast: '3 小时 34 分', fastSub: '普雄先绕 35.4 公里山路赴越西站换动车，连候车进城总计', slow: '4 小时 15 分', slowSub: '慢车直达车程 3 小时 55 分（含进站 20 分，仅慢 41 分）', hl: 'fast' },
-      { k: '单程公开票价', fast: '约 52 元起', fastSub: '普雄至越西小巴约 20 元＋动车二等座 32 元起', slow: '12.5 元', slowSub: '普雄至西昌硬座直达，仅为换乘方案的约 1/4', hl: 'slow' },
-      { k: '换乘与购票', fast: '须换乘 2 次', fastSub: '先公路赴越西站，西昌西下车后再换车进城', slow: '0 换乘直达', slowSub: '沿线 14 座乘降所不售票，支持先上车后补票', hl: 'slow' },
-      { k: '活畜与背篓', fast: '规则禁带 / 受限', fastSub: '动车严禁随身带活体禽畜，大竹背篓难进过道', slow: '14 号专厢免费', slowSub: '人畜分离专厢免费运羊鸡猪，大背篓直接上车', hl: 'slow' }
-    ];
-    const strip = `<div class="f1-strip" aria-label="普雄站至西昌站同起终点门到门对比">${cards.map(c => `
-      <div class="f1-cell">
-        <div class="f1-k">${c.k}</div>
-        <div class="f1-row f1-fast"><em>动车方案</em><b>${c.fast}</b><span>${c.fastSub}</span></div>
-        <div class="f1-row f1-slow${c.hl === 'slow' ? ' is-win' : ''}"><em>V6533 慢车</em><b>${c.slow}</b><span>${c.slowSub}</span></div>
-      </div>`).join('')}</div>`;
+    const summary = `<div class="f1-summary" aria-label="北段停站数量对比">
+      <span>新成昆动车 <b>4 座车站</b><em>穿隧过桥直走</em></span>
+      <i>↔</i>
+      <span class="is-slow">V6533 慢车 <b>15 座车站</b><em>贴山逢站必停，含 7 座海拔 2000 米以上小站</em></span>
+    </div>`;
 
-    g.innerHTML = `<div class="f1-tracks">${svg(W, H, s)}</div>${strip}`;
+    g.innerHTML = `<div class="f1-tracks">${svg(W, H, s)}</div>${summary}`;
   };
 
   /* ---------- 图 3：15 站海拔水墨山脊 × 盘山公路（无框 2.4 倍摘要 ＋ 零马拉松线劈字） ---------- */
@@ -128,10 +121,9 @@
     const avgLo = loStops.reduce((acc, a) => acc + a.rk, 0) / loStops.length;
     const ratio = (avgHi / avgLo).toFixed(1);
 
-    const summaryHtml = `<div class="f3-banner" aria-label="高海拔车站与其余车站前往动车站公路距离统计对比">
-      <div class="f3-stat f3-hi"><span>7 座海拔 ≥2000 米车站平均公路距离</span><b>${avgHi.toFixed(1)}<i>公里</i></b></div>
-      <div class="f3-vs"><span>其余 8 站均值 <strong>${avgLo.toFixed(1)} 公里</strong></span></div>
-      <div class="f3-ratio"><b>${ratio}<i>倍</i></b><span>高海拔车站去坐动车要多走的公路距离</span></div>
+    const summaryHtml = `<div class="f3-hero" aria-label="高海拔车站与其余车站前往动车站公路距离统计对比">
+      <b class="f3-big">${ratio}<i>倍</i></b>
+      <p>海拔 2000 米以上的 7 座深山小站，前往最近动车站的平均公路距离为 <strong>${avgHi.toFixed(1)} 公里</strong>，约为其余 8 座车站（${avgLo.toFixed(1)} 公里）的 <strong>${ratio} 倍</strong>。</p>
     </div>`;
 
     const cols = ['#ece7db', '#e0dacb', '#d1cab7', '#bfb6a2'];

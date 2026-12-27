@@ -32,26 +32,12 @@
     im.onload = () => { const p = last; last = -1; upd(p < 0 ? 0 : p); };
     im.src = 'img/ui/relief2.webp';
 
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'road-switch';
     const legend = document.createElement('span');
     legend.className = 'road-key';
     legend.hidden = true;
-    legend.textContent = '棕线为山路 · 朱红虚线为换乘指向';
+    legend.textContent = '棕线为盘山公路 · 朱红虚线为换乘指向';
     g.append(legend);
-    button.textContent = showRoads ? '隐藏山路' : '显示山路';
-    button.setAttribute('aria-pressed', String(showRoads));
-    button.hidden = true;
     g.parentNode.querySelector('.road-switch')?.remove();
-    g.after(button);
-    button.style.setProperty('--map-top', (g.offsetTop + 8) + 'px');
-    button.onclick = () => {
-      showRoads = !showRoads;
-      button.textContent = showRoads ? '隐藏山路' : '显示山路';
-      button.setAttribute('aria-pressed', String(showRoads));
-      im.onload();
-    };
 
     let roadPaths;
     loadRoads().then(({ origin, layers }) => {
@@ -71,8 +57,6 @@
       });
       im.onload();
     }).catch(() => {
-      button.disabled = true;
-      button.textContent = '山路底图暂未加载';
       im.onload();
     });
 
@@ -127,9 +111,8 @@
         l.forEach((q, i) => i ? c.lineTo(sx(q[0]), sy(q[1])) : c.moveTo(sx(q[0]), sy(q[1])));
         c.lineWidth = w; c.strokeStyle = col; c.setLineDash(d || []); c.stroke(); c.restore();
       };
-      button.hidden = k <= .35 || (!roadPaths && !button.disabled);
-      legend.hidden = button.hidden || !showRoads || !roadPaths;
-      if (roadPaths && k > .35 && showRoads) {
+      legend.hidden = k <= .35 || !roadPaths;
+      if (roadPaths && k > .35) {
         c.save(); c.translate(sx(0), sy(0)); c.scale(z, z);
         for (const { path, name } of roadPaths) {
           const numbered = name === 'numbered', rural = name === 'rural';
@@ -397,10 +380,10 @@
     let crG = `<circle cx="${crossX.toFixed(1)}" cy="${crossY.toFixed(1)}" r="5.6" fill="${C.paper}" stroke="${C.ink}" stroke-width="2.2"/>`;
     if (!N) {
       const bx = Math.min(R - 228, crossX + 26), by0 = crossY - 12;
-      crG += `<line x1="${(crossX + 7).toFixed(1)}" y1="${crossY.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${(by0 + 18).toFixed(1)}" stroke="${C.ink}" stroke-width="1.1" opacity=".6"/>`;
-      crG += `<rect x="${bx.toFixed(1)}" y="${by0.toFixed(1)}" width="224" height="44" rx="8" fill="${C.sand}"/>`;
-      crG += T(bx + 12, by0 + 17, '◆ 约 12:30 西昌南—德昌交会', { s: 12, w: 700, f: C.red });
-      crG += T(bx + 12, by0 + 34, '以南各站北上车先走，当天难返', { s: 11, f: C.ink });
+      crG += `<line x1="${(crossX + 7).toFixed(1)}" y1="${crossY.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${(by0 + 18).toFixed(1)}" stroke="${C.ink}" stroke-width="1.1" opacity=".55"/>`;
+      crG += `<rect x="${bx.toFixed(1)}" y="${by0.toFixed(1)}" width="218" height="42" rx="3" fill="rgba(247,242,231,.94)"/>`;
+      crG += T(bx + 10, by0 + 16, '约 12:30 西昌南—德昌交会', { s: 12, w: 700, f: C.red });
+      crG += T(bx + 10, by0 + 33, '以南各站北上车先走，当天难返', { s: 11, f: C.ink });
     } else {
       crG += T(crossX + 12, crossY + 4, '约 12:30 交会 · 以南难返', { s: 10.5, w: 700, f: C.red, h: 4 });
     }

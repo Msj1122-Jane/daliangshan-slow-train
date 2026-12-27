@@ -49,9 +49,10 @@
   };
 
   /* ---------- 舞台 ---------- */
-  const stages = $$('.stage').map(el => ({ el, pin: $('.pin', el), k: el.dataset.stage, g: $('.gfx', el), li: $$('.steps li', el), up: null, n: $$('.steps li', el).length, i: -1, su: el.classList.contains('st-scrollup'), lane: el.classList.contains('st-cars') || el.classList.contains('st-marey') }));
+  const stages = $$('.stage').map(el => ({ el, pin: $('.pin', el), k: el.dataset.stage, g: $('.gfx', el), li: $$('.steps li', el), up: null, n: $$('.steps li', el).length, i: -1, su: el.classList.contains('st-scrollup'), lane: el.classList.contains('st-cars') || el.classList.contains('st-marey'), isMap: el.classList.contains('st-map') }));
   const travel = s => Math.max(1, s.el.offsetHeight - s.pin.offsetHeight);
-  const focusOf = s => s.lane ? VH * .80 : VH * .56;
+  const isLaneNow = s => s.lane || (N && s.isMap);
+  const focusOf = s => isLaneNow(s) ? VH * .80 : VH * .56;
   const stepTo = (s, i) => {
     if (s.su && s.li[i]) {
       const r = s.li[i].getBoundingClientRect();
@@ -106,9 +107,10 @@
         }
       }
       i = clamp(Math.floor(p), 0, s.n - 1);
-      // 底部阅读槽舞台：滚过焦点区进入上方画面的旧卡自动淡出，永不遮挡车厢与图表
-      if (s.lane) {
-        s.li.forEach((l, k) => l.classList.toggle('past', cs[k] < fy - Math.max(76, VH * .11)));
+      // 底部阅读槽舞台：滚过焦点区进入上方画面的旧卡立即淡出，永不遮挡地图、车厢与运行图
+      if (isLaneNow(s)) {
+        const cut = N ? Math.max(44, VH * .06) : Math.max(76, VH * .11);
+        s.li.forEach((l, k) => l.classList.toggle('past', cs[k] < fy - cut));
       }
     } else {
       p = clamp(-r.top / travel(s), 0, .9999) * s.n;
@@ -214,7 +216,7 @@
   const chapters = ['cover', ...$$('.ch').map(c => c.id), 'photos', 'i-ticket', 'notes'].map(id => $('#' + id));
   const names = {
     cover: '封面', ch0: '序幕 · 普雄清晨', ch1: '第一程 · 针眼与褶皱', ch2: '第二程 · 慢下来的车厢',
-    ch3: '第三程 · 1995 年的 12.5 元', ch4: '第四程 · 新路与旧车',
+    ch3: '第三程 · 12.5 元定价标准', ch4: '第四程 · 新路与旧车',
     ch5: '尾声 · 攀枝花南', photos: '现场胶片', 'i-ticket': '纪念车票', notes: '数据说明'
   };
   const labels = chapters.map(el => names[el.id] || ['.yf-k', '.yf-t'].map(sel =>

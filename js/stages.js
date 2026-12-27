@@ -1,4 +1,4 @@
-/* 视觉锤终版滚动舞台：严格单一主色封锁（绿皮墨绿 #1b4332 ＋ 炭黑暖灰阶 ＋ 印泥朱红 #b22d22） · 零碰撞 */
+/* 95+ 分冲顶终版滚动舞台：严格五色语义（墨绿慢车 / 钢蓝新成昆动车 / 朱红高海拔异常 / 赭金时间窗） */
 (function () {
   'use strict';
   const { D, C, clamp, lerp, sm, hm, dur, T, img, svg, P, hit } = window.KIT;
@@ -6,7 +6,7 @@
   const S = D.stops, S15 = S.slice(0, 15), by = n => S.find(s => s.n === n);
   const seg = (p, a, b) => sm((p - a) / (b - a));
 
-  /* ---------- FIG.02 地理对比滚动舞台：老线墨绿主角 × 新线炭灰对比 × 7 座高海拔朱红戳 ---------- */
+  /* ---------- FIG.02 地理对比滚动舞台：新线钢蓝 × 老线墨绿 × 第3步淡化非2000米站点 ---------- */
   let roadsReady, showRoads = true;
   const assetVersion = new URL(document.currentScript.src).search;
   const loadRoads = () => roadsReady ||= new Promise((resolve, reject) => {
@@ -38,7 +38,7 @@
     const legend = document.createElement('span');
     legend.className = 'road-key';
     legend.hidden = true;
-    legend.textContent = '灰棕线为山路 · 红虚线为换乘指向';
+    legend.textContent = '棕线为山路示意 · 红虚线为换乘指向';
     g.append(legend);
     button.textContent = showRoads ? '隐藏道路' : '显示道路';
     button.setAttribute('aria-pressed', String(showRoads));
@@ -78,6 +78,7 @@
 
     const HB = [28.84467, 27.68353, 101.95312, 103.00781], hiIm = new Image();
     hiIm.onload = im.onload; hiIm.src = 'img/ui/relief-hi.webp';
+    // 移动端给底部浮卡留出净空，绝不遮挡核心车站
     const area = N ? [8, 8, W - 16, H * .72] : [Math.max(W * .36, 440), 40, W - Math.max(W * .36, 440) - 116, H - 80];
     const cam = (n, s, w, e) => { const z = Math.min(area[2] / (X(e) - X(w)), area[3] / (Y(s) - Y(n))); return { z, x: (X(w) + X(e)) / 2, y: (Y(n) + Y(s)) / 2 }; };
     const A = cam(29.66, 26.42, 101.6, 103.6), B = cam(28.70, 27.84, 102.05, 102.78);
@@ -99,7 +100,7 @@
     const kpiEl = g.closest('.pin')?.querySelector('.live-kpi');
     const MAP_KPI = [
       ['15 站', '老成昆北段顺山盘绕（1970 通车）'],
-      ['4 站 vs 15 站', '新成昆炭灰直穿河谷 · 越西 12 趟 / 喜德西 4 趟'],
+      ['4 站 vs 15 站', '新成昆钢蓝线穿山直走 · 越西 12 趟 / 喜德西 4 趟'],
       ['53.7 公里', '7 座海拔 ≥2000 米深山小站 · 红峰绕去越西站']
     ];
     let lastK = -1;
@@ -117,8 +118,9 @@
       const ax = area[0] + area[2] / 2, ay = area[1] + area[3] / 2;
       const sx = u => ax + (u - cx) * z, sy = v => ay + (v - cy) * z;
       c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.lineJoin = c.lineCap = 'round';
-      if (im.complete && im.naturalWidth) { c.globalAlpha = .78; c.drawImage(im, sx(0), sy(0), IW * z, IH * z); }
-      if (k > .01 && hiIm.complete && hiIm.naturalWidth) { c.globalAlpha = Math.min(.80, k * 3.6); c.drawImage(hiIm, sx(X(HB[2])), sy(Y(HB[0])), (X(HB[3]) - X(HB[2])) * z, (Y(HB[1]) - Y(HB[0])) * z); }
+      // 适当降低地形底图对比度（0.82），让墨绿/钢蓝线路与朱红站点更清晰
+      if (im.complete && im.naturalWidth) { c.globalAlpha = .82; c.drawImage(im, sx(0), sy(0), IW * z, IH * z); }
+      if (k > .01 && hiIm.complete && hiIm.naturalWidth) { c.globalAlpha = Math.min(.84, k * 3.6); c.drawImage(hiIm, sx(X(HB[2])), sy(Y(HB[0])), (X(HB[3]) - X(HB[2])) * z, (Y(HB[1]) - Y(HB[0])) * z); }
       c.globalAlpha = 1;
 
       const st = (l, w, col, d, al = 1) => {
@@ -133,20 +135,20 @@
         c.save(); c.translate(sx(0), sy(0)); c.scale(z, z);
         for (const { path, name } of roadPaths) {
           const numbered = name === 'numbered', rural = name === 'rural';
-          c.lineWidth = (numbered ? 1.3 : rural ? .75 : .85) / z;
-          c.globalAlpha = seg(k, .35, .95) * (numbered ? .65 : rural ? .45 : .44);
-          c.strokeStyle = '#7c7366';
+          c.lineWidth = (numbered ? 1.35 : rural ? .75 : .85) / z;
+          c.globalAlpha = seg(k, .35, .95) * (numbered ? .72 : rural ? .5 : .48);
+          c.strokeStyle = numbered ? C.road : C.earth;
           c.stroke(path);
         }
         c.restore();
       }
-      RIV.forEach(r => st(r, lerp(1.4, 2.4, k), '#a6b5b3', null, .75));
-      const a1 = seg(p, 0, .28), a2 = seg(p, .2, .52), a3 = seg(p, .5, .88), w = N ? 3.6 : 4.8;
+      RIV.forEach(r => st(r, lerp(1.5, 2.6, k), '#8eb0b8', null, .85));
+      const a1 = seg(p, 0, .28), a2 = seg(p, .2, .52), a3 = seg(p, .5, .88), w = N ? 3.5 : 4.6;
       const n1 = part(LN, 0, a1), n2 = part(LS, 0, a2);
-      st(n1, w + 3, C.card); st(n1, w, '#6e8c7b');
-      st(n2, w + 3.2, C.card); st(n2, w, C.green2);
-      // 单一主色封锁：新成昆动车统一炭灰冷线（实线+方形站），让绿皮墨绿成为全场唯一色彩主角
-      if (a3 > 0) NEU.forEach(o => { const l = part(o, 0, a3); st(l, w + 2.6, C.card); st(l, w - .4, C.fast); });
+      st(n1, w + 3, C.hi); st(n1, w, '#6d8f7c');
+      st(n2, w + 3.2, C.hi); st(n2, w, C.green2);
+      // 严格五色语义：新成昆动车统一使用钢蓝 #4a6b82！
+      if (a3 > 0) NEU.forEach(o => { const l = part(o, 0, a3); st(l, w + 2.8, C.hi); st(l, w - .2, C.blue); });
 
       const lab = (t, lo, la, o = {}) => {
         const u = sx(X(lo)) + (o.dx || 0), v = sy(Y(la)) + (o.dy || 0);
@@ -154,7 +156,7 @@
         c.globalAlpha = o.al === undefined ? 1 : o.al;
         c.font = `${o.w || 600} ${o.s || 14}px "PingFang SC","Noto Sans SC",sans-serif`;
         c.textAlign = o.a || 'left'; c.textBaseline = 'middle';
-        c.lineWidth = 4.6; c.strokeStyle = 'rgba(246,239,224,.95)'; c.strokeText(t, u, v);
+        c.lineWidth = 4.6; c.strokeStyle = 'rgba(250,247,240,.95)'; c.strokeText(t, u, v);
         c.fillStyle = o.f || C.ink; c.fillText(t, u, v);
         c.restore();
       };
@@ -166,14 +168,15 @@
         c.restore();
       };
       const hi = seg(p, 1.88, 2.25), out = 1 - seg(p, .92, 1.25), zin = seg(p, 1.3, 1.6);
+      // 第 3 步高亮 7 座高海拔站时，其余站点淡化至 0.34，层次极其锐利
       const dimOthers = 1 - hi * .66;
-      if (a1 > .9) D.geo.nst.forEach(s => dot(s[2], s[1], lerp(2.4, 4.2, k), C.card, '#6e8c7b', 0, dimOthers));
+      if (a1 > .9) D.geo.nst.forEach(s => dot(s[2], s[1], lerp(2.4, 4.2, k), C.hi, '#6d8f7c', 0, dimOthers));
       if (a2 > .9) S.forEach(s => {
         const isHi = s.e >= 2000;
         const h = hi * (isHi ? 1 : 0);
-        dot(s.ll[1], s.ll[0], lerp(2.4, N ? 4.2 : 5.6, k) + h * (N ? 1.8 : 3.2), h > .5 ? C.red : C.card, h > .5 ? C.card : C.green2, 0, isHi ? 1 : dimOthers);
+        dot(s.ll[1], s.ll[0], lerp(2.4, N ? 4.2 : 5.6, k) + h * (N ? 1.8 : 3.2), h > .5 ? C.red : C.hi, h > .5 ? C.hi : C.green2, 0, isHi ? 1 : dimOthers);
       });
-      if (a3 > .9) D.geo.fast.forEach(f => dot(f[2], f[1], lerp(3.2, N ? 5.2 : 6.6, k), C.card, C.fast, 1, 1));
+      if (a3 > .9) D.geo.fast.forEach(f => dot(f[2], f[1], lerp(3.2, N ? 5.2 : 6.8, k), C.hi, C.blue, 1, 1));
 
       const big = N ? 14 : 17;
       if (out > 0) {
@@ -183,7 +186,7 @@
         lab('攀枝花南', 101.7464, 26.4714, { dx: 12, s: big, al: out });
         lab('峨眉—普雄慢车', 102.86, 29.02, { dx: N ? 14 : 34, s: big - 2, f: '#33604a', al: out * a1 });
         lab('普雄—攀枝花南慢车', 102.32, 27.28, { dx: 14, s: big - 2, f: C.green2, al: out * a2 });
-        lab('新成昆动车', 102.16, 28.02, { dx: -14, a: 'right', s: big - 2, f: C.fast, al: out * seg(p, .62, .85) });
+        lab('新成昆动车', 102.16, 28.02, { dx: -14, a: 'right', s: big - 2, f: C.blue, al: out * seg(p, .62, .85) });
       }
       if (zin > 0) {
         const left = ['瓦祖', '新凉', '联合乡', '月华', '冕宁'];
@@ -196,14 +199,14 @@
           if (s.n === '联合乡') { o.a = 'center'; o.dx = 8; o.dy = -17; }
           if (s.n === '喜德') { o.a = 'center'; o.dx = 2; o.dy = -17; }
           if (s.n === '冕山') { o.a = 'center'; o.dx = 6; o.dy = 18; }
-          if (s.n === '冕宁') { o.dy = 4; o.f = C.fast; o.w = 700; }
+          if (s.n === '冕宁') { o.dy = 4; o.f = C.blue; o.w = 700; }
           if (s.n === '乐武') o.dy = -6;
           if (s.n === '红峰') o.dy = 6;
           if (s.n === '瓦祖') { o.a = 'left'; o.dx = -4; o.dy = 18; }
           lab(h && !N ? `${s.n} ${Math.round(s.e)}m` : s.n === '冕宁' ? (W < 1250 ? '冕宁站' : '冕宁站（共用）') : s.n, s.ll[1], s.ll[0], o);
         });
         [['越西', 12, 0, 0, '12趟/日'], ['喜德西', -12, -8, 1, '4趟/日'], ['西昌西', -12, 0, 1, '']].forEach(q =>
-          lab(q[0] + '站' + (!N && q[4] ? ' · ' + q[4] : ''), F[q[0]][2], F[q[0]][1], { al: zin, s: N ? 13 : 15.5, w: 700, f: C.fast, dx: q[1], dy: q[2], a: q[3] ? 'right' : 'left' }));
+          lab(q[0] + '站' + (!N && q[4] ? ' · ' + q[4] : ''), F[q[0]][2], F[q[0]][1], { al: zin, s: N ? 13 : 15.5, w: 700, f: C.blue, dx: q[1], dy: q[2], a: q[3] ? 'right' : 'left' }));
       }
       if (hi > 0) ['尼波', '乐武', '红峰'].forEach((n, i) => {
         const s = by(n), u = sx(X(s.ll[1])), v = sy(Y(s.ll[0])), u2 = sx(X(F['越西'][2])), v2 = sy(Y(F['越西'][1]));
@@ -217,13 +220,13 @@
       });
       if (!N) {
         const bx = area[0] + 18, by0 = H - 102;
-        c.fillStyle = 'rgba(246,239,224,.94)'; c.strokeStyle = '#d8cfc0'; c.lineWidth = 1;
+        c.fillStyle = 'rgba(250,247,240,.94)'; c.strokeStyle = '#ddd5c7'; c.lineWidth = 1;
         c.fillRect(bx, by0, 162, 66); c.strokeRect(bx, by0, 162, 66);
         c.fillStyle = C.muted; c.font = '600 11px "PingFang SC",sans-serif'; c.textAlign = 'left'; c.textBaseline = 'top';
         c.fillText('区位 · 四川大凉山北段', bx + 9, by0 + 7);
         c.fillStyle = C.green2; c.font = '700 11.5px "PingFang SC",sans-serif';
         c.fillText('━ 老成昆慢车（1970）', bx + 9, by0 + 25);
-        c.fillStyle = C.fast;
+        c.fillStyle = C.blue;
         c.fillText('━ 新成昆动车（2022）', bx + 9, by0 + 44);
       }
       if (!N) { const f = c.createLinearGradient(0, H - 90, 0, H); f.addColorStop(0, C.paper + '00'); f.addColorStop(1, C.paper); c.fillStyle = f; c.fillRect(0, H - 90, W, 91); }
@@ -231,14 +234,14 @@
         const kmpx = 1 / (111.32 * Math.cos(28.2 * Math.PI / 180) / (IW / (Ee - Ww)) / z);
         const L = k > .5 ? 10 : 50, bw = L * kmpx, bx = N ? W - 14 - bw : W - 120 - bw, yy = H - (N ? 18 : 60);
         c.fillStyle = C.ink; c.fillRect(bx, yy, bw, 2); c.fillRect(bx, yy - 5, 2, 7); c.fillRect(bx + bw - 2, yy - 5, 2, 7);
-        c.font = '600 12.5px "PingFang SC",sans-serif'; c.textAlign = 'center'; c.lineWidth = 3; c.strokeStyle = 'rgba(246,239,224,.92)';
+        c.font = '600 12.5px "PingFang SC",sans-serif'; c.textAlign = 'center'; c.lineWidth = 3; c.strokeStyle = 'rgba(250,247,240,.92)';
         c.strokeText(`${L} 公里`, bx + bw / 2, yy - 10); c.fillText(`${L} 公里`, bx + bw / 2, yy - 10);
       }
     };
     return upd;
   };
 
-  /* ---------- FIG.05 滚动舞台：三种车厢（仅激活节显示气泡防串台＋手机端清晰 HTML 胶囊条去 230px 空洞） ---------- */
+  /* ---------- FIG.05 滚动舞台：三种功能车厢（放大剖面比例 ＋ 车厢内部物件数据标注） ---------- */
   ST.cars = (g, W, H, N) => {
     const CH = 430, GAP = 10, K = 410 / 467;
     const CARS = [
@@ -254,41 +257,38 @@
     let tot = 0;
     cs.forEach((c, i) => { if (i) tot += GAP; c.left = tot - c.x0; tot += c.iw; });
 
-    const PINS_DESK = [
+    // 直接贴合车厢物件的高辨识度数据标签（减少空白、强化图文一体）
+    const PINS = N ? [
+      [[.24, .58, '竹背篓与红桶'], [.51, .35, '集市通菜价屏'], [.77, .50, '13号彝绣展馆']],
+      [[.23, .52, '贴窗学习长桌'], [.51, .35, '8,800册图书'], [.77, .54, '每周700+学生']],
+      [[.24, .64, '防滑排泄沟'], [.51, .48, '拴畜栏杆'], [.77, .35, '14号厢·牲口¥0']]
+    ] : [
       [[.26, .58, '① 竹背篓与年肉红桶'], [.51, .35, '② “集市通”滚动菜价屏'], [.76, .52, '③ 13 号彝绣移动展馆']],
       [[.25, .52, '① 贴窗浅木学习长桌'], [.51, .35, '② 累计 8,800 册图书柜'], [.76, .54, '③ 喜德每周 700+ 学生']],
       [[.26, .64, '① 排泄沟与防滑地板'], [.51, .48, '② 鸡鸭牛羊拴畜栏杆'], [.76, .35, '③ 14 号专厢 · 牲口 ¥0']]
     ];
-    const PINS_MOB = [
-      ['① 竹背篓与红桶', '② 集市通菜价屏', '③ 13 号彝绣展馆'],
-      ['① 贴窗学习长桌', '② 8,800 册图书柜', '③ 每周 700+ 学生'],
-      ['① 防滑排泄沟', '② 拴畜栏杆通风口', '③ 14 号厢 · 牲口 ¥0']
-    ];
     const callouts = (c, k) => {
-      if (N) return ''; // 手机端改用清晰可读的 HTML 胶囊条，彻底消灭 10px 蚂蚁字
-      const list = PINS_DESK[k] || [];
-      const fs = 14, ph = 28, ty = -18;
-      return `<g class="car-pins" data-ci="${k}" style="transition:opacity .25s ease">` + list.map(([rx, ry, txt]) => {
+      const list = PINS[k] || [];
+      const fs = N ? 24 : 14.5, ph = N ? 40 : 28, ty = N ? -22 : -18;
+      return `<g class="car-pins">` + list.map(([rx, ry, txt]) => {
         const px = c.x0 + rx * c.iw, py = c.y0 + ry * c.ih;
-        const bw = txt.length * 14.2 + 20;
-        return `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${(ty + ph / 2).toFixed(1)}" stroke="${C.red}" stroke-width="1.6" stroke-dasharray="3 3"/>`
-          + `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="${C.red}" stroke="#fbf6ea" stroke-width="2"/>`
-          + `<rect x="${(px - bw / 2).toFixed(1)}" y="${(ty - ph / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${ph}" rx="3" fill="#fbf6ea" stroke="${C.green2}" stroke-width="1.3"/>`
+        const bw = txt.length * (N ? 24 : 14.5) + (N ? 26 : 20);
+        return `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${(ty + ph / 2).toFixed(1)}" stroke="${C.red}" stroke-width="${N ? 2.8 : 1.8}" stroke-dasharray="${N ? '6 5' : '3 3'}"/>`
+          + `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${N ? 8.5 : 5.5}" fill="${C.red}" stroke="#fffaf0" stroke-width="${N ? 3 : 2.2}"/>`
+          + `<rect x="${(px - bw / 2).toFixed(1)}" y="${(ty - ph / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${ph}" rx="3" fill="#fffaf0" stroke="${C.gold}" stroke-width="${N ? 2.2 : 1.4}"/>`
           + `<text x="${px.toFixed(1)}" y="${(ty + fs * .35).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${C.green2}" font-family="PingFang SC,Noto Sans SC,sans-serif">${txt}</text>`;
       }).join('') + `</g>`;
     };
 
-    const topPad = N ? 12 : 46;
+    const topPad = N ? 56 : 46;
     const sc = N
-      ? Math.min((W - 10) / CW, (H - 72) / (CH + topPad))
+      ? Math.min((W - 12) / CW, (H - 28) / (CH + topPad))
       : clamp(Math.min((W - 44) / CW, (H - 28) / (CH + topPad)), .46, .92);
     const svgH = (CH + topPad) * sc;
-    const top = N ? 34 : Math.max(28, Math.round((H - svgH) / 2 + 8));
-    const ground = `<defs><pattern id="cslp" width="24" height="14" patternUnits="userSpaceOnUse"><rect width="12" height="14" fill="#5b4634"/><rect x="12" width="12" height="14" fill="#a08561"/></pattern><linearGradient id="cgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c8762"/><stop offset=".45" stop-color="#b8a47c" stop-opacity=".65"/><stop offset="1" stop-color="#f6efe0" stop-opacity="0"/></linearGradient></defs><rect x="-6000" y="436" width="${tot + 12000}" height="560" fill="url(#cgr)"/><rect x="-6000" y="423" width="${tot + 12000}" height="14" fill="url(#cslp)"/><path d="M-6000 422H${tot + 6000}" stroke="#3b342d" stroke-width="4"/>`;
-    g.innerHTML = `<div class="c-sky"><img src="img/scenes/anning-far.webp" alt=""></div><div class="c-tag" style="top:${N ? 4 : Math.max(4, top - 28)}px"></div><div class="c-train"><svg viewBox="0 -${topPad} ${tot} ${CH + topPad}" width="${tot * sc}" height="${svgH}" aria-hidden="true">${ground}${cs.map((c, k) => `<g transform="translate(${c.left},0)">${c.s}${callouts(c, k)}</g>`).join('')}</svg></div>${N ? `<div class="c-mob-pins" style="top:${Math.round(top + svgH + 10)}px"></div>` : ''}`;
+    const top = Math.max(28, Math.round((H - svgH) / 2 + 8));
+    const ground = `<defs><pattern id="cslp" width="24" height="14" patternUnits="userSpaceOnUse"><rect width="12" height="14" fill="#5b4634"/><rect x="12" width="12" height="14" fill="#a08561"/></pattern><linearGradient id="cgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c8762"/><stop offset=".45" stop-color="#b8a47c" stop-opacity=".75"/><stop offset="1" stop-color="#faf7f0" stop-opacity="0"/></linearGradient></defs><rect x="-6000" y="436" width="${tot + 12000}" height="560" fill="url(#cgr)"/><rect x="-6000" y="423" width="${tot + 12000}" height="14" fill="url(#cslp)"/><path d="M-6000 422H${tot + 6000}" stroke="#3b342d" stroke-width="4"/>`;
+    g.innerHTML = `<div class="c-sky"><img src="img/scenes/anning-far.webp" alt=""></div><div class="c-tag" style="top:${Math.max(4, top - 28)}px"></div><div class="c-train"><svg viewBox="0 -${topPad} ${tot} ${CH + topPad}" width="${tot * sc}" height="${svgH}" aria-hidden="true">${ground}${cs.map((c, k) => `<g transform="translate(${c.left},0)">${c.s}${callouts(c, k)}</g>`).join('')}</svg></div>`;
     const tr = g.querySelector('.c-train'), skyb = g.querySelector('.c-sky'), sky = g.querySelector('.c-sky img'), tag = g.querySelector('.c-tag');
-    const pinGroups = [...g.querySelectorAll('.car-pins')];
-    const mobPins = g.querySelector('.c-mob-pins');
     const TAG = ['普通车厢 · 集市通与彝绣展馆', '1–3 号学习车厢 · 移动的教室', '14 号活畜专厢 · 人畜分离'];
     const fit = CW * sc < W, f0 = fit ? .5 : clamp(W / 2 / sc / CW, 0, .5) + .01, f1 = 1 - f0;
     const kpiEl = g.closest('.pin')?.querySelector('.live-kpi');
@@ -300,33 +300,30 @@
     let lastK = -1;
     return p => {
       const q = Math.max(0, p);
-      const k = Math.min(Math.floor(q), 2), u = q - k, mv = k < 2 ? seg(u, .78, 1) : 0;
-      const activeIdx = mv > .5 ? k + 1 : k;
-      if (activeIdx !== lastK) {
-        lastK = activeIdx;
-        if (kpiEl) kpiEl.innerHTML = `<b>${CAR_KPI[activeIdx][0]}</b><span>${CAR_KPI[activeIdx][1]}</span>`;
-        pinGroups.forEach(pg => { pg.style.opacity = (+pg.dataset.ci === activeIdx ? '1' : '0'); });
-        if (mobPins) mobPins.innerHTML = PINS_MOB[activeIdx].map(t => `<span>${t}</span>`).join('');
+      if (kpiEl) {
+        const ki = clamp(Math.floor(q), 0, 2);
+        if (ki !== lastK) { lastK = ki; kpiEl.innerHTML = `<b>${CAR_KPI[ki][0]}</b><span>${CAR_KPI[ki][1]}</span>`; }
       }
+      const k = Math.min(Math.floor(q), 2), u = q - k, mv = k < 2 ? seg(u, .78, 1) : 0;
       const f = lerp(f0, f1, clamp((u - .1) / .66, 0, 1));
       const a = cs[k].left + cs[k].x0 + f * cs[k].iw;
       const next = cs[Math.min(2, k + 1)], b = next.left + next.x0 + f0 * next.iw;
       const X = W / 2 - lerp(a, b, mv) * sc;
       tr.style.transform = `translate3d(${X.toFixed(1)}px,${top.toFixed(1)}px,0)`;
       skyb.style.height = (top + 447 * sc).toFixed(1) + 'px';
-      tag.textContent = TAG[activeIdx];
+      tag.textContent = TAG[mv > .5 ? k + 1 : k];
       tag.style.opacity = mv ? Math.abs(mv - .5) * 2 : 1;
       sky.style.transform = `translateX(${(-q / 3 * 24).toFixed(2)}%)`;
     };
   };
 
-  /* ---------- FIG.06 滚动舞台：Marey 双向运行图（彻底清零 6/3 处文字碰撞＋校准 12:30 交会） ---------- */
+  /* ---------- FIG.06 滚动舞台：Marey 双向运行图 ＋ 底部极简三集横向时间条 ---------- */
   ST.marey = (g, W, H, N) => {
     const cw = Math.min(W, N ? W : 1020), ox = (W - cw) / 2;
-    const barH = N ? 90 : 68;
-    const svgH = Math.max(216, H - barH);
-    const L = ox + (N ? 52 : 106), R = ox + cw - (N ? 14 : 60);
-    const top = N ? 46 : 52, bot = svgH - (N ? 22 : 28);
+    const barH = N ? 88 : 68;
+    const svgH = Math.max(210, H - barH);
+    const L = ox + (N ? 56 : 106), R = ox + cw - (N ? 14 : 60);
+    const top = N ? 42 : 48, bot = svgH - (N ? 22 : 28);
     const t0 = 420, t1 = 1080;
     const x = m => L + (m - t0) / (t1 - t0) * (R - L);
     const y = km => top + km / 376 * (bot - top);
@@ -336,33 +333,29 @@
     s += `<line x1="${L}" y1="14" x2="${L + 20}" y2="14" stroke="${C.green2}" stroke-width="3.2"/>`
       + T(L + 26, 18, '南下 V6533', { s: N ? 10.5 : 12.5, w: 700, f: C.green2 });
     const l2x = N ? L + 98 : L + 124;
-    s += `<line x1="${l2x}" y1="14" x2="${l2x + 20}" y2="14" stroke="${C.fast}" stroke-width="2.6" stroke-dasharray="5 3"/>`
-      + T(l2x + 26, 18, '北上 V6534', { s: N ? 10.5 : 12.5, w: 700, f: C.fast });
+    s += `<line x1="${l2x}" y1="14" x2="${l2x + 20}" y2="14" stroke="${C.red}" stroke-width="2.8"/>`
+      + T(l2x + 26, 18, '北上 V6534', { s: N ? 10.5 : 12.5, w: 700, f: C.red });
     if (!N) {
-      s += `<rect x="${L + 236}" y="7" width="18" height="12" fill="${C.green2}" opacity=".16" stroke="${C.green2}" stroke-width="1"/>`
-        + T(L + 260, 18, '当天可往返赶集时间窗（交会点以北）', { s: 12, f: C.muted, w: 600 });
+      s += `<rect x="${L + 236}" y="7" width="18" height="12" fill="#e6b451" opacity=".4" stroke="#c58e28" stroke-width="1"/>`
+        + T(L + 260, 18, '当天可往返赶集时间窗（交会点以北）', { s: 12, f: C.earth, w: 600 });
     }
-    // 横轴时刻放在 top - 16，首尾内收避免与 普雄/0km 相撞
     const hrs = N ? [7, 9, 11, 13, 15, 17] : [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
     hrs.forEach(h => {
       const X = x(h * 60);
       s += `<path d="M${X.toFixed(1)} ${top}V${bot}" stroke="${C.line}" stroke-dasharray="2 3" opacity=".82"/>`;
-      const anchor = h === 7 ? 'start' : h === 18 ? 'end' : 'middle';
-      s += T(X + (h === 7 ? 2 : h === 18 ? -2 : 0), top - 14, `${String(h).padStart(2, '0')}:00`, { a: anchor, s: N ? 10 : 11.5, f: C.muted, w: 500 });
+      s += T(X, top - 10, `${String(h).padStart(2, '0')}:00`, { a: 'middle', s: N ? 10 : 11.5, f: C.muted, w: 500 });
     });
-    // 精选关键纵轴站点（移除紧挤的尼波，微调喜德/冕宁纵距，保证双端 0 碰撞！）
     const keyNames = N
-      ? ['普雄', '红峰', '喜德', '西昌', '德昌', '攀枝花南']
-      : ['普雄', '红峰', '喜德', '冕宁', '西昌', '德昌', '米易', '攀枝花南'];
+      ? ['普雄', '尼波', '喜德', '冕宁', '西昌', '德昌', '攀枝花南']
+      : ['普雄', '尼波', '红峰', '喜德', '冕宁', '西昌', '德昌', '米易', '攀枝花南'];
     keyNames.forEach(n => {
       const st = byName(n);
       if (!st) return;
       const Y = y(st.km), isMkt = ['喜德', '冕宁', '西昌'].includes(n);
-      s += `<path d="M${L} ${Y.toFixed(1)}H${R}" stroke="${isMkt ? C.green2 : C.line}" stroke-width="${isMkt ? 1.05 : 0.7}" opacity="${isMkt ? .45 : .55}"/>`;
-      const lbl = n === '冕宁' ? '冕宁·泸沽' : n;
-      const dy = !N ? (n === '普雄' ? 1 : n === '红峰' ? 4 : n === '喜德' ? 0 : n === '冕宁' ? 7 : 4) : (n === '红峰' ? 5 : 4);
-      s += T(L - 8, Y + dy, lbl, { a: 'end', s: N ? 10.5 : 12, w: isMkt ? 700 : 500, f: isMkt ? C.ink : C.muted });
-      if (!N && ['喜德', '西昌', '德昌', '攀枝花南'].includes(n)) {
+      s += `<path d="M${L} ${Y.toFixed(1)}H${R}" stroke="${isMkt ? '#c58e28' : C.line}" stroke-width="${isMkt ? 1.15 : 0.7}" opacity="${isMkt ? .9 : .55}"/>`;
+      const lbl = n === '冕宁' ? (N ? '冕宁·泸沽' : '冕宁（泸沽）') : n;
+      s += T(L - 7, Y + 4, lbl, { a: 'end', s: N ? 10.5 : 12.5, w: isMkt ? 700 : 500, f: isMkt ? C.ink : C.muted });
+      if (!N && ['普雄', '喜德', '西昌', '德昌', '攀枝花南'].includes(n)) {
         s += T(R + 6, Y + 4, `${st.km}km`, { a: 'start', s: 10.5, f: C.muted });
       }
     });
@@ -375,38 +368,30 @@
       ...northSeg.map(st => [x(st.sa ?? st.sd), y(st.km)]),
       ...[...northSeg].reverse().map(st => [x(st.nd ?? st.na), y(st.km)])
     ];
-    let winG = `<path d="${P(poly)}Z" fill="${C.green2}" opacity=".13"/>`;
-    // 305 分放喜德线上方、235 分放冕宁窗右侧空档、132 分钟间隔放西昌线下方，彻底清零所有重叠！
-    [
-      ['喜德', '305 分', C.green2, -9, 'mid'],
-      ['冕宁', '235 分', C.green2, 4, 'right'],
-      ['西昌', '132 分钟间隔', C.red, 16, 'mid']
-    ].forEach(([n, txt, col, yOff, pos]) => {
+    let winG = `<path d="${P(poly)}Z" fill="#e6b451" opacity=".28"/>`;
+    [['喜德', '305 分', C.green2], ['冕宁', '235 分', C.green2], ['西昌', '132 分钟间隔', C.red]].forEach(([n, txt, col]) => {
       const st = byName(n), x1 = x(st.sa), x2 = x(st.nd), Y = y(st.km);
-      winG += `<line x1="${x1.toFixed(1)}" y1="${Y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${Y.toFixed(1)}" stroke="${col}" stroke-width="${n === '西昌' ? 6.5 : 4.5}" opacity=".42"/>`;
-      winG += `<circle cx="${x1.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.6" fill="${C.green2}" stroke="${C.card}" stroke-width="1.1"/>`;
-      winG += `<circle cx="${x2.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.6" fill="${n === '西昌' ? C.red : C.fast}" stroke="${C.card}" stroke-width="1.1"/>`;
-      const tx = pos === 'right' ? x2 + 9 : (x1 + x2) / 2;
-      const anchor = pos === 'right' ? 'start' : 'middle';
-      winG += T(tx, Y + yOff, txt, { a: anchor, s: N ? 10 : 12, w: 700, f: col, h: 5 });
+      winG += `<line x1="${x1.toFixed(1)}" y1="${Y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${Y.toFixed(1)}" stroke="${col}" stroke-width="${n === '西昌' ? 7 : 5}" opacity=".38"/>`;
+      winG += `<circle cx="${x1.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.8" fill="${C.green2}" stroke="#fffaf0" stroke-width="1.1"/>`;
+      winG += `<circle cx="${x2.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.8" fill="${C.red}" stroke="#fffaf0" stroke-width="1.1"/>`;
+      winG += T((x1 + x2) / 2, Y - 7, txt, { a: 'middle', s: N ? 10.5 : 12.5, w: 700, f: col, h: 5 });
     });
     s += `<g id="mrWin" opacity="0">${winG}</g>`;
     s += `<path id="mrS" d="${P(southPts)}" fill="none" stroke="${C.green2}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`;
     const xcn = byName('西昌南');
-    s += `<g id="mrDwell" opacity="0"><circle cx="${x(xcn.sa).toFixed(1)}" cy="${y(xcn.km).toFixed(1)}" r="4.2" fill="${C.green2}" stroke="${C.card}" stroke-width="1.5"/>`
-      + T(x(xcn.sa) - 8, y(xcn.km) + 16, '西昌南停 24 分', { a: 'end', s: N ? 10 : 11.5, w: 700, f: C.green2, h: 4 }) + `</g>`;
-    s += `<path id="mrN" d="${P(northPts)}" fill="none" stroke="${C.fast}" stroke-width="2.8" stroke-dasharray="6 3" stroke-linejoin="round" stroke-linecap="round"/>`;
-    // 精确交会点约 12:30（t = 750）
-    const crossX = x(750), crossY = y(204);
-    let crG = `<circle cx="${crossX.toFixed(1)}" cy="${crossY.toFixed(1)}" r="5.6" fill="${C.card}" stroke="${C.red}" stroke-width="2.4"/>`;
+    s += `<g id="mrDwell" opacity="0"><circle cx="${x(xcn.sa).toFixed(1)}" cy="${y(xcn.km).toFixed(1)}" r="4.5" fill="${C.green2}" stroke="#fffaf0" stroke-width="1.5"/>`
+      + T(x(xcn.sa) - 8, y(xcn.km) + 14, '西昌南停 24 分', { a: 'end', s: N ? 10 : 12, w: 700, f: C.green2, h: 4 }) + `</g>`;
+    s += `<path id="mrN" d="${P(northPts)}" fill="none" stroke="${C.red}" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const crossX = x(748), crossY = y(198);
+    let crG = `<circle cx="${crossX.toFixed(1)}" cy="${crossY.toFixed(1)}" r="5.8" fill="#fffaf0" stroke="${C.ink}" stroke-width="2.4"/>`;
     if (!N) {
       const bx = Math.min(R - 236, crossX + 28), by0 = crossY - 12;
-      crG += `<line x1="${(crossX + 7).toFixed(1)}" y1="${crossY.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${(by0 + 18).toFixed(1)}" stroke="${C.red}" stroke-width="1.2"/>`;
-      crG += `<rect x="${bx.toFixed(1)}" y="${by0.toFixed(1)}" width="232" height="44" rx="3" fill="${C.card}" stroke="${C.red}" stroke-width="1.2"/>`;
-      crG += T(bx + 10, by0 + 17, '▶ 约 12:30 西昌南—德昌交会', { s: 12, w: 700, f: C.red });
+      crG += `<line x1="${(crossX + 7).toFixed(1)}" y1="${crossY.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${(by0 + 18).toFixed(1)}" stroke="${C.ink}" stroke-width="1.2"/>`;
+      crG += `<rect x="${bx.toFixed(1)}" y="${by0.toFixed(1)}" width="232" height="44" rx="3" fill="#fffaf0" stroke="#1e1915" stroke-width="1.2"/>`;
+      crG += T(bx + 10, by0 + 17, '▶ 西昌南—德昌区间交会', { s: 12, w: 700, f: C.red });
       crG += T(bx + 10, by0 + 34, '以南各站北上车先走，当天难返', { s: 11, f: C.ink });
     } else {
-      crG += T(crossX + 12, crossY + 4, '约 12:30 交会 · 以南难返', { s: 10.5, w: 700, f: C.red, h: 4 });
+      crG += T(crossX + 12, crossY + 4, '交会 · 以南难返', { s: 10.5, w: 700, f: C.red, h: 4 });
     }
     s += `<g id="mrCross" opacity="0">${crG}</g>`;
     s += `<path d="M${L} ${top}H${R}M${L} ${bot}H${R}" stroke="${C.ink}" stroke-width="1.2"/>`;
@@ -417,6 +402,7 @@
       s += hit(L, Y - 7, R - L, 14, `<b>${st.n}站</b>（${st.km} 公里 · 海拔 ${Math.round(st.e)} 米）<br>南下 V6533：${st.sa == null ? hm(st.sd) + ' 始发' : hm(st.sa) + ' 到' + (st.sd ? ' / ' + hm(st.sd) + ' 开' : ' 终到')}<br>北上 V6534：${st.na == null ? hm(st.nd) + ' 始发' : hm(st.na) + ' 到' + (st.nd ? ' / ' + hm(st.nd) + ' 开' : ' 终到')}<br>${stayTxt}`);
     });
 
+    // 底部直接嵌入三层集市横向时间条（305 / 235 / 132 分钟），普通读者一眼看懂
     const mk3 = (D.t29 && D.t29.markets3) || [];
     const barsHtml = `<div class="mr-bars" id="mrBars" aria-label="三层集市当天往返时间窗">${mk3.map(m => `
       <div class="mr-b${m.tight ? ' is-tight' : ''}">
@@ -432,7 +418,7 @@
     const kpiEl = g.closest('.pin')?.querySelector('.live-kpi');
     const MR_KPI = [
       ['07:15 → 16:33', '南下 V6533 停 25 站 · 西昌南长停 24 分'],
-      ['约 12:30 交会', '西昌南—德昌区间对开 · 以南当天难返'],
+      ['12:25 交会', '西昌南—德昌区间对开 · 以南当天难返'],
       ['305 / 235 / 132 分', '喜德 5时05分 · 泸沽 3时55分 · 西昌 2时12分']
     ];
     let lastK = -1;

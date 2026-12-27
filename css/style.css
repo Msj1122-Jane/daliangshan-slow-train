@@ -2415,3 +2415,334 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
   .ft .ft-sub { font-size: 12.5px; }
   .refs-fold summary { font-size: 17px; }
 }
+
+
+/* ==========================================================================
+   人文数据新闻视觉升级：拆杠革命 · 苦荞宣纸 × 铁路松烟绿 × 彝族漆器器物美学
+   （彻底消除生硬竖杠、灰框、虚线框与白方块墙，靠留白、柔砂底色与字号建立秩序）
+   ========================================================================== */
+
+:root {
+  --paper: #f7f2e7;
+  --paper0: rgba(247,242,231,0);
+  --sand: #eee6d6;
+  --sand2: #e7decb;
+  --ink: #1f1a17;
+  --muted: #7a7165;
+  --line: #e2d9c8;
+  --green: #295745;
+  --green2: #1e4637;
+  --red: #a62c22;
+  --gold: #c48e32;
+  --blue: #595249;
+  --earth: #8a6434;
+}
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(247,242,231,.88), rgba(247,242,231,.88)),
+    url(../img/ui/grain.png);
+}
+/* 全站统一苦荞宣纸基底，温润连贯不割裂 */
+.ch-dawn, .ch-ridge, .ch-hearth, .ch-arch, .ch-policy, .ch-dusk { background: var(--paper); }
+
+/* 封面彝汉双语轻印记（无边框、静雅悬浮） */
+.cv-yi {
+  margin: 0 0 12px;
+  font: 600 clamp(12px, 1.1vw, 14px)/1.4 var(--sans);
+  letter-spacing: .22em;
+  color: var(--green2);
+}
+.cv-yi span { font-family: "YiSans", "Noto Sans Yi", sans-serif; font-size: 1.15em; letter-spacing: .08em; }
+.cv-yi i { font-style: normal; color: var(--red); margin: 0 10px; font-size: .75em; }
+.cv-deck { border-top: 0; padding-top: 8px; } /* 去掉封面副标题上方那根横杠 */
+
+/* 居中呼吸段落的彝纹菱点（取代生硬横杠） */
+.yi-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0;
+}
+.yi-sep i { font-style: normal; color: var(--red); font-size: 12px; }
+
+/* ---------- 核心拆杠：去掉所有图表标题左侧那根 4px 粗竖杠！ ---------- */
+.ft {
+  border-left: 0 !important;
+  padding-left: 0 !important;
+  text-align: left;
+}
+.fn, .fn.fn-i {
+  color: var(--red);
+  font: 700 12px/1.3 var(--sans);
+  letter-spacing: .12em;
+  margin-bottom: 8px;
+}
+.ft .ft-main { font-family: var(--serif); font-weight: 700; color: var(--ink); }
+.ft .ft-sub { color: var(--muted); margin-top: 8px; }
+
+/* 去掉图表来源上方横杠，仅留舒展呼吸感 */
+.foot .src {
+  border-top: 0 !important;
+  padding-top: 2px;
+  color: #8a8175;
+}
+.foot .src a { color: var(--green2); }
+
+/* 手机顶部进度轨：老成昆绿皮车“松烟绿＋暖姜金双腰线” */
+@media (max-width: 899px) {
+  #rail { border-bottom: 0; box-shadow: 0 2px 12px rgba(31,26,23,.06); }
+  #rail .bar { height: 3.5px; bottom: 0; background: linear-gradient(180deg, var(--green2) 0 2px, var(--gold) 2px 3.5px); }
+  #rail button { border-left: 0; }
+}
+
+/* 第三程无边框彝族太阳纹开场（零硬边框、零缺口盒子） */
+.open-compact.op-xichang-slim { max-width: min(860px, 92vw); margin: clamp(28px, 4.5vh, 48px) auto; }
+.oc-stub {
+  background: var(--sand);
+  border: 0;
+  border-radius: 20px;
+  padding: clamp(28px, 4vw, 44px) clamp(20px, 4vw, 48px);
+  box-shadow: none;
+}
+.oc-stub::before, .oc-stub::after { display: none; }
+.oc-sun {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: url(../img/art/yi-sun.webp) center / 100% 100%;
+  box-shadow: 0 4px 12px rgba(166,44,34,.15);
+}
+.oc-meta { border-top: 0; padding-top: 10px; color: var(--earth); }
+.oc-meta i { color: var(--red); opacity: .7; font-size: 9px; }
+
+/* ---------- 全站组件“拆杠去框”：无 border，只用柔暖砂纸色阶与自然留白 ---------- */
+.px-hook {
+  background: var(--sand);
+  border: 0;
+  border-radius: 16px;
+  padding: 18px 22px;
+}
+.px-eyebrow { color: var(--green2); }
+.px-stats b { color: var(--green2); }
+.px-track { background: linear-gradient(90deg, var(--red) 0 12%, #d5cbb8 12% 100%); }
+.px-node.is-g .px-code { color: var(--ink); }
+.px-node.is-g .px-dot { background: #595249; border-color: #595249; }
+.px-cap { border-top: 0; padding-top: 4px; }
+
+/* FIG.01 无框双轨＋柔砂四岛 */
+.f1-tracks { background: transparent; border: 0; padding: 6px 0 10px; }
+.f1-strip { gap: 16px; margin-top: 18px; }
+.f1-cell {
+  background: var(--sand);
+  border: 0;
+  border-radius: 14px;
+  padding: 16px 16px 14px;
+  gap: 10px;
+}
+.f1-k { color: var(--green2); font-size: 12.5px; }
+.f1-row { background: transparent; padding: 6px 8px; border-radius: 8px; }
+.f1-row em { color: var(--muted); }
+.f1-row.f1-slow.is-win { background: rgba(30,70,55,.09); border-left: 0; }
+
+/* FIG.03 无框 2.4 倍摘要带 */
+.f3-banner {
+  background: var(--sand);
+  border: 0;
+  border-radius: 16px;
+  padding: 18px 24px;
+}
+.f3-vs { background: var(--paper); }
+
+/* 滚动舞台浮卡：无框宣纸柔影卡 */
+.st-scrollup .live-kpi {
+  background: rgba(247,242,231,.92);
+  border: 0;
+  border-radius: 99px;
+  padding: 6px 18px;
+  box-shadow: 0 8px 22px rgba(31,26,23,.09);
+}
+.st-scrollup .steps li {
+  background: rgba(247,242,231,.94);
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(31,26,23,.10);
+}
+.st-scrollup .steps li.on { box-shadow: 0 16px 38px rgba(31,26,23,.15); }
+.st-scrollup .steps li .st-badge { background: var(--sand); border-radius: 99px; padding: 2px 10px; }
+.st-scrollup .steps li.on .st-badge { background: rgba(166,44,34,.11); color: var(--red); }
+.road-switch { border: 0; border-radius: 99px; background: rgba(247,242,231,.94); box-shadow: 0 4px 14px rgba(31,26,23,.1); }
+
+/* FIG.04 无框风物长卷 */
+.tf-diagram { background: transparent; border: 0; padding: 4px 0 8px; }
+.tf-lane-h { border-radius: 12px 12px 0 0; padding: 10px 16px; }
+.tf-lane-h.is-south { background: var(--green2); }
+.tf-lane-h.is-north { background: var(--gold); color: #1f1a17; }
+.tf-list {
+  background: var(--sand);
+  border: 0;
+  border-radius: 0 0 14px 14px;
+  padding: 16px;
+  gap: 14px;
+}
+.tf-item { border-bottom: 0; padding-bottom: 0; }
+.tf-cold {
+  background: var(--sand);
+  border: 0;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.tf-cold b { color: var(--green2); }
+.tf-counties {
+  background: var(--sand);
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 18px;
+}
+.tf-c-body { border-top: 0; padding-top: 8px; }
+.tf-c-lg i.s1, .tf-bar i.s1 { background: #1e4637; }
+.tf-c-lg i.s2, .tf-bar i.s2 { background: #c48e32; }
+.tf-c-lg i.s3, .tf-bar i.s3 { background: #7a7165; }
+.tf-ctbl th { border-bottom: 0; color: var(--muted); }
+.tf-ctbl td { border-bottom: 0; }
+.tf-ctbl tbody tr:nth-child(odd) { background: rgba(247,242,231,.55); }
+
+/* FIG.05 手机端无框浅砂胶囊 */
+.c-mob-pins {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.c-mob-pins span {
+  padding: 5px 11px;
+  background: var(--sand);
+  border: 0;
+  border-radius: 99px;
+  font: 700 12px/1.3 var(--sans);
+  color: var(--green2);
+}
+
+/* FIG.06 三集横向时间条＋无框摊开式车窗风物图鉴 */
+.mr-b { background: var(--sand); border: 0; border-radius: 10px; padding: 8px 12px; }
+.mr-b.is-tight { background: rgba(166,44,34,.08); }
+.fj-wrap {
+  background: var(--sand);
+  border: 0;
+  border-radius: 20px;
+  padding: 26px 28px;
+}
+.fj-bar { border-bottom: 0; padding-bottom: 10px; }
+.fj-tab {
+  border: 0;
+  border-radius: 99px;
+  background: var(--paper);
+  padding: 7px 14px;
+}
+.fj-tab[aria-pressed="true"] { background: var(--green2); color: #f7f2e7; }
+.fj-yi {
+  display: inline-block;
+  margin-left: 10px;
+  font-family: "YiSans", "Noto Sans Yi", sans-serif;
+  font-weight: 400;
+  font-size: .72em;
+  color: var(--red);
+  vertical-align: middle;
+}
+.fj-pop { background: var(--paper); border-radius: 99px; padding: 4px 12px; }
+.fj-ledger { background: var(--paper); border: 0; border-radius: 14px; padding: 14px 16px; }
+.fj-fig {
+  background: var(--paper);
+  border: 0;
+  border-radius: 18px; /* 绿皮车窗圆角 */
+  padding: 14px;
+  box-shadow: 0 10px 26px rgba(31,26,23,.07);
+}
+.fj-ticket {
+  border: 0;
+  border-radius: 12px;
+  background: #f5e2b8;
+  padding: 10px 14px;
+  box-shadow: 0 6px 18px rgba(31,26,23,.08);
+}
+.fj-tk-top { border-bottom: 0; padding-bottom: 2px; }
+.fj-stamp { border-width: 1.5px; border-style: solid; border-radius: 6px; }
+
+/* FIG.07 无框档案陈列 */
+.ar-relic { border: 0; border-radius: 14px; box-shadow: 0 14px 36px rgba(31,26,23,.11); }
+.ar-relic-num { border-bottom: 0; padding-bottom: 4px; }
+.ar-relic-quote { background: rgba(247,242,231,.72); border: 0; border-radius: 10px; }
+.ar-relic-note { border-top: 0; padding-top: 6px; }
+.ar-mult, .ar-ruler-box { background: var(--sand); border: 0; border-radius: 16px; padding: 18px 20px; }
+.ar-m-row.is-hi { background: rgba(166,44,34,.08); border-radius: 10px; padding: 9px 12px; margin-inline: -12px; }
+
+/* FIG.08 无框地图＋无竖杠大数字 */
+.nm-tabs button { border: 0; border-radius: 99px; background: var(--sand); padding: 8px 16px; }
+.nm-tabs button[aria-pressed="true"] { background: var(--green2); color: #f7f2e7; }
+.nm-canvas-wrap { border: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 28px rgba(31,26,23,.06); }
+.nm-kpis { border-top: 0; padding-top: 6px; gap: 28px; }
+.nm-kpis > div { background: var(--sand); border-radius: 14px; padding: 16px 18px; }
+.nm-kpis > div + div { border-left: 0; border-top: 0; padding: 16px 18px; }
+
+/* FIG.09 无框漆器圆点检验盘（彻底拆掉表格横竖杠与外框！） */
+.mx-sim { background: var(--sand); border: 0; border-radius: 18px; padding: 20px 22px; }
+.mx-pills button { border: 0; background: var(--paper); padding: 7px 14px; }
+.mx-pills button[aria-pressed="true"] { background: var(--green2); color: #f7f2e7; }
+.mx-verdict { background: var(--paper); border: 0; border-radius: 14px; padding: 16px 18px; }
+.mx-vs-col { background: var(--sand); border: 0; border-radius: 10px; padding: 10px 14px; }
+.mx-vs-col.is-slow, .mx-vs-col.is-alt { border-top: 0; }
+.mx-meter { background: var(--sand); border-radius: 8px; }
+.mx-tbl { border-top: 0; border-bottom: 0; }
+.mx-tbl thead th { border-bottom: 0; color: var(--muted); padding: 12px 6px; }
+.mx-tbl tbody tr + tr { border-top: 0; }
+.mx-tbl tbody tr:nth-child(odd) { background: rgba(238,230,214,.45); }
+.mx-tbl tbody tr th:first-child { border-radius: 12px 0 0 12px; padding-left: 14px; }
+.mx-tbl tbody tr td:last-child { border-radius: 0 12px 12px 0; }
+.mx-tbl tbody td.on { background: rgba(196,142,50,.18); box-shadow: none; border-radius: 10px; }
+.st-ok i, td.st-ok .mx-ic, .mx-verdict.st-ok .mx-badge i, .mx-m-row.st-ok .mx-ic-sm { background: #1e4637; color: #f7f2e7; }
+.st-cost i, td.st-cost .mx-ic, .mx-verdict.st-cost .mx-badge i, .mx-m-row.st-cost .mx-ic-sm { background: #c48e32; color: #f7f2e7; }
+.st-rule i, td.st-rule .mx-ic, .mx-verdict.st-rule .mx-badge i, .mx-m-row.st-rule .mx-ic-sm { background: transparent; border: 2px solid #a62c22; color: #a62c22; }
+.st-unk i, td.st-unk .mx-ic, .mx-verdict.st-unk .mx-badge i, .mx-m-row.st-unk .mx-ic-sm { background: #d5ccb9; color: #5b5146; }
+.mx-m-row { border: 0; border-radius: 12px; background: var(--sand); padding: 11px 12px; }
+.mx-m-row.on { background: rgba(196,142,50,.22); box-shadow: none; }
+
+/* 全国 81 对公益慢火车无框阵列 */
+.n81-wrap { background: transparent; border: 0; padding: 8px 0; }
+.n81-kpis { border-bottom: 0; gap: 14px; }
+.n81-kpis > div { background: var(--sand); border-radius: 14px; padding: 16px 12px; }
+.n81-kpis > div + div { border-left: 0; }
+.n81-dot.is-dim { opacity: .38; }
+.n81-pill { border: 0; background: var(--sand); padding: 6px 12px; }
+.n81-pill[aria-pressed="true"] { background: var(--green2); color: #f7f2e7; }
+.n81-detail { background: var(--sand); border: 0; border-radius: 14px; padding: 14px 16px; }
+
+/* 人物对话气泡、选择按钮、文末折叠：全部去硬框 */
+.voice blockquote { background: var(--sand); border: 0; border-radius: 16px; box-shadow: none; }
+.voice blockquote::before { background: var(--sand); border: 0; }
+.choices button { border: 0; background: var(--sand); border-radius: 99px; }
+.choices button[aria-pressed="true"] { background: var(--green2); color: #f7f2e7; }
+.back h2 { border-bottom: 0; padding-bottom: 4px; color: var(--green2); }
+.refs-fold { border: 0; background: var(--sand); border-radius: 16px; padding: 16px 20px; }
+.refs-fold summary em { border: 0; background: var(--paper); color: var(--green2); }
+.refs-fold[open] summary em { background: var(--green2); color: #f7f2e7; }
+
+@media (max-width: 760px) {
+  /* 彻底修复手机端紧凑章节站牌 .board 撞击标题 .yi-frame（0px 重叠！） */
+  .op-pass .board, .op-sunshui .board, .op-dechang .board { display: none; }
+  .op-pass .yi-frame, .op-sunshui .yi-frame, .op-dechang .yi-frame { top: 14%; }
+  .fj-wrap { padding: 18px 14px; border-radius: 16px; }
+  .mx-sim { padding: 14px; border-radius: 14px; }
+  .st-cars.st-scrollup .gfx { height: clamp(210px, 34vh, 270px); }
+  .st-cars.st-scrollup .steps { padding-top: 52vh; }
+  .nm-kpis { gap: 10px; }
+  .nm-kpis > div { padding: 13px 14px; }
+}

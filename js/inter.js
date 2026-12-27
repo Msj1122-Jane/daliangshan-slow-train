@@ -560,14 +560,12 @@
     drawAtlas();
   };
 
-  /* ---------- 图 6 下：原版手绘真皮手帐本（img/gm/journal.webp）× 拼贴风真实手帐内页 ---------- */
+  /* ---------- 图 6 下：原版手绘真皮手帐本（img/gm/journal.webp）× 真实手账拼贴双页（参照旅行手帐参考图） ---------- */
   INTER.journal = box => {
     const items = D.t29 && D.t29.fieldJournal;
     if (!items || !items.length) return;
     let cur = 0;
 
-    const TAPE_CLS = ['tape-green', 'tape-red', 'tape-gold', 'tape-ink', 'tape-green'];
-    const ROTS = ['-2.2deg', '1.8deg', '-1.8deg', '2.0deg', '-1.6deg'];
     const STICKY = [
       { l1: '普雄站 · 1,881m', l2: '07:15 始发' },
       { l1: '尼波站 · 2,141m', l2: '07:56 到 · 07:58 开' },
@@ -575,18 +573,60 @@
       { l1: '冕宁站 · 1,653m', l2: '10:22 到 · 235分窗' },
       { l1: '西昌站 · 1,518m', l2: '11:10 到 · 132分窗' }
     ];
+    const COLLAGE = [
+      {
+        tape: 'is-red',
+        vibe: '清晨 07:15 · 时速 40 公里的年货早市',
+        leftPic: { img: 'embroidery.webp', cap: '呷古村彝绣 · 13号车厢' },
+        heroA: { img: 'chicken_eggs.webp', title: '普雄土鸡 · 鹅蛋', tag: '村收 4 元 → 西昌卖 5 元' },
+        heroB: { img: 'cherry.webp', title: '越西早熟甜樱桃', tag: '较主产区早熟 10–15 天' },
+        doodle: '“68 岁阿妈背 100 个鹅蛋，每个赚几毛钱”'
+      },
+      {
+        tape: 'is-green',
+        vibe: '海拔 2,141–2,290 米 · 脊线牲畜与花椒重镇',
+        leftPic: { img: 'goat.webp', cap: '依火达拉牵黑山羊上车' },
+        heroA: { img: 'dajigen.webp', title: '尼波大蓟根', tag: '400 元/篓 · 汽车费大几十' },
+        heroB: { img: 'pepper.webp', title: '沙马拉达花椒', tag: '百余公斤慢车票 < 10 元' },
+        doodle: '“赶着牲口就得坐慢火车，比汽车快还省心”'
+      },
+      {
+        tape: 'is-gold',
+        vibe: '305 分钟赶集窗 · 每周 700+ 少年通学路',
+        leftPic: { img: 'lacquer.webp', cap: '喜德国家级非遗彝族漆器' },
+        heroA: { img: 'pig.webp', title: '14 号专厢年猪', tag: '免费入住 · 人畜分离' },
+        heroB: { img: 'buckwheat.webp', title: '凉山黑苦荞', tag: '高寒坡地主粮出山' },
+        doodle: '“1–3 号学习车厢 8,800 册书，学校为它调作息”'
+      },
+      {
+        tape: 'is-green',
+        vibe: '出站步行 10 分钟 · 泸沽天天综合大集',
+        leftPic: { img: 'tangerine.webp', cap: '100 斤橘子北上换土豆' },
+        heroA: { img: 'ham.webp', title: '冕宁火腿 · 板鸭', tag: '安宁河谷北端集市名产' },
+        heroB: { img: 'rice_oil.webp', title: '米面油 · 春耕农资', tag: '搭返程慢车运回高寒山寨' },
+        doodle: '“直升电梯＋高站台，大背篓不用再爬陡坡”'
+      },
+      {
+        tape: 'is-red',
+        vibe: '长停 24 分钟 · 距马道农贸市场 200 米',
+        leftPic: { img: 'garlic.webp', cap: '大兴蒜薹 · 河谷鲜菜' },
+        heroA: { img: 'grape.webp', title: '西昌安宁河谷大市', tag: '11:10 到 ↔ 13:22 北返' },
+        heroB: { img: 'veg_basket.webp', title: '马道周日赶场鲜菜', tag: '卖完山货再称米买油回山' },
+        doodle: '“阿西阿呷接过阿妈怀里焐温的土鸡蛋，一记半辈子”'
+      }
+    ];
     const RECEIPTS = [
       {
-        h: '普雄五维民生底账（表3 / T9核实）',
+        h: '普雄五维民生底账（表 3 / T9 核实）',
         rows: [
           ['鹅蛋村收 → 西昌卖', '¥4.0 → ¥4.5–5.0'],
           ['越西—普雄汽车价', '白天 ¥20 / 夜 ¥30–40'],
-          ['2 月特色站台市集', '“时速40公里”年货集市'],
-          ['13 号车厢手艺', '呷古村阿候热曲彝绣展馆']
+          ['2 月特色站台市集', '“时速40公里”年货集'],
+          ['13 号车厢手艺', '呷古村彝绣移动展馆']
         ]
       },
       {
-        h: '尼波·沙马拉达底账（表3 / 七普 / T9）',
+        h: '尼波·沙马拉达底账（表 3 / 七普 / T9）',
         rows: [
           ['0–14 岁儿童占比', '36.72% / 36.64%'],
           ['百斤花椒运费对比', '慢车 <¥10 vs 汽车 ¥200+'],
@@ -595,7 +635,7 @@
         ]
       },
       {
-        h: '喜德通学与集市底账（表3 / T8 / T9）',
+        h: '喜德通学与集市底账（表 3 / T8 / T9）',
         rows: [
           ['每周经站往返学生', '超 700 名（占全车七成）'],
           ['喜德 → 月华转车价', '慢车 ¥4 vs 汽车 ¥20'],
@@ -604,7 +644,7 @@
         ]
       },
       {
-        h: '冕宁·泸沽双向周转（表3 / T8核实）',
+        h: '冕宁·泸沽双向周转（表 3 / T8 核实）',
         rows: [
           ['出站步行达泸沽集', '约 10 分钟（天天开市）'],
           ['马伍呷两天循环', '100 斤橘子换高山土豆'],
@@ -613,24 +653,24 @@
         ]
       },
       {
-        h: '西昌·西昌南返程底账（表3 / T8核实）',
+        h: '西昌·西昌南返程底账（表 3 / T8 核实）',
         rows: [
           ['2024 彝历新年客流', '日均 2,800+ / 单趟近 2,000'],
           ['马道农贸市场距离', '西昌南出站 200 米（停24分）'],
           ['当天赶集返程缝隙', '11:10 到西昌 ↔ 13:22 北返'],
-          ['两代列车长记忆', '阿妈怀里焐温的土鸡蛋']
+          ['两代列车长手账', '阿西阿呷传予吉布日哈']
         ]
       }
     ];
-    const miniElevSvg = `<div class="jn-elev">
+    const miniElevSvg = `<div class="sb-sketch">
       <span>手绘爬坡记 · 普雄 → 红峰</span>
-      <svg viewBox="0 0 260 62" width="260" height="62" aria-hidden="true">
-        <path d="M14 45 Q68 34 92 27 T164 15 L242 9" fill="none" stroke="#a62c22" stroke-width="2" stroke-dasharray="4 3"/>
-        <circle cx="14" cy="45" r="3.4" fill="#1e4637"/><circle cx="92" cy="27" r="3.8" fill="#a62c22"/><circle cx="164" cy="15" r="3.8" fill="#a62c22"/><circle cx="242" cy="9" r="4.2" fill="#a62c22"/>
-        <text x="12" y="59" font-size="9.2" fill="#595249">普雄 1881m</text>
-        <text x="92" y="42" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="middle">尼波 2141m</text>
-        <text x="164" y="33" font-size="9.2" fill="#7a7165" text-anchor="middle">乐武 2232m</text>
-        <text x="252" y="23" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="end">红峰 2290m</text>
+      <svg viewBox="0 0 260 54" width="260" height="54" aria-hidden="true">
+        <path d="M14 40 Q68 30 92 24 T164 13 L242 8" fill="none" stroke="#a62c22" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="14" cy="40" r="3.2" fill="#1e4637"/><circle cx="92" cy="24" r="3.6" fill="#a62c22"/><circle cx="164" cy="13" r="3.6" fill="#a62c22"/><circle cx="242" cy="8" r="4" fill="#a62c22"/>
+        <text x="12" y="52" font-size="9" fill="#595249">普雄 1881m</text>
+        <text x="92" y="38" font-size="9" font-weight="700" fill="#a62c22" text-anchor="middle">尼波 2141m</text>
+        <text x="164" y="29" font-size="9" fill="#7a7165" text-anchor="middle">乐武 2232m</text>
+        <text x="252" y="21" font-size="9" font-weight="700" fill="#a62c22" text-anchor="end">红峰 2290m</text>
       </svg>
     </div>`;
 
@@ -640,41 +680,77 @@
       </button>`).join('');
 
     const SKETCHES = [
-      `<div class="jn-elev"><span>清晨站台记 · 07:15 始发</span><svg viewBox="0 0 260 58" width="260" height="58" aria-hidden="true"><path d="M12 42 H248" stroke="#1e4637" stroke-width="2"/><path d="M12 45 H248" stroke="#c48e32" stroke-width="1" stroke-dasharray="5 4"/><circle cx="38" cy="42" r="4" fill="#a62c22"/><circle cx="130" cy="42" r="3.2" fill="#1e4637"/><circle cx="222" cy="42" r="3.2" fill="#1e4637"/><text x="38" y="28" font-size="9.5" font-weight="700" fill="#a62c22" text-anchor="middle">普雄 07:15</text><text x="130" y="28" font-size="9.2" fill="#7a7165" text-anchor="middle">13号彝绣车厢</text><text x="222" y="28" font-size="9.2" fill="#1e4637" text-anchor="middle">西昌 11:10</text></svg></div>`,
+      `<div class="sb-sketch"><span>清晨站台记 · 07:15 始发</span><svg viewBox="0 0 260 50" width="260" height="50" aria-hidden="true"><path d="M12 36 H248" stroke="#1e4637" stroke-width="2"/><path d="M12 39 H248" stroke="#c48e32" stroke-width="1" stroke-dasharray="5 4"/><circle cx="38" cy="36" r="3.8" fill="#a62c22"/><circle cx="130" cy="36" r="3" fill="#1e4637"/><circle cx="222" cy="36" r="3" fill="#1e4637"/><text x="38" y="23" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="middle">普雄 07:15</text><text x="130" y="23" font-size="9" fill="#7a7165" text-anchor="middle">13号彝绣车厢</text><text x="222" y="23" font-size="9" fill="#1e4637" text-anchor="middle">西昌 11:10</text></svg></div>`,
       miniElevSvg,
-      `<div class="jn-elev"><span>每周通学节拍 · 喜德站</span><svg viewBox="0 0 260 62" width="260" height="62" aria-hidden="true"><path d="M26 27 C88 18, 172 18, 234 27" fill="none" stroke="#1e4637" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M234 39 C172 48, 88 48, 26 39" fill="none" stroke="#a62c22" stroke-width="1.8"/><circle cx="26" cy="33" r="4" fill="#1e4637"/><circle cx="234" cy="33" r="4" fill="#a62c22"/><text x="130" y="13" font-size="9.2" font-weight="700" fill="#1e4637" text-anchor="middle">周五 14:53 · 放学回家</text><text x="130" y="58" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="middle">周日 09:48 · 背书包返校</text></svg></div>`,
-      `<div class="jn-elev"><span>两天一循环 · 泸沽 ⇄ 尼波</span><svg viewBox="0 0 260 58" width="260" height="58" aria-hidden="true"><path d="M36 22 H224" stroke="#c48e32" stroke-width="2"/><path d="M224 38 H36" stroke="#1e4637" stroke-width="2"/><circle cx="36" cy="30" r="4" fill="#8a6434"/><circle cx="224" cy="30" r="4" fill="#1e4637"/><text x="130" y="16" font-size="9.2" font-weight="700" fill="#8a6434" text-anchor="middle">第 1 天 · 运 100 斤橘子进尼波</text><text x="130" y="52" font-size="9.2" font-weight="700" fill="#1e4637" text-anchor="middle">第 2 天 · 带高山土豆回泸沽</text></svg></div>`,
-      `<div class="jn-elev"><span>赶集返程缝隙 · 132 分钟</span><svg viewBox="0 0 260 58" width="260" height="58" aria-hidden="true"><path d="M20 34 H240" stroke="#e2d9c8" stroke-width="4" stroke-linecap="round"/><path d="M20 34 H240" stroke="#a62c22" stroke-width="4" stroke-dasharray="150 220" stroke-linecap="round"/><circle cx="20" cy="34" r="4" fill="#1e4637"/><circle cx="240" cy="34" r="4" fill="#a62c22"/><text x="20" y="20" font-size="9.5" font-weight="700" fill="#1e4637">11:10 到西昌</text><text x="130" y="52" font-size="9.5" font-weight="700" fill="#a62c22" text-anchor="middle">卖鹅蛋 · 买米油 · 132 分钟</text><text x="240" y="20" font-size="9.5" font-weight="700" fill="#a62c22" text-anchor="end">13:22 北返</text></svg></div>`
+      `<div class="sb-sketch"><span>每周通学节拍 · 喜德站</span><svg viewBox="0 0 260 54" width="260" height="54" aria-hidden="true"><path d="M26 24 C88 15, 172 15, 234 24" fill="none" stroke="#1e4637" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M234 34 C172 43, 88 43, 26 34" fill="none" stroke="#a62c22" stroke-width="1.8"/><circle cx="26" cy="29" r="3.8" fill="#1e4637"/><circle cx="234" cy="29" r="3.8" fill="#a62c22"/><text x="130" y="12" font-size="9" font-weight="700" fill="#1e4637" text-anchor="middle">周五 14:53 · 放学回家</text><text x="130" y="51" font-size="9" font-weight="700" fill="#a62c22" text-anchor="middle">周日 09:48 · 背书包返校</text></svg></div>`,
+      `<div class="sb-sketch"><span>两天一循环 · 泸沽 ⇄ 尼波</span><svg viewBox="0 0 260 52" width="260" height="52" aria-hidden="true"><path d="M36 20 H224" stroke="#c48e32" stroke-width="2"/><path d="M224 34 H36" stroke="#1e4637" stroke-width="2"/><circle cx="36" cy="27" r="3.8" fill="#8a6434"/><circle cx="224" cy="27" r="3.8" fill="#1e4637"/><text x="130" y="14" font-size="9" font-weight="700" fill="#8a6434" text-anchor="middle">第 1 天 · 运 100 斤橘子进尼波</text><text x="130" y="48" font-size="9" font-weight="700" fill="#1e4637" text-anchor="middle">第 2 天 · 带高山土豆回泸沽</text></svg></div>`,
+      `<div class="sb-sketch"><span>赶集返程缝隙 · 132 分钟</span><svg viewBox="0 0 260 52" width="260" height="52" aria-hidden="true"><path d="M20 30 H240" stroke="#e2d9c8" stroke-width="4" stroke-linecap="round"/><path d="M20 30 H240" stroke="#a62c22" stroke-width="4" stroke-dasharray="150 220" stroke-linecap="round"/><circle cx="20" cy="30" r="3.8" fill="#1e4637"/><circle cx="240" cy="30" r="3.8" fill="#a62c22"/><text x="20" y="17" font-size="9.2" font-weight="700" fill="#1e4637">11:10 到西昌</text><text x="130" y="47" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="middle">卖鹅蛋 · 买米油 · 132 分钟</text><text x="240" y="17" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="end">13:22 北返</text></svg></div>`
     ];
     const STOP_NAMES = ['普雄', '尼波', '喜德', '冕宁', '西昌'];
     const renderSpread = (it, i) => {
-      const rc = RECEIPTS[i], st = STICKY[i];
-      return `<div class="paper jn-paper">
-        <div class="leaf leaf-l jn-left">
-          <div class="jn-meta"><b>${it.idx}</b><span>${it.township.split(' · ')[0]}</span></div>
-          <h4>${it.place}${it.yi ? `<span class="fj-yi" lang="ii">${it.yi}</span>` : ''}</h4>
-          <p class="jn-pop">常住 ${it.pop}</p>
-          <div class="jn-hand-wrap">
-            <span class="jn-k">${it.ledgerTitle}</span>
-            <p class="jn-hand"><mark>${it.realQuote}</mark></p>
+      const rc = RECEIPTS[i], st = STICKY[i], cg = COLLAGE[i];
+      return `<div class="paper jn-paper sb-spread">
+        <div class="leaf leaf-l sb-left">
+          <div class="sb-head">
+            <div class="sb-washi-tag ${cg.tape}"><b>STOP ${it.idx}</b><span>${it.township.split(' · ')[0]}</span></div>
+            <div class="sb-title-row">
+              <h4>${it.place}${it.yi ? `<span class="fj-yi" lang="ii">${it.yi}</span>` : ''}</h4>
+              <em class="sb-pop">常住 ${it.pop}</em>
+            </div>
           </div>
-          <div class="jn-notes">
-            <div class="jn-rc-h">${rc.h}</div>
-            ${rc.rows.map(r => `<div class="jn-nline"><span>${r[0]}</span><i></i><b>${r[1]}</b></div>`).join('')}
+
+          <div class="sb-mid-row">
+            <div class="sb-note-col">
+              <span class="sb-k">${it.ledgerTitle}</span>
+              <p class="sb-hand"><mark>${it.realQuote}</mark></p>
+            </div>
+            <figure class="sb-mini-pic">
+              <i class="sb-tape ${cg.tape}"></i>
+              <img src="img/produce/${cg.leftPic.img}" alt="${cg.leftPic.cap}" loading="lazy">
+              <figcaption>${cg.leftPic.cap}</figcaption>
+            </figure>
           </div>
+
+          <div class="sb-ledger">
+            <i class="sb-ld-tab ${cg.tape}"></i>
+            <div class="sb-ld-h">${rc.h}</div>
+            ${rc.rows.map(r => `<div class="sb-ld-row"><span>${r[0]}</span><i></i><b>${r[1]}</b></div>`).join('')}
+          </div>
+
           ${SKETCHES[i]}
         </div>
-        <div class="leaf leaf-r jn-right">
-          <div class="memo jn-memo"><div><b>${st.l1}</b><span>${st.l2}</span></div></div>
-          <div class="jn-stamp">${it.stamp.replace('\n', '<br>')}</div>
-          <figure class="jn-pic" style="--rot:${ROTS[i]}">
-            <i class="jn-tape ${TAPE_CLS[i]}"></i>
-            <img src="img/gm/${it.art}" alt="${it.artCap}" loading="lazy">
-            <figcaption>${it.artCap}</figcaption>
-          </figure>
-          <div class="jn-stub">
-            <div class="jn-st-top"><span>${it.ticket.code}</span><em>¥${it.ticket.price}</em></div>
-            <div class="jn-st-mid"><b>${it.ticket.from}</b><i>→</i><b>${it.ticket.to}</b><small>${it.ticket.km}</small></div>
+
+        <div class="leaf leaf-r sb-right">
+          <div class="sb-r-top">
+            <div class="sb-stamp-col">
+              <div class="sb-stamp">${it.stamp.replace('\n', '<br>')}</div>
+              <p class="sb-vibe">${cg.vibe}</p>
+            </div>
+            <div class="sb-memo"><div><b>${st.l1}</b><span>${st.l2}</span></div></div>
+          </div>
+
+          <div class="sb-collage">
+            <i class="sb-tape sb-tape-tl ${cg.tape}"></i>
+            <i class="sb-tape sb-tape-br ${cg.tape}"></i>
+            <div class="sb-col-grid">
+              <div class="sb-spec is-a">
+                <img src="img/produce/${cg.heroA.img}" alt="${cg.heroA.title}" loading="lazy">
+                <b>${cg.heroA.title}</b>
+                <span>${cg.heroA.tag}</span>
+              </div>
+              <div class="sb-spec is-b">
+                <img src="img/produce/${cg.heroB.img}" alt="${cg.heroB.title}" loading="lazy">
+                <b>${cg.heroB.title}</b>
+                <span>${cg.heroB.tag}</span>
+              </div>
+            </div>
+            <p class="sb-doodle">${cg.doodle}</p>
+          </div>
+
+          <div class="sb-stub">
+            <div class="sb-st-top"><span>${it.ticket.code} · 普速硬座</span><em>¥${it.ticket.price}</em></div>
+            <div class="sb-st-mid"><b>${it.ticket.from}</b><i>→</i><b>${it.ticket.to}</b><small>${it.ticket.km}</small></div>
+            <i class="sb-st-washi ${cg.tape}" aria-hidden="true"></i>
           </div>
         </div>
       </div>`;

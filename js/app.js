@@ -114,9 +114,9 @@
         }
       }
       i = clamp(Math.floor(p), 0, s.n - 1);
-      // 底部阅读槽舞台：滚过焦点区进入上方画面的旧卡立即淡出，永不遮挡地图、车厢与运行图
+      // 底部阅读槽舞台：拉长卡片在阅读区的停留高度，确保读者从容读完再平滑退出
       if (isLaneNow(s)) {
-        const cut = N ? Math.max(44, VH * .06) : Math.max(76, VH * .11);
+        const cut = N ? Math.max(125, VH * .22) : Math.max(185, VH * .28);
         s.li.forEach((l, k) => l.classList.toggle('past', cs[k] < fy - cut));
       }
     } else {

@@ -4211,3 +4211,121 @@ body {
 .n81-fold p { margin: 6px 0 0; font: 400 13px/1.65 var(--serif); color: var(--ink); }
 @media (max-width: 860px) { .n81-folds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .n81-folds-grid { grid-template-columns: 1fr; } }
+
+
+/* ==========================================================================
+   第 1 轮王牌大图视觉：全路 7 级速度字头真实比例动态竞跑 ＋ 标准中国地图 81 对分布
+   ========================================================================== */
+
+/* 图 1：全路速度字头动态跑速图（X/G/T/K/Z/N/V6533） */
+.sr-wrap { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.sr-news-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 14px 24px;
+  padding: 14px 0 16px;
+  border-block: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.sr-ev span { display: inline-block; font: 700 11px/1.2 "SF Mono", Menlo, monospace; color: var(--earth); letter-spacing: .06em; }
+.sr-ev.is-v span { color: var(--red); }
+.sr-ev b { display: block; margin-top: 3px; font: 700 15.5px/1.3 var(--serif); color: var(--ink); }
+.sr-ev.is-v b { color: var(--green2); }
+.sr-ev em { display: block; margin-top: 2px; font-style: normal; font-size: 12px; color: var(--muted); }
+.sr-toggle {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--green2);
+  font: 600 12px/1.3 var(--sans);
+  cursor: pointer;
+}
+.sr-toggle[aria-pressed="true"] { background: var(--green2); color: var(--paper); border-color: var(--green2); }
+
+.sr-tracks { display: flex; flex-direction: column; gap: 10px; }
+.sr-row { padding: 7px 0 8px; border-bottom: 1px dashed rgba(138,100,52,.22); }
+.sr-row.is-tk { background: rgba(196,142,50,.08); padding-inline: 10px; margin-inline: -10px; }
+.sr-row.is-v {
+  background: rgba(30,70,55,.08);
+  padding: 11px 12px 12px;
+  margin-inline: -12px;
+  border-bottom: 0;
+  border-top: 1.5px solid var(--green2);
+}
+.sr-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.sr-code { font: 900 20px/1 var(--title); min-width: 62px; letter-spacing: .02em; }
+.sr-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.sr-meta b { font: 700 13.5px/1.2 var(--sans); color: var(--ink); }
+.sr-meta em { font-style: normal; font-size: 11.5px; color: var(--muted); }
+.sr-row.is-tk .sr-meta em { color: var(--earth); font-weight: 700; }
+.sr-row.is-v .sr-meta em { color: var(--red); font-weight: 700; }
+.sr-spd { margin-left: auto; font: 700 12.5px/1 "SF Mono", Menlo, monospace; color: var(--muted); white-space: nowrap; }
+.sr-row.is-v .sr-spd { color: var(--red); font-size: 13.5px; }
+
+.sr-lane { position: relative; height: 22px; overflow: hidden; }
+.sr-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  background: var(--line);
+}
+.sr-row.is-tk .sr-rail { background: rgba(196,142,50,.48); }
+.sr-row.is-v .sr-rail { background: var(--green2); height: 2.5px; }
+.sr-stops {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+}
+.sr-stops i { width: 6px; height: 6px; border-radius: 50%; background: var(--red); border: 1.5px solid var(--paper); }
+
+@keyframes sr-run {
+  from { left: -96px; }
+  to { left: calc(100% + 16px); }
+}
+.sr-runner {
+  position: absolute;
+  bottom: 3px;
+  left: -96px;
+  will-change: left;
+  animation: sr-run var(--dur, 4s) linear var(--del, 0s) infinite;
+}
+.sr-runner svg { display: block; }
+.sr-wrap.is-paused .sr-runner { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .sr-runner { animation: none; left: 45%; }
+  .sr-row.is-v .sr-runner { left: 12%; }
+}
+@media (max-width: 720px) {
+  .sr-news-bar { grid-template-columns: 1fr; gap: 10px; }
+  .sr-toggle { justify-self: start; }
+  .sr-code { font-size: 17px; min-width: 52px; }
+}
+
+/* 全国 81 对：标准中国地图容器 */
+.cn-map-wrap { margin: 4px 0 22px; }
+.cn-map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.cn-lg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.cn-lg span { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600; }
+.cn-lg i { display: inline-block; }
+.lg-prov { width: 14px; height: 10px; background: #e5eadf; border: 1px solid #bcb3a2; }
+.lg-line { width: 16px; height: 2.5px; background: #1e4637; }
+.lg-v { width: 16px; height: 3.5px; background: #a62c22; }
+.cn-map-head em { font-style: normal; font-size: 11.5px; color: var(--muted); }
+.cn-canvas-box { width: 100%; overflow: hidden; }
+.cn-canvas-box canvas { display: block; width: 100%; }

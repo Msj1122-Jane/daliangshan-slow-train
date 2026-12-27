@@ -34,83 +34,89 @@
   const S15 = D.stops.slice(0, 15);
   const roadTip = a => `<b>${a.n}站</b>　海拔 ${Math.round(a.e)} 米<br>${a.rm ? `去最近的${a.f}站：${a.rk} 公里，开车 ${dur(a.rm)}` : '老站和动车站是同一个站'}`;
 
-  /* ---------- 图 1：无框双轨铺纸对比 ＋ 普雄→西昌精确门到门四维对照 ---------- */
+  /* ---------- 图 1：2026 年末两轮调图 · 全路 7 级速度字头按真实比例同屏动态竞跑 ---------- */
   FIG.dual = (g, W, N) => {
-    const L = N ? 14 : 132, R = W - (N ? 14 : 32);
-    const x = km => L + km / 161 * (R - L);
-    const yFast = N ? 66 : 74;
-    const ySlow = N ? 178 : 194;
-    const H = N ? 252 : 264;
-    let s = '';
-
-    const xPx = x(0), xYx = x(26), xXd = x(82), xXc = x(155);
-    if (!N) {
-      s += T(0, yFast - 4, '新成昆动车', { s: 16, w: 700, f: C.fast });
-      s += T(0, yFast + 16, '仅落 4 站 · 穿山直走', { s: 11.5, f: C.muted });
-    } else {
-      s += T(L, yFast - 34, '新成昆动车（北段仅落 4 站 · 普雄先接驳 35.4km）', { s: 11.5, w: 700, f: C.fast });
-    }
-    s += `<path d="M${xPx.toFixed(1)} ${yFast}H${xYx.toFixed(1)}" stroke="${C.gold}" stroke-width="2.6" stroke-dasharray="5 4"/>`;
-    s += `<circle cx="${xPx.toFixed(1)}" cy="${yFast}" r="4" fill="${C.paper}" stroke="${C.gold}" stroke-width="2"/>`;
-    s += T((xPx + xYx) / 2, yFast - 12, N ? '山路35.4km' : '公路接驳 35.4km', { a: 'middle', s: N ? 10 : 11, w: 700, f: C.earth });
-    s += `<path d="M${xYx.toFixed(1)} ${yFast}H${xXc.toFixed(1)}" stroke="${C.fast}" stroke-width="${N ? 3.4 : 4}" stroke-linecap="round"/>`;
-    const eW = N ? 66 : 110, eH = eW * 32 / 150;
-    s += img('gm/emu1.webp', (xYx + xXd) / 2 - eW / 2, yFast - eH - 5, eW, eH);
-
-    const fastStops = [
-      { n: '越西站', km: 26, sub: '12趟/日' },
-      { n: '喜德西', km: 82, sub: '4趟/日' },
-      { n: '冕宁', km: 113, sub: '两线共用' },
-      { n: '西昌西', km: 155, sub: '进城15分' }
+    const TIERS = [
+      { code: 'X', name: '新一代超高速', speed: 380, label: '350+ km/h', badge: '未来刻度', type: 'emu', col: '#4a453f', note: '预留更高时速等级' },
+      { code: 'G', name: '高速动车组', speed: 350, label: '350 km/h', badge: '高峰占号 >90%', type: 'emu', col: '#595249', note: '复兴号主力高速网' },
+      { code: 'T', name: '特快动车组', speed: 300, label: '300 km/h', badge: '12.28 新划高铁 · 4,271 列', type: 'emu', col: '#c48e32', hi: 'tk', note: '原“特快”升级高速' },
+      { code: 'K', name: '快速动车组', speed: 225, label: '200–250 km/h', badge: '12.28 新划高铁 · 2,766 列', type: 'emu', col: '#c48e32', hi: 'tk', note: '原“快速”升级高速' },
+      { code: 'Z', name: '直达普速', speed: 160, label: '160 km/h', badge: '动力集中/普速', type: 'std', col: '#7a7165', note: '普速最高等级' },
+      { code: 'N', name: '快速普速', speed: 140, label: '140 km/h', badge: '普速客车', type: 'std', col: '#8d8477', note: '跨省普速干线' },
+      { code: 'V6533', name: '大凉山公益慢车', speed: 40, label: '实跑约 40 km/h', badge: '11.25 由 5633 改名 · 慢 8.75 倍', type: 'slow', col: '#1e4637', hi: 'v', note: '逢站必停 25 站 · 最低 2 元' }
     ];
-    fastStops.forEach(fs => {
-      const X = x(fs.km), r = N ? 5.2 : 6;
-      s += `<rect x="${(X - r).toFixed(1)}" y="${(yFast - r).toFixed(1)}" width="${r * 2}" height="${r * 2}" rx="1.5" fill="${C.paper}" stroke="${C.fast}" stroke-width="2.2"/>`;
-      s += T(X, yFast + 22, fs.n, { a: 'middle', s: N ? 11 : 13, w: 700, f: C.fast });
-      s += T(X, yFast + 42, fs.sub, { a: 'middle', s: N ? 9.5 : 11, f: C.muted });
-      s += hit(X - 24, yFast - 18, 48, 64, `<b>新成昆 · ${fs.n}</b><br>${fs.sub}，设计时速 160 公里/小时`);
-    });
 
-    const yMid = (yFast + ySlow) / 2 + 12;
-    if (!N) s += T((L + R) / 2, yMid, '普雄站 → 西昌 · 同一段 161 公里大凉山北段走廊', { a: 'middle', s: 11.5, f: C.muted });
+    const emuSvg = col => `<svg viewBox="0 0 88 18" width="88" height="18" aria-hidden="true">
+      <path d="M2 14 H76 Q85 14 87 10 Q82 4 68 4 H4 Q2 4 2 6 Z" fill="${col}"/>
+      <path d="M68 6.5 L80 9.5 H66 Z" fill="#f7f2e7" opacity=".9"/>
+      <rect x="8" y="6.8" width="52" height="2.4" rx="1" fill="#f7f2e7" opacity=".75"/>
+      <rect x="2" y="11.5" width="76" height="1.4" fill="#c48e32" opacity=".85"/>
+    </svg>`;
+    const stdSvg = col => `<svg viewBox="0 0 74 18" width="74" height="18" aria-hidden="true">
+      <rect x="2" y="4" width="68" height="10.5" rx="2" fill="${col}"/>
+      <rect x="6" y="6.5" width="8" height="3.2" rx=".6" fill="#f7f2e7"/>
+      <rect x="17" y="6.5" width="8" height="3.2" rx=".6" fill="#f7f2e7"/>
+      <rect x="28" y="6.5" width="8" height="3.2" rx=".6" fill="#f7f2e7"/>
+      <rect x="39" y="6.5" width="8" height="3.2" rx=".6" fill="#f7f2e7"/>
+      <rect x="50" y="6.5" width="8" height="3.2" rx=".6" fill="#f7f2e7"/>
+      <rect x="61" y="6.5" width="6" height="3.5" rx=".6" fill="#f7f2e7"/>
+    </svg>`;
+    const slowSvg = () => `<svg viewBox="0 0 78 19" width="78" height="19" aria-hidden="true">
+      <rect x="2" y="3.5" width="72" height="11.5" rx="2" fill="#1e4637"/>
+      <rect x="2" y="11.2" width="72" height="2.2" fill="#c48e32"/>
+      <rect x="7" y="6" width="7" height="3.6" rx=".6" fill="#f7f2e7"/>
+      <rect x="17" y="6" width="7" height="3.6" rx=".6" fill="#f7f2e7"/>
+      <rect x="27" y="6" width="7" height="3.6" rx=".6" fill="#f7f2e7"/>
+      <rect x="37" y="6" width="7" height="3.6" rx=".6" fill="#f7f2e7"/>
+      <rect x="47" y="6" width="7" height="3.6" rx=".6" fill="#f7f2e7"/>
+      <rect x="57" y="6" width="12" height="3.8" rx=".6" fill="#a62c22"/>
+      <circle cx="14" cy="16.5" r="1.7" fill="#1f1a17"/><circle cx="62" cy="16.5" r="1.7" fill="#1f1a17"/>
+    </svg>`;
 
-    // 下轨：V6533 公益慢车（松烟绿＋暖姜金腰线）
-    if (!N) {
-      s += T(0, ySlow - 4, 'V6533 慢车', { s: 16, w: 700, f: C.green2 });
-      s += T(0, ySlow + 16, '逢站必停 15 站', { s: 11.5, f: C.green2 });
-    } else {
-      s += T(L, ySlow - 34, 'V6533 公益慢车（直达 15 站 · 朱砂点为 ≥2000m 小站）', { s: 11.5, w: 700, f: C.green2 });
-    }
-    s += `<path d="M${L} ${ySlow}H${R}" stroke="${C.green2}" stroke-width="${N ? 4 : 5}" stroke-linecap="round"/>`;
-    s += `<path d="M${L} ${ySlow + 3.2}H${R}" stroke="${C.gold}" stroke-width="1.2" opacity=".78"/>`;
-    const tW = N ? 76 : 126, tH = N ? 16 : 24;
-    s += train(x(62), ySlow - 4, tH, tW);
+    const rowsHtml = TIERS.map((t, i) => {
+      const durSec = (760 / t.speed).toFixed(2);
+      const delaySec = (-i * 0.45).toFixed(2);
+      const icon = t.type === 'emu' ? emuSvg(t.col) : t.type === 'slow' ? slowSvg() : stdSvg(t.col);
+      return `<div class="sr-row${t.hi ? ' is-' + t.hi : ''}">
+        <div class="sr-head">
+          <span class="sr-code" style="color:${t.hi === 'v' ? '#a62c22' : t.col}">${t.code}</span>
+          <div class="sr-meta">
+            <b>${t.name}</b>
+            <em>${t.badge}</em>
+          </div>
+          <span class="sr-spd">${t.label}</span>
+        </div>
+        <div class="sr-lane" aria-hidden="true">
+          <div class="sr-rail"></div>
+          ${t.hi === 'v' ? '<div class="sr-stops"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' : ''}
+          <div class="sr-runner" style="--dur:${durSec}s;--del:${delaySec}s">${icon}</div>
+        </div>
+      </div>`;
+    }).join('');
 
-    const showLabels = N
-      ? ['普雄', '尼波', '红峰', '沙马拉达', '喜德', '冕宁', '西昌']
-      : ['普雄', '尼波', '乐武', '红峰', '沙马拉达', '喜德', '冕宁', '月华', '西昌'];
-    S15.forEach((a, idx) => {
-      const X = x(a.km), hi = a.e >= 2000;
-      const rad = hi ? (N ? 5 : 6.2) : (N ? 3.6 : 4.6);
-      s += `<circle cx="${X.toFixed(1)}" cy="${ySlow}" r="${rad}" fill="${hi ? C.red : C.paper}" stroke="${hi ? C.paper : C.green2}" stroke-width="1.8"/>`;
-      if (showLabels.includes(a.n)) {
-        const stagger = (!N && (a.n === '乐武' || a.n === '沙马拉达')) || (N && a.n === '沙马拉达');
-        const ly = ySlow + (stagger ? 39 : 22);
-        if (stagger) s += `<line x1="${X.toFixed(1)}" y1="${ySlow + rad + 2}" x2="${X.toFixed(1)}" y2="${ly - 12}" stroke="${C.red}" stroke-width="1" opacity=".45"/>`;
-        s += T(X, ly, a.n, { a: idx === 0 ? 'start' : idx === 14 ? 'end' : 'middle', s: N ? 10 : 12, w: hi || idx === 0 || idx === 14 ? 700 : 500, f: hi ? C.red : C.green2 });
-      }
-      s += hit(X - 10, ySlow - 16, 20, 48, `<b>V6533 · ${a.n}站</b>（${a.km} 公里 · 海拔 ${Math.round(a.e)} 米）<br>${a.sa == null ? hm(a.sd) + ' 始发' : hm(a.sa) + ' 到 / ' + hm(a.sd) + ' 开'}${a.rm ? `<br>距最近动车站（${a.f}）：${a.rk} 公里` : '<br>与新成昆同站'}`);
-    });
-    s += `<circle cx="${L + 5}" cy="${H - 10}" r="4.2" fill="${C.red}"/>`
-      + T(L + 15, H - 6, '海拔 ≥2000 米深山小站（7 座，多为不售票乘降所）', { s: N ? 10.5 : 12, f: C.red, w: 600 });
-
-    const summary = `<div class="f1-summary" aria-label="北段停站数量对比">
-      <span>新成昆动车 <b>4 座车站</b><em>穿隧过桥直走</em></span>
-      <i>↔</i>
-      <span class="is-slow">V6533 慢车 <b>15 座车站</b><em>贴山逢站必停，含 7 座海拔 2000 米以上小站</em></span>
+    g.innerHTML = `<div class="sr-wrap">
+      <div class="sr-news-bar">
+        <div class="sr-ev">
+          <span>2026.12.28 调图</span>
+          <b>T（特）4,271 列 · K（快）2,766 列</b>
+          <em>全部划归 200–300 km/h 高速动车组</em>
+        </div>
+        <div class="sr-ev is-v">
+          <span>2026.11.25 更名</span>
+          <b>5633 → V6533（实跑约 40 km/h）</b>
+          <em>全路速度刻度最慢一端，慢于复兴号 8.75 倍</em>
+        </div>
+        <button type="button" class="sr-toggle" aria-pressed="false">暂停动态</button>
+      </div>
+      <div class="sr-tracks" aria-label="2026版列车车次 7 级速度字头按真实时速比例动态运行对比">${rowsHtml}</div>
     </div>`;
 
-    g.innerHTML = `<div class="f1-tracks">${svg(W, H, s)}</div>${summary}`;
+    const wrap = g.querySelector('.sr-wrap'), btn = g.querySelector('.sr-toggle');
+    btn.addEventListener('click', () => {
+      const paused = wrap.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.textContent = paused ? '恢复运行' : '暂停动态';
+    });
   };
 
   /* ---------- 图 3：15 站海拔水墨山脊 × 盘山公路（无框 2.4 倍摘要 ＋ 零马拉松线劈字） ---------- */

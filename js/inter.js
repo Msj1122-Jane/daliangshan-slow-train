@@ -47,49 +47,75 @@
     </div>`;
   };
 
-  /* ---------- 图 4：《大凉山风物长卷》（高山→山坡铁轨→河谷集市，零卡片框） ---------- */
+  /* ---------- 图 4：《大凉山全景鸟瞰×海拔落差风物地图》（无字水彩全景＋海拔落差曲线＋精准引线注记） ---------- */
   INTER.produce = box => {
-    const t29 = D.t29;
-    if (!t29 || !t29.tradeFlow) return;
-    const tf = t29.tradeFlow;
+    const svgOverlay = `<svg class="fw-map-svg" viewBox="0 0 1344 756" role="img" aria-label="大凉山全景鸟瞰与海拔落差风物地图：左侧海拔2290米高寒山地盛产甜樱桃、花椒、土豆、黑山羊、鹅蛋与大蓟根，中段V6533绿皮慢车沿老成昆展线穿桥而下，右侧海拔1518米安宁河谷泸沽大集汇聚鲜菜、橘子、米面油与农具">
+      <defs>
+        <marker id="fwArrDown" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 1.2L8 5L0 8.8Z" fill="#1e4637"/>
+        </marker>
+        <marker id="fwArrUp" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 1.2L8 5L0 8.8Z" fill="#c48e32"/>
+        </marker>
+      </defs>
 
-    const southItems = tf.southGoods.map(g => `
-      <figure class="fw-item">
-        <img src="img/gm/${g.img}" alt="${g.name}" loading="lazy">
-        <figcaption><b>${g.name}</b><span>${g.place}</span><em>${g.fact}</em></figcaption>
-      </figure>`).join('');
+      <!-- 顶部天空区：海拔落差双向弧线（2,290m ⇄ 1,518m · 落差 772 米） -->
+      <path d="M352 58 C565 46, 745 64, 1018 122" fill="none" stroke="#1e4637" stroke-width="2.2" stroke-dasharray="5 5" opacity=".78" marker-end="url(#fwArrDown)"/>
+      <path d="M1016 140 C742 82, 562 66, 354 76" fill="none" stroke="#c48e32" stroke-width="2.1" stroke-dasharray="4 5" opacity=".88" marker-end="url(#fwArrUp)"/>
 
-    const northItems = tf.northGoods.map(g => `
-      <figure class="fw-item">
-        <img src="img/gm/${g.img}" alt="${g.name}" loading="lazy">
-        <figcaption><b>${g.name}</b><span>${g.place}</span><em>${g.fact}</em></figcaption>
-      </figure>`).join('');
+      <!-- 左上角：高海拔起点标尺 -->
+      <circle cx="336" cy="67" r="5.2" fill="#a62c22" stroke="#f7f2e7" stroke-width="2"/>
+      <text x="36" y="48" font-size="25" font-weight="900" fill="#a62c22" font-family="TitleSerif,serif" stroke="#f7f2e7" stroke-width="6.5" paint-order="stroke">2,290 m</text>
+      <text x="36" y="75" font-size="16" font-weight="700" fill="#1f1a17" stroke="#f7f2e7" stroke-width="5.5" paint-order="stroke">高寒山地 · 红峰 / 沙马拉达 / 尼波</text>
 
-    const slopeSvg = `<div class="fw-slope" aria-hidden="true">
-      <svg viewBox="0 0 920 128" preserveAspectRatio="xMidYMid meet">
-        <path d="M0 24 C210 26, 330 46, 510 74 C670 98, 790 104, 920 106 L920 128 L0 128 Z" fill="#1e4637" opacity=".07"/>
-        <path d="M16 26 C220 28, 340 48, 520 76 C680 100, 790 106, 904 108" fill="none" stroke="#1e4637" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M16 30 C220 32, 340 52, 520 80 C680 104, 790 110, 904 112" fill="none" stroke="#c48e32" stroke-width="1.2" opacity=".75"/>
-        <circle cx="36" cy="26" r="4.5" fill="#a62c22" stroke="#f7f2e7" stroke-width="1.8"/>
-        <text x="48" y="21" font-size="12" font-weight="700" fill="#a62c22">红峰 · 尼波（2,141–2,290 米）</text>
-        <g transform="translate(432, 60) rotate(9)">
-          <image href="img/art/train.webp" x="-118" y="-22" width="160" height="24" preserveAspectRatio="xMaxYMid slice"/>
-        </g>
-        <text x="460" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e4637">V6533 / V6534 · 山货南下进城 ⇄ 鲜菜农资回山</text>
-        <circle cx="884" cy="108" r="4.5" fill="#1e4637" stroke="#f7f2e7" stroke-width="1.8"/>
-        <text x="872" y="96" text-anchor="end" font-size="12" font-weight="700" fill="#8a6434">冕宁泸沽 · 西昌（1,518–1,653 米）</text>
-      </svg>
-    </div>`;
+      <!-- 顶部中央：海拔落差与双向流向（严格错开两条弧线） -->
+      <text x="678" y="38" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e4637" stroke="#f7f2e7" stroke-width="5.5" paint-order="stroke">海拔落差 772 米 · 山货顺铁轨南下进城</text>
+      <text x="678" y="114" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8a6434" stroke="#f7f2e7" stroke-width="5.5" paint-order="stroke">鲜菜瓜果与米面农资 · 搭返程车逆坡回山</text>
 
-    box.innerHTML = `<div class="fw-scroll">
-      <div class="fw-zone fw-high">
-        <div class="fw-zh"><span>高海拔山地 · 越西与喜德</span><em>顺着山坡带下来</em></div>
-        <div class="fw-grid fw-grid-4">${southItems}</div>
+      <!-- 右上角：安宁河谷终点标尺 -->
+      <circle cx="1034" cy="131" r="5.2" fill="#1e4637" stroke="#f7f2e7" stroke-width="2"/>
+      <text x="1308" y="106" text-anchor="end" font-size="25" font-weight="900" fill="#1e4637" font-family="TitleSerif,serif" stroke="#f7f2e7" stroke-width="6.5" paint-order="stroke">1,518 m</text>
+      <text x="1308" y="134" text-anchor="end" font-size="16" font-weight="700" fill="#1f1a17" stroke="#f7f2e7" stroke-width="5.5" paint-order="stroke">安宁河谷 · 冕宁泸沽 / 西昌大市</text>
+
+      <!-- 画面中段：绿皮慢车精准轻标 -->
+      <line x1="782" y1="454" x2="824" y2="404" stroke="#1e4637" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <circle cx="780" cy="456" r="4" fill="#1e4637" stroke="#f7f2e7" stroke-width="1.8"/>
+      <text x="832" y="396" font-size="16" font-weight="800" fill="#1e4637" stroke="#f7f2e7" stroke-width="6.5" paint-order="stroke">V6533 / V6534 绿皮慢车</text>
+      <text x="832" y="418" font-size="13.5" font-weight="600" fill="#595249" stroke="#f7f2e7" stroke-width="6" paint-order="stroke">沿老成昆展线盘山穿桥而下</text>
+
+      <!-- 画面底缘三组产地风物轻注（高对比宣纸描边，不遮挡主体手绘） -->
+      <line x1="120" y1="686" x2="120" y2="715" stroke="#a62c22" stroke-width="1.4" stroke-dasharray="2.5 2.5"/>
+      <circle cx="120" cy="684" r="3.5" fill="#a62c22" stroke="#f7f2e7" stroke-width="1.5"/>
+      <text x="34" y="738" font-size="14.5" font-weight="700" fill="#a62c22" stroke="#f7f2e7" stroke-width="6.5" paint-order="stroke">越西甜樱桃 · 沙马拉达花椒 · 高山土豆</text>
+
+      <line x1="398" y1="688" x2="398" y2="715" stroke="#1e4637" stroke-width="1.4" stroke-dasharray="2.5 2.5"/>
+      <circle cx="398" cy="686" r="3.5" fill="#1e4637" stroke="#f7f2e7" stroke-width="1.5"/>
+      <text x="358" y="738" font-size="14.5" font-weight="700" fill="#1f1a17" stroke="#f7f2e7" stroke-width="6.5" paint-order="stroke">尼波黑山羊 · 鹅蛋 · 大蓟根</text>
+
+      <line x1="1152" y1="686" x2="1152" y2="715" stroke="#8a6434" stroke-width="1.4" stroke-dasharray="2.5 2.5"/>
+      <circle cx="1152" cy="684" r="3.5" fill="#8a6434" stroke="#f7f2e7" stroke-width="1.5"/>
+      <text x="1310" y="738" text-anchor="end" font-size="14.5" font-weight="700" fill="#8a6434" stroke="#f7f2e7" stroke-width="6.5" paint-order="stroke">泸沽天天大集 · 鲜蔬橘子 · 米面油农具</text>
+    </svg>`;
+
+    box.innerHTML = `<div class="fw-pano-wrap">
+      <div class="fw-pano-stage">
+        <img class="fw-pano-img" src="img/gm/fw-map.webp" width="1344" height="756" alt="大凉山全景鸟瞰手绘风物地图" loading="lazy">
+        ${svgOverlay}
       </div>
-      ${slopeSvg}
-      <div class="fw-zone fw-low">
-        <div class="fw-zh is-low"><span>安宁河谷 · 冕宁泸沽与西昌</span><em>搭着返程车带回山</em></div>
-        <div class="fw-grid fw-grid-2">${northItems}</div>
+      <div class="fw-mob-strip" aria-label="海拔落差与双向风物摘要">
+        <div><b>2,290m 高寒山地</b><span>红峰 · 沙马拉达 · 尼波 · 越西：甜樱桃、花椒、高山土豆、黑山羊、鹅蛋、大蓟根</span></div>
+        <div><b>V6533 / V6534</b><span>老成昆展线绿皮慢车，海拔落差 772 米，山货南下进城 ⇄ 鲜菜农资回山</span></div>
+        <div><b>1,518m 安宁河谷</b><span>冕宁泸沽 · 西昌：露天大集、新鲜蔬果、橘子、米面油与农具</span></div>
+      </div>
+      <div class="fw-notes-2">
+        <div class="fw-note-col is-south">
+          <b>↓ 顺坡南下 · 高寒山货进城变现</b>
+          <p>越西甜樱桃比省内主产区早熟 10–15 天；尼波黑山羊免费乘 14 号专厢；沙马拉达百余公斤花椒坐慢车不到 10 元（汽车需 200 多元）；普雄鹅蛋村收 4 元、西昌卖 4.5–5 元。</p>
+        </div>
+        <div class="fw-note-col is-north">
+          <b>↑ 逆坡北上 · 河谷鲜菜与农资回山</b>
+          <p>冕宁站出站步行约 10 分钟即达泸沽综合贸易中心，鲜菜、米面油与化肥农具搭返程车背回高寒村寨；老乡马伍呷两天一循环，运 100 斤橘子进尼波，再带高山土豆回泸沽。</p>
+        </div>
       </div>
     </div>`;
   };

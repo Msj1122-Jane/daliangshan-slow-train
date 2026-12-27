@@ -158,69 +158,94 @@
     </div>`;
   };
 
-  /* ---------- 图 6 下：无框摊开式《车窗风物真实图鉴》（带规范彝文＋车窗圆角） ---------- */
+  /* ---------- 图 6 下：真数据 × 双页拼贴手帐本（和纸胶带·楷体手写·撕边小票·海拔涂鸦·邮戳·票根，零虚构引号） ---------- */
   INTER.journal = box => {
     const items = D.t29 && D.t29.fieldJournal;
     if (!items || !items.length) return;
     let cur = 0;
 
+    const TAPE_CLS = ['tape-green', 'tape-red', 'tape-gold', 'tape-ink', 'tape-green'];
+    const ROTS = ['-1.6deg', '1.4deg', '-1.2deg', '1.5deg', '-1.4deg'];
+    const RECEIPTS = [
+      { h: '普雄站 · 实测行情便签', rows: [['鹅蛋村收 / 城卖', '¥4.0 → ¥4.5–5.0'], ['9 号车厢台阶高', '约 1.2 米（乘务搭手）'], ['13 号彝绣展馆', '阿候热曲 · 8 年推介']] },
+      { h: '尼波·沙马拉达 · 实测底账', rows: [['0–14 岁儿童占比', '36.72% / 36.64%'], ['百斤花椒运费', '慢车 <¥10 vs 汽车 ¥200+'], ['大蓟根卖价', '¥400 / 篓（去泸沽）']] },
+      { h: '喜德站 · 通学与赶集账单', rows: [['每周往返学生', '超 700 名（占客流七成）'], ['1–3 号学习车厢', '累计图书 8,000–8,800 册'], ['当天赶集时间窗', '305 分钟（5 小时 05 分）']] },
+      { h: '冕宁·泸沽 · 双向周转小票', rows: [['出站到泸沽大集', '步行约 10 分钟'], ['马伍呷两天循环', '运 100 斤橘子换土豆'], ['平日 / 节日上下', '100–400 人 / 节庆上千']] },
+      { h: '西昌·西昌南 · 返程时刻便签', rows: [['西昌赶集时刻窗', '132 分钟（11:10–13:22）'], ['西昌南站长停', '24 分钟（200 米到马道市）'], ['2024 彝历新年', '日均 2,800+ 人次']] }
+    ];
+    const miniElevSvg = `<div class="nb-elev">
+      <span>手绘海拔爬坡记（普雄 → 红峰）</span>
+      <svg viewBox="0 0 260 66" width="260" height="66" aria-hidden="true">
+        <path d="M16 48 Q70 36 96 29 T176 16 L240 10" fill="none" stroke="#a62c22" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="16" cy="48" r="3.5" fill="#1e4637"/><circle cx="96" cy="29" r="4" fill="#a62c22"/><circle cx="176" cy="16" r="4" fill="#a62c22"/><circle cx="240" cy="10" r="4.5" fill="#a62c22"/>
+        <text x="12" y="62" font-size="9.2" fill="#595249">普雄 1881m</text>
+        <text x="92" y="45" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="middle">尼波 2141m</text>
+        <text x="164" y="36" font-size="9.2" fill="#7a7165" text-anchor="middle">乐武 2232m</text>
+        <text x="252" y="24" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="end">红峰 2290m</text>
+      </svg>
+    </div>`;
+
     const tabsHtml = items.map((it, i) => `
-      <button type="button" class="fj-tab" data-i="${i}" aria-pressed="${i === 0}">
-        <em>${it.idx}</em><b>${it.place.split(' ')[0]}</b>
+      <button type="button" class="nb-tab" data-i="${i}" aria-pressed="${i === 0}">
+        <em>${it.idx}</em><b>${it.place.split(/[（ ]/)[0]}</b>
       </button>`).join('');
 
-    const renderCard = it => `
-      <div class="fj-spread">
-        <div class="fj-col-txt">
-          <div class="fj-meta-top">
-            <span class="fj-time">${it.time}</span>
-            <span class="fj-elev">海拔 ${it.elev} · ${it.km}</span>
+    const renderSpread = (it, i) => {
+      const rc = RECEIPTS[i];
+      return `<div class="nb-spread">
+        <div class="nb-page nb-left">
+          <div class="nb-pg-top">
+            <span class="nb-time">${it.time}</span>
+            <span class="nb-elev-tag">海拔 ${it.elev} · ${it.km}</span>
           </div>
           <h4>${it.place}${it.yi ? `<span class="fj-yi" lang="ii">${it.yi}</span>` : ''}</h4>
-          <p class="fj-town">${it.township}</p>
-          <div class="fj-pop">常住人口：<b>${it.pop}</b></div>
-          <div class="fj-ledger">
-            <span class="fj-ld-k">${it.ledgerTitle}</span>
-            <p>${it.realQuote}</p>
+          <p class="nb-town">${it.township} · 常住 <b>${it.pop}</b></p>
+          <div class="nb-hand-box">
+            <span class="nb-hand-k">✦ ${it.ledgerTitle}</span>
+            <p class="nb-hand"><mark>${it.realQuote}</mark></p>
           </div>
-          <dl class="fj-facts">
-            ${it.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
-          </dl>
+          <div class="nb-receipt">
+            <div class="nb-rc-h">${rc.h}</div>
+            <table>${rc.rows.map(r => `<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}</table>
+          </div>
+          ${i === 1 ? miniElevSvg : `<p class="nb-footnote">✦ ${it.facts[2][0]}：${it.facts[2][1]}</p>`}
         </div>
-        <div class="fj-col-art">
-          <div class="fj-stamp">${it.stamp.replace('\n', '<br>')}</div>
-          <figure class="fj-fig">
+        <div class="nb-page nb-right">
+          <div class="nb-stamp">${it.stamp.replace('\n', '<br>')}</div>
+          <figure class="nb-polaroid" style="--rot:${ROTS[i]}">
+            <i class="nb-tape ${TAPE_CLS[i]}"></i>
             <img src="img/gm/${it.art}" alt="${it.artCap}" loading="lazy">
             <figcaption>${it.artCap}</figcaption>
           </figure>
-          <div class="fj-ticket">
-            <div class="fj-tk-top"><span>${it.ticket.code}</span><em>实查票价</em></div>
-            <div class="fj-tk-mid"><b>${it.ticket.from}</b><i>→</i><b>${it.ticket.to}</b></div>
-            <div class="fj-tk-bot"><span>${it.ticket.km}</span><strong>¥${it.ticket.price}</strong></div>
+          <div class="nb-ticket">
+            <div class="nb-tk-top"><span>${it.ticket.code}</span><em>实查硬座</em></div>
+            <div class="nb-tk-mid"><b>${it.ticket.from}</b><i>→</i><b>${it.ticket.to}</b></div>
+            <div class="nb-tk-bot"><span>${it.ticket.km}</span><strong>¥${it.ticket.price}</strong></div>
           </div>
         </div>
       </div>`;
+    };
 
-    box.innerHTML = `<div class="fj-wrap">
-      <header class="fj-bar">
-        <div>
-          <span class="fj-k">◆ 车窗风物真实图鉴 · 按里程切换 5 座关键节点</span>
-          <h4>从普雄到西昌：一根铁轨串起的五站实景与真手账</h4>
-        </div>
-        <div class="fj-nav" role="tablist" aria-label="切换沿线车站图鉴">${tabsHtml}</div>
-      </header>
-      <div class="fj-stage" aria-live="polite">${renderCard(items[0])}</div>
+    box.innerHTML = `<div class="nb-wrap">
+      <div class="nb-intro">
+        <span class="nb-eyebrow">◆ 翻开一本真手帐 · 100% 真实核实素材拼贴</span>
+        <h4>从普雄到西昌：沿着铁轨翻看五站真实手帐</h4>
+      </div>
+      <div class="nb-desk">
+        <div class="nb-book" aria-live="polite">${renderSpread(items[0], 0)}</div>
+        <div class="nb-tabs" role="tablist" aria-label="翻阅五站手帐书签">${tabsHtml}</div>
+      </div>
     </div>`;
 
-    const stage = box.querySelector('.fj-stage');
-    box.querySelector('.fj-nav').addEventListener('click', e => {
-      const b = e.target.closest('.fj-tab');
+    const book = box.querySelector('.nb-book');
+    box.querySelector('.nb-tabs').addEventListener('click', e => {
+      const b = e.target.closest('.nb-tab');
       if (!b) return;
       const idx = +b.dataset.i;
       if (idx === cur) return;
       cur = idx;
-      box.querySelectorAll('.fj-tab').forEach((x, j) => x.setAttribute('aria-pressed', String(j === idx)));
-      stage.innerHTML = renderCard(items[idx]);
+      box.querySelectorAll('.nb-tab').forEach((x, j) => x.setAttribute('aria-pressed', String(j === idx)));
+      book.innerHTML = renderSpread(items[idx], idx);
     });
   };
 
@@ -273,7 +298,7 @@
           <div class="ar-relic-date">${a.date}</div>
           <div class="ar-relic-num"><b>5.861</b><span>分 / 人公里</span></div>
           <blockquote class="ar-relic-quote">${a.quote}</blockquote>
-          <p class="ar-relic-note">${a.fareExplain}</p>
+          <p class="ar-relic-note">现行 12.5 元（普雄—西昌）按同一普速里程区段核定；全程 26.5 元系终点延伸至攀枝花南（口径详见文末）。</p>
         </div>
       </article>
       <div class="ar-right">

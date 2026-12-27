@@ -2746,3 +2746,232 @@ body {
   .nm-kpis { gap: 10px; }
   .nm-kpis > div { padding: 13px 14px; }
 }
+
+
+/* ==========================================================================
+   真数据 × 双页拼贴手帐本（横线/方格摊开双页 · 书脊柔影 · 右侧彩色索引贴 · 胶带拍立得 · 撕边小票）
+   ========================================================================== */
+.nb-wrap { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.nb-intro { margin-bottom: 18px; }
+.nb-eyebrow { display: block; font-size: 12px; font-weight: 700; color: var(--red); letter-spacing: .1em; }
+.nb-intro h4 { margin: 5px 0 0; font: 700 clamp(20px, 2.2vw, 27px)/1.3 var(--serif); color: var(--ink); }
+.nb-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 118px;
+  align-items: start;
+  gap: 0;
+}
+.nb-book {
+  position: relative;
+  border-radius: 14px;
+  background-color: #fbf7ec;
+  background-image:
+    radial-gradient(rgba(138,100,52,.13) 1px, transparent 1px);
+  background-size: 18px 18px;
+  box-shadow: 0 16px 42px rgba(31,26,23,.12), 0 2px 6px rgba(31,26,23,.06);
+  overflow: hidden;
+}
+/* 真实书脊中缝柔影（无生硬线条） */
+.nb-book::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 54%;
+  width: 34px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(31,26,23,0), rgba(31,26,23,.08) 48%, rgba(255,255,255,.55) 54%, rgba(31,26,23,0));
+  pointer-events: none;
+  z-index: 2;
+}
+.nb-spread {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  animation: leaf-in .32s ease-out;
+}
+.nb-page { position: relative; padding: 28px 32px 26px; }
+.nb-left { padding-right: 36px; }
+.nb-right {
+  padding-left: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.nb-pg-top { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; font-weight: 700; }
+.nb-time { color: var(--red); }
+.nb-elev-tag { color: var(--green2); }
+.nb-left h4 { margin: 6px 0 4px; font: 900 clamp(24px, 2.5vw, 30px)/1.2 var(--title); color: var(--ink); }
+.nb-town { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+.nb-town b { color: var(--green2); }
+.nb-hand-box { margin-bottom: 16px; }
+.nb-hand-k { display: block; font-size: 11.5px; font-weight: 700; color: var(--earth); margin-bottom: 5px; }
+.nb-hand {
+  margin: 0;
+  padding: 6px 4px 8px;
+  font: 500 15.5px/1.95 "Kaiti SC", "STKaiti", "KaiTi", var(--serif);
+  color: #2b221a;
+  background: repeating-linear-gradient(transparent 0 29px, rgba(196,142,50,.22) 29px 30px);
+}
+.nb-hand mark {
+  background: linear-gradient(transparent 58%, rgba(242,208,116,.52) 58% 92%, transparent 92%);
+  color: inherit;
+  padding: 0 2px;
+}
+.nb-receipt {
+  background: #f3ead5;
+  padding: 13px 16px;
+  border-radius: 6px;
+  transform: rotate(-.7deg);
+  box-shadow: 0 6px 16px rgba(31,26,23,.08);
+  margin-bottom: 12px;
+}
+.nb-rc-h {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--earth);
+  letter-spacing: .04em;
+  margin-bottom: 7px;
+}
+.nb-receipt table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.nb-receipt td { padding: 4px 0; color: var(--ink); }
+.nb-receipt td:last-child { text-align: right; color: var(--green2); }
+.nb-elev {
+  background: rgba(247,242,231,.85);
+  border-radius: 10px;
+  padding: 8px 12px 4px;
+  transform: rotate(.6deg);
+  box-shadow: 0 4px 12px rgba(31,26,23,.06);
+}
+.nb-elev span { display: block; font-size: 11px; font-weight: 700; color: var(--earth); margin-bottom: 2px; }
+.nb-elev svg { width: 100%; height: auto; }
+.nb-footnote {
+  margin: 6px 0 0;
+  font: 500 13px/1.65 "Kaiti SC", "STKaiti", "KaiTi", var(--serif);
+  color: var(--muted);
+}
+
+/* 右页：邮戳 ＋ 和纸胶带水彩拍立得 ＋ 复古硬板票根 */
+.nb-stamp {
+  align-self: flex-end;
+  padding: 5px 12px;
+  border: 1.5px solid rgba(166,44,34,.75);
+  border-radius: 6px;
+  color: var(--red);
+  font: 800 12px/1.3 var(--serif);
+  text-align: center;
+  transform: rotate(-6deg);
+  background: rgba(166,44,34,.04);
+}
+.nb-polaroid {
+  position: relative;
+  margin: 0 auto;
+  width: min(320px, 100%);
+  background: #fffdf7;
+  padding: 14px 14px 16px;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(31,26,23,.12);
+  transform: rotate(var(--rot, -1.5deg));
+  transition: transform .24s ease;
+}
+.nb-polaroid:hover { transform: rotate(0deg) scale(1.02); }
+.nb-polaroid img { width: 100%; max-height: 200px; object-fit: contain; margin: 0 auto; border-radius: 6px; }
+.nb-polaroid figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font: 500 12.5px/1.4 "Kaiti SC", "STKaiti", "KaiTi", var(--serif);
+  color: var(--muted);
+}
+.nb-tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 68px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-3deg);
+  opacity: .72;
+  border-radius: 1px;
+  pointer-events: none;
+}
+.nb-tape.tape-green { background: rgba(41,87,69,.52); }
+.nb-tape.tape-red { background: rgba(166,44,34,.48); }
+.nb-tape.tape-gold { background: rgba(196,142,50,.56); }
+.nb-tape.tape-ink { background: rgba(89,82,73,.45); }
+
+.nb-ticket {
+  background: #f5e2b8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: 0 6px 16px rgba(31,26,23,.09);
+  transform: rotate(.8deg);
+}
+.nb-tk-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--green2); }
+.nb-tk-top em { font-style: normal; background: var(--green2); color: #f7f2e7; padding: 1px 6px; border-radius: 3px; }
+.nb-tk-mid { display: flex; align-items: center; justify-content: space-between; padding: 7px 2px; font: 900 18px/1.2 var(--title); color: var(--ink); }
+.nb-tk-mid i { font-style: normal; color: var(--red); }
+.nb-tk-bot { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; color: var(--muted); }
+.nb-tk-bot strong { font: 900 20px/1 var(--title); color: var(--red); }
+
+/* 右侧探出式手帐彩色索引贴（像真书签一样贴在笔记本外缘） */
+.nb-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 28px;
+  margin-left: -4px;
+  position: relative;
+  z-index: 3;
+}
+.nb-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px 10px 16px;
+  border: 0;
+  border-radius: 0 10px 10px 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--sans);
+  cursor: pointer;
+  box-shadow: 3px 4px 12px rgba(31,26,23,.08);
+  transition: transform .18s ease, background .18s ease;
+}
+.nb-tab:hover { transform: translateX(4px); }
+.nb-tab em { font-style: normal; font: 700 10.5px/1 "SF Mono", Menlo, monospace; color: var(--muted); }
+.nb-tab b { font-size: 13.5px; font-weight: 700; }
+.nb-tab[aria-pressed="true"] {
+  background: var(--green2);
+  color: #f7f2e7;
+  transform: translateX(6px);
+  box-shadow: 4px 6px 16px rgba(30,70,55,.22);
+}
+.nb-tab[aria-pressed="true"] em { color: #e8cf97; }
+
+@media (max-width: 860px) {
+  .nb-desk { grid-template-columns: 1fr; gap: 10px; }
+  .nb-tabs {
+    order: -1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    padding-top: 0;
+    margin-left: 0;
+  }
+  .nb-tab {
+    align-items: center;
+    padding: 7px 3px;
+    border-radius: 10px;
+    box-shadow: none;
+    text-align: center;
+  }
+  .nb-tab b { font-size: 11px; }
+  .nb-tab[aria-pressed="true"] { transform: none; }
+  .nb-book::after { display: none; }
+  .nb-spread { grid-template-columns: 1fr; }
+  .nb-page, .nb-left, .nb-right { padding: 18px 16px; }
+  .nb-right { padding-top: 4px; }
+  .nb-polaroid { transform: rotate(-.8deg); }
+  .nb-receipt { transform: none; }
+  .nb-ticket { transform: none; }
+}

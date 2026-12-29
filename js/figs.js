@@ -37,13 +37,13 @@
   /* ---------- 图 1：2026 年末两轮车次编码调整 · 7 级速度刻度动态对比（严格区分最高时速 vs 含站停均速） ---------- */
   FIG.dual = (g, W, N) => {
     const TIERS = [
-      { code: 'X', name: '新一代超高速（规划刻度）', speed: 380, label: '最高 350+ km/h', badge: '2026 编码预留高速段', type: 'emu', col: '#4a453f' },
+      { code: 'X', name: '新一代超高速（规划刻度）', speed: 380, label: '350+ km/h（制图示意）', badge: '2026 编码预留高速段', type: 'emu', col: '#4a453f' },
       { code: 'G', name: '高速动车组', speed: 350, label: '最高 350 km/h', badge: '复兴号主力高速网', type: 'emu', col: '#595249' },
-      { code: 'T', name: '高速动车组（原特快字头）', speed: 300, label: '最高 300 km/h', badge: '12.28 编码调整 · 4,271 列', type: 'emu', col: '#c48e32', hi: 'tk' },
-      { code: 'K', name: '高速动车组（原快速字头）', speed: 225, label: '最高 200–250 km/h', badge: '12.28 编码调整 · 2,766 列', type: 'emu', col: '#c48e32', hi: 'tk' },
-      { code: 'Z', name: '直达普速旅客列车', speed: 160, label: '最高 160 km/h', badge: '普速最高运行等级', type: 'std', col: '#7a7165' },
-      { code: 'N', name: '跨局普速快速列车', speed: 140, label: '最高 140 km/h', badge: '既有普速干线客车', type: 'std', col: '#8d8477' },
-      { code: 'V6533', name: '大凉山公益慢火车（原 5633）', speed: 40, label: '旅行均速约 40 km/h', badge: '11.25 改名 · 停 25 站 / 9h18m', type: 'slow', col: '#1e4637', hi: 'v' }
+      { code: 'T', name: '高速动车组（12.28 启用 T 字头）', speed: 300, label: '最高 300 km/h', badge: '12.28 编码调整 · 4,271 列', type: 'emu', col: '#c48e32', hi: 'tk' },
+      { code: 'K', name: '高速动车组（12.28 启用 K 字头）', speed: 225, label: '最高 200–250 km/h', badge: '12.28 编码调整 · 2,766 列', type: 'emu', col: '#c48e32', hi: 'tk' },
+      { code: 'Z', name: '直达普速旅客列车', speed: 160, label: '普速 160 km/h 等级', badge: '既有普速直达等级', type: 'std', col: '#7a7165' },
+      { code: 'N', name: '跨局普速快速列车', speed: 140, label: '普速 140 km/h 等级', badge: '既有普速快速等级', type: 'std', col: '#8d8477' },
+      { code: 'V6533', name: '普速慢车 · 大凉山公益慢火车', speed: 40, label: '旅行均速约 40 km/h', badge: '11.25 改名（原 5633）· 停 25 站 / 9h18m', type: 'slow', col: '#1e4637', hi: 'v' }
     ];
 
     const emuSvg = col => `<svg viewBox="0 0 88 18" width="88" height="18" aria-hidden="true">
@@ -104,7 +104,7 @@
         <div class="sr-ev is-v">
           <span>2026.11.25 车次更名</span>
           <b>5633 → V6533 · 376 公里 9 小时 18 分</b>
-          <em>上方为动车最高时速，V6533 为含 25 站停靠的旅行均速（约 40 km/h）</em>
+          <em>上方为不同类别的速度示意（X/K 为制图取值），V6533 为含 25 站停靠的旅行均速（约 40 km/h）</em>
         </div>
         <button type="button" class="sr-toggle" aria-pressed="false">暂停动态</button>
       </div>
@@ -129,7 +129,7 @@
 
     const summaryHtml = `<div class="f3-hero" aria-label="高海拔车站与其余车站前往动车站公路距离统计对比">
       <b class="f3-big">${ratio}<i>倍</i></b>
-      <p>海拔 2000 米以上的 7 座深山小站，前往最近动车站的平均公路距离为 <strong>${avgHi.toFixed(1)} 公里</strong>，约为其余 8 座车站（${avgLo.toFixed(1)} 公里）的 <strong>${ratio} 倍</strong>。</p>
+      <p>按老站至最近动车站默认驾车规划测算：估算海拔 2000 米以上的 7 座小站平均公路距离为 <strong>${avgHi.toFixed(1)} 公里</strong>，约为其余 8 座车站（${avgLo.toFixed(1)} 公里）的 <strong>${ratio} 倍</strong>（起点为老站，不等同村民家门距离）。</p>
     </div>`;
 
     const cols = ['#ece7db', '#e0dacb', '#d1cab7', '#bfb6a2'];

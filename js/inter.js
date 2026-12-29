@@ -560,223 +560,291 @@
     drawAtlas();
   };
 
-  /* ---------- 图 6 下：原版手绘真皮手帐本（img/gm/journal.webp）× 真实手账拼贴双页（参照旅行手帐参考图） ---------- */
+  /* ---------- 图 6 下：原版手绘真皮手帐本（img/gm/journal.webp）× 全线 7 站厚手帐双页拼贴 ---------- */
   INTER.journal = box => {
-    const items = D.t29 && D.t29.fieldJournal;
-    if (!items || !items.length) return;
+    const baseItems = (D.t29 && D.t29.fieldJournal) || [];
+    if (!baseItems.length) return;
     let cur = 0;
 
-    const STICKY = [
-      { l1: '普雄站 · 1,881m', l2: '07:15 始发' },
-      { l1: '尼波站 · 2,141m', l2: '07:56 到 · 07:58 开' },
-      { l1: '喜德站 · 1,845m', l2: '09:48 到 · 305分窗' },
-      { l1: '冕宁站 · 1,653m', l2: '10:22 到 · 235分窗' },
-      { l1: '西昌站 · 1,518m', l2: '11:10 到 · 132分窗' }
-    ];
-    const COLLAGE = [
+    // 扩充为全线 7 站 376 公里完整厚手帐（全部基于《五表底表》表3/表4/表5与新华社/人民日报核实出处）
+    const STATIONS = [
       {
-        tape: 'is-red',
+        idx: 'K0', tab: '普雄站', stop: '普雄',
+        place: '普雄站', yi: 'ꁁꑷ', township: '越西县普雄镇', pop: '21,633 人 · 1,881m',
+        stationType: '办客站 · 有售票厅', market: '阳历逢 1/6 赶集 · 2月年货集', school: '普雄民族学校',
+        ledgerTitle: '清晨 07:15 始发站实录（四川日报 / 现场跟车）',
+        story: '清晨六点半山谷气温常跌破零下，天还黑着，乡亲们就背着竹背篓与装满年猪肉、酒的大红塑料桶上站台。68 岁阿妈木科达尔莫一次背 100 个鹅蛋进西昌，村里 4 元收、城里卖 4.5–5 元，每个只赚几毛钱。',
+        sticky: { l1: '普雄站 · 1,881m', l2: '07:15 始发' },
+        stamp: '始发办客站\n越西 · 普雄', tape: 'is-red',
         vibe: '清晨 07:15 · 时速 40 公里的年货早市',
         leftPic: { img: 'embroidery.webp', cap: '呷古村彝绣 · 13号车厢' },
         heroA: { img: 'chicken_eggs.webp', title: '普雄土鸡 · 鹅蛋', tag: '村收 4 元 → 西昌卖 5 元' },
         heroB: { img: 'cherry.webp', title: '越西早熟甜樱桃', tag: '较主产区早熟 10–15 天' },
-        doodle: '“68 岁阿妈背 100 个鹅蛋，每个赚几毛钱”'
+        memoTip: '乘务员备忘：9 号车厢台阶高约 1.2 米，发车前记得帮老人把人和鸡筐稳稳托上车。',
+        receipt: {
+          h: '普雄民生底账（表 3 / T8 / T9 核实）',
+          rows: [
+            ['鹅蛋村收 → 西昌卖', '¥4.0 → ¥4.5–5.0'],
+            ['越西—普雄汽车价', '白天 ¥20 / 夜 ¥30–40'],
+            ['2 月特色站台市集', '“时速40公里”年货集'],
+            ['13 号车厢手艺', '呷古村彝绣移动展馆']
+          ]
+        },
+        sketch: `<div class="sb-sketch"><span>清晨站台记 · 07:15 始发</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><path d="M12 34 H248" stroke="#1e4637" stroke-width="2"/><path d="M12 37 H248" stroke="#c48e32" stroke-width="1" stroke-dasharray="5 4"/><circle cx="38" cy="34" r="3.8" fill="#a62c22"/><circle cx="130" cy="34" r="3" fill="#1e4637"/><circle cx="222" cy="34" r="3" fill="#1e4637"/><text x="38" y="21" font-size="9" font-weight="700" fill="#a62c22" text-anchor="middle">普雄 07:15</text><text x="130" y="21" font-size="8.8" fill="#7a7165" text-anchor="middle">13号彝绣车厢</text><text x="222" y="21" font-size="8.8" fill="#1e4637" text-anchor="middle">西昌 11:10</text></svg></div>`,
+        ticket: { code: 'V6533', price: '12.5', from: '普雄', to: '西昌', km: '161km' }
       },
       {
-        tape: 'is-green',
-        vibe: '海拔 2,141–2,290 米 · 脊线牲畜与花椒重镇',
+        idx: 'K22', tab: '尼波', stop: '尼波',
+        place: '尼波站', yi: 'ꆀꀧ', township: '喜德县尼波镇', pop: '4,477 人（0–14岁 36.7%）',
+        stationType: '不售票乘降所 · 上车补票', market: '赴喜德 / 泸沽赶集', school: '学生在喜德/冕宁寄宿',
+        ledgerTitle: '新华社真手账原文＋人民日报实录',
+        story: '列车长手账密密记着：“土豆、土特产，尼波站，依火五沙、阿西木果；羊，吉克木果……”69 岁依火达拉牵黑山羊上 14 号专厢，阿依阿呷 6 月背一篓大蓟根去泸沽卖 400 元，坐汽车光车费就得大几十。',
+        sticky: { l1: '尼波站 · 2,141m', l2: '07:56 到 · 07:58 开' },
+        stamp: '不售票乘降所\n上车补票', tape: 'is-green',
+        vibe: '海拔 2,141 米 · 脊线牲畜与大蓟根上车站',
         leftPic: { img: 'goat.webp', cap: '依火达拉牵黑山羊上车' },
         heroA: { img: 'dajigen.webp', title: '尼波大蓟根', tag: '400 元/篓 · 汽车费大几十' },
-        heroB: { img: 'pepper.webp', title: '沙马拉达花椒', tag: '百余公斤慢车票 < 10 元' },
-        doodle: '“赶着牲口就得坐慢火车，比汽车快还省心”'
+        heroB: { img: 'pig.webp', title: '14 号专厢活畜', tag: '免费托运 · 人畜分离' },
+        memoTip: '乘务员备忘：尼波与月华大牲畜最多，彝历新年和火把节提前清理拴栏并开专用通道。',
+        receipt: {
+          h: '尼波五维民生底账（表 3 / 七普 / T9）',
+          rows: [
+            ['0–14 岁儿童占比', '36.72%（全国均值 2 倍）'],
+            ['距最近越西动车站', '绕山路 46.5km / 107分'],
+            ['大蓟根一篓行情', '¥400（坐汽车费大几十）'],
+            ['尼波→喜德班车/包车', '¥30–40 vs 慢车约 ¥5']
+          ]
+        },
+        sketch: `<div class="sb-sketch"><span>手绘爬坡记 · 普雄 → 红峰</span><svg viewBox="0 0 260 50" width="260" height="50" aria-hidden="true"><path d="M14 38 Q68 28 92 22 T164 12 L242 7" fill="none" stroke="#a62c22" stroke-width="2" stroke-dasharray="4 3"/><circle cx="14" cy="38" r="3" fill="#1e4637"/><circle cx="92" cy="22" r="3.4" fill="#a62c22"/><circle cx="164" cy="12" r="3.4" fill="#a62c22"/><circle cx="242" cy="7" r="3.8" fill="#a62c22"/><text x="12" y="49" font-size="8.8" fill="#595249">普雄 1881m</text><text x="92" y="36" font-size="8.8" font-weight="700" fill="#a62c22" text-anchor="middle">尼波 2141m</text><text x="164" y="27" font-size="8.8" fill="#7a7165" text-anchor="middle">乐武 2232m</text><text x="252" y="19" font-size="8.8" font-weight="700" fill="#a62c22" text-anchor="end">红峰 2290m</text></svg></div>`,
+        ticket: { code: 'V6533', price: '5.0', from: '尼波', to: '喜德', km: '65km' }
       },
       {
-        tape: 'is-gold',
-        vibe: '305 分钟赶集窗 · 每周 700+ 少年通学路',
+        idx: 'K45', tab: '沙马拉达', stop: '沙马拉达',
+        place: '沙马拉达', yi: 'ꌠꂷꇁꄊ', township: '喜德县沙马拉达乡火把村', pop: '3,507 人（0–14岁 36.6%）',
+        stationType: '不售票乘降所 · 无候车室', market: '村民赴喜德/冕宁/西昌', school: '周末挤进上百名学生',
+        ledgerTitle: '“风之站”高寒山脊记（红星新闻 / 央视网）',
+        story: '没有售票厅也没有候车室，2019 年才耗资 1,544 万元修通 2 公里进站公路。村民常提前把土豆袋扛上站台过夜；“花椒大王”吉克尔正盛夏驮百余公斤花椒，慢车不到 10 元，坐汽车要花 200 多元。',
+        sticky: { l1: '沙马拉达 · 2,222m', l2: '08:42 到 · 08:46 开' },
+        stamp: '全线风之站\n无售票厅', tape: 'is-red',
+        vibe: '老成昆越岭隧道南口 · 41.2 公里绕行喜德西',
+        leftPic: { img: 'potato.webp', cap: '土豆袋提前扛上站台候车' },
+        heroA: { img: 'pepper.webp', title: '沙马拉达花椒', tag: '百余公斤慢车票 < 10 元' },
+        heroB: { img: 'mushrooms.webp', title: '雨季深山野生菌', tag: '7–8 月清晨鲜采进城' },
+        memoTip: '乘务员备忘：沙马拉达与红峰紧邻老成昆高寒岭脊，停车 4 分钟足够老乡搬完大麻袋。',
+        receipt: {
+          h: '沙马拉达底账（表 3 / 七普 / 表 5）',
+          rows: [
+            ['2019 通站公路造价', '1,544 万元（仅 2 公里）'],
+            ['百斤花椒运费对比', '慢车 <¥10 vs 汽车 ¥200+'],
+            ['人均受教育年限', '5.11 年（0–14岁 36.64%）'],
+            ['距最近喜德西动车站', '41.2 公里盘山路 / 69分']
+          ]
+        },
+        sketch: `<div class="sb-sketch"><span>花椒出山运费差 · 20 倍以上</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><rect x="14" y="14" width="12" height="10" rx="2" fill="#1e4637"/><text x="32" y="23" font-size="9" font-weight="700" fill="#1e4637">慢车 &lt;¥10（四五个背篼直接放过道）</text><rect x="14" y="31" width="180" height="10" rx="2" fill="#a62c22" opacity=".82"/><text x="200" y="40" font-size="9" font-weight="700" fill="#a62c22">汽车 ¥200+</text></svg></div>`,
+        ticket: { code: 'V6533', price: '8.5', from: '沙马拉达', to: '西昌', km: '116km' }
+      },
+      {
+        idx: 'K87', tab: '喜德', stop: '喜德',
+        place: '喜德站', yi: 'ꑝꅇ', township: '喜德县光明镇（县城）', pop: '38,858 人（光明镇）',
+        stationType: '办客站 · 县城大站', market: '光明周三/日 · 米市周五', school: '喜德瓦尔学校 / 喜德中学',
+        ledgerTitle: '每周 700+ 少年的移动教室（工人日报 / 新京报）',
+        story: '每逢周五放学、周日返校，喜德站一下涌上上百名背书包的彝族学生，每周仅经本站往返家校就超 700 人。喜德瓦尔学校专门配合列车时刻调周五作息，1–3 号学习车厢摆满 8,800 册图书。',
+        sticky: { l1: '喜德站 · 1,845m', l2: '09:48 到 · 305分窗' },
+        stamp: '通学主站\n305 分窗', tape: 'is-gold',
+        vibe: '北段老乡赶集首站 · 5 小时 05 分宽裕往返',
         leftPic: { img: 'lacquer.webp', cap: '喜德国家级非遗彝族漆器' },
-        heroA: { img: 'pig.webp', title: '14 号专厢年猪', tag: '免费入住 · 人畜分离' },
-        heroB: { img: 'buckwheat.webp', title: '凉山黑苦荞', tag: '高寒坡地主粮出山' },
-        doodle: '“1–3 号学习车厢 8,800 册书，学校为它调作息”'
+        heroA: { img: 'buckwheat.webp', title: '凉山黑苦荞 · 核桃', tag: '高寒坡地主粮出山' },
+        heroB: { img: 'apple.webp', title: '山谷鲜果与学习车厢', tag: '上学季学生占全车七成' },
+        memoTip: '乘务员备忘：周五 14:53、周日 09:48 提前留出 1–3 号车厢浅木长桌，让孩子们摊开作业本。',
+        receipt: {
+          h: '喜德通学与集市底账（表 3 / T8 / T9）',
+          rows: [
+            ['每周经站往返学生', '超 700 名（占全车七成）'],
+            ['喜德 → 月华转车价', '慢车 ¥4 vs 汽车 ¥20'],
+            ['冕宁 → 喜德赶集价', '慢车 ¥3 vs 汽车 ¥12'],
+            ['1–3 号学习车厢', '图书 8,000–8,800 册']
+          ]
+        },
+        sketch: `<div class="sb-sketch"><span>每周通学节拍 · 喜德站</span><svg viewBox="0 0 260 50" width="260" height="50" aria-hidden="true"><path d="M26 22 C88 14, 172 14, 234 22" fill="none" stroke="#1e4637" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M234 32 C172 40, 88 40, 26 32" fill="none" stroke="#a62c22" stroke-width="1.8"/><circle cx="26" cy="27" r="3.6" fill="#1e4637"/><circle cx="234" cy="27" r="3.6" fill="#a62c22"/><text x="130" y="11" font-size="8.8" font-weight="700" fill="#1e4637" text-anchor="middle">周五 14:53 · 放学回家</text><text x="130" y="48" font-size="8.8" font-weight="700" fill="#a62c22" text-anchor="middle">周日 09:48 · 背书包返校</text></svg></div>`,
+        ticket: { code: 'V6533', price: '4.0', from: '喜德', to: '月华', km: '41km' }
       },
       {
-        tape: 'is-green',
-        vibe: '出站步行 10 分钟 · 泸沽天天综合大集',
+        idx: 'K113', tab: '冕宁', stop: '冕宁',
+        place: '冕宁站（泸沽）', yi: 'ꂵꆀ', township: '冕宁县泸沽镇', pop: '57,448 人（泸沽镇）',
+        stationType: '办客站 · 新老同站', market: '泸沽天天大集（步行10分）', school: '冕宁中学（泸沽）',
+        ledgerTitle: '双向大集与两天循环（红星新闻 / 新京报）',
+        story: '出站步行 10 分钟就是泸沽综合贸易中心，平日上下 100–400 人、过节上千。商贩马伍呷在泸沽批发 100 斤橘子坐慢车去尼波卖，次日再从尼波运高山土豆回泸沽，两天一循环。',
+        sticky: { l1: '冕宁站 · 1,653m', l2: '10:22 到 · 235分窗' },
+        stamp: '双向集散\n天天大集', tape: 'is-green',
+        vibe: '出站 10 分钟天天大集 · 返程米面农资补给站',
         leftPic: { img: 'tangerine.webp', cap: '100 斤橘子北上换土豆' },
-        heroA: { img: 'ham.webp', title: '冕宁火腿 · 板鸭', tag: '安宁河谷北端集市名产' },
+        heroA: { img: 'ham.webp', title: '冕宁火腿 · 建昌板鸭', tag: '安宁河谷北端集市名产' },
         heroB: { img: 'rice_oil.webp', title: '米面油 · 春耕农资', tag: '搭返程慢车运回高寒山寨' },
-        doodle: '“直升电梯＋高站台，大背篓不用再爬陡坡”'
+        memoTip: '乘务员备忘：站内新增直升电梯与高站台，老乡扛土豆种子、玉米粉碎机不用再爬长梯。',
+        receipt: {
+          h: '冕宁·泸沽双向底账（表 3 / T8 核实）',
+          rows: [
+            ['出站步行达泸沽集', '约 10 分钟（天天开市）'],
+            ['马伍呷两天循环', '100 斤橘子换高山土豆'],
+            ['平日 / 节日上下客', '100–400 / 节日上千人'],
+            ['周边场镇赶集日', '漫水湾 2·5·8 / 复兴 4·7']
+          ]
+        },
+        sketch: `<div class="sb-sketch"><span>两天一循环 · 泸沽 ⇄ 尼波</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><path d="M36 18 H224" stroke="#c48e32" stroke-width="2"/><path d="M224 32 H36" stroke="#1e4637" stroke-width="2"/><circle cx="36" cy="25" r="3.6" fill="#8a6434"/><circle cx="224" cy="25" r="3.6" fill="#1e4637"/><text x="130" y="13" font-size="8.8" font-weight="700" fill="#8a6434" text-anchor="middle">第 1 天 · 运 100 斤橘子进尼波</text><text x="130" y="45" font-size="8.8" font-weight="700" fill="#1e4637" text-anchor="middle">第 2 天 · 带高山土豆回泸沽</text></svg></div>`,
+        ticket: { code: 'V6533', price: '3.0', from: '冕宁', to: '喜德', km: '26km' }
       },
       {
-        tape: 'is-red',
-        vibe: '长停 24 分钟 · 距马道农贸市场 200 米',
+        idx: 'K161', tab: '西昌', stop: '西昌',
+        place: '西昌 · 西昌南', yi: 'ꀒꎂ', township: '西昌市市区 / 马道街道', pop: '95.5 万人（西昌全市）',
+        stationType: '州府大站 · 西昌南停24分', market: '马道农贸市场（出站200m）', school: '凉山州民族中学',
+        ledgerTitle: '132 分钟赶集窗与两代手账（澎湃 / 新华社）',
+        story: '11:10 抵西昌、11:28 抵西昌南长停 24 分钟，出站 200 米就是马道农贸市场。退休列车长阿西阿呷曾接过一位阿妈走了 1 小时山路、揣在怀里焐温的鸡蛋；如今她把帮销手账传给了“95 后”吉布日哈。',
+        sticky: { l1: '西昌站 · 1,518m', l2: '11:10 到 · 132分窗' },
+        stamp: '州府大市\n长停 24 分', tape: 'is-red',
+        vibe: '上午卖完鸡蛋山货 · 13:22 跑回站台搭车北返',
         leftPic: { img: 'garlic.webp', cap: '大兴蒜薹 · 河谷鲜菜' },
         heroA: { img: 'grape.webp', title: '西昌安宁河谷大市', tag: '11:10 到 ↔ 13:22 北返' },
-        heroB: { img: 'veg_basket.webp', title: '马道周日赶场鲜菜', tag: '卖完山货再称米买油回山' },
-        doodle: '“阿西阿呷接过阿妈怀里焐温的土鸡蛋，一记半辈子”'
+        heroB: { img: 'veg_basket.webp', title: '马道周日赶场鲜菜', tag: '距西昌南站仅 200 米' },
+        memoTip: '乘务员备忘：2024 彝历新年慢车日均发送 2,800+ 人次，西昌与西昌南是最大落客变现点。',
+        receipt: {
+          h: '西昌·西昌南返程底账（表 3 / 表 4）',
+          rows: [
+            ['2024 彝历新年客流', '日均 2,800+ / 单趟近 2,000'],
+            ['马道农贸市场距离', '西昌南出站 200 米（停24分）'],
+            ['当天赶集返程缝隙', '11:10 到西昌 ↔ 13:22 北返'],
+            ['普雄→西昌全程票价', '161 公里硬座 ¥12.5']
+          ]
+        },
+        sketch: `<div class="sb-sketch"><span>赶集返程缝隙 · 132 分钟</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><path d="M20 28 H240" stroke="#e2d9c8" stroke-width="4" stroke-linecap="round"/><path d="M20 28 H240" stroke="#a62c22" stroke-width="4" stroke-dasharray="150 220" stroke-linecap="round"/><circle cx="20" cy="28" r="3.6" fill="#1e4637"/><circle cx="240" cy="28" r="3.6" fill="#a62c22"/><text x="20" y="16" font-size="9" font-weight="700" fill="#1e4637">11:10 到西昌</text><text x="130" y="44" font-size="9" font-weight="700" fill="#a62c22" text-anchor="middle">卖鹅蛋 · 买米油 · 132 分钟</text><text x="240" y="16" font-size="9" font-weight="700" fill="#a62c22" text-anchor="end">13:22 北返</text></svg></div>`,
+        ticket: { code: 'V6533', price: '12.5', from: '普雄', to: '西昌', km: '161km' }
+      },
+      {
+        idx: 'K376', tab: '攀西南段', stop: '攀枝花南',
+        place: '德昌 · 米易 · 攀枝花南', yi: '', township: '安宁河谷南段 → 攀西干热河谷', pop: '海拔降至 1,031–1,163m',
+        stationType: '全程终点 · 9 小时 18 分', market: '乐跃/永郎双日集 · 德昌/米易', school: '德昌中学 / 米易中学',
+        ledgerTitle: '16:33 夕阳终点与不变的承诺（川观新闻）',
+        story: '驶过西昌南，河谷骤然开阔温热，桑椹、早春枇杷与晚熟芒果替代了高山土豆与花椒。下午 16:33 列车缓缓停进攀枝花南站，走完 376 公里 25 座车站；2026 年 11 月更名 V6533 时列车长说：“只是车次变了，其他都不变。”',
+        sticky: { l1: '攀枝花南 · 1,163m', l2: '16:33 终到 · 376km' },
+        stamp: '全程终点\n26.5 元封顶', tape: 'is-gold',
+        vibe: '垂直落差 1,259 米 · 阳光果园里的终点夕阳',
+        leftPic: { img: 'mulberry.webp', cap: '德昌河谷早熟桑椹' },
+        heroA: { img: 'mango.webp', title: '攀枝花晚熟芒果', tag: '全国纬度最北芒果带' },
+        heroB: { img: 'sugar_pom.webp', title: '米易红糖 · 石榴', tag: '与北段高寒山坡相差千余米' },
+        memoTip: '乘务员备忘：西昌南—德昌为南北对开交会区段，过此以南当天赶不及回山，多为中长途探亲务工客。',
+        receipt: {
+          h: '全程 376 公里终到台账（表 2 / 表 3）',
+          rows: [
+            ['全程经停与总里程', '25 站 · 376 公里'],
+            ['全程运行时长与均速', '9 小时 18 分 · 约 40km/h'],
+            ['1995 定价全程封顶', '硬座 ¥26.5（邻站 ¥2）'],
+            ['更名 V6533 承诺', '停站、票价、专厢全不变']
+          ]
+        },
+        sketch: `<div class="sb-sketch"><span>376 公里全程垂直落差 · 1,259 米</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><path d="M14 14 L52 8 L124 24 L214 38 L246 33" fill="none" stroke="#1e4637" stroke-width="2"/><circle cx="52" cy="8" r="3.4" fill="#a62c22"/><circle cx="124" cy="24" r="3" fill="#1e4637"/><circle cx="246" cy="33" r="3.6" fill="#c48e32"/><text x="52" y="21" font-size="8.6" font-weight="700" fill="#a62c22" text-anchor="middle">红峰 2290m</text><text x="124" y="38" font-size="8.6" fill="#1e4637" text-anchor="middle">西昌 1518m</text><text x="248" y="24" font-size="8.6" font-weight="700" fill="#a66b1d" text-anchor="end">攀枝花南 16:33</text></svg></div>`,
+        ticket: { code: 'V6533', price: '26.5', from: '普雄', to: '攀枝花南', km: '376km' }
       }
     ];
-    const RECEIPTS = [
-      {
-        h: '普雄五维民生底账（表 3 / T9 核实）',
-        rows: [
-          ['鹅蛋村收 → 西昌卖', '¥4.0 → ¥4.5–5.0'],
-          ['越西—普雄汽车价', '白天 ¥20 / 夜 ¥30–40'],
-          ['2 月特色站台市集', '“时速40公里”年货集'],
-          ['13 号车厢手艺', '呷古村彝绣移动展馆']
-        ]
-      },
-      {
-        h: '尼波·沙马拉达底账（表 3 / 七普 / T9）',
-        rows: [
-          ['0–14 岁儿童占比', '36.72% / 36.64%'],
-          ['百斤花椒运费对比', '慢车 <¥10 vs 汽车 ¥200+'],
-          ['大蓟根一篓行情', '¥400（汽车费大几十）'],
-          ['2019 沙马拉达站路', '耗资 1544 万修通 2km']
-        ]
-      },
-      {
-        h: '喜德通学与集市底账（表 3 / T8 / T9）',
-        rows: [
-          ['每周经站往返学生', '超 700 名（占全车七成）'],
-          ['喜德 → 月华转车价', '慢车 ¥4 vs 汽车 ¥20'],
-          ['周边场镇赶集节拍', '光明县城集 / 米市逢周五'],
-          ['1–3 号学习车厢', '图书 8,000–8,800 册']
-        ]
-      },
-      {
-        h: '冕宁·泸沽双向周转（表 3 / T8 核实）',
-        rows: [
-          ['出站步行达泸沽集', '约 10 分钟（天天开市）'],
-          ['马伍呷两天循环', '100 斤橘子换高山土豆'],
-          ['平日 / 节日上下客', '100–400 / 节日上千人'],
-          ['周边乡镇赶集日', '漫水湾 2·5·8 / 复兴 4·7']
-        ]
-      },
-      {
-        h: '西昌·西昌南返程底账（表 3 / T8 核实）',
-        rows: [
-          ['2024 彝历新年客流', '日均 2,800+ / 单趟近 2,000'],
-          ['马道农贸市场距离', '西昌南出站 200 米（停24分）'],
-          ['当天赶集返程缝隙', '11:10 到西昌 ↔ 13:22 北返'],
-          ['两代列车长手账', '阿西阿呷传予吉布日哈']
-        ]
-      }
-    ];
-    const miniElevSvg = `<div class="sb-sketch">
-      <span>手绘爬坡记 · 普雄 → 红峰</span>
-      <svg viewBox="0 0 260 54" width="260" height="54" aria-hidden="true">
-        <path d="M14 40 Q68 30 92 24 T164 13 L242 8" fill="none" stroke="#a62c22" stroke-width="2" stroke-dasharray="4 3"/>
-        <circle cx="14" cy="40" r="3.2" fill="#1e4637"/><circle cx="92" cy="24" r="3.6" fill="#a62c22"/><circle cx="164" cy="13" r="3.6" fill="#a62c22"/><circle cx="242" cy="8" r="4" fill="#a62c22"/>
-        <text x="12" y="52" font-size="9" fill="#595249">普雄 1881m</text>
-        <text x="92" y="38" font-size="9" font-weight="700" fill="#a62c22" text-anchor="middle">尼波 2141m</text>
-        <text x="164" y="29" font-size="9" fill="#7a7165" text-anchor="middle">乐武 2232m</text>
-        <text x="252" y="21" font-size="9" font-weight="700" fill="#a62c22" text-anchor="end">红峰 2290m</text>
-      </svg>
-    </div>`;
 
-    const tabsHtml = items.map((it, i) => `
+    const tabsHtml = STATIONS.map((st, i) => `
       <button type="button" data-i="${i}" aria-pressed="${i === 0}">
-        <em>${it.idx}</em><span>${it.place.split(/[（ →]/)[0]}</span>
+        <em>${st.idx}</em><span>${st.tab}</span>
       </button>`).join('');
 
-    const SKETCHES = [
-      `<div class="sb-sketch"><span>清晨站台记 · 07:15 始发</span><svg viewBox="0 0 260 50" width="260" height="50" aria-hidden="true"><path d="M12 36 H248" stroke="#1e4637" stroke-width="2"/><path d="M12 39 H248" stroke="#c48e32" stroke-width="1" stroke-dasharray="5 4"/><circle cx="38" cy="36" r="3.8" fill="#a62c22"/><circle cx="130" cy="36" r="3" fill="#1e4637"/><circle cx="222" cy="36" r="3" fill="#1e4637"/><text x="38" y="23" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="middle">普雄 07:15</text><text x="130" y="23" font-size="9" fill="#7a7165" text-anchor="middle">13号彝绣车厢</text><text x="222" y="23" font-size="9" fill="#1e4637" text-anchor="middle">西昌 11:10</text></svg></div>`,
-      miniElevSvg,
-      `<div class="sb-sketch"><span>每周通学节拍 · 喜德站</span><svg viewBox="0 0 260 54" width="260" height="54" aria-hidden="true"><path d="M26 24 C88 15, 172 15, 234 24" fill="none" stroke="#1e4637" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M234 34 C172 43, 88 43, 26 34" fill="none" stroke="#a62c22" stroke-width="1.8"/><circle cx="26" cy="29" r="3.8" fill="#1e4637"/><circle cx="234" cy="29" r="3.8" fill="#a62c22"/><text x="130" y="12" font-size="9" font-weight="700" fill="#1e4637" text-anchor="middle">周五 14:53 · 放学回家</text><text x="130" y="51" font-size="9" font-weight="700" fill="#a62c22" text-anchor="middle">周日 09:48 · 背书包返校</text></svg></div>`,
-      `<div class="sb-sketch"><span>两天一循环 · 泸沽 ⇄ 尼波</span><svg viewBox="0 0 260 52" width="260" height="52" aria-hidden="true"><path d="M36 20 H224" stroke="#c48e32" stroke-width="2"/><path d="M224 34 H36" stroke="#1e4637" stroke-width="2"/><circle cx="36" cy="27" r="3.8" fill="#8a6434"/><circle cx="224" cy="27" r="3.8" fill="#1e4637"/><text x="130" y="14" font-size="9" font-weight="700" fill="#8a6434" text-anchor="middle">第 1 天 · 运 100 斤橘子进尼波</text><text x="130" y="48" font-size="9" font-weight="700" fill="#1e4637" text-anchor="middle">第 2 天 · 带高山土豆回泸沽</text></svg></div>`,
-      `<div class="sb-sketch"><span>赶集返程缝隙 · 132 分钟</span><svg viewBox="0 0 260 52" width="260" height="52" aria-hidden="true"><path d="M20 30 H240" stroke="#e2d9c8" stroke-width="4" stroke-linecap="round"/><path d="M20 30 H240" stroke="#a62c22" stroke-width="4" stroke-dasharray="150 220" stroke-linecap="round"/><circle cx="20" cy="30" r="3.8" fill="#1e4637"/><circle cx="240" cy="30" r="3.8" fill="#a62c22"/><text x="20" y="17" font-size="9.2" font-weight="700" fill="#1e4637">11:10 到西昌</text><text x="130" y="47" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="middle">卖鹅蛋 · 买米油 · 132 分钟</text><text x="240" y="17" font-size="9.2" font-weight="700" fill="#a62c22" text-anchor="end">13:22 北返</text></svg></div>`
-    ];
-    const STOP_NAMES = ['普雄', '尼波', '喜德', '冕宁', '西昌'];
-    const renderSpread = (it, i) => {
-      const rc = RECEIPTS[i], st = STICKY[i], cg = COLLAGE[i];
-      return `<div class="paper jn-paper sb-spread">
+    const renderSpread = st => `
+      <div class="paper jn-paper sb-spread">
         <div class="leaf leaf-l sb-left">
           <div class="sb-head">
-            <div class="sb-washi-tag ${cg.tape}"><b>STOP ${it.idx}</b><span>${it.township.split(' · ')[0]}</span></div>
+            <div class="sb-top-badges">
+              <div class="sb-washi-tag ${st.tape}"><b>STOP ${st.idx}</b><span>${st.township}</span></div>
+              <span class="sb-type-pill">${st.stationType}</span>
+            </div>
             <div class="sb-title-row">
-              <h4>${it.place}${it.yi ? `<span class="fj-yi" lang="ii">${it.yi}</span>` : ''}</h4>
-              <em class="sb-pop">常住 ${it.pop}</em>
+              <h4>${st.place}${st.yi ? `<span class="fj-yi" lang="ii">${st.yi}</span>` : ''}</h4>
+              <em class="sb-pop">常住 ${st.pop}</em>
+            </div>
+            <div class="sb-meta-pills">
+              <span><b>集</b>${st.market}</span>
+              <span><b>校</b>${st.school}</span>
             </div>
           </div>
 
           <div class="sb-mid-row">
             <div class="sb-note-col">
-              <span class="sb-k">${it.ledgerTitle}</span>
-              <p class="sb-hand"><mark>${it.realQuote}</mark></p>
+              <span class="sb-k">${st.ledgerTitle}</span>
+              <p class="sb-hand"><mark>${st.story}</mark></p>
             </div>
             <figure class="sb-mini-pic">
-              <i class="sb-tape ${cg.tape}"></i>
-              <img src="img/produce/${cg.leftPic.img}" alt="${cg.leftPic.cap}" loading="lazy">
-              <figcaption>${cg.leftPic.cap}</figcaption>
+              <i class="sb-tape ${st.tape}"></i>
+              <img src="img/produce/${st.leftPic.img}" alt="${st.leftPic.cap}" loading="lazy">
+              <figcaption>${st.leftPic.cap}</figcaption>
             </figure>
           </div>
 
           <div class="sb-ledger">
-            <i class="sb-ld-tab ${cg.tape}"></i>
-            <div class="sb-ld-h">${rc.h}</div>
-            ${rc.rows.map(r => `<div class="sb-ld-row"><span>${r[0]}</span><i></i><b>${r[1]}</b></div>`).join('')}
+            <i class="sb-ld-tab ${st.tape}"></i>
+            <div class="sb-ld-h">${st.receipt.h}</div>
+            ${st.receipt.rows.map(r => `<div class="sb-ld-row"><span>${r[0]}</span><i></i><b>${r[1]}</b></div>`).join('')}
           </div>
 
-          ${SKETCHES[i]}
+          ${st.sketch}
         </div>
 
         <div class="leaf leaf-r sb-right">
           <div class="sb-r-top">
             <div class="sb-stamp-col">
-              <div class="sb-stamp">${it.stamp.replace('\n', '<br>')}</div>
-              <p class="sb-vibe">${cg.vibe}</p>
+              <div class="sb-stamp">${st.stamp.replace('\n', '<br>')}</div>
+              <p class="sb-vibe">${st.vibe}</p>
             </div>
-            <div class="sb-memo"><div><b>${st.l1}</b><span>${st.l2}</span></div></div>
+            <div class="sb-memo"><div><b>${st.sticky.l1}</b><span>${st.sticky.l2}</span></div></div>
           </div>
 
           <div class="sb-collage">
-            <i class="sb-tape sb-tape-tl ${cg.tape}"></i>
-            <i class="sb-tape sb-tape-br ${cg.tape}"></i>
+            <i class="sb-tape sb-tape-tl ${st.tape}"></i>
+            <i class="sb-tape sb-tape-br ${st.tape}"></i>
             <div class="sb-col-grid">
               <div class="sb-spec is-a">
-                <img src="img/produce/${cg.heroA.img}" alt="${cg.heroA.title}" loading="lazy">
-                <b>${cg.heroA.title}</b>
-                <span>${cg.heroA.tag}</span>
+                <img src="img/produce/${st.heroA.img}" alt="${st.heroA.title}" loading="lazy">
+                <b>${st.heroA.title}</b>
+                <span>${st.heroA.tag}</span>
               </div>
               <div class="sb-spec is-b">
-                <img src="img/produce/${cg.heroB.img}" alt="${cg.heroB.title}" loading="lazy">
-                <b>${cg.heroB.title}</b>
-                <span>${cg.heroB.tag}</span>
+                <img src="img/produce/${st.heroB.img}" alt="${st.heroB.title}" loading="lazy">
+                <b>${st.heroB.title}</b>
+                <span>${st.heroB.tag}</span>
               </div>
             </div>
-            <p class="sb-doodle">${cg.doodle}</p>
+            <p class="sb-tip">${st.memoTip}</p>
           </div>
 
           <div class="sb-stub">
-            <div class="sb-st-top"><span>${it.ticket.code} · 普速硬座</span><em>¥${it.ticket.price}</em></div>
-            <div class="sb-st-mid"><b>${it.ticket.from}</b><i>→</i><b>${it.ticket.to}</b><small>${it.ticket.km}</small></div>
-            <i class="sb-st-washi ${cg.tape}" aria-hidden="true"></i>
+            <div class="sb-st-top"><span>${st.ticket.code} · 普速硬座</span><em>¥${st.ticket.price}</em></div>
+            <div class="sb-st-mid"><b>${st.ticket.from}</b><i>→</i><b>${st.ticket.to}</b><small>${st.ticket.km}</small></div>
+            <i class="sb-st-washi ${st.tape}" aria-hidden="true"></i>
           </div>
         </div>
       </div>`;
-    };
 
     box.innerHTML = `<div class="jn-head">
-      <span class="nb-eyebrow">沿线手帐 · 翻开五站书签</span>
-      <h4>从普雄到西昌：五站风物与真实运转手帐</h4>
+      <span class="nb-eyebrow">沿线厚手帐 · 翻开全线 7 站书签</span>
+      <h4>从普雄到攀枝花南：376 公里七站风物与真实运转手帐</h4>
     </div>
     <div class="jn-stage">
-      <div class="choices jn-tabs" role="tablist" aria-label="翻阅五站手帐书签">${tabsHtml}</div>
-      <div class="book" aria-live="polite">${renderSpread(items[0], 0)}</div>
+      <div class="choices jn-tabs is-7" role="tablist" aria-label="翻阅七站手帐书签">${tabsHtml}</div>
+      <div class="book" aria-live="polite">${renderSpread(STATIONS[0])}</div>
     </div>`;
 
     const book = box.querySelector('.book');
-    box.dataset.stop = STOP_NAMES[0];
+    box.dataset.stop = STATIONS[0].stop;
     box.querySelector('.jn-tabs').addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b) return;
       const idx = +b.dataset.i;
       if (idx === cur) return;
       cur = idx;
-      box.dataset.stop = STOP_NAMES[idx];
+      box.dataset.stop = STATIONS[idx].stop;
       box.querySelectorAll('.jn-tabs button').forEach((x, j) => x.setAttribute('aria-pressed', String(j === idx)));
-      book.innerHTML = renderSpread(items[idx], idx);
-      window.dispatchEvent(new CustomEvent('journal-station', { detail: { name: STOP_NAMES[idx] } }));
+      book.innerHTML = renderSpread(STATIONS[idx]);
+      window.dispatchEvent(new CustomEvent('journal-station', { detail: { name: STATIONS[idx].stop } }));
     });
   };
 

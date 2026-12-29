@@ -114,10 +114,17 @@
         }
       }
       i = clamp(Math.floor(p), 0, s.n - 1);
-      // 底部阅读槽舞台：拉长卡片在阅读区的停留高度，确保读者从容读完再平滑退出
+      // 底部阅读槽舞台：手机端直至卡片底边滑近屏幕顶端才淡出，根治“滑到一半字没了”
       if (isLaneNow(s)) {
-        const cut = N ? Math.max(125, VH * .22) : Math.max(185, VH * .28);
-        s.li.forEach((l, k) => l.classList.toggle('past', cs[k] < fy - cut));
+        if (N) {
+          s.li.forEach(l => {
+            const lr = l.getBoundingClientRect();
+            l.classList.toggle('past', lr.bottom < 72);
+          });
+        } else {
+          const cut = Math.max(210, VH * .32);
+          s.li.forEach((l, k) => l.classList.toggle('past', cs[k] < fy - cut));
+        }
       }
     } else {
       p = clamp(-r.top / travel(s), 0, .9999) * s.n;

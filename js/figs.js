@@ -34,16 +34,16 @@
   const S15 = D.stops.slice(0, 15);
   const roadTip = a => `<b>${a.n}站</b>　海拔 ${Math.round(a.e)} 米<br>${a.rm ? `去最近的${a.f}站：${a.rk} 公里，开车 ${dur(a.rm)}` : '老站和动车站是同一个站'}`;
 
-  /* ---------- 图 1：2026 年末两轮调图 · 全路 7 级速度字头按真实比例同屏动态竞跑 ---------- */
+  /* ---------- 图 1：2026 年末两轮车次编码调整 · 7 级速度刻度动态对比（严格区分最高时速 vs 含站停均速） ---------- */
   FIG.dual = (g, W, N) => {
     const TIERS = [
-      { code: 'X', name: '新一代超高速', speed: 380, label: '350+ km/h', badge: '未来刻度', type: 'emu', col: '#4a453f', note: '预留更高时速等级' },
-      { code: 'G', name: '高速动车组', speed: 350, label: '350 km/h', badge: '高峰占号 >90%', type: 'emu', col: '#595249', note: '复兴号主力高速网' },
-      { code: 'T', name: '特快动车组', speed: 300, label: '300 km/h', badge: '12.28 新划高铁 · 4,271 列', type: 'emu', col: '#c48e32', hi: 'tk', note: '原“特快”升级高速' },
-      { code: 'K', name: '快速动车组', speed: 225, label: '200–250 km/h', badge: '12.28 新划高铁 · 2,766 列', type: 'emu', col: '#c48e32', hi: 'tk', note: '原“快速”升级高速' },
-      { code: 'Z', name: '直达普速', speed: 160, label: '160 km/h', badge: '动力集中/普速', type: 'std', col: '#7a7165', note: '普速最高等级' },
-      { code: 'N', name: '快速普速', speed: 140, label: '140 km/h', badge: '普速客车', type: 'std', col: '#8d8477', note: '跨省普速干线' },
-      { code: 'V6533', name: '大凉山公益慢车', speed: 40, label: '实跑约 40 km/h', badge: '11.25 由 5633 改名 · 慢 8.75 倍', type: 'slow', col: '#1e4637', hi: 'v', note: '逢站必停 25 站 · 最低 2 元' }
+      { code: 'X', name: '新一代超高速（规划刻度）', speed: 380, label: '最高 350+ km/h', badge: '2026 编码预留高速段', type: 'emu', col: '#4a453f' },
+      { code: 'G', name: '高速动车组', speed: 350, label: '最高 350 km/h', badge: '复兴号主力高速网', type: 'emu', col: '#595249' },
+      { code: 'T', name: '高速动车组（原特快字头）', speed: 300, label: '最高 300 km/h', badge: '12.28 编码调整 · 4,271 列', type: 'emu', col: '#c48e32', hi: 'tk' },
+      { code: 'K', name: '高速动车组（原快速字头）', speed: 225, label: '最高 200–250 km/h', badge: '12.28 编码调整 · 2,766 列', type: 'emu', col: '#c48e32', hi: 'tk' },
+      { code: 'Z', name: '直达普速旅客列车', speed: 160, label: '最高 160 km/h', badge: '普速最高运行等级', type: 'std', col: '#7a7165' },
+      { code: 'N', name: '跨局普速快速列车', speed: 140, label: '最高 140 km/h', badge: '既有普速干线客车', type: 'std', col: '#8d8477' },
+      { code: 'V6533', name: '大凉山公益慢火车（原 5633）', speed: 40, label: '旅行均速约 40 km/h', badge: '11.25 改名 · 停 25 站 / 9h18m', type: 'slow', col: '#1e4637', hi: 'v' }
     ];
 
     const emuSvg = col => `<svg viewBox="0 0 88 18" width="88" height="18" aria-hidden="true">
@@ -97,18 +97,18 @@
     g.innerHTML = `<div class="sr-wrap">
       <div class="sr-news-bar">
         <div class="sr-ev">
-          <span>2026.12.28 调图</span>
-          <b>T（特）4,271 列 · K（快）2,766 列</b>
-          <em>全部划归 200–300 km/h 高速动车组</em>
+          <span>2026.12.28 编码调整</span>
+          <b>T（4,271 列）· K（2,766 列）</b>
+          <em>原特快/快速字头调整用于 200–300 km/h 高速动车组（编码规则变更）</em>
         </div>
         <div class="sr-ev is-v">
-          <span>2026.11.25 更名</span>
-          <b>5633 → V6533（实跑约 40 km/h）</b>
-          <em>全路速度刻度最慢一端，慢于复兴号 8.75 倍</em>
+          <span>2026.11.25 车次更名</span>
+          <b>5633 → V6533 · 376 公里 9 小时 18 分</b>
+          <em>上方为动车最高时速，V6533 为含 25 站停靠的旅行均速（约 40 km/h）</em>
         </div>
         <button type="button" class="sr-toggle" aria-pressed="false">暂停动态</button>
       </div>
-      <div class="sr-tracks" aria-label="2026版列车车次 7 级速度字头按真实时速比例动态运行对比">${rowsHtml}</div>
+      <div class="sr-tracks" aria-label="2026版列车车次 7 级速度刻度动态对比">${rowsHtml}</div>
     </div>`;
 
     const wrap = g.querySelector('.sr-wrap'), btn = g.querySelector('.sr-toggle');

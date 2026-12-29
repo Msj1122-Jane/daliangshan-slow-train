@@ -368,4 +368,66 @@
       </div>
     </div>`;
   };
+
+  /* ==========================================================================
+     图 6 下轻量互动：选择自己的出发站，按 12306 真实时刻表算当天赶集往返窗口
+     ========================================================================== */
+  INTER.mktcalc = box => {
+    const { hm, dur } = window.KIT;
+    const byName = n => D.stops.find(s => s.n === n);
+    const ORIGINS = ['普雄', '尼波', '红峰', '沙马拉达', '喜德'].map(byName).filter(Boolean);
+    const TARGETS = [
+      { n: '喜德', label: '喜德县城集', rule: '光明周三/周日集' },
+      { n: '冕宁', label: '冕宁 · 泸沽大集', rule: '出站 10 分钟 · 天天开市' },
+      { n: '西昌', label: '西昌州府大市', rule: '西昌南距马道市场 200 米' }
+    ];
+    let cur = 0;
+
+    const renderRes = idx => {
+      const o = ORIGINS[idx];
+      const rows = TARGETS.map(tg => {
+        const dest = byName(tg.n);
+        if (!dest || dest.km <= o.km) {
+          return `<div class="mc-card is-same">
+            <div class="mc-ctop"><b>${tg.label}</b><span>${tg.rule}</span></div>
+            <p class="mc-note">本站即为喜德县城，可直接步行进城赶集，或乘 V6533 南下泸沽、西昌。</p>
+          </div>`;
+        }
+        const goMin = dest.sa - o.sd;
+        const stayMin = dest.nd - dest.sa;
+        const backMin = o.na - dest.nd;
+        const pct = Math.min(100, Math.round(stayMin / 320 * 100));
+        return `<div class="mc-card${tg.n === '西昌' ? ' is-tight' : ''}">
+          <div class="mc-ctop"><b>${o.n} → ${tg.label}</b><span>${tg.rule}</span></div>
+          <div class="mc-win"><strong>${dur(stayMin)}</strong><em>在集市可停留（${hm(dest.sa)} 到 ↔ ${hm(dest.nd)} 返）</em></div>
+          <div class="mc-bar"><i style="width:${pct}%"></i></div>
+          <div class="mc-meta">
+            <span>去程 ${hm(o.sd)} 发（${dur(goMin)}）</span>
+            <span>返程 ${hm(o.na)} 到家（${dur(backMin)}）</span>
+          </div>
+        </div>`;
+      }).join('');
+      return `<div class="mc-grid">${rows}</div>`;
+    };
+
+    box.innerHTML = `<div class="mc-wrap">
+      <div class="mc-head">
+        <b>换一个出发站试试：不同村寨当天赶集，在集市能留多久？</b>
+        <div class="mc-tabs" role="tablist" aria-label="选择出发车站">${ORIGINS.map((o, i) => `
+          <button type="button" data-i="${i}" aria-pressed="${i === 0}">${o.n} <em>${hm(o.sd)}发</em></button>`).join('')}</div>
+      </div>
+      <div class="mc-out" aria-live="polite">${renderRes(0)}</div>
+    </div>`;
+
+    const out = box.querySelector('.mc-out');
+    box.querySelector('.mc-tabs').addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const idx = +b.dataset.i;
+      if (idx === cur) return;
+      cur = idx;
+      box.querySelectorAll('.mc-tabs button').forEach((x, j) => x.setAttribute('aria-pressed', String(j === idx)));
+      out.innerHTML = renderRes(idx);
+    });
+  };
 })();

@@ -5372,3 +5372,351 @@ body {
   .mn-full { display: none; }
   .mn-abbr { display: inline; }
 }
+
+
+/* ==========================================================================
+   出版级“去 AI 味”全局版面重构层（报刊纸面印刷美学 · 零左竖线提示盒 · 零顶彩条白卡片壳）
+   ========================================================================== */
+
+/* 1. 图表抬头：撤掉 AI 左粗竖线，改为极简报刊顶细线＋眉标＋宋体主标 */
+.ft {
+  border-left: 0 !important;
+  padding-left: 0 !important;
+  border-top: 1px solid rgba(31, 26, 23, .22);
+  padding-top: 14px;
+  max-width: min(1060px, 100%);
+  text-align: left;
+}
+.ft .fn {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 0;
+  background: none !important;
+  border: 0 !important;
+  color: var(--red);
+  font: 700 12px/1.3 var(--sans);
+  letter-spacing: .12em;
+}
+.ft .ft-main {
+  display: block;
+  font: 900 clamp(22px, 2.35vw, 31px)/1.32 var(--title);
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+.ft .ft-sub {
+  display: block;
+  margin-top: 6px;
+  font: 400 14.5px/1.65 var(--sans);
+  color: var(--muted);
+}
+.stage .ft {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* 2. 报刊窄栏大引号引文（取代 AI 圆框人物头像气泡） */
+.ed-quote {
+  position: relative;
+  max-width: calc(var(--col) + 20px);
+  margin: 28px auto;
+  padding: 18px 24px 16px 38px;
+  border-top: 1px solid rgba(31, 26, 23, .16);
+  border-bottom: 1px solid rgba(31, 26, 23, .16);
+  background: transparent;
+}
+.split .ed-quote {
+  margin: 22px 0 0;
+  padding: 16px 0 14px 30px;
+}
+.ed-quote::before {
+  content: "“";
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  font: 900 44px/1 var(--title);
+  color: var(--red);
+  opacity: .75;
+}
+.ed-quote p {
+  margin: 0;
+  font: 600 19px/1.75 var(--serif);
+  color: var(--ink);
+}
+.ed-quote cite {
+  display: block;
+  margin-top: 10px;
+  font: 400 13px/1.5 var(--sans);
+  font-style: normal;
+  color: var(--muted);
+}
+
+/* 3. 滚动浮卡去左侧红粗条，改为素雅薄纸签 */
+.st-scrollup .steps li {
+  border: 1px solid rgba(31, 26, 23, .14) !important;
+  border-left: 1px solid rgba(31, 26, 23, .14) !important;
+  border-radius: 2px !important;
+  background: rgba(248, 244, 234, .95) !important;
+  box-shadow: 0 6px 20px rgba(31, 26, 23, .08) !important;
+}
+.st-scrollup .steps li.on {
+  border-color: rgba(31, 26, 23, .28) !important;
+  box-shadow: 0 10px 26px rgba(31, 26, 23, .12) !important;
+}
+.st-scrollup .steps li .st-badge {
+  font: 700 12px/1.3 var(--serif);
+  color: var(--red);
+  letter-spacing: .06em;
+  margin-bottom: 6px;
+}
+
+/* 4. 撕掉所有 AI 卡片壳、左竖线说明框与背景盒子，直接印在苦荞宣纸上 */
+.pa-note-bar,
+.jn-disc,
+.sr-news-bar,
+.asdi-fold,
+.ed-flat .soc-beads,
+.ed-flat .soc-panel,
+.ed-flat .ec-wf-band,
+.ed-flat .ec-slope-band,
+.ed-flat .gp-left,
+.ed-flat .gp-right,
+.ed-flat .gp-item {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.pa-note-bar {
+  border: 0 !important;
+  border-top: 1px solid rgba(31, 26, 23, .16) !important;
+  border-bottom: 1px solid rgba(31, 26, 23, .16) !important;
+  padding: 12px 0 !important;
+}
+.pa-nb-tag {
+  background: none !important;
+  color: var(--red) !important;
+  padding: 0 !important;
+  font-weight: 700;
+}
+.jn-disc {
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 6px auto 0 !important;
+  font: 400 12.5px/1.6 var(--sans);
+  color: var(--muted);
+  text-align: center;
+}
+.sr-news-bar {
+  border: 0 !important;
+  border-top: 1px solid rgba(31, 26, 23, .16) !important;
+  border-bottom: 1px solid rgba(31, 26, 23, .16) !important;
+  padding: 12px 0 !important;
+}
+.sr-ev { border-left: 0 !important; padding-left: 0 !important; }
+.sr-ev + .sr-ev { border-left: 1px solid rgba(31, 26, 23, .14) !important; padding-left: 16px !important; }
+.sr-toggle {
+  border: 1px solid rgba(31, 26, 23, .22) !important;
+  background: transparent !important;
+  border-radius: 2px !important;
+}
+
+/* 5. 序幕延伸背景：克制细线折叠条 */
+.asdi-fold {
+  border-top: 1px solid rgba(31, 26, 23, .16);
+  border-bottom: 1px solid rgba(31, 26, 23, .16);
+}
+.asdi-fold summary { padding: 12px 2px; font-weight: 600; color: var(--muted); }
+.asdi-fold summary em {
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: none !important;
+}
+.asdi-fold[open] summary em { color: var(--red); border-bottom-color: var(--red); }
+.asdi-fold-body { padding: 18px 0 8px; border-top: 1px solid rgba(31, 26, 23, .1); }
+.ed-lead-note { margin: 0 0 14px; font: 400 13.5px/1.7 var(--sans); color: var(--muted); }
+
+/* 6. 第一程携物对照：直接摊开的 4 行无框报刊对照表（零按钮） */
+.cy-ed-list { max-width: 1020px; margin: 0 auto; }
+.cy-ed-head {
+  display: grid;
+  grid-template-columns: 210px 1fr 1fr;
+  gap: 24px;
+  padding: 0 0 10px;
+  border-bottom: 1.5px solid var(--ink);
+  font: 700 12.5px/1.3 var(--sans);
+  color: var(--muted);
+  letter-spacing: .06em;
+}
+.cy-ed-row {
+  display: grid;
+  grid-template-columns: 210px 1fr 1fr;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(31, 26, 23, .14);
+  align-items: start;
+}
+.cy-ed-item { display: flex; align-items: center; gap: 12px; }
+.cy-ed-item img { width: 54px; height: 54px; object-fit: contain; flex: none; }
+.cy-ed-item h4 { margin: 0; font: 700 15px/1.4 var(--serif); color: var(--ink); }
+.cy-ed-tag { display: block; margin-bottom: 5px; font: 600 12px/1.3 var(--sans); color: var(--muted); }
+.cy-ed-tag em { font-style: normal; font-weight: 700; }
+.cy-ed-col.is-no .cy-ed-tag em { color: var(--red); }
+.cy-ed-col.is-warn .cy-ed-tag em { color: #9c6212; }
+.cy-ed-col.is-ok .cy-ed-tag em { color: var(--green2); }
+.cy-ed-col p { margin: 0; font: 400 14px/1.72 var(--sans); color: var(--ink); }
+@media (max-width: 780px) {
+  .cy-ed-head { display: none; }
+  .cy-ed-row { grid-template-columns: 1fr; gap: 12px; padding: 16px 0; }
+}
+
+/* 7. 第二程社会切片、第三程购票负担、第四程客运运费：全无框水平细线排版 */
+.ed-flat .soc-beads { border: 0; border-bottom: 1px solid rgba(31, 26, 23, .14); padding: 0 0 18px; }
+.ed-flat .soc-grid { gap: 36px; margin-top: 22px; }
+.ed-flat .soc-panel { border: 0; padding: 0; }
+.ed-flat .ec-wf-band { border: 0; border-bottom: 1px solid rgba(31, 26, 23, .14); padding: 0 0 26px; margin-bottom: 26px; }
+.ed-flat .ec-slope-band { border: 0; padding: 0; }
+.ed-flat .gp-left, .ed-flat .gp-right { border: 0; padding: 0; }
+.ed-flat .gp-pairs { gap: 18px 24px; }
+.ed-flat .gp-item { border: 0; border-top: 1px solid rgba(31, 26, 23, .14); padding: 12px 0 4px; }
+.ed-flat .gp-item p { margin: 4px 0 0; font: 400 12px/1.55 var(--sans); color: var(--muted); }
+.ed-flat .gp-ctop em { background: none; padding: 0; color: var(--red); font-weight: 700; }
+
+/* 8. 第二程出发站赶集窗：极简下划线选站 ＋ 无框水平时间条 */
+.mc-wrap.ed-flat {
+  max-width: 960px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(31, 26, 23, .18);
+  padding-top: 18px;
+}
+.mc-wrap.ed-flat .mc-head { border-bottom: 1px solid rgba(31, 26, 23, .12); padding-bottom: 12px; }
+.mc-wrap.ed-flat .mc-tabs { gap: 16px; }
+.mc-wrap.ed-flat .mc-tabs button {
+  padding: 4px 2px 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: 600 14px/1.2 var(--sans);
+}
+.mc-wrap.ed-flat .mc-tabs button[aria-pressed="true"] {
+  background: transparent;
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+.mc-span-line {
+  margin: 14px 0 12px;
+  font: 400 14.5px/1.6 var(--sans);
+  color: var(--ink);
+}
+.mc-span-line strong { color: var(--green2); font-weight: 700; }
+.mc-lines { border-top: 1px solid rgba(31, 26, 23, .12); }
+.mc-line {
+  display: grid;
+  grid-template-columns: 150px 1fr 110px;
+  gap: 16px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(31, 26, 23, .1);
+}
+.mc-l-name b { display: block; font: 700 14.5px/1.3 var(--serif); color: var(--ink); }
+.mc-l-name span { font-size: 12px; color: var(--muted); }
+.mc-l-track { height: 7px; background: rgba(31, 26, 23, .08); border-radius: 1px; overflow: hidden; margin-bottom: 6px; }
+.mc-l-track i { display: block; height: 100%; background: var(--green2); }
+.mc-line.is-tight .mc-l-track i { background: var(--red); }
+.mc-l-bar-col small { display: block; font: 400 12px/1.45 var(--sans); color: var(--muted); }
+.mc-l-val { text-align: right; }
+.mc-l-val strong { display: block; font: 900 19px/1.15 var(--title); color: var(--green2); }
+.mc-line.is-tight .mc-l-val strong { color: var(--red); }
+.mc-l-val span { font-size: 11px; color: var(--muted); }
+.mc-l-same { grid-column: 2 / -1; font: 400 13px/1.5 var(--sans); color: var(--muted); }
+@media (max-width: 720px) {
+  .mc-line { grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .mc-l-bar-col { grid-column: 1 / -1; order: 3; }
+}
+
+/* 9. 第四程王牌：冕宁同站时刻对照（无 Tab、无红框、精细 SVG 上下直印纸面） */
+.mn-editorial { max-width: 960px; margin: 0 auto; }
+.mn-case { padding: 18px 0 22px; border-top: 1px solid rgba(31, 26, 23, .16); }
+.mn-case.is-counter { border-top: 1px dashed rgba(31, 26, 23, .22); }
+.mn-case-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 12px; }
+.mn-case-h span { font: 700 12.5px/1.3 var(--sans); color: var(--muted); letter-spacing: .04em; }
+.mn-case-h b { font: 700 17px/1.4 var(--serif); color: var(--red); }
+.mn-case.is-counter .mn-case-h b { color: var(--green2); }
+.mn-svg svg { width: 100%; height: auto; display: block; }
+.mn-ed-leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(31, 26, 23, .12);
+  font: 400 12px/1.5 var(--sans);
+  color: var(--muted);
+}
+.mn-ed-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.mn-ed-leg i { display: inline-block; width: 16px; height: 8px; border-radius: 1px; }
+.mel-wait { height: 0 !important; border-top: 2px dashed #9a9082; }
+.mel-slow { background: #1e4637; }
+.mel-emu { background: #a62c22; }
+.mel-conn { background: rgba(166, 44, 34, .14); border: 1px dashed #a62c22; }
+
+/* 10. 第四程四种出门：无框四栏报刊排布 */
+.sc4-ed-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid rgba(31, 26, 23, .16);
+  padding: 20px 0 22px;
+}
+.sc4-ed-col { display: flex; flex-direction: column; }
+.sc4-ed-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.sc4-ed-top span { font: 900 16px/1 var(--title); color: var(--muted); }
+.sc4-ed-top em { font-style: normal; font: 700 12px/1 var(--sans); color: var(--red); }
+.sc4-ed-col.is-fast .sc4-ed-top em { color: var(--green2); }
+.sc4-ed-art { margin: 0 0 12px; height: 112px; display: flex; align-items: center; justify-content: center; }
+.sc4-ed-art img { max-height: 108px; max-width: 100%; object-fit: contain; }
+.sc4-ed-col h4 { margin: 0 0 6px; font: 700 16px/1.35 var(--serif); color: var(--ink); }
+.sc4-ed-who { margin: 0 0 8px; font: 400 12.5px/1.55 var(--sans); color: var(--muted); }
+.sc4-ed-fact { margin: 0; font: 400 13.5px/1.7 var(--sans); color: var(--ink); }
+@media (max-width: 920px) {
+  .sc4-ed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+}
+@media (max-width: 560px) {
+  .sc4-ed-grid { grid-template-columns: 1fr; gap: 18px; }
+  .sc4-ed-col + .sc4-ed-col { padding-top: 16px; border-top: 1px solid rgba(31, 26, 23, .12); }
+}
+
+/* 11. 全国 81 对代表线路：去掉白框，细线直排 */
+.n81-fold {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(31, 26, 23, .16) !important;
+  border-radius: 0 !important;
+  padding: 12px 0 4px !important;
+  box-shadow: none !important;
+}
+.n81-fold.is-v { border-top: 2px solid var(--red) !important; }
+.n81-kpis > div {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(31, 26, 23, .18) !important;
+  border-radius: 0 !important;
+  padding: 12px 0 4px !important;
+}
+.n81-kpis > div.is-red { border-top: 2px solid var(--red) !important; }
+.nm-bus-strip > div {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(31, 26, 23, .16) !important;
+  border-radius: 0 !important;
+  padding: 12px 0 4px !important;
+}
+
+/* 12. 手账内页减噪与全局灰字对比度提升 */
+:root { --muted: #5b5248; }
+.sb-hand { margin: 0; font: 400 1.24cqw/1.62 var(--serif); color: var(--ink); }
+@media (max-width: 860px) {
+  .sb-hand { font-size: 14px; line-height: 1.72; }
+}

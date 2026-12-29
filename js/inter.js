@@ -51,38 +51,38 @@
   INTER.produce = box => {
     const SPECIES = [
       // ① 越西 · 普雄高寒坡（1,881–2,051m）
-      { id: 'cherry', name: '越西甜樱桃', badge: '地标', tier: 'hi', zone: '越西 · 普雄', img: 'cherry.webp', x: 76.5, y: 9.5, to: [28.52, 102.65], note: '越西甜樱桃比省内主产区早熟 10–15 天，4–5 月顺着老成昆南下进城。' },
-      { id: 'apple', name: '越西苹果', badge: '地标', tier: 'hi', zone: '越西 · 普雄', img: 'apple.webp', x: 89.0, y: 10.5, to: [28.48, 102.66], note: '高海拔昼夜温差大，越西红富士秋季经普雄、上普雄一带背上车厢。' },
-      { id: 'potato', name: '高山红皮土豆', badge: '', tier: 'hi', zone: '越西 · 普雄', img: 'potato.webp', x: 76.5, y: 21.8, to: [28.40, 102.64], note: '越西与沙马拉达主粮与山货，常与河谷柑橘在泸沽—尼波间双向循环。' },
-      { id: 'embroidery', name: '呷古村彝绣', badge: '非遗', tier: 'hi', zone: '越西 · 普雄', img: 'embroidery.webp', x: 89.2, y: 22.4, to: [28.52, 102.65], note: '普雄镇呷古村被誉为“成昆线上彝绣第一村”，2 月年货集市上车展销。' },
+      { id: 'cherry', name: '越西甜樱桃', badge: '地标', tier: 'hi', zone: '越西 · 普雄', img: 'cherry.webp', x: 76.5, y: 9.5, to: [28.52, 102.65], note: '越西甜樱桃比省内主产区早熟 10–15 天，4–5 月顺着老成昆南下进城。', src: '越西县农业农村局地理标志名录 / 中国网 2021' },
+      { id: 'apple', name: '越西苹果', badge: '地标', tier: 'hi', zone: '越西 · 普雄', img: 'apple.webp', x: 89.0, y: 10.5, to: [28.48, 102.66], note: '高海拔昼夜温差大，越西红富士秋季经普雄、上普雄一带背上车厢。', src: '越西县农业农村局地标资料 / 中国网 2021' },
+      { id: 'potato', name: '高山红皮土豆', badge: '', tier: 'hi', zone: '越西 · 普雄', img: 'potato.webp', x: 76.5, y: 21.8, to: [28.40, 102.64], note: '越西与沙马拉达主粮与山货，常与河谷柑橘在泸沽—尼波间双向循环。', src: '新华社手账报道 / 《人民日报》2020' },
+      { id: 'embroidery', name: '呷古村彝绣', badge: '非遗', tier: 'hi', zone: '越西 · 普雄', img: 'embroidery.webp', x: 89.2, y: 22.4, to: [28.52, 102.65], note: '普雄镇呷古村阿候热曲八年来常在 13 号车厢双语推介家乡彝绣。', src: '四川观察 / 凉山州新闻传媒中心 2025.09' },
 
       // ② 喜德 · 尼波 / 沙马拉达脊线（1,845–2,290m，全线最高）
-      { id: 'goat', name: '凉山黑山羊', badge: '专厢', tier: 'hi', zone: '喜德脊线', img: 'goat.webp', x: 67.5, y: 35.0, to: [28.34, 102.63], note: '尼波、月华一带老乡牵羊上车，14 号“慢车牧歌”专厢免费托运、人畜分离。' },
-      { id: 'pig', name: '乌金年猪', badge: '专厢', tier: 'hi', zone: '喜德脊线', img: 'pig.webp', x: 78.8, y: 34.8, to: [28.30, 102.62], note: '11 月彝历新年前后，小猪与年猪肉装进编织袋与专厢，走亲访友必不可少。' },
-      { id: 'pepper', name: '沙马拉达花椒', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'pepper.webp', x: 90.0, y: 35.2, to: [28.23, 102.56], note: '“花椒大王”吉克尔正用四五个背篼驮一两百公斤花椒坐慢车不到 10 元（汽车 200+ 元）。' },
-      { id: 'dajigen', name: '大蓟根', badge: '400元/篓', tier: 'hi', zone: '喜德脊线', img: 'dajigen.webp', x: 67.2, y: 47.6, to: [28.34, 102.63], note: '尼波老乡阿依阿呷 6 月背一篓大蓟根去泸沽卖 400 元，“坐汽车光车费就要大几十元”。' },
-      { id: 'buckwheat', name: '凉山黑苦荞', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'buckwheat.webp', x: 78.6, y: 47.6, to: [28.27, 102.46], note: '高寒山坡耐瘠作物，秋收后经尼波、喜德、冕山等小站进入州府与外地市场。' },
-      { id: 'mushrooms', name: '牛肝菌·羊肚菌', badge: '', tier: 'hi', zone: '喜德脊线', img: 'mushrooms.webp', x: 89.8, y: 47.6, to: [28.21, 102.55], note: '7–8 月雨季深山采摘的新鲜菌子，清晨背上慢车直抵县城与西昌早市。' },
-      { id: 'chicken_eggs', name: '喜德土鸡·鹅蛋', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'chicken_eggs.webp', x: 72.5, y: 60.2, to: [28.31, 102.40], note: '68 岁木科达尔莫村里 4 元收鹅蛋、坐慢车去西昌卖 4.5–5 元，一次背 100 个。' },
-      { id: 'lacquer', name: '彝族漆器', badge: '非遗', tier: 'hi', zone: '喜德脊线', img: 'lacquer.webp', x: 86.2, y: 60.2, to: [28.31, 102.40], note: '喜德县为国家级非遗彝族漆器髹饰技艺核心产地，红黑黄三色深入沿线日常器物。' },
+      { id: 'goat', name: '凉山山羊', badge: '专厢', tier: 'hi', zone: '喜德脊线', img: 'goat.webp', x: 67.5, y: 35.0, to: [28.34, 102.63], note: '69 岁尼波老乡依火达拉牵山羊乘慢车去喜德送亲，14 号专厢人畜分离免费运送。', src: '《人民日报》2025.06.23' },
+      { id: 'pig', name: '乌金年猪', badge: '专厢', tier: 'hi', zone: '喜德脊线', img: 'pig.webp', x: 78.8, y: 34.8, to: [28.30, 102.62], note: '11 月彝历新年前后，小猪与年货常在 14 号专厢随车运送。', src: '川观新闻 2023.01.20' },
+      { id: 'pepper', name: '沙马拉达花椒', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'pepper.webp', x: 90.0, y: 35.2, to: [28.23, 102.56], note: '2020 年报道中一户花椒农用四五个背篼运两三百斤花椒，慢车不到 10 元，汽车人货费 200 多元。', src: '澎湃新闻 2020 / 新华社手账报道' },
+      { id: 'dajigen', name: '大蓟根', badge: '400元/篓', tier: 'hi', zone: '喜德脊线', img: 'dajigen.webp', x: 67.2, y: 47.6, to: [28.34, 102.63], note: '尼波老乡阿依阿呷 6 月背一篓大蓟根去泸沽卖 400 元，“坐汽车光车费就要大几十元”。', src: '《人民日报》2025.06.23' },
+      { id: 'buckwheat', name: '凉山黑苦荞', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'buckwheat.webp', x: 78.6, y: 47.6, to: [28.27, 102.46], note: '高寒山坡耐瘠作物，秋收后经沿线小站进入县城与州府市场。', src: '喜德县农业农村局地理标志资料' },
+      { id: 'mushrooms', name: '牛肝菌·羊肚菌', badge: '', tier: 'hi', zone: '喜德脊线', img: 'mushrooms.webp', x: 89.8, y: 47.6, to: [28.21, 102.55], note: '7–8 月雨季深山采摘的新鲜菌子，清晨背上慢车送往县城与西昌早市。', src: '沿线产区公开报道整理' },
+      { id: 'chicken_eggs', name: '喜德土鸡·鹅蛋', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'chicken_eggs.webp', x: 72.5, y: 60.2, to: [28.31, 102.40], note: '68 岁木科达尔莫村里 4 元收鹅蛋、坐慢车去西昌卖 4.5–5 元，一次背 100 个。', src: '红星新闻 / 《新京报》2021' },
+      { id: 'lacquer', name: '彝族漆器', badge: '非遗', tier: 'hi', zone: '喜德脊线', img: 'lacquer.webp', x: 86.2, y: 60.2, to: [28.31, 102.40], note: '喜德县为国家级非遗彝族漆器髹饰技艺核心产地（地域文化物产，非日常搭车货品）。', src: '国家级非物质文化遗产名录' },
 
       // ③ 冕宁 · 泸沽枢纽（1,653m）＋ 返程回山物资
-      { id: 'ham', name: '冕宁火腿', badge: '非遗', tier: 'mid', zone: '冕宁 · 泸沽', img: 'ham.webp', x: 12.2, y: 30.2, to: [28.29, 102.19], note: '冕宁传统腊味非遗，与泸宁鸡、建昌板鸭共同构成安宁河谷北端集市名产。' },
-      { id: 'duck', name: '建昌板鸭', badge: '地标', tier: 'mid', zone: '冕宁 · 泸沽', img: 'duck.webp', x: 24.4, y: 30.2, to: [28.29, 102.19], note: '国家地理标志产品，泸沽与西昌集市常见年货与伴手礼。' },
-      { id: 'tangerine', name: '河谷柑橘', badge: '', tier: 'mid', zone: '冕宁 · 泸沽', img: 'tangerine.webp', x: 36.4, y: 30.2, to: [28.29, 102.19], note: '商贩马伍呷在泸沽批发 100 斤橘子北上尼波卖，再驮土豆回泸沽，两天一循环。' },
-      { id: 'veg_basket', name: '新鲜蔬菜', badge: '回山', tier: 'ret', zone: '返程北上回山', img: 'veg_basket.webp', x: 15.0, y: 41.2, to: [28.29, 102.19], note: '泸沽综合贸易中心距站步行仅 10 分钟，老乡卖完山货再采购河谷时蔬搭返程车回山。' },
-      { id: 'rice_oil', name: '米面油·农资', badge: '回山', tier: 'ret', zone: '返程北上回山', img: 'rice_oil.webp', x: 29.2, y: 41.2, to: [28.29, 102.19], note: '春耕 3 月最密集：化肥、土豆种子、农膜、玉米粉碎机与米面粮油成袋运回高寒村寨。' },
+      { id: 'ham', name: '冕宁火腿', badge: '非遗', tier: 'mid', zone: '冕宁 · 泸沽', img: 'ham.webp', x: 12.2, y: 30.2, to: [28.29, 102.19], note: '冕宁传统腊味名产，与泸宁鸡、建昌板鸭共同构成安宁河谷北端集市特产。', src: '冕宁县农业农村局公开名录' },
+      { id: 'duck', name: '建昌板鸭', badge: '地标', tier: 'mid', zone: '冕宁 · 泸沽', img: 'duck.webp', x: 24.4, y: 30.2, to: [28.29, 102.19], note: '国家地理标志产品，泸沽与西昌集市常见腊味与年货。', src: '凉山州地理标志农产品名录' },
+      { id: 'tangerine', name: '河谷柑橘', badge: '', tier: 'mid', zone: '冕宁 · 泸沽', img: 'tangerine.webp', x: 36.4, y: 30.2, to: [28.29, 102.19], note: '商贩马伍呷在泸沽批发 100 斤橘子北上尼波卖，再驮土豆回泸沽，两天一循环。', src: '红星新闻 / 《新京报》2021' },
+      { id: 'veg_basket', name: '新鲜蔬菜', badge: '回山', tier: 'ret', zone: '返程北上回山', img: 'veg_basket.webp', x: 15.0, y: 41.2, to: [28.29, 102.19], note: '老乡在泸沽综合贸易中心卖完山货后再采购河谷时蔬搭返程车回山；亦有父亲背菜去西昌送儿子。', src: '国铁集团 2020.10.22 / 川观新闻' },
+      { id: 'rice_oil', name: '米面油·农资', badge: '回山', tier: 'ret', zone: '返程北上回山', img: 'rice_oil.webp', x: 29.2, y: 41.2, to: [28.29, 102.19], note: '老乡在冕宁泸沽集市采购米面粮油、合规种子、农膜与小型农具搭返程慢车回山。', src: '国铁集团 2020.10.22' },
 
       // ④ 西昌安宁河谷大市（1,518m）
-      { id: 'garlic', name: '大兴蒜薹', badge: '地标', tier: 'mid', zone: '西昌安宁河谷', img: 'garlic.webp', x: 11.8, y: 57.0, to: [27.88, 102.22], note: '西昌安宁河谷早春标志蔬菜，马道农贸市场距西昌南站仅 200 米。' },
-      { id: 'onion', name: '红皮洋葱', badge: '', tier: 'mid', zone: '西昌安宁河谷', img: 'onion.webp', x: 23.6, y: 57.0, to: [27.88, 102.22], note: '西昌坝区丰产蔬菜，支撑沿线州府与中小站之间的双向鲜菜供给。' },
-      { id: 'grape', name: '西昌葡萄', badge: '地标', tier: 'mid', zone: '西昌安宁河谷', img: 'grape.webp', x: 35.6, y: 57.0, to: [27.88, 102.22], note: '大宗葡萄已走“甬凉号”冷链专列远销华东，但小农零散买卖仍靠慢车衔接山谷集市。' },
+      { id: 'garlic', name: '大兴蒜薹', badge: '地标', tier: 'mid', zone: '西昌安宁河谷', img: 'garlic.webp', x: 11.8, y: 57.0, to: [27.88, 102.22], note: '西昌安宁河谷早春地理标志蔬菜，马道农贸市场旧报道距西昌南站约 200 米。', src: '西昌市地理标志名录 / 澎湃新闻' },
+      { id: 'onion', name: '红皮洋葱', badge: '', tier: 'mid', zone: '西昌安宁河谷', img: 'onion.webp', x: 23.6, y: 57.0, to: [27.88, 102.22], note: '西昌坝区大宗蔬菜，支撑沿线州府与中小站之间的鲜菜供应。', src: '西昌市农业公开资料' },
+      { id: 'grape', name: '西昌葡萄', badge: '地标', tier: 'mid', zone: '西昌安宁河谷', img: 'grape.webp', x: 35.6, y: 57.0, to: [27.88, 102.22], note: '大宗葡萄已走单列 300 吨“甬凉号”冷链专列三天直达杭州，零散集市仍靠慢车衔接。', src: '《大凉山鲜果出山记》2025' },
 
       // ⑤ 德昌（1,363m）& ⑥ 米易 · 攀枝花南（1,031–1,163m）
-      { id: 'mulberry', name: '德昌桑椹', badge: '地标', tier: 'low', zone: '德昌河谷中段', img: 'mulberry.webp', x: 63.5, y: 74.2, to: [27.40, 102.19], note: '德昌安宁河谷光热充沛，每年 3 月中下旬早熟桑椹陆续上市。' },
-      { id: 'loquat', name: '早春枇杷', badge: '地标', tier: 'low', zone: '德昌 · 米易', img: 'loquat.webp', x: 79.0, y: 74.2, to: [27.15, 102.25], note: '干热河谷早春鲜果代表，每年 4–5 月沿老成昆南段上市。' },
-      { id: 'mango', name: '攀枝花芒果', badge: '地标', tier: 'low', zone: '米易 · 攀枝花南', img: 'mango.webp', x: 61.5, y: 88.0, to: [26.47, 101.75], note: '全国纬度最北的晚熟芒果带，与北段高寒山坡垂直落差超过 1,200 米。' },
-      { id: 'sugar_pom', name: '米易红糖·石榴', badge: '地标', tier: 'low', zone: '米易 · 攀枝花南', img: 'sugar_pom.webp', x: 78.8, y: 88.0, to: [26.88, 102.11], note: '米易红糖与干热河谷石榴、冬春早市蔬菜，构成老成昆最南端阳光果蔬带。' }
+      { id: 'mulberry', name: '德昌桑椹', badge: '地标', tier: 'low', zone: '德昌河谷中段', img: 'mulberry.webp', x: 63.5, y: 74.2, to: [27.40, 102.19], note: '德昌安宁河谷光热充沛，每年 3 月中下旬早熟桑椹陆续上市（地标产区物产）。', src: '德昌县地理标志名录' },
+      { id: 'loquat', name: '早春枇杷', badge: '地标', tier: 'low', zone: '德昌 · 米易', img: 'loquat.webp', x: 79.0, y: 74.2, to: [27.15, 102.25], note: '攀西干热河谷早春鲜果代表，每年 4–5 月沿老成昆南段上市（地标产区物产）。', src: '米易县地理标志名录' },
+      { id: 'mango', name: '攀枝花芒果', badge: '地标', tier: 'low', zone: '米易 · 攀枝花南', img: 'mango.webp', x: 61.5, y: 88.0, to: [26.47, 101.75], note: '全国纬度最北的晚熟芒果产区，与北段高寒山坡垂直落差超 1,200 米。', src: '攀枝花市地理标志名录' },
+      { id: 'sugar_pom', name: '米易红糖·石榴', badge: '地标', tier: 'low', zone: '米易 · 攀枝花南', img: 'sugar_pom.webp', x: 78.8, y: 88.0, to: [26.88, 102.11], note: '米易红糖与干热河谷石榴，构成老成昆最南端阳光果蔬带（地标产区物产）。', src: '米易县地理标志名录' }
     ];
 
     // 1–12 月四季风物与不同年份官方披露客流记录（零臆测月度曲线，标明各自年份与分母，不可横向比高低）
@@ -368,7 +368,7 @@
         c.strokeStyle = '#b4a998'; c.lineWidth = 1; c.strokeRect(lx, ly, lw, lh);
         c.font = '700 11px "PingFang SC",sans-serif'; c.fillStyle = '#1f1a17';
         c.textAlign = 'left'; c.textBaseline = 'top';
-        c.fillText('图例  LEGEND · 真实 SRTM 地形', lx + 10, ly + 7);
+        c.fillText('图例　地形高程', lx + 10, ly + 7);
         const gx0 = lx + 10, gy0 = ly + 25, gw = lw - 20, gh = 7;
         const ramp = c.createLinearGradient(gx0, 0, gx0 + gw, 0);
         ramp.addColorStop(0, '#d6e4c8');
@@ -495,7 +495,7 @@
       activeIdx = idx;
       box.querySelectorAll('.pa-node').forEach((el, j) => el.classList.toggle('is-active', j === idx));
       nbTag.textContent = `${sp.zone} · ${sp.name}`;
-      nbTxt.textContent = sp.note;
+      nbTxt.textContent = `${sp.note}（出处：${sp.src}）`;
       drawAtlas();
     };
 
@@ -702,22 +702,23 @@
       }
     ];
 
+    const CN_STOP = ['一', '二', '三', '四', '五', '六', '七'];
     const tabsHtml = STATIONS.map((st, i) => `
       <button type="button" data-i="${i}" aria-pressed="${i === 0}">
-        <em>${st.idx}</em><span>${st.tab}</span>
+        <em>${CN_STOP[i]}</em><span>${st.tab}</span>
       </button>`).join('');
 
-    const renderSpread = st => `
+    const renderSpread = (st, idx) => `
       <div class="paper jn-paper sb-spread">
         <div class="leaf leaf-l sb-left">
           <div class="sb-head">
             <div class="sb-top-badges">
-              <div class="sb-washi-tag ${st.tape}"><b>STOP ${st.idx}</b><span>${st.township}</span></div>
+              <div class="sb-washi-tag ${st.tape}"><b>第${CN_STOP[idx]}站</b><span>${st.township}</span></div>
               <span class="sb-type-pill">${st.stationType}</span>
             </div>
             <div class="sb-title-row">
               <h4>${st.place}${st.yi ? `<span class="fj-yi" lang="ii">${st.yi}</span>` : ''}</h4>
-              <em class="sb-pop">常住 ${st.pop}</em>
+              <em class="sb-pop">${st.pop}</em>
             </div>
             <div class="sb-meta-pills">
               <span><b>集</b>${st.market}</span>
@@ -728,17 +729,15 @@
           <div class="sb-mid-row">
             <div class="sb-note-col">
               <span class="sb-k">${st.ledgerTitle}</span>
-              <p class="sb-hand"><mark>${st.story}</mark></p>
+              <p class="sb-hand">${st.story}</p>
             </div>
             <figure class="sb-mini-pic">
-              <i class="sb-tape ${st.tape}"></i>
               <img src="img/produce/${st.leftPic.img}" alt="${st.leftPic.cap}" loading="lazy">
               <figcaption>${st.leftPic.cap}</figcaption>
             </figure>
           </div>
 
           <div class="sb-ledger">
-            <i class="sb-ld-tab ${st.tape}"></i>
             <div class="sb-ld-h">${st.receipt.h}</div>
             ${st.receipt.rows.map(r => `<div class="sb-ld-row"><span>${r[0]}</span><i></i><b>${r[1]}</b></div>`).join('')}
           </div>
@@ -756,8 +755,6 @@
           </div>
 
           <div class="sb-collage">
-            <i class="sb-tape sb-tape-tl ${st.tape}"></i>
-            <i class="sb-tape sb-tape-br ${st.tape}"></i>
             <div class="sb-col-grid">
               <div class="sb-spec is-a">
                 <img src="img/produce/${st.heroA.img}" alt="${st.heroA.title}" loading="lazy">
@@ -774,21 +771,20 @@
           </div>
 
           <div class="sb-stub">
-            <div class="sb-st-top"><span>${st.ticket.code} · 普速硬座</span><em>¥${st.ticket.price}</em></div>
+            <div class="sb-st-top"><span>${st.ticket.code.replace(' · 12306查价', ' 硬座')}</span><em>¥${st.ticket.price}</em></div>
             <div class="sb-st-mid"><b>${st.ticket.from}</b><i>→</i><b>${st.ticket.to}</b><small>${st.ticket.km}</small></div>
-            <i class="sb-st-washi ${st.tape}" aria-hidden="true"></i>
           </div>
         </div>
       </div>`;
 
     box.innerHTML = `<div class="jn-head">
-      <span class="nb-eyebrow">沿线厚手帐 · 翻开全线 7 站书签</span>
-      <h4>从普雄到攀枝花南：376 公里七站风物与真实运转手帐</h4>
-      <p class="jn-disc">编辑说明：本手帐依据《五表数据底表》及新华社、人民日报、川观新闻等一手公开报道梳理重绘，用以呈现沿线各站真实生活切片，非列车长手账原件扫描；引号内文字为原始报道摘录。</p>
+      <span class="nb-eyebrow">沿线手记</span>
+      <h4>从普雄到攀枝花南，七个站点的风物与记录</h4>
+      <p class="jn-disc">依据公开报道与时刻票价台账梳理重绘，非列车长手账原件扫描；引号内文字为原始报道摘录。</p>
     </div>
     <div class="jn-stage">
-      <div class="choices jn-tabs is-7" role="tablist" aria-label="翻阅七站手帐书签">${tabsHtml}</div>
-      <div class="book" aria-live="polite">${renderSpread(STATIONS[0])}</div>
+      <div class="choices jn-tabs is-7" role="tablist" aria-label="翻阅七站手记">${tabsHtml}</div>
+      <div class="book" aria-live="polite">${renderSpread(STATIONS[0], 0)}</div>
     </div>`;
 
     const book = box.querySelector('.book');
@@ -801,7 +797,7 @@
       cur = idx;
       box.dataset.stop = STATIONS[idx].stop;
       box.querySelectorAll('.jn-tabs button').forEach((x, j) => x.setAttribute('aria-pressed', String(j === idx)));
-      book.innerHTML = renderSpread(STATIONS[idx]);
+      book.innerHTML = renderSpread(STATIONS[idx], idx);
       window.dispatchEvent(new CustomEvent('journal-station', { detail: { name: STATIONS[idx].stop } }));
     });
   };
@@ -1037,146 +1033,117 @@
     draw();
   };
 
-  /* ---------- 第一程互动场景：选一件物件，查看现行铁路携带规则与报道案例中的两种去处 ---------- */
+  /* ---------- 第一程：四件物品在动车与慢车里的不同去处（直接摊开无框四行报刊对照，免点按钮） ---------- */
   INTER.carry = box => {
     const ITEMS = [
       {
         img: 'goat.webp',
-        short: '山羊 / 活禽',
-        name: '活体山羊 · 年猪 · 家禽',
+        name: '活体山羊、年猪与家禽',
         fastKind: 'is-no',
-        fastBadge: '✕ 规则禁止随身携带',
-        fastRule: '《铁路旅客禁止、限制携带和托运物品目录》（2022）规定：一般活体动物禁止随身携带进站乘车（导盲犬及按规定包装的少量食用水产等例外）。',
-        slowBadge: '✓ 14 号专厢另作安排',
-        slowFact: '2023 年改造 14 号“慢车牧歌”活畜专厢，配拴畜栏杆、通风口与排泄沟，人畜分离；《人民日报》（2025）报道 69 岁尼波老乡依火达拉牵羊乘车去喜德，他说：“赶着牲口，就得坐慢火车，比汽车快，还更省心。”'
+        fastBadge: '禁带',
+        fastRule: '按 2022 年铁路目录，一般活体动物禁止随身进站乘车（导盲犬及合规包装的少量食用水产等例外）。',
+        slowBadge: '14 号专厢',
+        slowFact: '2023 年加装拴畜栏杆、通风口与排泄沟，人畜分离免费运送。69 岁的依火达拉在尼波牵羊去喜德，说“比汽车快，还更省心”。'
       },
       {
         img: 'pepper.webp',
-        short: '大背篓花椒',
-        name: '四五个大背篼 · 两三百斤花椒',
+        name: '四五个大背篼、两三百斤花椒',
         fastKind: 'is-warn',
-        fastBadge: '▲ 超重超规与转乘受限',
-        fastRule: '动车免费携带品限重 20 公斤、单件长宽高之和不超 130 厘米；大件满载背篓受尺寸重量限制，且需先盘山转乘到动车站。',
-        slowBadge: '✓ 撤座腾区 · 票价低廉',
-        slowFact: '普通车厢专门撤掉两排座椅留出大件行李区；澎湃新闻（2020）报道，沙马拉达花椒农一家人用四五个背篼运两三百斤花椒乘慢车，票价不到 10 元（汽车人货路费 200 多元）。'
+        fastBadge: '超重超规',
+        fastRule: '动车免费携带品限重 20 公斤、单件长宽高之和不超 130 厘米，大件满载背篓受限，还需盘山转乘。',
+        slowBadge: '撤座放货',
+        slowFact: '普通车厢拆掉两排座椅留出大件行李区。2020 年报道中沙马拉达一户花椒农运两三百斤花椒，慢车不到 10 元，汽车人货费 200 多元。'
       },
       {
         img: 'dajigen.webp',
-        short: '大蓟根 · 鲜鹅蛋',
-        name: '一篓大蓟根 · 100 个鲜鹅蛋',
+        name: '一篓大蓟根、上百个鲜鹅蛋',
         fastKind: 'is-warn',
-        fastBadge: '▲ 换乘奔波与磕碰损耗',
-        fastRule: '并非安检违禁品，但在高海拔小站换乘动车往往需先绕 40–54 公里盘山公路，多次倒车与安检拆装既增路费，也极易磕碰鲜蛋。',
-        slowBadge: '✓ 小站直上 · 乘务员搭手',
-        slowFact: '老线乘降所贴近村寨，9 号车厢台阶高约 1.2 米，报道记录工作人员常搭手帮老人把人和货筐抬上车；《人民日报》（2025）记录阿依阿呷背 400 元一篓大蓟根去泸沽，“坐汽车光车费就要大几十元”。'
+        fastBadge: '倒车易损',
+        fastRule: '并非违禁品，但在高海拔小站去换动车动辄绕行四五十公里盘山路，多次倒车拆装费钱又易磕碰。',
+        slowBadge: '小站直上',
+        slowFact: '老线乘降所贴近村口，9 号车厢台阶高约 1.2 米，报道记录工作人员常搭手帮老人抬货。阿依阿呷背 400 元大蓟根去泸沽，“坐汽车光车费就要大几十元”。'
       },
       {
         img: 'rice_oil.webp',
-        short: '春耕种子 · 农具',
-        name: '土豆种子 · 农膜 · 玉米粉碎机',
+        name: '土豆种子、农膜与小型农具',
         fastKind: 'is-warn',
-        fastBadge: '▲ 大件收纳与化肥品种受限',
-        fastRule: '超规农机具和大袋物资难满足动车行李架收纳；化肥须视具体化学成分是否涉禁限目录而定，且到县城后仍缺最后一段山路货运接驳。',
-        slowBadge: '✓ 河谷集市返程直捎回山',
-        slowFact: '国铁集团（2020）等报道记录，冕宁站出站步行约 10 分钟可达泸沽综合贸易中心，老乡卖完山货后再采购合规的种子、米面粮油与农具，搭返程慢车运回山里（化肥仍须依规核验品种）。'
+        fastBadge: '大件受限',
+        fastRule: '超规农具和大袋物资难放进动车行李架；化肥须视具体成分是否涉禁限目录，且县城到山寨仍缺货运接驳。',
+        slowBadge: '返程回山',
+        slowFact: '冕宁站步行约 10 分钟可达泸沽综合贸易中心。老乡卖完山货后顺手买回米面、合规种子与农具，搭返程慢车直接带回山上。'
       }
     ];
-    let cur = 0;
-    const renderGate = idx => {
-      const it = ITEMS[idx];
-      return `<div class="cy-scene">
-        <div class="cy-s-item">
-          <img src="img/produce/${it.img}" alt="${it.name}">
-          <div><span>当前查看物件</span><h4>${it.name}</h4></div>
+    const rowsHtml = ITEMS.map(it => `
+      <div class="cy-ed-row">
+        <div class="cy-ed-item">
+          <img src="img/produce/${it.img}" alt="${it.name}" loading="lazy">
+          <h4>${it.name}</h4>
         </div>
-        <div class="cy-gates">
-          <article class="cy-gate ${it.fastKind}">
-            <div class="cy-g-top"><span>新成昆动车 · 规则与换乘条件</span><em>${it.fastBadge}</em></div>
-            <p>${it.fastRule}</p>
-          </article>
-          <article class="cy-gate is-ok">
-            <div class="cy-g-top"><span>老成昆 V6533 · 慢车报道案例</span><em>${it.slowBadge}</em></div>
-            <p>${it.slowFact}</p>
-          </article>
+        <div class="cy-ed-col ${it.fastKind}">
+          <span class="cy-ed-tag">新成昆动车 · <em>${it.fastBadge}</em></span>
+          <p>${it.fastRule}</p>
         </div>
-      </div>`;
-    };
-    box.innerHTML = `<div class="cy-wrap">
-      <div class="cy-picker-h">轻点一件山里人常带的物件，区分“明令禁带规则”与“换乘运输成本”（基于 2022 目录与公开报道）：</div>
-      <div class="cy-picker" role="tablist" aria-label="选择携带物件">${ITEMS.map((it, i) => `
-        <button type="button" data-i="${i}" aria-pressed="${i === 0}">
-          <img src="img/produce/${it.img}" alt="${it.short}">
-          <span>${it.short}</span>
-        </button>`).join('')}</div>
-      <div class="cy-stage" aria-live="polite">${renderGate(0)}</div>
+        <div class="cy-ed-col is-ok">
+          <span class="cy-ed-tag">老成昆慢车 · <em>${it.slowBadge}</em></span>
+          <p>${it.slowFact}</p>
+        </div>
+      </div>`).join('');
+
+    box.innerHTML = `<div class="cy-ed-list">
+      <div class="cy-ed-head"><span>常见物品</span><span>新成昆动车</span><span>老成昆 V6533</span></div>
+      ${rowsHtml}
     </div>`;
-    const stg = box.querySelector('.cy-stage');
-    box.querySelector('.cy-picker').addEventListener('click', e => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      const idx = +b.dataset.i;
-      if (idx === cur) return;
-      cur = idx;
-      box.querySelectorAll('.cy-picker button').forEach((x, j) => x.setAttribute('aria-pressed', String(j === idx)));
-      stg.innerHTML = renderGate(idx);
-    });
   };
 
-  /* ---------- 图 9：四种典型出行情形对照《同样出门，什么时候选哪趟车？》 ---------- */
+  /* ---------- 图 9：四种典型出门情形（无框四栏报刊排版） ---------- */
   INTER.matrix = box => {
     const scenes = [
       {
-        num: '01',
-        title: '县城轻装办事 / 远行',
-        badge: '新成昆动车优势明显',
+        num: '一',
+        title: '县城轻装办事或远行',
+        badge: '动车更快',
         cls: 'is-fast',
         img: 'emu1.webp',
-        who: '不带大件行李，从冕宁、喜德或普雄进西昌办事、赴成都',
-        fact: '冕宁新老同站 24 分钟直达西昌西（全天 7 趟），普雄绕行越西换动车同步测算也可比慢车早到 41 分钟——轻装赶时间时，动车确实更合适。'
+        who: '不带大件行李，从冕宁、喜德或普雄进西昌、去成都',
+        fact: '冕宁新老同站 24 分钟直达西昌西，全天 7 趟；普雄绕行越西换动车，同步测算也可比慢车早到 41 分钟。'
       },
       {
-        num: '02',
-        title: '牵羊送亲 · 依火达拉（2025）',
-        badge: '动车禁带活畜 · 14 号专厢承接',
+        num: '二',
+        title: '牵羊送亲 · 依火达拉',
+        badge: '14 号专厢',
         cls: 'is-slow',
         img: 'v-goat.webp',
-        who: '69 岁尼波老乡牵一只山羊，坐慢车去喜德县城送给亲戚',
-        fact: '铁路目录规定一般活体动物禁止随身带上动车；V6533 专设人畜分离的 14 号专厢，依火达拉说：“赶着牲口，就得坐慢火车，比汽车快，还更省心。”'
+        who: '69 岁尼波老乡牵一只山羊，坐车去喜德送给亲戚（2025）',
+        fact: '铁路目录禁止随身带一般活畜上动车；V6533 专设人畜分离的 14 号专厢，他说“比汽车快，还更省心”。'
       },
       {
-        num: '03',
-        title: '运花椒出山 · 沙马拉达农户（2020）',
-        badge: '人货费用差逾 20 倍 · 绕山路 41.2km',
+        num: '三',
+        title: '运花椒出山 · 沙马拉达',
+        badge: '运费差 20 倍',
         cls: 'is-slow',
         img: 'i-pepper.webp',
-        who: '一家人用四五个背篼装两三百斤花椒，送去冕宁、喜德卖',
-        fact: '2020 年报道中汽车人货费用需 200 多元，去最近喜德西动车站默认驾车要绕 41.2 公里（69 分钟）且大件受限；搭慢车票价不到 10 元。'
+        who: '一户人家用四五个背篼装两三百斤花椒去卖（2020）',
+        fact: '汽车人货费 200 多元，去喜德西动车站驾车要绕 41.2 公里（69 分钟）且大件受限；搭慢车不到 10 元。'
       },
       {
-        num: '04',
-        title: '周末往返家校 · 沿线学生群体',
-        badge: '经喜德站每周 700+ 学生 · 车厢配书桌',
+        num: '四',
+        title: '周末往返家校 · 沿线学生',
+        badge: '每周 700+ 人',
         cls: 'is-slow',
         img: 'car2.webp',
-        who: '周五北上返乡、周日南下返校（如西昌市瓦尔学校喜德籍学生）',
-        fact: '2020 年人民网案例中喜德—月华慢车 4 元、转汽车 20 元；两对慢车项目累计投放并轮换图书 8,800 册，瓦尔学校专门配合慢车调周五作息。'
+        who: '周五北上返乡、周日南下返校（如瓦尔学校喜德籍学生）',
+        fact: '2020 年案例中喜德到月华慢车 4 元、转汽车 20 元；两对慢车项目累计轮换图书 8,800 册，学校配合调了周五作息。'
       }
     ];
 
-    box.innerHTML = `<div class="sc4-wrap">
-      <div class="sc4-rail" aria-hidden="true"></div>
-      <div class="sc4-grid">${scenes.map(sc => `
-        <article class="sc4-card ${sc.cls}">
-          <div class="sc4-top"><span class="sc4-num">${sc.num}</span><em class="sc4-tag">${sc.badge}</em></div>
-          <figure class="sc4-art"><img src="img/gm/${sc.img}" alt="${sc.title}" loading="lazy"></figure>
-          <h4>${sc.title}</h4>
-          <p class="sc4-who">${sc.who}</p>
-          <p class="sc4-fact">${sc.fact}</p>
-        </article>`).join('')}</div>
-      <div class="sc4-converge">
-        <b>快慢分工：</b>轻装且班次合拍时，动车更快；可一旦同时叠加上山路接驳、活畜或大背篓、发车时刻与往返预算，慢火车仍能在这些具体场景里把一整趟出门稳稳接住。
-      </div>
-    </div>`;
+    box.innerHTML = `<div class="sc4-ed-grid">${scenes.map(sc => `
+      <article class="sc4-ed-col ${sc.cls}">
+        <div class="sc4-ed-top"><span>${sc.num}</span><em>${sc.badge}</em></div>
+        <figure class="sc4-ed-art"><img src="img/gm/${sc.img}" alt="${sc.title}" loading="lazy"></figure>
+        <h4>${sc.title}</h4>
+        <p class="sc4-ed-who">${sc.who}</p>
+        <p class="sc4-ed-fact">${sc.fact}</p>
+      </article>`).join('')}</div>`;
   };
 
   /* ---------- 全国 81 对公益慢火车：《全国铁路网 × 81 对公益慢火车轨交分布图》（CityFlow 轨交制图风格） ---------- */
@@ -1496,14 +1463,14 @@
         c.fillStyle = 'rgba(248,245,236,.94)'; c.fillRect(lx, ly, lw, lh);
         c.strokeStyle = '#b9b0a0'; c.lineWidth = 1; c.strokeRect(lx, ly, lw, lh);
         c.font = '700 11.5px "PingFang SC",sans-serif'; c.fillStyle = '#1f1a17'; c.textAlign = 'left'; c.textBaseline = 'top';
-        c.fillText('图例  LEGEND', lx + 12, ly + 10);
+        c.fillText('图例', lx + 12, ly + 10);
         c.strokeStyle = '#d8d0c0'; c.beginPath(); c.moveTo(lx + 12, ly + 29); c.lineTo(lx + lw - 12, ly + 29); c.stroke();
         const items = [
-          ['line', '#3b648c', 2.2, '高速铁路主干网（铁路.shp）'],
+          ['line', '#3b648c', 2.2, '高速铁路主干网'],
           ['line', '#8c9eb0', 1.2, '全国普速铁路干线网'],
-          ['line', '#1e4637', 2.6, `公益慢火车（已核 ${routeCount} 段走廊示意）`],
-          ['line', '#a62c22', 3.4, '大凉山 V6533/4（真实老成昆轨线）'],
-          ['cap', '#3b648c', 0, '省会枢纽 ◎  /  慢车站点 ○']
+          ['line', '#1e4637', 2.6, `公益慢火车（已核 ${routeCount} 段示意）`],
+          ['line', '#a62c22', 3.4, '大凉山 V6533/4（老成昆轨线）'],
+          ['cap', '#3b648c', 0, '省会枢纽 ◎　慢车站点 ○']
         ];
         items.forEach(([kind, col, w, txt], i) => {
           const ry = ly + 42 + i * 18;

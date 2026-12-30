@@ -181,7 +181,7 @@
       return `<div class="wf-unit">
         <div class="wf-top"><b>${yr} 年</b><em style="color:${col}">${pctTxt}</em></div>
         <div class="wf-grid">${cells}</div>
-        <span class="wf-cap">越西日均收入折算 ¥${daily}，12.5 元占 ${filled} 格</span>
+        <span class="wf-cap">越西县域日均折算 ¥${daily}（非单户实收），12.5 元占 ${filled} 格</span>
       </div>`;
     };
 
@@ -270,8 +270,8 @@
     box.innerHTML = `<div class="gp-wrap ed-flat">
       <div class="gp-left">
         <div class="gp-ph">
-          <b>全州 2,318 个建制村，915 个靠预约客车</b>
-          <span>占比 39.5%（凉山州级口径，不直接代表单站周边比例）</span>
+          <b>2024 年全州 2,318 个建制村，915 个靠预约客车</b>
+          <span>占比 39.5%（凉山 2024 年州级口径，不直接代表单站周边比例）</span>
         </div>
         <div class="gp-wf-box">
           <div class="wf-grid gp-wf">${vCells}</div>
@@ -471,8 +471,8 @@
       box.innerHTML = `<div class="mn-editorial">
         <div class="mn-case">
           <div class="mn-case-h">
-            <span>上午 10:00 到冕宁站</span>
-            <b>动车少坐 21 分钟，抵达各自车站却晚 81 分钟</b>
+            <span>上午 10:00 到冕宁站 · 中午前无动车</span>
+            <b>首班动车 12:07 才开：动车少坐 21 分钟，抵达各自车站却晚 81 分钟</b>
           </div>
           <div class="mn-svg">${amSvg}</div>
         </div>
@@ -480,7 +480,7 @@
         <div class="mn-case is-counter">
           <div class="mn-case-h">
             <span>中午 12:00 到冕宁站（反例）</span>
-            <b>上午慢车已开走，动车等 7 分钟、24 分钟直达西昌西</b>
+            <b>上午唯一一趟慢车已开走，12:07 起全天 7 趟动车 24 分钟直达西昌西</b>
           </div>
           <div class="mn-svg">${noonSvg}</div>
         </div>

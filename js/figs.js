@@ -32,18 +32,18 @@
   window.KIT = { D, C, clamp, lerp, sm, hm, dur, T, V, img, svg, P, train, hit };
   const FIG = window.FIG = {};
   const S15 = D.stops.slice(0, 15);
-  const roadTip = a => `<b>${a.n}站</b>　海拔 ${Math.round(a.e)} 米<br>${a.rm ? `去最近的${a.f}站：${a.rk} 公里，开车 ${dur(a.rm)}` : '老站和动车站是同一个站'}`;
+  const roadTip = a => `<b>${a.n}站</b>　估算海拔 ${Math.round(a.e)} 米<br>${a.rm ? `去选定对照动车站${a.f}站：${a.rk} 公里，默认驾车 ${dur(a.rm)}` : '老站和动车站是同一个站'}`;
 
-  /* ---------- 图 1：2026 年末两轮车次编码调整 · 7 级速度刻度动态对比（严格区分最高时速 vs 含站停均速） ---------- */
+  /* ---------- 图 1：2026 版《列车车次编排规定》7 级官方速度刻度 × V6533 含停站旅行均速 ---------- */
   FIG.dual = (g, W, N) => {
     const TIERS = [
-      { code: 'X', name: '新一代超高速（规划刻度）', speed: 380, label: '350+ km/h（制图示意）', badge: '2026 编码预留高速段', type: 'emu', col: '#4a453f' },
-      { code: 'G', name: '高速动车组', speed: 350, label: '最高 350 km/h', badge: '复兴号主力高速网', type: 'emu', col: '#595249' },
-      { code: 'T', name: '高速动车组（12.28 启用 T 字头）', speed: 300, label: '最高 300 km/h', badge: '12.28 编码调整 · 4,271 列', type: 'emu', col: '#c48e32', hi: 'tk' },
-      { code: 'K', name: '高速动车组（12.28 启用 K 字头）', speed: 225, label: '最高 200–250 km/h', badge: '12.28 编码调整 · 2,766 列', type: 'emu', col: '#c48e32', hi: 'tk' },
-      { code: 'Z', name: '直达普速旅客列车', speed: 160, label: '普速 160 km/h 等级', badge: '既有普速直达等级', type: 'std', col: '#7a7165' },
-      { code: 'N', name: '跨局普速快速列车', speed: 140, label: '普速 140 km/h 等级', badge: '既有普速快速等级', type: 'std', col: '#8d8477' },
-      { code: 'V6533', name: '普速慢车 · 大凉山公益慢火车', speed: 40, label: '旅行均速约 40 km/h', badge: '11.25 改名（原 5633）· 停 25 站 / 9h18m', type: 'slow', col: '#1e4637', hi: 'v' }
+      { code: 'G', name: '高速动车组', speed: 350, label: '最高 350 km/h', badge: '复兴号主力高速网', type: 'emu', col: '#4a453f' },
+      { code: 'T', name: '高速动车组（12.28 启用 T 字头）', speed: 300, label: '最高 300 km/h', badge: '12.28 编码重编 · 4,271 列', type: 'emu', col: '#c48e32', hi: 'tk' },
+      { code: 'K', name: '高速动车组（12.28 启用 K 字头）', speed: 225, label: '最高 200–250 km/h', badge: '12.28 编码重编 · 2,766 列', type: 'emu', col: '#c48e32', hi: 'tk' },
+      { code: 'D / C', name: '动车组 / 城际动车组', speed: 180, label: '最高 ≤200 km/h', badge: '新成昆动车设计时速 160 km/h', type: 'emu', col: '#595249' },
+      { code: 'Z', name: '普速直达旅客列车', speed: 160, label: '普速 160 km/h 等级', badge: '既有普速直达 · 开行基本不变', type: 'std', col: '#7a7165' },
+      { code: 'N', name: '普速旅客列车', speed: 140, label: '普速 140 km/h 等级', badge: '既有普速快速 · 开行基本不变', type: 'std', col: '#8d8477' },
+      { code: 'V6533', name: '普速慢车 · 大凉山公益慢火车', speed: 40.4, label: '旅行均速约 40.4 km/h', badge: '属 V 级（≤120 km/h）· 停 25 站 / 累计停站 92 分', type: 'slow', col: '#1e4637', hi: 'v' }
     ];
 
     const emuSvg = col => `<svg viewBox="0 0 88 18" width="88" height="18" aria-hidden="true">
@@ -97,14 +97,14 @@
     g.innerHTML = `<div class="sr-wrap">
       <div class="sr-news-bar">
         <div class="sr-ev">
-          <span>2026.12.28 编码调整</span>
+          <span>2026.12.28 全路 12,418 列统一重编</span>
           <b>T（4,271 列）· K（2,766 列）</b>
-          <em>原特快/快速字头调整用于 200–300 km/h 高速动车组（编码规则变更）</em>
+          <em>按 2026 版编排规定调作 200–300 km/h 高速动车组字头；Z、N、V 普速开行基本不变</em>
         </div>
         <div class="sr-ev is-v">
-          <span>2026.11.25 车次更名</span>
+          <span>2026.11.25 常规改号</span>
           <b>5633 → V6533 · 376 公里 9 小时 18 分</b>
-          <em>上方为不同类别的速度示意（X/K 为制图取值），V6533 为含 25 站停靠的旅行均速（约 40 km/h）</em>
+          <em>上方前六行为官方速度等级刻度，V6533 属最高 120 km/h 的 V 级，因停 25 站（累计 92 分）旅行均速约 40.4 km/h</em>
         </div>
         <button type="button" class="sr-toggle" aria-pressed="false">暂停动态</button>
       </div>
@@ -127,9 +127,9 @@
     const avgLo = loStops.reduce((acc, a) => acc + a.rk, 0) / loStops.length;
     const ratio = (avgHi / avgLo).toFixed(1);
 
-    const summaryHtml = `<div class="f3-hero" aria-label="高海拔车站与其余车站前往动车站公路距离统计对比">
+    const summaryHtml = `<div class="f3-hero" aria-label="高海拔车站与其余车站前往选定对照动车站公路距离统计对比">
       <b class="f3-big">${ratio}<i>倍</i></b>
-      <p>按老站至最近动车站默认驾车规划测算：估算海拔 2000 米以上的 7 座小站平均公路距离为 <strong>${avgHi.toFixed(1)} 公里</strong>，约为其余 8 座车站（${avgLo.toFixed(1)} 公里）的 <strong>${ratio} 倍</strong>（起点为老站，不等同村民家门距离）。</p>
+      <p>按老站至项目选定对照动车站默认驾车规划测算：估算海拔 2000 米以上的 7 座小站平均公路距离为 <strong>${avgHi.toFixed(1)} 公里</strong>，约为其余 8 座车站（${avgLo.toFixed(1)} 公里）的 <strong>${ratio} 倍</strong>（起点为老站，不等同村民家门距离）。</p>
     </div>`;
 
     const cols = ['#ece7db', '#e0dacb', '#d1cab7', '#bfb6a2'];
@@ -185,7 +185,7 @@
     s += `<path d="M0 ${top}L${S15.map((a, i) => ex(a.e).toFixed(1) + ' ' + yy(i)).join('L')}L0 ${top + rh * 15}Z" fill="${C.green2}" opacity=".14"/>`;
     s += `<path d="${P(S15.map((a, i) => [ex(a.e), yy(i)]))}" fill="none" stroke="${C.green2}" stroke-width="2.6"/>`;
     s += `<path d="M${ex(2000)} ${top - 8}V${H - 12}" stroke="${C.red}" stroke-dasharray="3 4" opacity=".6"/>`;
-    s += T(ex(2000), top - 14, '2000m', { a: 'middle', s: 10.5, f: C.red, w: 600 }) + T(0, 14, '海拔', { s: 11.5, f: C.muted }) + T(bx, 14, '去最近动车站公路里程（公里）', { s: 11.5, f: C.muted });
+    s += T(ex(2000), top - 14, '2000m', { a: 'middle', s: 10.5, f: C.red, w: 600 }) + T(0, 14, '海拔', { s: 11.5, f: C.muted }) + T(bx, 14, '去选定对照动车站公路里程（公里）', { s: 11.5, f: C.muted });
     s += `<path d="M${xMar.toFixed(1)} ${top - 8}V${H - 12}" stroke="${C.green2}" stroke-width="1.4" stroke-dasharray="2 4" opacity=".68"/>`
       + T(Math.min(W - 2, xMar), top - 14, '马拉松 42.2km', { a: 'end', s: 10.5, f: C.green2, w: 700 });
     S15.forEach((a, i) => {

@@ -34,16 +34,16 @@
   const S15 = D.stops.slice(0, 15);
   const roadTip = a => `<b>${a.n}站</b>　估算海拔 ${Math.round(a.e)} 米<br>${a.rm ? `去选定对照动车站${a.f}站：${a.rk} 公里，默认驾车 ${dur(a.rm)}` : '老站和动车站是同一个站'}`;
 
-  /* ---------- 图 1：2026 版《列车车次编排规定》7 级官方速度刻度 × V6533 含停站旅行均速 ---------- */
+  /* ---------- 图 1：2026 版部分铁路类别速度等级 × V6533 含停站旅行均速 ---------- */
   FIG.dual = (g, W, N) => {
     const TIERS = [
-      { code: 'G', name: '高速动车组', speed: 350, label: '最高 350 km/h', badge: '复兴号主力高速网', type: 'emu', col: '#4a453f' },
-      { code: 'T', name: '高速动车组（12.28 启用 T 字头）', speed: 300, label: '最高 300 km/h', badge: '12.28 编码重编 · 4,271 列', type: 'emu', col: '#c48e32', hi: 'tk' },
-      { code: 'K', name: '高速动车组（12.28 启用 K 字头）', speed: 225, label: '最高 200–250 km/h', badge: '12.28 编码重编 · 2,766 列', type: 'emu', col: '#c48e32', hi: 'tk' },
-      { code: 'D / C', name: '动车组 / 城际动车组', speed: 180, label: '最高 ≤200 km/h', badge: '新成昆动车设计时速 160 km/h', type: 'emu', col: '#595249' },
-      { code: 'Z', name: '普速直达旅客列车', speed: 160, label: '普速 160 km/h 等级', badge: '既有普速直达 · 开行基本不变', type: 'std', col: '#7a7165' },
-      { code: 'N', name: '普速旅客列车', speed: 140, label: '普速 140 km/h 等级', badge: '既有普速快速 · 开行基本不变', type: 'std', col: '#8d8477' },
-      { code: 'V6533', name: '普速慢车 · 大凉山公益慢火车', speed: 40.4, label: '旅行均速约 40.4 km/h', badge: '属 V 级（≤120 km/h）· 停 25 站 / 累计停站 92 分', type: 'slow', col: '#1e4637', hi: 'v' }
+      { code: 'G', name: '高速动车组（含京沪首开一站直达）', speed: 350, label: '分类 350 km/h', badge: '2026.12 新图京沪最快 4 时 08 分', type: 'emu', col: '#4a453f' },
+      { code: 'T', name: '高速动车组（12.28 启用 T 字头）', speed: 300, label: '分类 300 km/h', badge: '2026 版重编 · 4,271 列', type: 'emu', col: '#c48e32', hi: 'tk' },
+      { code: 'K', name: '高速动车组（12.28 启用 K 字头）', speed: 225, label: '分类 200–250 km/h', badge: '2026 版重编 · 2,766 列（画面取 225）', type: 'emu', col: '#c48e32', hi: 'tk' },
+      { code: 'D / C', name: '动力集中动车组 / 城际动车组', speed: 180, label: '分类 ≤200 km/h', badge: '新成昆线路设计时速 160（画面取 180）', type: 'emu', col: '#595249' },
+      { code: 'Z', name: '最高 160 km/h 普速旅客列车', speed: 160, label: '分类 160 km/h', badge: '既有普速类别 · 开行基本不变', type: 'std', col: '#7a7165' },
+      { code: 'N', name: '最高 140 km/h 普速旅客列车', speed: 140, label: '分类 140 km/h', badge: '既有普速类别 · 开行基本不变', type: 'std', col: '#8d8477' },
+      { code: 'V6533', name: '普速慢车 · 大凉山公益慢火车', speed: 40.4, label: '全程均速约 40.4 km/h', badge: '属 V 级（≤120）· 停 23 次占 92 分（16.5%）', type: 'slow', col: '#1e4637', hi: 'v' }
     ];
 
     const emuSvg = col => `<svg viewBox="0 0 88 18" width="88" height="18" aria-hidden="true">
@@ -97,14 +97,14 @@
     g.innerHTML = `<div class="sr-wrap">
       <div class="sr-news-bar">
         <div class="sr-ev">
-          <span>2026.12.28 全路 12,418 列统一重编</span>
-          <b>T（4,271 列）· K（2,766 列）</b>
-          <em>按 2026 版编排规定调作 200–300 km/h 高速动车组字头；Z、N、V 普速开行基本不变</em>
+          <span>2026.12.09 同份调图消息</span>
+          <b>京沪首开 4 时 08 分一站直达</b>
+          <em>全路 12,418 列统一重编（T 4,271 列、K 2,766 列）；凉山等公益慢火车列在同一新图</em>
         </div>
         <div class="sr-ev is-v">
-          <span>2026.11.25 常规改号</span>
-          <b>5633 → V6533 · 376 公里 9 小时 18 分</b>
-          <em>上方前六行为官方速度等级刻度，V6533 属最高 120 km/h 的 V 级，因停 25 站（累计 92 分）旅行均速约 40.4 km/h</em>
+          <span>V6533 停站拆解（12 月图定）</span>
+          <b>558 分钟含 92 分钟停站（16.5%）</b>
+          <em>前六行为选取的部分分类速度，V6533 为单车全程均速（扣停站后约 48.4 km/h，线路与调度均影响速度）</em>
         </div>
         <button type="button" class="sr-toggle" aria-pressed="false">暂停动态</button>
       </div>
@@ -129,7 +129,7 @@
 
     const summaryHtml = `<div class="f3-hero" aria-label="高海拔车站与其余车站前往选定对照动车站公路距离统计对比">
       <b class="f3-big">${ratio}<i>倍</i></b>
-      <p>按老站至项目选定对照动车站默认驾车规划测算：估算海拔 2000 米以上的 7 座小站平均公路距离为 <strong>${avgHi.toFixed(1)} 公里</strong>，约为其余 8 座车站（${avgLo.toFixed(1)} 公里）的 <strong>${ratio} 倍</strong>（起点为老站，不等同村民家门距离；悬停或轻点任意车站可看明细）。</p>
+      <p>估算海拔 2000 米以上的 7 座小站平均规划驾车 <strong>${avgHi.toFixed(1)} 公里</strong>，其余 8 站均值 ${avgLo.toFixed(1)} 公里（约 ${ratio} 倍；若剔除同站冕宁，低组 7 站均值 20.4 公里、约 2.1 倍）。悬停或轻点任意车站可看明细。</p>
     </div>`;
 
     const cols = ['#ece7db', '#e0dacb', '#d1cab7', '#bfb6a2'];

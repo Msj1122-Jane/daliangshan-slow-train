@@ -237,9 +237,9 @@
   const rail = $('#rail'), st = D.stops; let marks = [];
   const chapters = ['cover', ...$$('.ch').map(c => c.id), 'photos', 'i-ticket', 'notes'].map(id => $('#' + id));
   const names = {
-    cover: '封面', ch0: '序幕 · 普雄清晨', ch1: '第一程 · 针眼与褶皱', ch2: '第二程 · 大山的日子',
-    ch3: '第三程 · 一张车票，三十年光阴', ch4: '第四程 · 窗外，又多了一条路',
-    ch5: '尾声 · 攀枝花南', photos: '现场胶片', 'i-ticket': '纪念车票', notes: '数据说明'
+    cover: '封面', ch0: '序幕 · 为什么还要停？', ch1: '第一程 · 两分钟，够不够一只羊上车？', ch2: '第二程 · 一趟车上，到底有多少种生意？',
+    ch3: '第三程 · 一张便宜的车票，能省下多少钱？', ch4: '第四程 · 路修通以后，火车还需要吗？',
+    ch5: '尾声 · 换了车次，什么值得留下？', photos: '现场胶片', 'i-ticket': '纪念车票', notes: '数据说明'
   };
   const labels = chapters.map(el => names[el.id] || ['.yf-k', '.yf-t'].map(sel =>
     $(sel, el).textContent.replace(/[\u00a0\u2060]/g, ch => ch === '\u2060' ? '' : ' ').trim()).join(' · '));

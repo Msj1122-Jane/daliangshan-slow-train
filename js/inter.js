@@ -58,25 +58,25 @@
 
       // ② 喜德 · 尼波 / 沙马拉达脊线（1,845–2,290m，全线最高）
       { id: 'goat', name: '凉山山羊', badge: '专厢', tier: 'hi', zone: '喜德脊线', img: 'goat.webp', x: 67.5, y: 35.0, to: [28.34, 102.63], note: '2025 年报道记录 69 岁尼波老乡依火达拉牵山羊乘慢车去喜德送亲；2023 年改造的 14 号专厢人畜分离免收运费。', src: '《人民日报》2025.06.23 / 川观新闻 2023.01.20' },
-      { id: 'pig', name: '乌金年猪', badge: '专厢', tier: 'hi', zone: '喜德脊线', img: 'pig.webp', x: 78.8, y: 34.8, to: [28.30, 102.62], note: '11 月彝历新年前后，小猪等活畜常在 14 号专厢随车运送。', src: '川观新闻 2023.01.20' },
-      { id: 'pepper', name: '沙马拉达花椒', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'pepper.webp', x: 90.0, y: 35.2, to: [28.23, 102.56], note: '2020 年报道中一户花椒农用四五个背篼运两三百斤花椒，慢车不到 10 元，汽车人货费 200 多元。', src: '澎湃新闻 2020 / 新华社手账报道' },
-      { id: 'dajigen', name: '大蓟根', badge: '报道携带', tier: 'hi', zone: '喜德脊线', img: 'dajigen.webp', x: 67.2, y: 47.6, to: [28.34, 102.63], note: '2025 年报道中尼波老乡阿依阿呷背一篓大蓟根去泸沽，估算“这一篓子能卖 400 块钱，要是坐汽车，光车费就要大几十元”。', src: '《人民日报》2025.06.23' },
-      { id: 'buckwheat', name: '凉山黑苦荞', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'buckwheat.webp', x: 78.6, y: 47.6, to: [28.27, 102.46], note: '高寒山坡耐瘠作物，秋收后经沿线小站进入县城与州府市场。', src: '喜德县农业农村局地理标志资料' },
-      { id: 'mushrooms', name: '牛肝菌·羊肚菌', badge: '', tier: 'hi', zone: '喜德脊线', img: 'mushrooms.webp', x: 89.8, y: 47.6, to: [28.21, 102.55], note: '7–8 月雨季深山采摘的新鲜菌子，清晨背上慢车送往县城与西昌早市。', src: '沿线产区公开报道整理' },
-      { id: 'chicken_eggs', name: '喜德土鸡·鹅蛋', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'chicken_eggs.webp', x: 72.5, y: 60.2, to: [28.31, 102.40], note: '68 岁木科达尔莫村里 4 元收鹅蛋、坐慢车去西昌卖 4.5–5 元，一次背 100 个。', src: '红星新闻 / 《新京报》2021' },
+      { id: 'pig', name: '年猪·小猪', badge: '专厢', tier: 'hi', zone: '喜德脊线', img: 'pig.webp', x: 78.8, y: 34.8, to: [28.30, 102.62], note: '11 月 25 日改号当日，川观新闻记录车站为运年猪预先划出通道；14 号专厢供小猪等活畜人畜分离放置。', src: '川观新闻 2023.01.20 / 2026.11' },
+      { id: 'pepper', name: '沙马拉达花椒', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'pepper.webp', x: 90.0, y: 35.2, to: [28.23, 102.56], note: '2020 年报道中沙马拉达花椒农吉克尔正一家用四五个背篼运两三百斤花椒，慢车不到 10 元，汽车人货费 200 多元。', src: '澎湃新闻 2020 / 新华社手账报道' },
+      { id: 'dajigen', name: '大蓟根', badge: '报道携带', tier: 'hi', zone: '喜德脊线', img: 'dajigen.webp', x: 67.2, y: 47.6, to: [28.34, 102.63], note: '2025 年报道在过尼波后记下阿依阿呷背一篓晒干的大蓟根去泸沽，估算“这一篓子能卖 400 块钱，要是坐汽车，光车费就要大几十元”。', src: '《人民日报》2025.06.23' },
+      { id: 'buckwheat', name: '凉山黑苦荞', badge: '地标', tier: 'hi', zone: '喜德脊线', img: 'buckwheat.webp', x: 78.6, y: 47.6, to: [28.27, 102.46], note: '喜德等高寒山坡耐瘠地理标志物产（产区背景，暂无稳定搭车运销方向记录）。', src: '喜德县农业农村局地理标志资料' },
+      { id: 'mushrooms', name: '山林野生菌', badge: '', tier: 'hi', zone: '喜德脊线', img: 'mushrooms.webp', x: 89.8, y: 47.6, to: [28.21, 102.55], note: '沿线山地出产牛肝菌、羊肚菌等山林菌类（产区背景，各品种采季不同，不合并单一运输路线）。', src: '沿线产区公开资料整理' },
+      { id: 'chicken_eggs', name: '土鸡·鹅蛋', badge: '报道携带', tier: 'hi', zone: '越西 · 普雄', img: 'chicken_eggs.webp', x: 72.5, y: 60.2, to: [28.52, 102.65], note: '报道记录普雄木科达尔莫一次背 100 个鹅蛋进西昌：村里 4 元收、城里卖 4.5–5 元，毛差额 50–100 元（未扣损耗与车费）。', src: '红星新闻 / 四川文明网 2026' },
       { id: 'lacquer', name: '彝族漆器', badge: '非遗', tier: 'hi', zone: '喜德脊线', img: 'lacquer.webp', x: 86.2, y: 60.2, to: [28.31, 102.40], note: '喜德县为国家级非遗彝族漆器髹饰技艺核心产地（地域文化物产，非日常搭车货品）。', src: '国家级非物质文化遗产名录' },
 
       // ③ 冕宁 · 泸沽枢纽（1,653m）＋ 返程回山物资
       { id: 'ham', name: '冕宁火腿', badge: '非遗', tier: 'mid', zone: '冕宁 · 泸沽', img: 'ham.webp', x: 12.2, y: 30.2, to: [28.29, 102.19], note: '冕宁传统腊味名产，与泸宁鸡、建昌板鸭共同构成安宁河谷北端集市特产。', src: '冕宁县农业农村局公开名录' },
       { id: 'duck', name: '建昌板鸭', badge: '地标', tier: 'mid', zone: '冕宁 · 泸沽', img: 'duck.webp', x: 24.4, y: 30.2, to: [28.29, 102.19], note: '国家地理标志产品，泸沽与西昌集市常见腊味与年货。', src: '凉山州地理标志农产品名录' },
-      { id: 'tangerine', name: '河谷柑橘', badge: '', tier: 'mid', zone: '冕宁 · 泸沽', img: 'tangerine.webp', x: 36.4, y: 30.2, to: [28.29, 102.19], note: '商贩马伍呷在泸沽批发 100 斤橘子北上尼波卖，再驮土豆回泸沽，两天一循环。', src: '红星新闻 / 《新京报》2021' },
-      { id: 'veg_basket', name: '新鲜蔬菜', badge: '回山', tier: 'ret', zone: '返程北上回山', img: 'veg_basket.webp', x: 15.0, y: 41.2, to: [28.29, 102.19], note: '老乡在泸沽综合贸易中心卖完山货后再采购河谷时蔬搭返程车回山；亦有父亲背菜去西昌送儿子。', src: '国铁集团 2020.10.22 / 川观新闻' },
-      { id: 'rice_oil', name: '米面油·农资', badge: '回山', tier: 'ret', zone: '返程北上回山', img: 'rice_oil.webp', x: 29.2, y: 41.2, to: [28.29, 102.19], note: '老乡在冕宁泸沽集市采购米面粮油、合规种子、农膜与小型农具搭返程慢车回山。', src: '国铁集团 2020.10.22' },
+      { id: 'tangerine', name: '车厢过秤党参·鲜果', badge: '报道交易', tier: 'mid', zone: '冕宁 · 泸沽', img: 'tangerine.webp', x: 36.4, y: 30.2, to: [28.29, 102.19], note: '2020 年人民网图文记录老人在车厢过道直接过秤收购党参成交；河谷鲜果与山货常在车厢内外交易。', src: '人民网 2020.06.01' },
+      { id: 'veg_basket', name: '新鲜蔬菜（两条去向）', badge: '两条路径', tier: 'ret', zone: '卖菜北上 / 送菜南下', img: 'veg_basket.webp', x: 15.0, y: 41.2, to: [28.29, 102.19], note: '同一篓菜有两条相反的路：① 2017 年布尔依哈从冕宁进上千斤白菜大米回普雄市场卖；② 川观新闻记曲莫伍日背菜南下西昌，被人问卖不卖时摆手说给儿子吃。', src: '澎湃新闻 2017.11.17 / 川观新闻' },
+      { id: 'rice_oil', name: '大米·种子·农具', badge: '回山', tier: 'ret', zone: '返程北上回山', img: 'rice_oil.webp', x: 29.2, y: 41.2, to: [28.29, 102.19], note: '2017 年布尔依哈在冕宁进大米白菜回普雄（票 10 元 + 拉货 20 元 + 货费 15 元）；国铁报道亦记老乡在泸沽采购米面农资回山。', src: '澎湃新闻 2017 / 国铁集团 2020' },
 
       // ④ 西昌安宁河谷大市（1,518m）
-      { id: 'garlic', name: '大兴蒜薹', badge: '地标', tier: 'mid', zone: '西昌安宁河谷', img: 'garlic.webp', x: 11.8, y: 57.0, to: [27.88, 102.22], note: '西昌安宁河谷早春地理标志蔬菜，马道农贸市场旧报道距西昌南站约 200 米。', src: '西昌市地理标志名录 / 澎湃新闻' },
-      { id: 'onion', name: '红皮洋葱', badge: '', tier: 'mid', zone: '西昌安宁河谷', img: 'onion.webp', x: 23.6, y: 57.0, to: [27.88, 102.22], note: '西昌坝区大宗蔬菜，支撑沿线州府与中小站之间的鲜菜供应。', src: '西昌市农业公开资料' },
-      { id: 'grape', name: '西昌葡萄', badge: '地标', tier: 'mid', zone: '西昌安宁河谷', img: 'grape.webp', x: 35.6, y: 57.0, to: [27.88, 102.22], note: '新华社 2026 年 8 月报道，首趟装载 300 吨西昌葡萄、桑葚的“甬凉号”冷链专列发往杭州、预计三天抵达；零散集市仍靠慢车衔接。', src: '新华社 2026.08.30' },
+      { id: 'garlic', name: '大兴蒜薹', badge: '地标', tier: 'mid', zone: '西昌安宁河谷', img: 'garlic.webp', x: 11.8, y: 57.0, to: [27.88, 102.22], note: '西昌安宁河谷早春地理标志蔬菜（产区背景）；马道农贸市场旧报道距西昌南站约 200 米。', src: '西昌市地理标志名录 / 澎湃新闻' },
+      { id: 'onion', name: '红皮洋葱', badge: '', tier: 'mid', zone: '西昌安宁河谷', img: 'onion.webp', x: 23.6, y: 57.0, to: [27.88, 102.22], note: '西昌坝区大宗蔬菜（产区背景，暂无稳定客车运输流向记录）。', src: '西昌市农业公开资料' },
+      { id: 'grape', name: '西昌葡萄', badge: '地标', tier: 'mid', zone: '西昌安宁河谷', img: 'grape.webp', x: 35.6, y: 57.0, to: [27.88, 102.22], note: '新华社 2026 年 8 月 30 日报道首趟装载 300 吨西昌葡萄、桑葚的冷链专列发往杭州、预计三天抵达（大宗货运背景）。', src: '新华社 2026.08.30' },
 
       // ⑤ 德昌（1,363m）& ⑥ 米易 · 攀枝花南（1,031–1,163m）
       { id: 'mulberry', name: '德昌桑椹', badge: '地标', tier: 'low', zone: '德昌河谷中段', img: 'mulberry.webp', x: 63.5, y: 74.2, to: [27.40, 102.19], note: '德昌安宁河谷光热充沛，每年 3 月中下旬早熟桑椹陆续上市（地标产区物产）。', src: '德昌县地理标志名录' },
@@ -85,12 +85,12 @@
       { id: 'sugar_pom', name: '米易红糖·石榴', badge: '地标', tier: 'low', zone: '米易 · 攀枝花南', img: 'sugar_pom.webp', x: 78.8, y: 88.0, to: [26.88, 102.11], note: '米易红糖与干热河谷石榴，构成老成昆最南端阳光果蔬带（地标产区物产）。', src: '米易县地理标志名录' }
     ];
 
-    // 四季可核实应季风物 ＋ 四条标明年份与分母的官方披露客流记录（零臆测月度配货，绝不把 2021 峰值误挂火把节）
+    // 四季可核实应季物候与有据行程 ＋ 四条标明年份与分母的官方披露客流记录
     const SEASONS = [
-      { s: '春 · 3–5 月', img: 'cherry.webp', goods: '德昌桑椹 · 早春枇杷 · 越西甜樱桃 · 大兴蒜薹', back: '返程补给：米面、种子与农具（国铁集团 2020）', col: '#1e4637' },
-      { s: '夏 · 6–8 月', img: 'pepper.webp', goods: '沙马拉达花椒 · 深山野生菌 · 报道提及的大蓟根', back: '暑期采收与 8 月末寄宿学生返校', col: '#a62c22' },
-      { s: '秋 · 9–10 月', img: 'potato.webp', goods: '高山土豆 · 越西苹果 · 凉山黑苦荞', back: '上学季周末通学与秋收山货出山', col: '#8a6434' },
-      { s: '冬 · 11–2 月', img: 'pig.webp', goods: '11 月彝历新年红桶与活畜 · 1–2 月土鸡鹅蛋 · 柑橘⇄土豆循环', back: '走亲访友、年货购置与春运高峰', col: '#a62c22' }
+      { s: '春 · 3–5 月', img: 'cherry.webp', goods: '德昌桑椹 · 早春枇杷 · 越西甜樱桃 · 大兴蒜薹（产区物候）', back: '有据返程：国铁 2020 记老乡在泸沽购米面、种子与农具回山', col: '#1e4637' },
+      { s: '夏 · 6–8 月', img: 'pepper.webp', goods: '沙马拉达花椒采收（2020 吉克尔正一家运两三百斤花椒进城）', back: '《人民日报》2025.06 报道晒干大蓟根（见报月非采挖月）', col: '#a62c22' },
+      { s: '秋 · 9–10 月', img: 'potato.webp', goods: '越西苹果 · 高山红皮土豆 · 凉山黑苦荞（产区物候）', back: '秋季开学后周末通学周期（《工人日报》2026 记喜德每周 700+ 生）', col: '#8a6434' },
+      { s: '冬 · 11–2 月', img: 'pig.webp', goods: '11.22 作者实拍：普雄站红桶与背篓、一只打开的红桶里有肉', back: '11.25 川观新闻记车站划通道接年猪；历年春节另有春运与鹅蛋报道', col: '#a62c22' }
     ];
     const FLOW_RECS = [
       { v: '700–800 人次', lbl: '平日全线日均客流', meta: '《新京报》2021 年报道（西昌车务段全年平日口径）', col: '#1e4637' },
@@ -484,48 +484,48 @@
     const STATIONS = [
       {
         idx: 'K0', tab: '普雄站', stop: '普雄',
-        place: '普雄站', yi: 'ꁁꑷ', township: '越西县普雄镇', pop: '21,633 人 · 估算 1,881m',
-        stationType: '办客站 · 有售票厅', market: '阳历逢 1/6 赶集 · 2月年货集', school: '普雄民族学校',
-        ledgerTitle: '作者清晨现场 ＋ 公开报道整理',
-        story: '11 月 22 日彝历新年清晨六点多天还黑着，乡亲们背着竹背篓、提着红色塑料桶进站候车。报道记录 68 岁木科达尔莫一次背 100 个鹅蛋进西昌：村里 4 元收、城里卖 4.5–5 元，每个赚几毛钱。',
+        place: '普雄站', yi: '', township: '越西县普雄镇', pop: '21,633 人 · 估算 1,881m',
+        stationType: '办客站 · 有售票厅', market: '阳历逢 1/6 赶集（旧口径）', school: '普雄民族学校',
+        ledgerTitle: '手账原记（家禽）＋ 编辑沿线整理',
+        story: '新华社记录的列车长手账里记着“家禽，普雄站，阿尔阿支、伟色阿妈……”；另据报道，木科达尔莫一次背 100 个鹅蛋进西昌：村里 4 元收、城里卖 4.5–5 元，按区间算毛差额 50–100 元（未扣损耗、接驳与车费）。',
         sticky: { l1: '普雄站 · 1,881m', l2: '图定 07:15 发' },
         stamp: '始发办客站\n越西 · 普雄', tape: 'is-red',
-        vibe: '清晨 07:15 始发 · 竹背篓与红桶汇聚的站台',
-        leftPic: { img: 'embroidery.webp', cap: '呷古村彝绣 · 13号车厢' },
-        heroA: { img: 'chicken_eggs.webp', title: '普雄土鸡 · 鹅蛋', tag: '报道记录：村收 4 元 → 城卖 4.5–5 元' },
-        heroB: { img: 'cherry.webp', title: '越西甜樱桃', tag: '越西地理标志水果 · 春季上市' },
-        memoTip: '站点说明：普雄为有售票厅的始发办客站；沿线另有十多座历史口径的简易乘降所不设售票窗，乘客多先上车再补票。',
+        vibe: '清晨 07:15 始发 · 作者 11.22 上车站',
+        leftPic: { img: 'produce/embroidery.webp', cap: '呷古村阿候热曲双语推介彝绣' },
+        heroA: { img: 'produce/chicken_eggs.webp', title: '普雄鹅蛋（报道案例）', tag: '4 元收→4.5–5 元售（毛差未扣车费损耗）' },
+        heroB: { img: 'produce/cherry.webp', title: '越西甜樱桃', tag: '越西地理标志水果 · 产区背景' },
+        memoTip: '口径区分：作者 11 月 22 日在普雄拍到红桶与背篓，鹅蛋报道对象为另一起公开采访，二者不混同。',
         receipt: {
-          h: '普雄民生底账（12306 查价 / 报道整理）',
+          h: '普雄站核实底账（12306 / 报道整理）',
           rows: [
-            ['鹅蛋村收 → 西昌卖', '¥4.0 → ¥4.5–5.0（报道）'],
+            ['手账原记（新华社）', '家禽：阿尔阿支、伟色阿妈…'],
+            ['鹅蛋 100 个毛差额', '¥50–100（未扣损耗与车费）'],
             ['越西—普雄汽车价', '白天 ¥20 / 夜 ¥30–40'],
-            ['2 月特色站台市集', '“时速40公里”年货集'],
-            ['13 号车厢手艺', '呷古村阿候热曲双语推介彝绣']
+            ['13 号车厢流动展台', '呷古村阿候热曲双语推介彝绣']
           ]
         },
-        sketch: `<div class="sb-sketch"><span>清晨站台记 · 图定 07:15 始发</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><path d="M12 34 H248" stroke="#1e4637" stroke-width="2"/><path d="M12 37 H248" stroke="#c48e32" stroke-width="1" stroke-dasharray="5 4"/><circle cx="38" cy="34" r="3.8" fill="#a62c22"/><circle cx="130" cy="34" r="3" fill="#1e4637"/><circle cx="222" cy="34" r="3" fill="#1e4637"/><text x="38" y="21" font-size="9" font-weight="700" fill="#a62c22" text-anchor="middle">普雄 07:15</text><text x="130" y="21" font-size="8.8" fill="#7a7165" text-anchor="middle">13号彝绣车厢</text><text x="222" y="21" font-size="8.8" fill="#1e4637" text-anchor="middle">西昌 11:10</text></svg></div>`,
-        ticket: { code: 'V6533 · 12306查价', price: '12.5', from: '普雄', to: '西昌', km: '161km' }
+        sketch: `<div class="sb-sketch"><span>清晨始发 · 普雄至西昌南 166 km</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><path d="M12 34 H248" stroke="#1e4637" stroke-width="2"/><path d="M12 37 H248" stroke="#c48e32" stroke-width="1" stroke-dasharray="5 4"/><circle cx="38" cy="34" r="3.8" fill="#a62c22"/><circle cx="130" cy="34" r="3" fill="#1e4637"/><circle cx="222" cy="34" r="3" fill="#1e4637"/><text x="38" y="21" font-size="9" font-weight="700" fill="#a62c22" text-anchor="middle">普雄 07:15</text><text x="130" y="21" font-size="8.8" fill="#7a7165" text-anchor="middle">13号流动集市</text><text x="222" y="21" font-size="8.8" fill="#1e4637" text-anchor="middle">西昌南 11:28</text></svg></div>`,
+        ticket: { code: 'V6533 · 12306查价', price: '12.5', from: '普雄', to: '西昌南', km: '166km' }
       },
       {
         idx: 'K22', tab: '尼波', stop: '尼波',
         place: '尼波站', yi: 'ꆀꀧ', township: '喜德县尼波镇', pop: '4,477 人（0–14岁 36.7%）',
         stationType: '简易乘降所（历史口径）', market: '赴喜德 / 泸沽赶集', school: '沿线学生赴县城/西昌寄宿',
-        ledgerTitle: '新华社手账摘录 ＋ 人民日报（2025）',
-        story: '新华社记录的列车长手账里写着：“土豆，土特产，尼波站，依火五沙、阿西木果……羊，吉克木果……”2025 年《人民日报》报道，69 岁依火达拉牵山羊在尼波乘慢车去喜德；阿依阿呷背一篓大蓟根去泸沽，估算“这一篓子能卖 400 块钱，要是坐汽车，光车费就要大几十元”。',
+        ledgerTitle: '谁知道下一站有人要运羊？（手账原记 ＋ 报道）',
+        story: '列车长手账里记着“土豆，土特产，尼波站，依火五沙、阿西木果……羊，吉克木果……”。2025 年依火达拉在此牵羊去喜德送亲；另一年另一位运羊人吉克木各会头天晚上先联系列车长，到站工作人员搭把手（相近译写不认作同一人）。',
         sticky: { l1: '尼波站 · 2,141m', l2: '07:56 到 · 07:58 开' },
-        stamp: '高寒乘降所\n上车补票', tape: 'is-green',
-        vibe: '估算海拔 2,141 米 · 牲畜与大蓟根上车站',
-        leftPic: { img: 'goat.webp', cap: '依火达拉牵山羊去喜德' },
-        heroA: { img: 'dajigen.webp', title: '尼波大蓟根', tag: '受访者估价约 400 元 · 汽车费大几十' },
-        heroB: { img: 'pig.webp', title: '14 号专厢活畜', tag: '人畜分离 · 免收运费' },
-        memoTip: '报道细节：尼波与月华一带带牲畜旅客集中，节庆期间列车会专门疏导活畜进入 14 号专厢。',
+        stamp: '停靠仅 2 分钟\n提前联系接应', tape: 'is-green',
+        vibe: '南下停 2 分钟 · 过尼波后报道亦记阿依阿呷背大蓟根',
+        leftPic: { img: 'produce/goat.webp', cap: '依火达拉尼波站牵羊去喜德' },
+        heroA: { img: 'produce/dajigen.webp', title: '晒干大蓟根（2025 报道）', tag: '过尼波后遇阿依阿呷 · 估价约 400 元' },
+        heroB: { img: 'produce/pig.webp', title: '14 号活畜专厢', tag: '目录允许少量家禽家畜 · 专厢人畜分离' },
+        memoTip: '人物区分：手账记“吉克木果”、前晚打电话的央视受访者叫“吉克木各”、送亲的是“依火达拉”；阿依阿呷系过尼波后遇见，未由此推断其住址。',
         receipt: {
-          h: '尼波民生底账（七普 / 高德规划 / 报道）',
+          h: '尼波站核实底账（七普 / 高德 / 报道）',
           rows: [
-            ['0–14 岁儿童占比', '36.72%（全国均值 2.05 倍）'],
-            ['至选定对照站越西默认驾车', '46.5 公里 / 107 分钟'],
-            ['大蓟根受访者估价', '约 ¥400/篓（人民日报 2025）'],
+            ['图定南下停站时长', '07:56 到 / 07:58 开（仅 2 分钟）'],
+            ['0–14 岁人口比重', '36.72%（七普人口背景）'],
+            ['至选定对照站越西', '默认驾车 46.5 公里 / 107 分钟'],
             ['尼波 → 喜德 12306 硬座', '¥5.0（65km · 2026.12查）']
           ]
         },
@@ -534,127 +534,127 @@
       },
       {
         idx: 'K45', tab: '沙马拉达', stop: '沙马拉达',
-        place: '沙马拉达', yi: 'ꌠꂷꇁꄊ', township: '喜德县沙马拉达乡火把村', pop: '3,507 人（0–14岁 36.6%）',
-        stationType: '简易乘降所 · 无候车室', market: '村民赴喜德/冕宁/西昌', school: '周末多有寄宿生乘车',
-        ledgerTitle: '“风之站”高寒山脊记（澎湃 / 央视网）',
-        story: '站点没有售票厅和候车室，2019 年耗资 1,544 万元才修通 2 公里通站公路。澎湃新闻（2020）记录花椒农一家人用四五个背篼运两三百斤花椒进城，坐慢车不到 10 元，坐汽车人货路费要 200 多元。',
+        place: '沙马拉达', yi: '', township: '喜德县沙马拉达乡火把村', pop: '3,507 人（0–14岁 36.6%）',
+        stationType: '简易乘降所 · 无候车室', market: '村民赴喜德/冕宁/西昌', school: '沿线有寄宿生乘车',
+        ledgerTitle: '通站公路帮人坐上车（新华每日电讯 / 澎湃）',
+        story: '2019 年动工、两公里多的通站公路耗资 1,544 万元，解决了雨季便桥过水时乡亲要多绕四五公里赶车的难题。澎湃新闻（2020）记录花椒农吉克尔正一家用四五个背篼运两三百斤花椒，慢车不到 10 元，汽车人货费要 200 多元。',
         sticky: { l1: '沙马拉达 · 2,222m', l2: '08:42 到 · 08:46 开' },
-        stamp: '全线风之站\n无售票厅', tape: 'is-red',
-        vibe: '老成昆越岭隧道南口 · 绕喜德西 41.2 公里',
-        leftPic: { img: 'potato.webp', cap: '高山土豆装袋待运' },
-        heroA: { img: 'pepper.webp', title: '沙马拉达花椒', tag: '2020 报道：两三百斤慢车 < 10 元' },
-        heroB: { img: 'mushrooms.webp', title: '雨季深山野生菌', tag: '7–8 月清晨鲜采进城' },
-        memoTip: '编辑观察：沙马拉达站图定停靠 4 分钟（08:42–08:46），无售票厅，乡亲多先上车安顿背篓再补票。',
+        stamp: '通站路帮赶车\n非替代火车', tape: 'is-red',
+        vibe: '老成昆越岭隧道南口 · 至喜德西绕 41.2 公里',
+        leftPic: { img: 'produce/potato.webp', cap: '高山土豆产区背景' },
+        heroA: { img: 'produce/pepper.webp', title: '吉克尔正运花椒（2020）', tag: '两三百斤花椒：慢车 < 10 元 vs 汽车 200+' },
+        heroB: { img: 'produce/mushrooms.webp', title: '山林菌类产区', tag: '产区背景（不合并单一采季）' },
+        memoTip: '编辑观察：沙马拉达通站路说明公路不只是火车的对手，许多村道修通后反而让乡亲更容易赶上慢火车。',
         receipt: {
-          h: '沙马拉达底账（七普 / 高德 / 2020报道）',
+          h: '沙马拉达核实底账（2020–2021 报道 / 高德）',
           rows: [
-            ['2019 通站公路造价', '1,544 万元（仅 2 公里）'],
-            ['一家运两三百斤花椒', '慢车 <¥10 vs 汽车 ¥200+'],
-            ['人均受教育年限', '5.11 年（0–14岁 36.64%）'],
+            ['通站公路（2019 动工）', '两公里多 · 造价 1,544 万元'],
+            ['雨季便桥过水旧状', '此前须多绕 4–5 公里赶车'],
+            ['吉克尔正一家运花椒', '慢车 <¥10 vs 汽车 ¥200+'],
             ['至喜德西默认驾车', '41.2 公里 / 69 分钟']
           ]
         },
-        sketch: `<div class="sb-sketch"><span>2020 报道花椒人货费用量级 · 差逾 20 倍</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><rect x="14" y="14" width="12" height="10" rx="2" fill="#1e4637"/><text x="32" y="23" font-size="9" font-weight="700" fill="#1e4637">慢车 &lt;¥10（一家人四五个背篼）</text><rect x="14" y="31" width="180" height="10" rx="2" fill="#a62c22" opacity=".82"/><text x="200" y="40" font-size="9" font-weight="700" fill="#a62c22">汽车 ¥200+</text></svg></div>`,
-        ticket: { code: '报道行程示例（2020）', price: '<10', from: '沙马拉达', to: '喜德/冕宁', km: '42–68km' }
+        sketch: `<div class="sb-sketch"><span>2020 报道吉克尔正一家运费量级 · 差逾 20 倍</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><rect x="14" y="14" width="12" height="10" rx="2" fill="#1e4637"/><text x="32" y="23" font-size="9" font-weight="700" fill="#1e4637">慢车 &lt;¥10（一家四五个背篼）</text><rect x="14" y="31" width="180" height="10" rx="2" fill="#a62c22" opacity=".82"/><text x="200" y="40" font-size="9" font-weight="700" fill="#a62c22">汽车 ¥200+</text></svg></div>`,
+        ticket: { code: '家庭运输记录（2020 报道）', price: '<10', from: '沙马拉达', to: '进城卖花椒', km: '两三百斤' }
       },
       {
         idx: 'K87', tab: '喜德', stop: '喜德',
-        place: '喜德站', yi: 'ꑝꅇ', township: '喜德县光明镇（县城）', pop: '38,858 人（光明镇）',
+        place: '喜德站', yi: 'ꑭꇩ', township: '喜德县光明镇（县城）', pop: '38,858 人（光明镇）',
         stationType: '办客站 · 县城大站', market: '光明周三/日（旧口径待核）', school: '喜德中学 / 赴西昌瓦尔学校',
-        ledgerTitle: '每周 700+ 学生的通学枢纽（工人日报 2026）',
-        story: '《工人日报》（2026）报道，仅经喜德站每周往返家校的彝族学生就超过 700 名，上学季学生客流可达全车七成；位于西昌市的瓦尔学校专门配合慢车时刻调周五作息，两对慢车项目累计投放并轮换图书 8,800 册。',
+        ledgerTitle: '一个周五还剩多久？（2017 澎湃 / 2026 工人日报）',
+        story: '2017 年澎湃新闻并排记下两个周五：在西昌读高中的学生错过北上慢车借住表姐家一晚，而月华中学 13:30 放学赶 14:02 车（仅 32 分钟）。2026 年《工人日报》记仅经喜德站每周往返学生超 700 名，瓦尔学校亦调周五作息。',
         sticky: { l1: '喜德站 · 1,845m', l2: '09:48 到 · 305分间隔' },
         stamp: '通学主站\n两车间 305 分', tape: 'is-gold',
-        vibe: '北段老乡赶集首站 · 两车理论间隔 5 小时 05 分',
-        leftPic: { img: 'lacquer.webp', cap: '喜德国家级非遗彝族漆器' },
-        heroA: { img: 'buckwheat.webp', title: '凉山黑苦荞 · 核桃', tag: '高寒坡地主粮出山' },
-        heroB: { img: 'apple.webp', title: '学习车厢公益图书', tag: '两对慢车项目累计轮换 8,800 册' },
-        memoTip: '编辑观察：周五北上 V6534（14:53 经喜德）多为放学返乡学生，周日南下 V6533（09:48 经喜德）多为返校方向。',
+        vibe: '2022.02.19 六厢实测峰值 579 人 · 南下 09:48 到 / 北上 14:53 开',
+        leftPic: { img: 'produce/lacquer.webp', cap: '喜德国家级非遗彝族漆器' },
+        heroA: { img: 'gm/car2.webp', title: '学习车厢与公益图书', tag: '两对慢车项目累计轮换 8,800 册' },
+        heroB: { img: 'produce/buckwheat.webp', title: '凉山黑苦荞（产区背景）', tag: '喜德高寒坡地地理标志物产' },
+        memoTip: '时刻分辨：V6533 南下 09:48 到喜德、09:53 开；V6534 北上 14:47 到喜德、14:53 开。两者相隔 305 分钟。',
         receipt: {
-          h: '喜德通学与集市底账（12306 / 报道整理）',
+          h: '喜德通学与六厢观察（12306 / 报道 / 论文）',
           rows: [
+            ['2022.02.19 六厢在车人数', '579 人（五站观测最高）'],
             ['每周经站往返学生', '超 700 名（工人日报 2026）'],
-            ['喜德 → 月华（2020案例）', '慢车 ¥4 vs 转汽车 ¥20'],
-            ['喜德 → 西昌 12306 硬座', '¥5.0（74km · 2026.12查）'],
-            ['公益图书项目累计投放', '8,800 册（两对慢车轮换）']
+            ['喜德 → 月华（2020 案例）', '慢车 ¥4 vs 转汽车 ¥20'],
+            ['喜德 → 西昌 12306 硬座', '¥5.0（74km · 2026.12查）']
           ]
         },
-        sketch: `<div class="sb-sketch"><span>每周通学方向 · 喜德站时刻</span><svg viewBox="0 0 260 50" width="260" height="50" aria-hidden="true"><path d="M26 22 C88 14, 172 14, 234 22" fill="none" stroke="#1e4637" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M234 32 C172 40, 88 40, 26 32" fill="none" stroke="#a62c22" stroke-width="1.8"/><circle cx="26" cy="27" r="3.6" fill="#1e4637"/><circle cx="234" cy="27" r="3.6" fill="#a62c22"/><text x="130" y="11" font-size="8.8" font-weight="700" fill="#1e4637" text-anchor="middle">周五 V6534 14:53 · 北上返乡</text><text x="130" y="48" font-size="8.8" font-weight="700" fill="#a62c22" text-anchor="middle">周日 V6533 09:48 · 南下返校</text></svg></div>`,
+        sketch: `<div class="sb-sketch"><span>喜德站南下到站与北上开车时刻</span><svg viewBox="0 0 260 50" width="260" height="50" aria-hidden="true"><path d="M26 22 C88 14, 172 14, 234 22" fill="none" stroke="#1e4637" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M234 32 C172 40, 88 40, 26 32" fill="none" stroke="#a62c22" stroke-width="1.8"/><circle cx="26" cy="27" r="3.6" fill="#1e4637"/><circle cx="234" cy="27" r="3.6" fill="#a62c22"/><text x="130" y="11" font-size="8.8" font-weight="700" fill="#1e4637" text-anchor="middle">V6534 北上：14:47 到 / 14:53 开</text><text x="130" y="48" font-size="8.8" font-weight="700" fill="#a62c22" text-anchor="middle">V6533 南下：09:48 到 / 09:53 开</text></svg></div>`,
         ticket: { code: 'V6533 · 12306查价', price: '5.0', from: '喜德', to: '西昌', km: '74km' }
       },
       {
         idx: 'K113', tab: '冕宁', stop: '冕宁',
-        place: '冕宁站（泸沽）', yi: 'ꂵꆀ', township: '冕宁县泸沽镇', pop: '57,448 人（泸沽镇）',
+        place: '冕宁站（泸沽）', yi: '', township: '冕宁县泸沽镇', pop: '57,448 人（泸沽镇）',
         stationType: '办客站 · 新老同站', market: '泸沽综合贸易中心（步行约10分）', school: '冕宁中学（泸沽）',
-        ledgerTitle: '双向大集与同站时刻对比（国铁 / 12306）',
-        story: '国铁（2020）报道老乡带农副产品到冕宁泸沽变现、再买农资返程；商贩马伍呷在泸沽批发 100 斤橘子北上尼波卖，次日再运土豆回泸沽。冕宁更是新老同站，连这里上午 10 点出发，慢车都能比下趟动车早到西昌。',
-        sticky: { l1: '冕宁站 · 1,653m', l2: '10:22 到 · 235分间隔' },
-        stamp: '新老同站\n双向集散', tape: 'is-green',
-        vibe: '步行约 10 分钟达泸沽大集 · 农资返山补给点',
-        leftPic: { img: 'tangerine.webp', cap: '100 斤橘子北上换土豆' },
-        heroA: { img: 'ham.webp', title: '冕宁火腿 · 建昌板鸭', tag: '安宁河谷北端集市名产' },
-        heroB: { img: 'rice_oil.webp', title: '米面油 · 种子农具', tag: '搭返程慢车运回高寒村寨' },
-        memoTip: '站点观察：冕宁站配直升电梯与高站台；往喜德方向须乘北上 V6534（14:17 开），往西昌乘南下 V6533（10:25 开）。',
+        ledgerTitle: '布尔依哈的 45 元运输账（2017 澎湃新闻）',
+        story: '普雄商贩布尔依哈隔三四天来冕宁进上千斤大米白菜，由妻子和儿媳在普雄卖：往返车票 10 元（仅占 22.2%）、拉货到站 20 元、车站货费 15 元，合计 45 元。后来他还给儿子买了货车，也说同行从五家涨到十多家。',
+        sticky: { l1: '冕宁站 · 1,653m', l2: '10:22 到 · 10:25 开' },
+        stamp: '新老同站\n45 元三笔账', tape: 'is-green',
+        vibe: '2022.02.19 六厢人数由喜德 579 骤降至 301 人',
+        leftPic: { img: 'produce/rice_oil.webp', cap: '大米与白菜从冕宁运回普雄' },
+        heroA: { img: 'produce/ham.webp', title: '冕宁火腿 · 建昌板鸭', tag: '安宁河谷北端地理标志与特产' },
+        heroB: { img: 'produce/veg_basket.webp', title: '布尔依哈 45 元账（2017）', tag: '车票 ¥10 + 拉货 ¥20 + 货费 ¥15' },
+        memoTip: '同站时刻：12 月 23、27 日样本里，冕宁开往西昌西 7 趟动车（24–26 分）首班 12:07 发；上午 10:00 到站乘慢车 10:25 开，反比动车早到各自车站 81 分钟。',
         receipt: {
-          h: '冕宁·泸沽双向底账（12306 / 报道整理）',
+          h: '冕宁·泸沽核实底账（2017 报道 / 2022 论文 / 12306）',
           rows: [
-            ['出站步行达泸沽集', '约 10 分钟（报道记录）'],
-            ['马伍呷两天循环', '100 斤橘子换高山土豆'],
-            ['冕宁 → 西昌 12306 硬座', '¥4.0（48km · 2026.12查）'],
-            ['冕宁 → 喜德北上返程', 'V6534 14:17 开（报道 ¥3）']
+            ['2017 布尔依哈往返车票', '¥10（占 45 元总支出 22.2%）'],
+            ['2017 拉货到站 + 货费', '¥20 + ¥15（个人案例，非今价）'],
+            ['冕宁 → 西昌 12306 硬座', '¥4.0（48km · 10:25 开）'],
+            ['冕宁 → 西昌西动车首班', '12:07 开（两天样本共 7 趟）']
           ]
         },
-        sketch: `<div class="sb-sketch"><span>两天一循环 · 泸沽 ⇄ 尼波</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><path d="M36 18 H224" stroke="#c48e32" stroke-width="2"/><path d="M224 32 H36" stroke="#1e4637" stroke-width="2"/><circle cx="36" cy="25" r="3.6" fill="#8a6434"/><circle cx="224" cy="25" r="3.6" fill="#1e4637"/><text x="130" y="13" font-size="8.8" font-weight="700" fill="#8a6434" text-anchor="middle">第 1 天 · 运 100 斤橘子进尼波</text><text x="130" y="45" font-size="8.8" font-weight="700" fill="#1e4637" text-anchor="middle">第 2 天 · 带高山土豆回泸沽</text></svg></div>`,
-        ticket: { code: 'V6534 北上 · 报道口径', price: '3.0', from: '冕宁', to: '喜德', km: '26km' }
+        sketch: `<div class="sb-sketch"><span>2017 布尔依哈 45 元运输支出构成</span><svg viewBox="0 0 260 46" width="260" height="46" aria-hidden="true"><rect x="14" y="16" width="52" height="12" fill="#1e4637"/><rect x="66" y="16" width="103" height="12" fill="#8a6434"/><rect x="169" y="16" width="77" height="12" fill="#a62c22"/><text x="40" y="12" font-size="8.4" font-weight="700" fill="#1e4637" text-anchor="middle">票¥10</text><text x="117" y="12" font-size="8.4" font-weight="700" fill="#8a6434" text-anchor="middle">拉货¥20</text><text x="207" y="12" font-size="8.4" font-weight="700" fill="#a62c22" text-anchor="middle">货费¥15</text><text x="130" y="41" font-size="8.5" fill="#574f45" text-anchor="middle">火车票仅占 22.2%（2017 个人自述）</text></svg></div>`,
+        ticket: { code: 'V6533 · 12306查价', price: '4.0', from: '冕宁', to: '西昌', km: '48km' }
       },
       {
-        idx: 'K161', tab: '西昌', stop: '西昌',
+        idx: 'K161', tab: '西昌双站', stop: '西昌南',
         place: '西昌 · 西昌南', yi: 'ꀒꎂ', township: '西昌市市区 / 马道街道', pop: '95.5 万人（西昌全市）',
-        stationType: '州府双站 · 西昌南停24分', market: '西昌南距马道市场约 200m（旧报道）', school: '凉山州民族中学 / 瓦尔学校',
-        ledgerTitle: '双站不同返程窗 ＋ 两代手账传承（新华社）',
-        story: 'V6533 11:10 抵西昌（两车间隔 132 分）、11:28 抵西昌南（两车间隔 99 分，出站约 200 米即马道市场）。川观新闻曾记下一位背菜进西昌送儿子的父亲；退休列车长阿西阿呷也曾接过阿妈揣在怀里焐温的鸡蛋。',
+        stationType: '州府双站 · 南下折返末站', market: '西昌南距马道市场约 200m（旧报道）', school: '凉山州民族中学 / 瓦尔学校',
+        ledgerTitle: '车厢即营业时间（2022《甘雨随车》/ 新华社）',
+        story: '2022 年 2 月 21 日田野记录几位沿车厢卖货的女性：她们一路卖到西昌南下车，需要时在马道补货，再搭反向车卖回。退休列车长阿西阿呷也曾前一天帮一位阿妈挑土豆，次日阿妈走了一个多小时把焐温的鸡蛋塞到她手里。',
         sticky: { l1: '西昌 132分', l2: '西昌南 99分间隔' },
-        stamp: '州府双站\n132 / 99 分', tape: 'is-red',
-        vibe: '须扣除出站、往返市场与提前进站时间',
-        leftPic: { img: 'garlic.webp', cap: '给城里儿子送菜的背篓' },
-        heroA: { img: 'grape.webp', title: '西昌站两车间隔', tag: '11:10 到 ↔ 13:22 返（132 分）' },
-        heroB: { img: 'veg_basket.webp', title: '西昌南 · 马道市场', tag: '11:28 到 ↔ 13:07 返（99 分）' },
-        memoTip: '编辑观察：作者 11 月 22 日跟车于西昌南站结束；全线 600 组站对仅 156 组（26%）可当日折返，西昌南正是顺南下方向最后一站。',
+        stamp: '南下折返末站\n99 分钟间隔', tape: 'is-red',
+        vibe: '作者 11.22 于西昌南下车 · 车厢拍到提篮卖零食者',
+        leftPic: { img: 'gm/i-beilou.webp', cap: '西昌南：南下当日折返最后一站' },
+        heroA: { img: 'produce/veg_basket.webp', title: '曲莫伍日背菜送儿子', tag: '去西昌送儿子（川观新闻，非马道卖菜）' },
+        heroB: { img: 'produce/chicken_eggs.webp', title: '前日挑土豆→次日温鸡蛋', tag: '阿西阿呷手账背后的双向照应' },
+        memoTip: '边界说明：作者拍到的提篮售零食女士不能认作 2022 年论文受访者；132 分与 99 分各指两站南下到与北上开的时刻间隔。',
         receipt: {
-          h: '西昌 / 西昌南核实底账（12306 / 报道）',
+          h: '西昌 / 西昌南核实底账（12306 / 论文 / 报道）',
           rows: [
             ['西昌站两车理论间隔', '11:10 ↔ 13:22（132 分钟）'],
             ['西昌南两车理论间隔', '11:28 ↔ 13:07（99 分钟）'],
-            ['普雄→西昌南 12306 票价', '166 公里硬座 ¥12.5'],
-            ['2024 彝历新年节期客流', '日均 2,800+ 人次（报道）']
+            ['再往南一站到德昌', '12:46 到，北上车已走 30 分'],
+            ['普雄→西昌南 12306 票价', '166 公里硬座 ¥12.5']
           ]
         },
-        sketch: `<div class="sb-sketch"><span>两站理论返程间隔对比 · 132 分 vs 99 分</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><rect x="18" y="12" width="156" height="9" rx="2" fill="#1e4637"/><text x="180" y="20" font-size="8.6" font-weight="700" fill="#1e4637">西昌 132分</text><rect x="18" y="29" width="117" height="9" rx="2" fill="#a62c22"/><text x="141" y="37" font-size="8.6" font-weight="700" fill="#a62c22">西昌南(马道) 99分</text></svg></div>`,
+        sketch: `<div class="sb-sketch"><span>两站理论返程间隔 · 132 分 vs 99 分</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><rect x="18" y="12" width="156" height="9" rx="2" fill="#1e4637"/><text x="180" y="20" font-size="8.6" font-weight="700" fill="#1e4637">西昌 132分</text><rect x="18" y="29" width="117" height="9" rx="2" fill="#a62c22"/><text x="141" y="37" font-size="8.6" font-weight="700" fill="#a62c22">西昌南 99分（末站）</text></svg></div>`,
         ticket: { code: 'V6533 · 12306查价', price: '12.5', from: '普雄', to: '西昌南', km: '166km' }
       },
       {
         idx: 'K376', tab: '攀西南段', stop: '攀枝花南',
-        place: '德昌 · 米易 · 攀枝花南', yi: '', township: '安宁河谷南段 → 攀西干热河谷', pop: '估算海拔 1,031–1,163m',
-        stationType: '图定终点 · 9 小时 18 分', market: '乐跃/永郎双日集 · 德昌/米易', school: '德昌中学 / 米易中学',
-        ledgerTitle: '图定 16:33 终点与改号回应（12306 / 川观新闻）',
-        story: '驶过西昌南，河谷转入温热果蔬带，桑椹、早春枇杷与晚熟芒果次第接续。按 12306 图定时刻，列车 16:33 终到攀枝花南站，走完 376 公里 25 站。更名 V6533 时，列车长吉布日哈受访确认始发时间与停靠站点都没变。',
-        sticky: { l1: '攀枝花南 · 1,163m', l2: '图定 16:33 · 376km' },
-        stamp: '图定终点\n2026查 ¥26.5', tape: 'is-gold',
-        vibe: '估算落差 1,259 米 · 河谷南段非本次跟车目击区间',
-        leftPic: { img: 'mulberry.webp', cap: '德昌河谷早熟桑椹' },
-        heroA: { img: 'mango.webp', title: '攀枝花晚熟芒果', tag: '干热河谷特色晚熟水果' },
-        heroB: { img: 'sugar_pom.webp', title: '米易红糖 · 石榴', tag: '与北段高寒山坡相差千余米' },
-        memoTip: '编辑观察：自德昌站起，北上 V6534 早于南下 V6533 发车，无法仅靠这一对慢车当天原路往返（不排除其他交通方式）。',
+        place: '德昌 · 米易 · 桐子林 · 攀枝花南', yi: '', township: '安宁河谷南段 → 攀西干热河谷', pop: '估算海拔 1,031–1,363m',
+        stationType: '12 月图定南段 · 非本次目击', market: '德昌/米易/桐子林', school: '德昌中学 / 米易中学',
+        ledgerTitle: '英姐被退回的三只鹅（2022.02.17《甘雨随车》）',
+        story: '化名英姐的汉族商贩夫妇取 36 只鹅（先交 23 只），从冕宁上车、德昌接两筐草莓、米易交 9 只鹅、桐子林下车。3 只鹅被退回，草莓商贩帮卸货拼车，她拒了 16.5 元/斤的还价，傍晚按 18 元/斤卖出，在当地过夜次日乘慢车返程。',
+        sticky: { l1: '桐子林 1,031m', l2: '德昌 1,363m · 终点 16:33' },
+        stamp: '过夜成本与\n熟人接力', tape: 'is-gold',
+        vibe: '从攀枝花南早上 08:30 北上，当天可往返米易（288 分）与德昌（37 分）',
+        leftPic: { img: 'produce/chicken_eggs.webp', cap: '36 只鹅的南段行程与退货转卖' },
+        heroA: { img: 'produce/mulberry.webp', title: '德昌桑椹 · 早春枇杷', tag: '德昌至米易河谷产区地标' },
+        heroB: { img: 'produce/mango.webp', title: '攀枝花芒果 · 红糖石榴', tag: '攀西干热河谷产区地标' },
+        memoTip: '双向区分：从普雄往南过西昌南当天回不来；但从攀枝花南 08:30 北上，到米易有 288 分钟、到德昌有 37 分钟可当天折返。',
         receipt: {
-          h: '全程 376 公里图定台账（2026.12 12306）',
+          h: '南段田野与全程图定台账（2022 论文 / 2026.12 12306）',
           rows: [
-            ['全程经停与总里程', '25 站 · 376 公里'],
-            ['图定历时与旅行均速', '9 小时 18 分 · 约 40.4km/h'],
-            ['2026.12 12306 全程硬座', '¥26.5（邻站短途 ¥2）'],
-            ['11.25 改号受访确认', '始发时间与停靠站点不变']
+            ['2022.02.17 英姐退鹅转卖', '拒 16.5 元/斤，傍晚 18 元/斤售出'],
+            ['南段估算海拔范围', '德昌 1,363m → 桐子林 1,031m'],
+            ['攀枝花南 08:30 北上往返', '米易 288 分 / 德昌 37 分'],
+            ['全程 25 站硬座（12 月查）', '376 公里 · ¥26.5（9h18m）']
           ]
         },
-        sketch: `<div class="sb-sketch"><span>376 公里估算海拔剖面 · 落差 1,259 米</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><path d="M14 14 L52 8 L124 24 L214 38 L246 33" fill="none" stroke="#1e4637" stroke-width="2"/><circle cx="52" cy="8" r="3.4" fill="#a62c22"/><circle cx="124" cy="24" r="3" fill="#1e4637"/><circle cx="246" cy="33" r="3.6" fill="#c48e32"/><text x="52" y="21" font-size="8.6" font-weight="700" fill="#a62c22" text-anchor="middle">红峰 2290m</text><text x="124" y="38" font-size="8.6" fill="#1e4637" text-anchor="middle">西昌 1518m</text><text x="248" y="24" font-size="8.6" font-weight="700" fill="#a66b1d" text-anchor="end">攀枝花南 16:33</text></svg></div>`,
+        sketch: `<div class="sb-sketch"><span>英姐 2022.02.17 南段行程 · 过夜次日返</span><svg viewBox="0 0 260 48" width="260" height="48" aria-hidden="true"><path d="M18 26 H242" stroke="#1e4637" stroke-width="2"/><circle cx="24" cy="26" r="3.4" fill="#1e4637"/><circle cx="96" cy="26" r="3.4" fill="#8a6434"/><circle cx="166" cy="26" r="3.4" fill="#1e4637"/><circle cx="236" cy="26" r="3.8" fill="#a62c22"/><text x="24" y="15" font-size="8.4" fill="#1e4637" text-anchor="middle">冕宁上</text><text x="96" y="15" font-size="8.4" fill="#8a6434" text-anchor="middle">德昌接草莓</text><text x="166" y="15" font-size="8.4" fill="#1e4637" text-anchor="middle">米易交9鹅</text><text x="234" y="15" font-size="8.4" font-weight="700" fill="#a62c22" text-anchor="middle">桐子林退3鹅</text><text x="130" y="42" font-size="8.4" fill="#574f45" text-anchor="middle">傍晚 18 元/斤售出 · 当晚过夜次日坐慢车返程</text></svg></div>`,
         ticket: { code: 'V6533 · 12306查价', price: '26.5', from: '普雄', to: '攀枝花南', km: '376km' }
       }
     ];
@@ -689,7 +689,7 @@
               <p class="sb-hand">${st.story}</p>
             </div>
             <figure class="sb-mini-pic">
-              <img src="img/produce/${st.leftPic.img}" alt="${st.leftPic.cap}" loading="lazy">
+              <img src="img/${st.leftPic.img}" alt="${st.leftPic.cap}" loading="lazy">
               <figcaption>${st.leftPic.cap}</figcaption>
             </figure>
           </div>
@@ -714,12 +714,12 @@
           <div class="sb-collage">
             <div class="sb-col-grid">
               <div class="sb-spec is-a">
-                <img src="img/produce/${st.heroA.img}" alt="${st.heroA.title}" loading="lazy">
+                <img src="img/${st.heroA.img}" alt="${st.heroA.title}" loading="lazy">
                 <b>${st.heroA.title}</b>
                 <span>${st.heroA.tag}</span>
               </div>
               <div class="sb-spec is-b">
-                <img src="img/produce/${st.heroB.img}" alt="${st.heroB.title}" loading="lazy">
+                <img src="img/${st.heroB.img}" alt="${st.heroB.title}" loading="lazy">
                 <b>${st.heroB.title}</b>
                 <span>${st.heroB.tag}</span>
               </div>
@@ -764,11 +764,10 @@
     const a = D.t29 && D.t29.archive1995;
     if (!a) return;
     const W = Math.max(280, Math.round((N ? box.clientWidth : Math.min(box.clientWidth || 960, 960)) || 640));
-    const H = 148, L2 = 12, R2 = W - 12, xR = v => L2 + v / 9.2 * (R2 - L2);
+    const H = 104, L2 = 12, R2 = W - 12, xR = v => L2 + v / 2.2 * (R2 - L2);
     const bars = [
-      { label: '普速硬座基准运价（1995 年定标未调）', val: 1.0, txt: '1.00 倍（5.861 分/公里）', col: C.red },
-      { label: '全国居民消费价格 CPI（1995–2025，30 年连乘）', val: 1.79, txt: '1.79 倍（+79%）', col: C.gold },
-      { label: '当代高铁二等座运价（对比普速基准）', val: 7.95, txt: '7.2–8.7 倍（0.42–0.51 元/公里）', col: C.fast }
+      { label: '普速硬座基准运价（1995 年定标未调）', val: 1.0, txt: '1.00 倍（5.861 分/人公里）', col: C.red },
+      { label: '全国居民消费价格 CPI（1995–2025，30 年连乘）', val: 1.79, txt: '1.79 倍（+79%）', col: C.gold }
     ];
     let s = '';
     bars.forEach((b, idx) => {
@@ -813,27 +812,27 @@
     if (!na) return;
     box.innerHTML = `<div class="nm-wrap">
       <div class="nm-bar">
-        <div class="nm-tier-lg" aria-label="2025 四川真实路网层级与接驳耗时图例">
-          <span class="nm-ln-lg"><i style="background:#c48e32;height:3px"></i>高速/快速路（773段）</span>
-          <span class="nm-ln-lg"><i style="background:#7d6042;height:2px"></i>主次干道（1,809段）</span>
-          <span class="nm-ln-lg"><i style="background:#b09778;height:1.5px"></i>郊区乡村路（3,044段）</span>
-          <span class="nm-dash-lg"><i></i>2031 在建金西高速</span>
-          <span><i style="background:#a62c22"></i>&gt;90分深山盲区</span>
+        <div class="nm-tier-lg" aria-label="2025 四川真实路网原始分类与接驳耗时图例">
+          <span class="nm-ln-lg"><i style="background:#c48e32;height:3px"></i>高架及快速路（773段）</span>
+          <span class="nm-ln-lg"><i style="background:#7d6042;height:2px"></i>城市主次干道（1,809段）</span>
+          <span class="nm-ln-lg"><i style="background:#b09778;height:1.5px"></i>城市支路与乡村道路（3,044段）</span>
+          <span class="nm-dash-lg"><i></i>金西高速走向示意（预计2031前后）</span>
+          <span><i style="background:#a62c22"></i>默认驾车 &gt;90 分站（红弧为站间示意）</span>
         </div>
       </div>
       <div class="nm-canvas-wrap"><canvas></canvas></div>
-      <div class="nm-bus-strip" aria-label="沿线公路与慢车公开费用案例">
+      <div class="nm-bus-strip" aria-label="沿线公路的两种角色与费用案例">
         <div>
-          <b>越西 ↔ 普雄（35 公里）</b>
-          <p>公开记录中乡村面包车白天 20 元、夜间 30–40 元；不同目的地参照：V6533 普雄直达西昌 161 公里硬座 12.5 元。</p>
+          <b>沙马拉达通站路（帮人坐上车）</b>
+          <p>2019 年动工、两公里多耗资 1,544 万元，结束雨季便桥过水时乡亲多绕四五公里赶车的历史；联合乡亦通了直抵车站的三轮车。</p>
         </div>
         <div>
           <b>喜德 ↔ 月华（2020 年报道案例）</b>
-          <p>2020 年人民网报道两地无直达汽车、转车需 20 元，坐慢车仅 4 元（旧年报道案例，不直接代表 2026 年全校统一节省额）。</p>
+          <p>2020 年人民网报道两地无直达汽车、转车需 20 元，坐慢车仅 4 元（旧年报道案例，不直接代表 2026 年现状）。</p>
         </div>
         <div>
-          <b>沙马拉达（估算海拔 2,222 米）</b>
-          <p>2019 年耗资 1,544 万元修通 2 公里通站公路；2020 年报道一家人用四五个背篼运两三百斤花椒，汽车人货费 200 多元，慢车不到 10 元。</p>
+          <b>沙马拉达花椒（2020 · 吉克尔正一家）</b>
+          <p>一家人用四五个背篼运两三百斤花椒进城：汽车人货费 200 多元，搭慢车不到 10 元；去喜德西动车站默认驾车需绕 41.2 公里（69 分钟）。</p>
         </div>
       </div>
     </div>`;
@@ -995,39 +994,39 @@
     const ITEMS = [
       {
         img: 'goat.webp',
-        name: '活体山羊、年猪与家禽',
+        name: '少量活体家禽家畜（山羊、年猪、鸡鸭）',
         fastKind: 'is-no',
-        fastBadge: '禁带',
-        fastRule: '按 2022 年铁路目录，一般活体动物禁止随身进站乘车（导盲犬及合规包装的少量食用水产等例外）。',
-        slowBadge: '14 号专厢',
-        slowFact: '2023 年加装拴畜栏杆、通风口与排泄沟，人畜分离免费运送。69 岁的依火达拉在尼波牵羊去喜德，说“比汽车快，还更省心”。'
+        fastBadge: '动车禁带',
+        fastRule: '按国家铁路局、公安部 2022 年第 1 号公告，一般活体动物禁止随身携带进站乘车（导盲犬及合规包装水产等例外）。',
+        slowBadge: '目录允许＋专厢＋提前对接',
+        slowFact: '同一目录专门允许公益慢火车在一定条件下携带少量家禽家畜。2023 年 14 号专厢加装栏杆通风口，运羊人吉克木各头天晚上联系列车长，11.25 车站亦预先划通道接年猪。'
       },
       {
         img: 'pepper.webp',
         name: '四五个大背篼、两三百斤花椒',
         fastKind: 'is-warn',
-        fastBadge: '通用限重·难转乘',
-        fastRule: '2022 年铁路通用目录对动车与普速列车均适用（免费携带品限重 20 公斤、单件长宽高之和不超 130 厘米）；动车过道紧凑且须盘山倒车，大件满载背篓难以周转。',
-        slowBadge: '专门改装放货',
-        slowFact: '2018 年报道记录慢车专门改装 7 节车厢拆去部分座椅腾出大件行李区。2020 年报道中沙马拉达一户花椒农运两三百斤花椒，慢车不到 10 元，汽车人货费 200 多元。'
+        fastBadge: '动车 ≤130cm · 难转乘',
+        fastRule: '12306 携带品说明规定一般旅客限重 20 千克；普通物品外部三边之和通常不超 160 厘米，乘坐动车组则缩紧至不超 130 厘米，且须盘山倒车。',
+        slowBadge: '普速 ≤160cm ＋ 7 节改装厢',
+        slowFact: '2018 年报道记录慢车专门改装 7 节车厢拆去部分座椅腾出大件区；2020 年报道沙马拉达吉克尔正一家运两三百斤花椒，慢车不到 10 元，汽车人货费 200 多元（非免除全部现行规定）。'
       },
       {
         img: 'dajigen.webp',
-        name: '一篓大蓟根、上百个鲜鹅蛋',
+        name: '晒干大蓟根、鲜鹅蛋',
         fastKind: 'is-warn',
-        fastBadge: '倒车易损',
+        fastBadge: '绕山倒车易损',
         fastRule: '并非违禁品，但在高海拔小站去选定对照动车站动辄绕行四五十公里盘山路，多次倒车拆装费钱又易磕碰。',
         slowBadge: '小站直上',
-        slowFact: '老线乘降所贴近村口，免去多次盘山倒车。2025 年报道中阿依阿呷背一篓估价约 400 元的大蓟根去泸沽，“坐汽车光车费就要大几十元”。'
+        slowFact: '老线乘降所贴近村口，免去多次盘山倒车。2025 年报道阿依阿呷背一篓估价约 400 元的晒干大蓟根去泸沽，“坐汽车光车费就要大几十元”。'
       },
       {
         img: 'rice_oil.webp',
-        name: '土豆种子、农膜与小型农具',
+        name: '日用农具、大米、白菜与种子',
         fastKind: 'is-warn',
-        fastBadge: '大件受限',
-        fastRule: '超规农具和大袋物资难放进动车行李架；化肥须视具体成分是否涉禁限目录，且县城到山寨仍缺货运接驳。',
-        slowBadge: '返程回山',
-        slowFact: '冕宁站步行约 10 分钟可达泸沽综合贸易中心。老乡卖完山货后顺手买回米面、合规种子与农具，搭返程慢车直接带回山上。'
+        fastBadge: '尺寸与目录受限',
+        fastRule: '动车限尺寸 130 厘米且部分锐利/长柄工具受限；化肥须视成分是否涉禁限目录，且县城回山寨缺低价货运接驳。',
+        slowBadge: '目录允许日用农具',
+        slowFact: '2022 目录明确公益慢火车可带少量日用工具农具。2017 年布尔依哈从冕宁运上千斤大米白菜回普雄（车票 10 元 + 拉货 20 元 + 货费 15 元）。'
       }
     ];
     const rowsHtml = ITEMS.map(it => `
@@ -1062,7 +1061,7 @@
         cls: 'is-fast',
         img: 'emu1.webp',
         who: '不带大件行李，从冕宁、喜德或普雄进西昌、去成都',
-        fact: '冕宁新老同站 24 分钟直达西昌西，但全天 7 趟动车分布于 12:07–21:31，中午前无动车；发车时间对得上或去成都远行时，动车更快。'
+        fact: '两天样本里，冕宁开往西昌西 7 趟动车（24–26 分）分布于 12:07–21:31；发车时间对得上或去成都远行时，动车更快。'
       },
       {
         num: '二',
@@ -1109,7 +1108,7 @@
       {
         region: '大凉山 · 老成昆线', code: 'V6533/4', route: '普雄 — 攀枝花南',
         elev: '2,290m 高山脊线', fare: '2–26.5 元', hi: true,
-        story: '14 号活畜专厢免费运羊鸡猪＋1–3 号学习车厢；沿线 14 座乘降所上车补票。'
+        story: '列车长手账记电话、运羊人头晚联系接应；14 号专厢与 1–3 号学习车厢并行。'
       },
       {
         region: '南疆 · 塔克拉玛干南缘', code: '7556/7', route: '乌鲁木齐 — 和田',
@@ -1127,14 +1126,14 @@
         story: '拆座椅腾菜筐、配电子秤；87 岁“怀化鱼爷爷”每天跨省坐慢车去铜仁卖鱼。'
       },
       {
-        region: '长白林海 · 雪国列车', code: 'V6511/2 · 4245', route: '通化 — 临江 / 长白山',
-        elev: '林区小站 · 61 桥 21 隧', fare: '穿行林海',
-        story: '青沟子乘降所“一个人也要等”；班组建便民群，帮林区百姓预约捎带鸡蛋、蔬菜与药品。'
+        region: '长白林海 · 通化—临江', code: 'V6511/2', route: '通化 — 临江（吉林）',
+        elev: '林区小站 · 2026 报道', fare: '普速低票价',
+        story: '中国经济网（2026.12）记班组建起便民群提前对接百姓需求——与大凉山手账记电话一样，都在回答偏远小站怎么提前联系。'
       },
       {
-        region: '大兴安岭 · 兴安北极号', code: '6245/6', route: '加格达奇 — 古莲',
-        elev: '零下 50℃ 极寒林海', fare: '1 元起',
-        story: '停靠 65 个站所（43 个仅此一趟车停）；大雪封山时采山客与林区居民就医求学的生命线。'
+        region: '大兴安岭 · 极寒林海', code: '6245/6', route: '加格达奇 — 古莲',
+        elev: '大兴安岭高寒林区', fare: '1 元起',
+        story: '前身为齐齐哈尔—古莲线（旧线全程 65 站所、43 处仅该车停），缩短后仍是大兴安岭林区就医求学与采山慢车。'
       }
     ];
 
@@ -1149,9 +1148,8 @@
       { lbl: '', pts: [[105.06, 29.58], [104.64, 28.75], [103.72, 27.34]] }, // 5635 内江-昭通
       { lbl: '', pts: [[106.71, 26.57], [104.83, 26.59], [103.72, 27.34]] }, // 5645 贵阳-昭通
       { lbl: '黔东南 5640', pts: [[106.71, 26.57], [107.98, 26.58], [108.92, 27.23]], dx: 8, dy: 14, align: 'left' },
-      // 昆明局（4）
+      // 昆明局（3 段去重核实样本）
       { lbl: '乌蒙 7452', pts: [[102.71, 25.04], [103.80, 25.49], [104.58, 25.78]], dx: 8, dy: 15, align: 'left' },
-      { lbl: '', pts: [[102.71, 25.04], [104.78, 24.98], [104.58, 25.78]] }, // 7452 经威舍
       { lbl: '', pts: [[102.71, 25.04], [102.15, 25.15], [101.87, 25.70]] }, // 7465 昆明-元谋西
       { lbl: '', pts: [[104.78, 24.98], [104.83, 26.59]] }, // 6081 威舍-六盘水
       // 西安局（7）
@@ -1229,7 +1227,7 @@
       ['拉萨', 91.11, 29.65, 8, 4, 'left', 1]
     ];
 
-    const SLOW_PROVS = new Set(['130000', '140000', '150000', '210000', '220000', '230000', '370000', '410000', '420000', '430000', '450000', '500000', '510000', '520000', '530000', '610000', '620000', '630000', '640000', '650000', '540000']);
+    const SLOW_PROVS = new Set(['130000', '140000', '150000', '210000', '220000', '230000', '370000', '430000', '500000', '510000', '520000', '530000', '610000', '620000', '630000', '650000']);
 
     const routeCount = ROUTES.length;
     box.innerHTML = `<div class="n81-wrap">
@@ -1246,7 +1244,7 @@
           <span><i class="lg-v"></i>大凉山 V6533（真实轨线）</span>
         </div>
         <div class="cn-canvas-box"><canvas></canvas></div>
-        <p class="cn-sub-cap">底图叠加真实全国铁路网矢量（铁路.shp：209 条高铁主干＋1,919 条普速干线）；绿线为《五表底表》已核实 ${routeCount} 段公益慢火车起讫走廊示意（起终点及主要途经城市连线，非逐米轨线），大凉山 V6533 按真实老成昆轨线绘制；等角圆锥投影，含标准南海诸岛附图。</p>
+        <p class="cn-sub-cap">底图叠加真实全国铁路网矢量（铁路.shp：209 条高铁主干＋1,919 条普速干线）；绿线为去重核实后的 ${routeCount} 段公益慢火车起讫走廊示意（起终点及途经城市连线，非全量 81 对逐米轨线），浅绿底色仅标注已落实样本所在省区，大凉山 V6533 按真实老成昆轨线绘制。</p>
       </div>
       <div class="n81-folds-grid">${folds.map(f => `
         <article class="n81-fold${f.hi ? ' is-v' : ''}">

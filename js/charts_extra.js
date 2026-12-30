@@ -219,6 +219,52 @@
   };
 
   /* ==========================================================================
+     第二程王牌实测图：2022 年《甘雨随车》六节车厢五站人数实测（120→236→475→579→301）
+     ========================================================================== */
+  INTER.carcount = box => {
+    const OBS = [
+      { n: '尔塞河', sub: '论文用名', v: 120, note: '沿山起点陆续上车' },
+      { n: '乐武', sub: '高寒小站', v: 236, note: '较前站 +116 人' },
+      { n: '铁口', sub: '旧停靠点', v: 475, note: '较前站 +239 人' },
+      { n: '喜德', sub: '五站峰值', v: 579, hi: true, note: '六厢人数达观测最高' },
+      { n: '冕宁', sub: '泸沽枢纽', v: 301, drop: true, note: '较喜德净减 278 人' }
+    ];
+    const maxV = 600;
+    const cardsHtml = OBS.map((o, idx) => {
+      const pct = Math.round(o.v / maxV * 100);
+      const cols = 10, rows = 6, totalDots = 60;
+      const lit = Math.round(o.v / maxV * totalDots);
+      const dots = Array.from({ length: totalDots }, (_, k) =>
+        `<i class="${k < lit ? (o.hi ? 'is-pk' : o.drop ? 'is-dn' : 'is-on') : ''}"></i>`).join('');
+      return `<div class="cc-stop${o.hi ? ' is-pk' : o.drop ? ' is-dn' : ''}">
+        <div class="cc-s-top">
+          <span class="cc-step">0${idx + 1}</span>
+          <b>${o.n}</b>
+          <em>${o.sub}</em>
+        </div>
+        <div class="cc-car" aria-label="${o.n}站六节车厢在车 ${o.v} 人">
+          <div class="cc-roof"></div>
+          <div class="cc-body">
+            <div class="cc-dots">${dots}</div>
+          </div>
+          <div class="cc-wheels"><i></i><i></i></div>
+        </div>
+        <div class="cc-val"><strong>${o.v}</strong><span>人</span></div>
+        <p class="cc-note">${o.note}</p>
+      </div>`;
+    }).join('');
+
+    box.innerHTML = `<div class="cc-wrap ed-flat">
+      <div class="cc-callout">
+        <div class="cc-c-num"><b>−278<i>人</i></b><span>喜德（579 人）→ 冕宁（301 人）</span></div>
+        <p>2022 年 2 月 19 日南下 7–12 号六节车厢五站实测：车厢人数在喜德升至 <strong>579 人</strong>，到冕宁（泸沽镇）骤降至 <strong>301 人</strong>，净减近一半——这么多人为什么在这一带结束行程？</p>
+      </div>
+      <div class="cc-grid">${cardsHtml}</div>
+      <p class="cc-foot-note">每格示意约 10 人（满格 600 人）；仅代表 2022 年 2 月 19 日特定日期第 7–12 号车厢的历史计数，净减数含车厢间走动，不等同在冕宁下车实数，不可直接套用于 2026 年实时客流。</p>
+    </div>`;
+  };
+
+  /* ==========================================================================
      延伸背景：2007–2024 全国与三大城市群铁路时空距离指数（ASDI）收缩幅度
      ========================================================================== */
   INTER.asdi = box => {
@@ -451,36 +497,27 @@
   };
 
   /* ==========================================================================
-     第四程：凉山全州 2,318 村客运结构 × 4 组公开报道与查价费用案例（去白卡片壳）
+     第四程：2024 全州 2,318 村客运结构 × 布尔依哈 45 元运输账拆解 ＋ 0 基线精确费用比例条
      ========================================================================== */
   INTER.gap = box => {
     const vCells = Array.from({ length: 100 }, (_, i) =>
       `<i class="wf-c${i < 40 ? ' is-warn' : ' is-base'}"></i>`).join('');
 
-    const PAIRS = [
-      { title: '沙马拉达运花椒（2020 报道）', slow: 10, slowTxt: '<10元', road: 200, roadTxt: '200元+', ratio: '约 20 倍量级', note: '一家人四五个背篼两三百斤：火车票与汽车人货费对比' },
-      { title: '喜德往返月华（2020 报道）', slow: 4, slowTxt: '4元', road: 20, roadTxt: '20元', ratio: '5 倍', note: '人民网旧年报道，无直达汽车须转车' },
-      { title: '冕宁往返喜德（公开报道）', slow: 3, slowTxt: '3元', road: 12, roadTxt: '12元', ratio: '4 倍', note: '慢车硬座与公路汽车单程参照' },
-      { title: '普雄出发（不同目的地参照）', slow: 12.5, slowTxt: '12.5元', road: 30, roadTxt: '20–40元', ratio: '不同终点', note: '慢车 161 公里到西昌，面包车 35 公里到越西' }
+    const CASES = [
+      { title: '沙马拉达运两三百斤花椒（2020 · 吉克尔正一家）', slow: 10, slowTxt: '<10 元', road: 200, roadTxt: '200 元+', max: 210, note: '四五个背篼进城：慢车票价与汽车人货费对比' },
+      { title: '喜德 ↔ 月华通学（2020 · 人民网报道）', slow: 4, slowTxt: '4 元', road: 20, roadTxt: '20 元', max: 24, note: '无直达汽车须转车，单程 4 元对 20 元（5 倍）' },
+      { title: '冕宁 → 喜德（公开报道单程参照）', slow: 3, slowTxt: '3 元', road: 12, roadTxt: '12 元', max: 24, note: '同区间硬座与公路汽车单程对比（4 倍）' }
     ];
-    const maxFare = 200, maxR = 34;
-    const rad = v => Math.max(8, maxR * Math.sqrt(v / maxFare));
-    const pairCards = PAIRS.map((p, idx) => {
-      const r1 = rad(p.slow), r2 = rad(p.road);
-      const isRange = idx === 3;
-      const sv = `<svg viewBox="0 0 210 106" aria-hidden="true">
-        <circle cx="52" cy="44" r="${r1.toFixed(1)}" fill="#1e4637" opacity=".92"/>
-        <text x="52" y="${r1 > 16 ? 48 : 44 - r1 - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="${r1 > 16 ? '#f7f2e7' : '#1e4637'}">${p.slowTxt}</text>
-        <text x="52" y="98" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e4637">慢车</text>
-        <line x1="78" y1="44" x2="108" y2="44" stroke="#aba08e" stroke-width="1.1" stroke-dasharray="3,2"/>
-        <circle cx="152" cy="44" r="${r2.toFixed(1)}" fill="#a62c22" opacity="${isRange ? .72 : .86}" ${isRange ? 'stroke="#a62c22" stroke-width="1.4" stroke-dasharray="3,2"' : ''}/>
-        <text x="152" y="${r2 > 18 ? 48 : 44 - r2 - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="${r2 > 18 ? '#f7f2e7' : '#a62c22'}">${p.roadTxt}</text>
-        <text x="152" y="98" text-anchor="middle" font-size="11.5" font-weight="600" fill="#a62c22">${isRange ? '面包车区间' : '公路汽车'}</text>
-      </svg>`;
-      return `<div class="gp-item">
-        <div class="gp-ctop"><b>${p.title}</b><em>${p.ratio}</em></div>
-        ${sv}
-        <p>${p.note}</p>
+
+    const barsHtml = CASES.map(c => {
+      const wSlow = (c.slow / c.max * 100).toFixed(1);
+      const wRoad = (c.road / c.max * 100).toFixed(1);
+      return `<div class="gp-bar-case">
+        <div class="gp-bc-h"><b>${c.title}</b><span>${c.note}</span></div>
+        <div class="gp-bc-rows">
+          <div class="gp-bc-r"><em>慢车</em><div class="gp-bc-tr"><i class="is-s" style="width:${wSlow}%"></i></div><b>${c.slowTxt}</b></div>
+          <div class="gp-bc-r"><em>汽车</em><div class="gp-bc-tr"><i class="is-r" style="width:${wRoad}%"></i></div><b class="is-r">${c.roadTxt}</b></div>
+        </div>
       </div>`;
     }).join('');
 
@@ -513,79 +550,166 @@
 
       <div class="gp-right">
         <div class="gp-ph">
-          <b>四组慢车与汽车费用案例</b>
-          <span>气泡面积与金额成比例，虚线表示区间估算</span>
+          <b>布尔依哈 45 元运输账拆解（2017 年澎湃新闻个人自述）</b>
+          <span>冕宁进上千斤大米白菜回普雄：10 元火车票只占 22.2%，并非全部出门成本</span>
         </div>
-        <div class="gp-pairs">${pairCards}</div>
+        <div class="gp-stack-box">
+          <div class="gp-stack-bar" role="img" aria-label="往返火车票10元占22.2%、请人拉货到站20元占44.4%、车站货费15元占33.3%">
+            <i style="width:22.2%;background:#1e4637">车票 ¥10</i>
+            <i style="width:44.4%;background:#8a6434">拉货到站 ¥20</i>
+            <i style="width:33.4%;background:#a62c22">车站货费 ¥15</i>
+          </div>
+          <div class="gp-stack-leg">
+            <span><b style="color:#1e4637">22.2%</b> 往返火车票 10 元</span>
+            <span><b style="color:#8a6434">44.4%</b> 请人拉货到站 20 元</span>
+            <span><b style="color:#a62c22">33.3%</b> 车站另收货费 15 元</span>
+          </div>
+        </div>
+        <div class="gp-ph" style="margin-top:18px">
+          <b>三组 0 基线慢车与公路费用案例</b>
+          <span>严格按 0 基线真实比例绘制（各自年份与货量独立，不跨组相加）</span>
+        </div>
+        <div class="gp-bars-list">${barsHtml}</div>
       </div>
     </div>`;
   };
 
   /* ==========================================================================
-     图 6 下轻量查询：极简下划线选站 ＋ 无框水平时间条（含西昌南 99 分钟）
+     图 6 下交互升级：《一站之差》全线 25 站双向往返试算器（含 74% 失败体验 + 对调 + 时长门槛）
      ========================================================================== */
   INTER.mktcalc = box => {
-    const { hm, dur } = window.KIT;
-    const byName = n => D.stops.find(s => s.n === n);
-    const ORIGINS = ['普雄', '尼波', '红峰', '沙马拉达', '喜德'].map(byName).filter(Boolean);
-    const TARGETS = [
-      { n: '喜德', label: '喜德站', sub: '县城集市' },
-      { n: '冕宁', label: '冕宁站（泸沽）', sub: '步行约 10 分钟达大集' },
-      { n: '西昌', label: '西昌站', sub: '州府市区' },
-      { n: '西昌南', label: '西昌南站', sub: '近马道市场' }
+    const { hm } = window.KIT;
+    const S = D.stops;
+    const DEMOS = [
+      { f: 0, t: 15, lbl: '西昌南折返（99分）' },
+      { f: 0, t: 16, lbl: '再坐一站到德昌（晚30分）' },
+      { f: 24, t: 16, lbl: '攀枝花南→德昌（北上37分）' },
+      { f: 3, t: 12, lbl: '尼波→冕宁（235分）' },
+      { f: 12, t: 3, lbl: '反过来 冕宁→尼波（回不来）' }
     ];
-    let cur = 0;
+    const MIN_OPTS = [
+      { m: 1, cnt: 156, lbl: '只要接得上（156/600）' },
+      { m: 60, cnt: 148, lbl: '至少留 60 分（148/600）' },
+      { m: 120, cnt: 126, lbl: '至少留 120 分（126/600）' },
+      { m: 180, cnt: 101, lbl: '至少留 180 分（101/600）' }
+    ];
+    let fromIdx = 0, toIdx = 15, minNeed = 1;
 
-    const renderRes = idx => {
-      const o = ORIGINS[idx];
-      const totalSpan = o.na - o.sd;
-      const summary = `<p class="mc-span-line">从 <b>${o.n}站</b> 乘这一对慢车当天往返：<strong>${hm(o.sd)} 出发，${hm(o.na)} 回到${o.n}站</strong>（全天在外 ${dur(totalSpan)}）。</p>`;
-      const rows = TARGETS.map(tg => {
-        const dest = byName(tg.n);
-        if (!dest || dest.km <= o.km) {
-          return `<div class="mc-line is-same">
-            <div class="mc-l-name"><b>${tg.label}</b><span>${tg.sub}</span></div>
-            <div class="mc-l-same">本站即喜德县城，可直接步行进城，或乘车南下泸沽、西昌。</div>
-          </div>`;
-        }
-        const goMin = dest.sa - o.sd;
-        const stayMin = dest.nd - dest.sa;
-        const pct = Math.min(100, Math.round(stayMin / 320 * 100));
-        return `<div class="mc-line${stayMin <= 135 ? ' is-tight' : ''}">
-          <div class="mc-l-name"><b>${tg.label}</b><span>${tg.sub}</span></div>
-          <div class="mc-l-bar-col">
-            <div class="mc-l-track"><i style="width:${pct}%"></i></div>
-            <small>去程 ${hm(o.sd)} 发（坐 ${dur(goMin)}）→ ${hm(dest.sa)} 到，${hm(dest.nd)} 返程 → ${hm(o.na)} 回${o.n}站</small>
-          </div>
-          <div class="mc-l-val"><strong>${dur(stayMin)}</strong><span>两车相隔</span></div>
-        </div>`;
-      }).join('');
-      return `${summary}<div class="mc-lines">${rows}</div>`;
-    };
+    const optsHtml = S.map((st, i) => `<option value="${i}">${st.n}（${st.km}km）</option>`).join('');
 
-    box.innerHTML = `<div class="mc-wrap ed-flat">
-      <div class="mc-head">
-        <b>换一个出发站，看当天几点出发、几点回站</b>
-        <div class="mc-tabs" role="tablist" aria-label="选择出发车站">${ORIGINS.map((o, i) => `
-          <button type="button" data-i="${i}" aria-pressed="${i === 0}">${o.n}</button>`).join('')}</div>
+    box.innerHTML = `<div class="mc-wrap ed-flat mc-v2">
+      <div class="mc-v2-top">
+        <div>
+          <h4>再坐一站，或把起点终点对调，还能当天回来吗？</h4>
+          <p>全线 25 站共 600 组有方向站对，仅 156 组（26%）靠这对慢车能当天折返；试着点击下方场景或任选两站对调。</p>
+        </div>
       </div>
-      <div class="mc-out" aria-live="polite">${renderRes(0)}</div>
+      <div class="mc-demos" role="group" aria-label="典型双向场景">${DEMOS.map((d, i) =>
+        `<button type="button" data-d="${i}" aria-pressed="${i === 0}">${d.lbl}</button>`).join('')}</div>
+      <div class="mc-pick">
+        <label><span>出发站</span><select class="mc-from">${optsHtml}</select></label>
+        <button type="button" class="mc-swap" aria-label="对调起点和终点">⇄ 对调</button>
+        <label><span>目的站</span><select class="mc-to">${optsHtml}</select></label>
+      </div>
+      <div class="mc-min-row" role="group" aria-label="预设办事预留时间门槛">
+        <span class="mc-min-lbl">进出站与办事预留：</span>
+        ${MIN_OPTS.map((o, i) => `<button type="button" data-m="${o.m}" aria-pressed="${i === 0}">${o.lbl}</button>`).join('')}
+      </div>
+      <div class="mc-res" aria-live="polite"></div>
+      <div class="mc-svgbox"></div>
+      <p class="mc-caveat">间隔指去程到站至回程发车时刻差，尚未扣除进出站、往返市场与提前候车时间；回站也不等于到家，且不代表其他交通方式。</p>
     </div>`;
 
-    const out = box.querySelector('.mc-out');
-    box.querySelector('.mc-tabs').addEventListener('click', e => {
+    const selF = box.querySelector('.mc-from'), selT = box.querySelector('.mc-to');
+    const resEl = box.querySelector('.mc-res'), svgBox = box.querySelector('.mc-svgbox');
+
+    const draw = () => {
+      selF.value = String(fromIdx);
+      selT.value = String(toIdx);
+      box.querySelectorAll('.mc-demos button').forEach((b, k) => {
+        b.setAttribute('aria-pressed', String(DEMOS[k].f === fromIdx && DEMOS[k].t === toIdx));
+      });
+      if (fromIdx === toIdx) {
+        resEl.className = 'mc-res';
+        resEl.innerHTML = '<strong>请选择两个不同的车站</strong><p>可点击上方预设场景，或任选出发站与目的站对调对比。</p>';
+        svgBox.innerHTML = '';
+        return;
+      }
+      const o = S[fromIdx], t = S[toIdx], goSouth = fromIdx < toIdx;
+      const firstCode = goSouth ? 'V6533 南下' : 'V6534 北上';
+      const backCode = goSouth ? 'V6534 北上' : 'V6533 南下';
+      const depGo = goSouth ? o.sd : o.nd;
+      const arrGo = goSouth ? t.sa : t.na;
+      const depBack = goSouth ? t.nd : t.sd;
+      const arrBack = goSouth ? o.na : o.sa;
+      const gap = depBack - arrGo;
+      const ok = gap >= minNeed;
+      const span = arrBack - depGo;
+
+      resEl.className = 'mc-res' + (ok ? ' is-ok' : ' is-bad');
+      if (gap > 0 && !ok) {
+        resEl.innerHTML = `<strong>两车相隔 ${gap} 分钟，低于你设定的 ${minNeed} 分钟门槛</strong>
+          <p>${hm(depGo)} 从${o.n}出发（${firstCode}），${hm(arrGo)} 抵${t.n}；回程 ${hm(depBack)} 发车（${backCode}），${hm(arrBack)} 回到${o.n}站（两次经出发站相隔 ${Math.floor(span / 60)} 小时 ${span % 60} 分）。</p>`;
+      } else if (gap > 0) {
+        resEl.innerHTML = `<strong>到站后，距回程发车还有 ${gap} 分钟（${Math.floor(gap / 60) ? Math.floor(gap / 60) + ' 小时 ' : ''}${gap % 60} 分）</strong>
+          <p>${hm(depGo)} 从${o.n}出发（${firstCode}），${hm(arrGo)} 抵${t.n}；回程 ${hm(depBack)} 发车（${backCode}），${hm(arrBack)} 回到${o.n}站（两次经出发站相隔 ${Math.floor(span / 60)} 小时 ${span % 60} 分）。</p>`;
+      } else {
+        resEl.innerHTML = `<strong>到站时，回程车已开走 ${-gap} 分钟——当天回不来</strong>
+          <p>${hm(depGo)} 从${o.n}出发（${firstCode}），${hm(arrGo)} 才抵达${t.n}；当天回${o.n}的${backCode}在 ${hm(depBack)} 就已发车，只能过夜或另找交通方式。</p>`;
+      }
+
+      const W = Math.max(300, Math.round(svgBox.clientWidth || 680));
+      const isN = W < 480;
+      const lft = isN ? 56 : 78, rt = W - (isN ? 20 : 32);
+      const x = m => lft + (m - 420) / (1080 - 420) * (rt - lft);
+      let s = '';
+      (isN ? [7, 10, 13, 16, 18] : [7, 9, 11, 13, 15, 17, 18]).forEach(hr => {
+        const u = x(hr * 60);
+        s += `<path d="M${u.toFixed(1)} 24V128" stroke="#d5cdbf" stroke-dasharray="2,3"/>`;
+        s += `<text x="${u.toFixed(1)}" y="15" text-anchor="middle" font-size="11" fill="#574f45" font-family="'SF Mono',Menlo,monospace">${String(hr).padStart(2, '0')}:00</text>`;
+      });
+      const gx0 = Math.min(x(arrGo), x(depBack)), gx1 = Math.max(x(arrGo), x(depBack));
+      s += `<rect x="${gx0.toFixed(1)}" y="46" width="${Math.max(2, gx1 - gx0).toFixed(1)}" height="54" fill="${ok ? 'rgba(30,70,55,.15)' : 'rgba(166,44,34,.15)'}"/>`;
+      s += `<text x="${((gx0 + gx1) / 2).toFixed(1)}" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="${ok ? '#1e4637' : '#a62c22'}">${gap > 0 ? `间隔 ${gap} 分` : `错过 ${-gap} 分`}</text>`;
+
+      [
+        [firstCode.split(' ')[0], depGo, arrGo, 46, '#1e4637'],
+        [backCode.split(' ')[0], depBack, arrBack, 100, '#a62c22']
+      ].forEach(([lbl, tA, tB, y, col]) => {
+        s += `<text x="${lft - 8}" y="${y + 4}" text-anchor="end" font-size="12" font-weight="700" fill="${col}">${lbl}</text>`;
+        s += `<path d="M${x(tA).toFixed(1)} ${y}H${x(tB).toFixed(1)}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
+        [[tA, -9], [tB, 18]].forEach(([tm, dy]) => {
+          s += `<circle cx="${x(tm).toFixed(1)}" cy="${y}" r="4" fill="#f7f2e7" stroke="${col}" stroke-width="2"/>`;
+          s += `<text x="${x(tm).toFixed(1)}" y="${y + dy}" text-anchor="middle" font-size="11" font-weight="600" fill="${col}" font-family="'SF Mono',Menlo,monospace">${hm(tm)}</text>`;
+        });
+      });
+      svgBox.innerHTML = svg(W, 138, s);
+    };
+
+    box.querySelector('.mc-demos').addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b) return;
-      const idx = +b.dataset.i;
-      if (idx === cur) return;
-      cur = idx;
-      box.querySelectorAll('.mc-tabs button').forEach((x, j) => x.setAttribute('aria-pressed', String(j === idx)));
-      out.innerHTML = renderRes(idx);
+      const d = DEMOS[+b.dataset.d];
+      fromIdx = d.f; toIdx = d.t; draw();
     });
+    box.querySelector('.mc-swap').addEventListener('click', () => {
+      [fromIdx, toIdx] = [toIdx, fromIdx]; draw();
+    });
+    selF.addEventListener('change', () => { fromIdx = +selF.value; draw(); });
+    selT.addEventListener('change', () => { toIdx = +selT.value; draw(); });
+    box.querySelector('.mc-min-row').addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      minNeed = +b.dataset.m;
+      box.querySelectorAll('.mc-min-row button').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.m === minNeed)));
+      draw();
+    });
+    new ResizeObserver(draw).observe(svgBox);
+    draw();
   };
 
   /* ==========================================================================
-     第四程王牌信息图：冕宁同站时刻对照（取消 Tab 按钮！直接上下摊开，纯精细 SVG 时刻轴）
+     第四程王牌信息图：冕宁同站时刻对照（止于 81 分钟，明示 多等102分−车上省21分=晚81分，反例改 11:40）
      ========================================================================== */
   INTER.mianning = box => {
     const hm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -599,9 +723,9 @@
       const drawTimeline = (opts) => {
         const W = isN ? 350 : 860;
         const padL = isN ? 20 : 148;
-        const padR = isN ? 44 : 76;
+        const padR = isN ? 58 : 106;
         const top = 26;
-        const rowH = isN ? 96 : 50;
+        const rowH = isN ? 96 : 52;
         const H = top + rowH * 2 + (isN ? 18 : 24);
         const xOf = m => padL + ((m - opts.t0) / (opts.t1 - opts.t0)) * (W - padL - padR);
 
@@ -642,17 +766,7 @@
           if (rx1 - wx1 > (isN ? 32 : 52)) {
             s += `<text x="${((wx1 + rx1) / 2).toFixed(1)}" y="${(ym + 4).toFixed(1)}" text-anchor="middle" font-size="${isN ? 10.5 : 11.5}" font-weight="700" fill="#f7f2e7">${isN ? `${r.r1 - r.w1}分` : `车程 ${r.r1 - r.w1} 分`}</text>`;
           }
-
-          if (r.c1) {
-            const cx1 = xOf(r.c1);
-            s += `<rect x="${rx1.toFixed(1)}" y="${yBase.toFixed(1)}" width="${Math.max(4, cx1 - rx1).toFixed(1)}" height="${barH}" rx="2" fill="rgba(166,44,34,.14)" stroke="#a62c22" stroke-width="1" stroke-dasharray="2,2"/>`;
-            if (!isN) {
-              s += `<text x="${((rx1 + cx1) / 2).toFixed(1)}" y="${(ym + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#a62c22">+15分</text>`;
-            }
-            s += `<text x="${(cx1 + 4).toFixed(1)}" y="${(ym + 4).toFixed(1)}" font-size="${isN ? 10.5 : 11.5}" font-weight="700" fill="#a62c22">${isN ? '12:46' : '12:46 到西昌站'}</text>`;
-          } else {
-            s += `<text x="${(rx1 + 6).toFixed(1)}" y="${(ym + 4).toFixed(1)}" font-size="${isN ? 11 : 12}" font-weight="700" fill="${r.col}">${hm(r.r1)} ${r.dest}</text>`;
-          }
+          s += `<text x="${(rx1 + 6).toFixed(1)}" y="${(ym + 4).toFixed(1)}" font-size="${isN ? 10.5 : 12}" font-weight="700" fill="${r.col}">${hm(r.r1)} ${r.dest}</text>`;
         });
 
         if (opts.gap) {
@@ -660,44 +774,44 @@
           s += `<line x1="${gx0.toFixed(1)}" y1="${gy}" x2="${gx1.toFixed(1)}" y2="${gy}" stroke="#a62c22" stroke-width="1.3"/>`;
           s += `<line x1="${gx0.toFixed(1)}" y1="${gy - 4}" x2="${gx0.toFixed(1)}" y2="${gy + 4}" stroke="#a62c22" stroke-width="1.3"/>`;
           s += `<line x1="${gx1.toFixed(1)}" y1="${gy - 4}" x2="${gx1.toFixed(1)}" y2="${gy + 4}" stroke="#a62c22" stroke-width="1.3"/>`;
-          s += `<text x="${((gx0 + gx1) / 2).toFixed(1)}" y="${gy - 6}" text-anchor="middle" font-size="${isN ? 11 : 12}" font-weight="800" fill="#a62c22">抵站晚 81 分钟</text>`;
+          s += `<text x="${((gx0 + gx1) / 2).toFixed(1)}" y="${gy - 6}" text-anchor="middle" font-size="${isN ? 10.5 : 12}" font-weight="800" fill="#a62c22">${isN ? '102−21 = 晚 81 分' : '多等 102 分 − 车上省 21 分 = 晚 81 分钟'}</text>`;
         }
 
         return svg(W, H, s);
       };
 
       const amSvg = drawTimeline({
-        t0: 600, t1: 772,
-        ticks: isN ? [600, 660, 720, 765] : [600, 630, 660, 690, 720, 750],
+        t0: 600, t1: 760,
+        ticks: isN ? [600, 660, 720, 755] : [600, 630, 660, 690, 720, 750],
         gap: [670, 751],
         rows: [
           { name: 'V6533 慢车', fare: '4 元', sub: '10:25 开', col: '#1e4637', w0: 600, w1: 625, r1: 670, dest: '西昌站' },
-          { name: 'D235 动车', fare: '12 元', sub: '12:07 开', col: '#a62c22', w0: 600, w1: 727, r1: 751, c1: 766, dest: '西昌西' }
+          { name: 'D235 动车', fare: '12 元', sub: '12:07 首班', col: '#a62c22', w0: 600, w1: 727, r1: 751, dest: '西昌西' }
         ]
       });
 
       const noonSvg = drawTimeline({
-        t0: 718, t1: 772,
-        ticks: [720, 735, 750, 765],
+        t0: 700, t1: 760,
+        ticks: [700, 720, 740, 755],
         rows: [
-          { name: 'V6533 慢车', fare: '4 元', sub: '全天仅 1 趟', miss: true, missTxt: '上午 10:25 已发车，中午无南下慢车' },
-          { name: 'D235 动车', fare: '12 元', sub: '12:07 开', col: '#a62c22', w0: 720, w1: 727, r1: 751, c1: 766, dest: '西昌西' }
+          { name: 'V6533 慢车', fare: '4 元', sub: '全天仅 1 趟', miss: true, missTxt: '上午 10:25 已发车，此后全天无南下慢车' },
+          { name: 'D235 动车', fare: '12 元', sub: '12:07 开', col: '#a62c22', w0: 700, w1: 727, r1: 751, dest: '西昌西' }
         ]
       });
 
       box.innerHTML = `<div class="mn-editorial">
         <div class="mn-case">
           <div class="mn-case-h">
-            <span>上午 10:00 到冕宁站 · 中午前无动车</span>
-            <b>首班动车 12:07 才开：动车少坐 21 分钟，抵达各自车站却晚 81 分钟</b>
+            <span>上午 10:00 到冕宁站 · 两天样本中首班动车在 12:07</span>
+            <b>动车多等 102 分钟、车上少坐 21 分钟，抵各自车站反晚 81 分钟</b>
           </div>
           <div class="mn-svg">${amSvg}</div>
         </div>
 
         <div class="mn-case is-counter">
           <div class="mn-case-h">
-            <span>中午 12:00 到冕宁站（反例）</span>
-            <b>上午唯一一趟慢车已开走，12:07 起全天 7 趟动车 24 分钟直达西昌西</b>
+            <span>上午 11:40 到冕宁站（反例）</span>
+            <b>慢车已开走；12:07–21:31 仍有 7 趟动车（车程 24–26 分钟）直达西昌西</b>
           </div>
           <div class="mn-svg">${noonSvg}</div>
         </div>
@@ -705,8 +819,7 @@
         <div class="mn-ed-leg">
           <span><i class="mel-wait"></i>站内候车</span>
           <span><i class="mel-slow"></i>V6533 车程（到西昌站）</span>
-          <span><i class="mel-emu"></i>D235 车程（到西昌西站）</span>
-          <span><i class="mel-conn"></i>虚框为西昌西→西昌站 15 分钟驾车估算</span>
+          <span><i class="mel-emu"></i>D235 车程（到西昌西站，未做反向接驳推算）</span>
         </div>
       </div>`;
     };

@@ -406,13 +406,13 @@
     const crossX = x(750), crossY = y(204);
     let crG = `<circle cx="${crossX.toFixed(1)}" cy="${crossY.toFixed(1)}" r="5.6" fill="${C.paper}" stroke="${C.ink}" stroke-width="2.2"/>`;
     if (!N) {
-      const bx = Math.min(R - 228, crossX + 26), by0 = crossY - 12;
+      const bx = Math.min(R - 236, crossX + 26), by0 = crossY - 12;
       crG += `<line x1="${(crossX + 7).toFixed(1)}" y1="${crossY.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${(by0 + 18).toFixed(1)}" stroke="${C.ink}" stroke-width="1.1" opacity=".55"/>`;
-      crG += `<rect x="${bx.toFixed(1)}" y="${by0.toFixed(1)}" width="218" height="42" rx="3" fill="rgba(247,242,231,.94)"/>`;
-      crG += T(bx + 10, by0 + 16, '约 12:30 西昌南—德昌交会', { s: 12, w: 700, f: C.red });
-      crG += T(bx + 10, by0 + 33, '以南各站北上车先走，当天难返', { s: 11, f: C.ink });
+      crG += `<rect x="${bx.toFixed(1)}" y="${by0.toFixed(1)}" width="226" height="42" rx="3" fill="rgba(247,242,231,.94)"/>`;
+      crG += T(bx + 10, by0 + 16, '西昌南—德昌区间交会（近似）', { s: 12, w: 700, f: C.red });
+      crG += T(bx + 10, by0 + 33, '南下过西昌南难返 · 北上过德昌难返', { s: 10.8, f: C.ink });
     } else {
-      crG += T(crossX + 12, crossY + 4, '约 12:30 交会 · 以南难返', { s: 10.5, w: 700, f: C.red, h: 4 });
+      crG += T(crossX + 12, crossY + 4, '交会近似 · 过站难当天返', { s: 10.5, w: 700, f: C.red, h: 4 });
     }
     s += `<g id="mrCross" opacity="0">${crG}</g>`;
     stops.forEach(st => {

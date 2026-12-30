@@ -129,7 +129,7 @@
 
     const summaryHtml = `<div class="f3-hero" aria-label="高海拔车站与其余车站前往选定对照动车站公路距离统计对比">
       <b class="f3-big">${ratio}<i>倍</i></b>
-      <p>按老站至项目选定对照动车站默认驾车规划测算：估算海拔 2000 米以上的 7 座小站平均公路距离为 <strong>${avgHi.toFixed(1)} 公里</strong>，约为其余 8 座车站（${avgLo.toFixed(1)} 公里）的 <strong>${ratio} 倍</strong>（起点为老站，不等同村民家门距离）。</p>
+      <p>按老站至项目选定对照动车站默认驾车规划测算：估算海拔 2000 米以上的 7 座小站平均公路距离为 <strong>${avgHi.toFixed(1)} 公里</strong>，约为其余 8 座车站（${avgLo.toFixed(1)} 公里）的 <strong>${ratio} 倍</strong>（起点为老站，不等同村民家门距离；悬停或轻点任意车站可看明细）。</p>
     </div>`;
 
     const cols = ['#ece7db', '#e0dacb', '#d1cab7', '#bfb6a2'];

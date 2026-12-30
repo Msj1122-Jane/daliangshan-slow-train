@@ -5,6 +5,220 @@
   const INTER = window.INTER = window.INTER || {};
 
   /* ==========================================================================
+     第一程招牌图（学财新《高铁站①》南京南 vs 建宁北）：完全相同的 56km × 56km 地理比例尺并排对照
+     ========================================================================== */
+  INTER.scalecmp = box => {
+    const PANELS = [
+      {
+        id: 'mn',
+        tag: '河谷大站 · 同站零接驳',
+        title: '冕宁站（海拔 1,653 米）',
+        stat: '0 公里',
+        sub: '新老铁路共用站房，无需绕行盘山路',
+        center: [28.2892, 102.1927],
+        oldPt: { n: '冕宁站（新老共用）', ll: [28.2892, 102.1927] },
+        fastPt: null,
+        col: '#1e4637'
+      },
+      {
+        id: 'hf',
+        tag: '高山小站 · 绕行超全马',
+        title: '红峰站（海拔 2,290 米）',
+        stat: '53.7 公里',
+        sub: '直线跨山 39.8 公里 · 盘山驾车 124 分钟至越西站',
+        center: [28.460, 102.571],
+        oldPt: { n: '红峰站', ll: [28.2862, 102.6194] },
+        fastPt: { n: '越西动车站', ll: [28.6338, 102.5226] },
+        col: '#a62c22',
+        hi: true
+      }
+    ];
+
+    box.innerHTML = `<div class="sc-cmp-wrap">
+      <div class="sc-cmp-grid">
+        ${PANELS.map(p => `
+          <article class="sc-cmp-panel${p.hi ? ' is-hi' : ''}">
+            <div class="sc-cmp-top">
+              <div>
+                <span class="sc-cmp-tag" style="color:${p.col}">${p.tag}</span>
+                <h4>${p.title}</h4>
+              </div>
+              <b class="sc-cmp-stat" style="color:${p.col}">${p.stat}</b>
+            </div>
+            <div class="sc-cmp-cvbox" data-pid="${p.id}"><canvas></canvas></div>
+            <p class="sc-cmp-sub">${p.sub}</p>
+          </article>`).join('')}
+      </div>
+      <div class="sc-cmp-leg" aria-label="同比例尺图例">
+        <span><i class="scl-old"></i>老成昆慢车线</span>
+        <span><i class="scl-new"></i>新成昆动车线</span>
+        <span><i class="scl-rd"></i>2025 真实山谷公路网</span>
+        <span><i class="scl-r20"></i>以老站为圆心的 20 公里半径圈（两幅比例尺 1:1 完全一致）</span>
+      </div>
+    </div>`;
+
+    const imBase = new Image(), imHi = new Image();
+    imBase.src = 'img/ui/relief-atlas.webp';
+    imHi.src = 'img/ui/relief-atlas-hi.webp';
+    const [bN, bS, bW, bE] = D.geo.box;
+    const HB = [28.84467, 27.68353, 101.95312, 103.00781];
+
+    const drawAll = () => {
+      const boxes = [...box.querySelectorAll('.sc-cmp-cvbox')];
+      if (!boxes.length) return;
+      const boxW = Math.round(box.getBoundingClientRect().width || window.innerWidth - 32);
+      const isStack = window.innerWidth <= 720 || boxW < 620;
+      const W = Math.max(240, Math.round(isStack ? boxW : (boxW - 26) / 2));
+      const H = Math.round(W * 0.88);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // 两幅地图严格锁死完全相同的地理跨度：东西 56 km（±0.286° 经度），南北 56 * 0.88 ≈ 49.3 km
+      const spanKmW = 56.0;
+      const kmPerDegLon = 111.32 * Math.cos(28.38 * Math.PI / 180);
+      const halfLon = (spanKmW / 2) / kmPerDegLon;
+      const halfLat = (spanKmW * 0.88 / 2) / 111.1;
+
+      PANELS.forEach((p, idx) => {
+        const cv = boxes[idx].querySelector('canvas');
+        cv.width = W * dpr; cv.height = H * dpr;
+        cv.style.width = '100%';
+        cv.style.height = 'auto';
+        const c = cv.getContext('2d');
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        c.clearRect(0, 0, W, H);
+        c.fillStyle = '#f4efe2';
+        c.fillRect(0, 0, W, H);
+
+        const latN = p.center[0] + halfLat, latS = p.center[0] - halfLat;
+        const lonW = p.center[1] - halfLon, lonE = p.center[1] + halfLon;
+        const sx = lo => (lo - lonW) / (lonE - lonW) * W;
+        const sy = la => (latN - la) / (latN - latS) * H;
+        const pxPerKm = W / spanKmW;
+
+        // 1. SRTM 真实分层设色地形
+        if (imBase.complete && imBase.naturalWidth) {
+          c.globalAlpha = .72;
+          c.drawImage(imBase, sx(bW), sy(bN), sx(bE) - sx(bW), sy(bS) - sy(bN));
+          c.globalAlpha = 1;
+        }
+        if (imHi.complete && imHi.naturalWidth) {
+          c.globalAlpha = .86;
+          c.drawImage(imHi, sx(HB[2]), sy(HB[0]), sx(HB[3]) - sx(HB[2]), sy(HB[1]) - sy(HB[0]));
+          c.globalAlpha = 1;
+        }
+
+        // 2. 真实 2025 四川分级路网 GIS（直观展示河谷密路 vs 深山孤道）
+        if (window.T26_ROADS) {
+          const { origin, layers } = window.T26_ROADS;
+          const drawRd = (segs, w, col, al) => {
+            if (!segs) return;
+            c.save(); c.strokeStyle = col; c.lineWidth = w; c.globalAlpha = al; c.lineCap = 'round';
+            c.beginPath();
+            for (const seg of segs) {
+              let lo = origin[0], la = origin[1];
+              for (let i = 0; i < seg.length; i += 2) {
+                lo += seg[i] / 10000; la += seg[i + 1] / 10000;
+                if (i === 0) c.moveTo(sx(lo), sy(la));
+                else c.lineTo(sx(lo), sy(la));
+              }
+            }
+            c.stroke(); c.restore();
+          };
+          drawRd(layers.rural, 0.85, '#9d8260', .52);
+          drawRd(layers.arterial, 1.35, '#7a5d3e', .70);
+          drawRd(layers.express, 2.2, '#c48e32', .82);
+        }
+
+        // 3. 真实新老铁路
+        const drawLine = (pts, w, col, al = 1) => {
+          c.save(); c.globalAlpha = al; c.beginPath();
+          pts.forEach((q, i) => i ? c.lineTo(sx(q[1]), sy(q[0])) : c.moveTo(sx(q[1]), sy(q[0])));
+          c.lineWidth = w; c.strokeStyle = col; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); c.restore();
+        };
+        drawLine(D.geo.S, 4.8, '#f7f2e7', .92);
+        drawLine(D.geo.S, 2.6, '#1e4637', .96);
+        D.geo.neu.forEach(l => { drawLine(l, 4.2, '#f7f2e7', .9); drawLine(l, 2.2, '#595249', .94); });
+
+        // 4. 20 公里等距参考圈（学财新城市建成区参照圈）
+        const ox = sx(p.oldPt.ll[1]), oy = sy(p.oldPt.ll[0]);
+        const r20 = 20 * pxPerKm;
+        c.save();
+        c.beginPath(); c.arc(ox, oy, r20, 0, Math.PI * 2);
+        c.fillStyle = p.hi ? 'rgba(166,44,34,.06)' : 'rgba(30,70,55,.07)';
+        c.fill();
+        c.strokeStyle = p.hi ? 'rgba(166,44,34,.55)' : 'rgba(30,70,55,.45)';
+        c.lineWidth = 1.2; c.setLineDash([4, 4]); c.stroke(); c.setLineDash([]);
+        c.font = '600 10px "SF Mono",Menlo,monospace';
+        c.fillStyle = p.hi ? '#a62c22' : '#1e4637';
+        c.textAlign = 'center'; c.textBaseline = 'bottom';
+        c.lineWidth = 3.5; c.strokeStyle = 'rgba(247,242,231,.94)';
+        const rLblX = p.hi ? Math.min(W - 44, ox + r20 * 0.46) : ox;
+        const rLblY = p.hi ? Math.max(18, oy - r20 * 0.88 - 3) : Math.max(18, oy - r20 - 4);
+        c.strokeText('20 公里半径', rLblX, rLblY); c.fillText('20 公里半径', rLblX, rLblY);
+        c.restore();
+
+        // 5. 红峰 → 越西 跨山虚线连接与标注
+        const label = (txt, x, y, col, align = 'left', sz = 12) => {
+          c.save();
+          c.font = `700 ${sz}px "PingFang SC",sans-serif`;
+          c.textAlign = align; c.textBaseline = 'middle';
+          c.lineWidth = 4.2; c.strokeStyle = 'rgba(247,242,231,.96)';
+          c.strokeText(txt, x, y); c.fillStyle = col; c.fillText(txt, x, y);
+          c.restore();
+        };
+
+        if (p.fastPt) {
+          const fx = sx(p.fastPt.ll[1]), fy = sy(p.fastPt.ll[0]);
+          c.save();
+          c.beginPath(); c.moveTo(ox, oy);
+          const mx = (ox + fx) / 2 - 22, my = (oy + fy) / 2;
+          c.quadraticCurveTo(mx, my, fx, fy);
+          c.strokeStyle = '#a62c22'; c.lineWidth = 2.2; c.setLineDash([5, 4]); c.stroke();
+          c.restore();
+          // 越西动车站方点
+          c.beginPath(); c.rect(fx - 5.5, fy - 5.5, 11, 11);
+          c.fillStyle = '#f7f2e7'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = '#595249'; c.stroke();
+          label('越西动车站', fx + 10, fy, '#595249', 'left', 12);
+          label('盘山绕行 53.7 km', mx - 4, my, '#a62c22', 'right', 11.5);
+          label('（直线 39.8 km）', mx - 4, my + 15, '#6e6357', 'right', 10.5);
+          // 红峰老站圆点
+          c.beginPath(); c.arc(ox, oy, 6, 0, Math.PI * 2);
+          c.fillStyle = '#a62c22'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#f7f2e7'; c.stroke();
+          label('红峰老站', ox + 10, oy + 2, '#a62c22', 'left', 12.5);
+        } else {
+          // 冕宁新老同站双圈重合标识
+          c.beginPath(); c.rect(ox - 6.5, oy - 6.5, 13, 13);
+          c.fillStyle = '#f7f2e7'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = '#595249'; c.stroke();
+          c.beginPath(); c.arc(ox, oy, 3.6, 0, Math.PI * 2);
+          c.fillStyle = '#1e4637'; c.fill();
+          label('冕宁站（新老同站）', ox + 11, oy - 2, '#1e4637', 'left', 12.5);
+          label('换乘 0 km · 0 分钟', ox + 11, oy + 14, '#595249', 'left', 11);
+        }
+
+        // 6. 完全一致的 10 公里比例尺（左下角）＋极细图廓
+        const barW = 10 * pxPerKm;
+        const bx = 12, by = H - 14;
+        c.save();
+        c.fillStyle = 'rgba(247,242,231,.88)'; c.fillRect(bx - 4, by - 16, barW + 32, 22);
+        c.fillStyle = '#1f1a17'; c.fillRect(bx, by, barW / 2, 3);
+        c.strokeStyle = '#1f1a17'; c.lineWidth = 1; c.strokeRect(bx, by, barW, 3);
+        c.font = '600 9.5px "SF Mono",Menlo,monospace'; c.fillStyle = '#3a332b';
+        c.textAlign = 'left'; c.textBaseline = 'bottom';
+        c.fillText('0', bx, by - 2);
+        c.textAlign = 'right'; c.fillText('10 km', bx + barW + 18, by - 2);
+        c.strokeStyle = '#8d8375'; c.lineWidth = 1; c.strokeRect(0.5, 0.5, W - 1, H - 1);
+        c.restore();
+      });
+    };
+
+    imBase.onload = drawAll;
+    imHi.onload = drawAll;
+    new ResizeObserver(drawAll).observe(box);
+    window.addEventListener('resize', drawAll);
+    drawAll();
+  };
+
+  /* ==========================================================================
      延伸背景：2007–2024 全国与三大城市群铁路时空距离指数（ASDI）收缩幅度
      ========================================================================== */
   INTER.asdi = box => {
@@ -72,17 +286,20 @@
   INTER.society = box => {
     const HALTS = new Set(['上普雄', '尔赛河', '尼波', '乐武', '红峰', '沙马拉达', '瓦祖', '新凉', '联合乡', '冕山', '乐跃', '蒲坝', '弯坵', '枣子林']);
     const SHOW_LBL = new Set(['普雄', '尼波', '红峰', '沙马拉达', '喜德', '冕宁', '西昌', '德昌', '米易', '攀枝花南']);
-    const bw = 980, bh = 84, bx0 = 32, bx1 = 948, by = 38;
-    let beadSvg = `<line x1="${bx0}" y1="${by}" x2="${bx1}" y2="${by}" stroke="#1e4637" stroke-width="2"/>`;
+    const bw = 980, bh = 96, bx0 = 32, bx1 = 948, by = 48;
+    const xOfI = i => bx0 + (bx1 - bx0) * (i / (D.stops.length - 1));
+    let beadSvg = `<rect x="${(xOfI(1) - 8).toFixed(1)}" y="6" width="${(xOfI(11) - xOfI(1) + 16).toFixed(1)}" height="${bh - 12}" rx="4" fill="rgba(166,44,34,.055)"/>`;
+    beadSvg += `<text x="${((xOfI(1) + xOfI(11)) / 2).toFixed(1)}" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a62c22">北段深山集中了 10 座历史口径乘降所（海拔 1,774–2,290m）</text>`;
+    beadSvg += `<line x1="${bx0}" y1="${by}" x2="${bx1}" y2="${by}" stroke="#1e4637" stroke-width="2"/>`;
     D.stops.forEach((st, i) => {
-      const x = bx0 + (bx1 - bx0) * (i / (D.stops.length - 1));
+      const x = xOfI(i);
       const isHalt = HALTS.has(st.n);
       beadSvg += isHalt
         ? `<circle cx="${x.toFixed(1)}" cy="${by}" r="5.2" fill="#f7f2e7" stroke="#a62c22" stroke-width="2"/>`
         : `<circle cx="${x.toFixed(1)}" cy="${by}" r="5.6" fill="#1e4637" stroke="#f7f2e7" stroke-width="1.5"/>`;
       if (SHOW_LBL.has(st.n)) {
         const up = i % 2 === 0;
-        const y = up ? by - 14 : by + 22;
+        const y = up ? by - 13 : by + 23;
         const anc = i === 0 ? 'start' : i === D.stops.length - 1 ? 'end' : 'middle';
         beadSvg += `<text x="${x.toFixed(1)}" y="${y}" text-anchor="${anc}" font-size="12" font-weight="${isHalt ? 700 : 600}" fill="${isHalt ? '#a62c22' : '#1e4637'}">${st.n}</text>`;
       }
@@ -186,10 +403,10 @@
     };
 
     const COUNTIES = [
-      { n: '西昌市', v16: 14937, v25: 27418, col: '#595249', dL: 0, dR: 0 },
-      { n: '冕宁县*', v16: 12235, v25: 22326, col: '#567867', dL: 0, dR: 0 },
+      { n: '西昌市', v16: 14937, v25: 27418, col: '#8d8477', dL: 0, dR: 0 },
+      { n: '冕宁县*', v16: 12235, v25: 22326, col: '#8d8477', dL: 0, dR: 0 },
       { n: '越西县', v16: 7757, v25: 16135, col: '#a62c22', hi: true, dL: -10, dR: -10 },
-      { n: '喜德县', v16: 7031, v25: 15064, col: '#8a6434', hi: true, dL: 11, dR: 11 }
+      { n: '喜德县', v16: 7031, v25: 15064, col: '#a62c22', hi: true, dL: 11, dR: 11 }
     ];
     const sw = 880, sh = 236, xL = 220, xR = 660, yT = 32, yB = 198;
     const sY = v => yB - ((v - 5500) / (29500 - 5500)) * (yB - yT);
@@ -225,8 +442,8 @@
 
       <div class="ec-slope-band">
         <div class="ec-ph">
-          <b>沿线四县市 2016 至 2025 年农村居民人均可支配收入</b>
-          <span>越西与喜德九年间均翻倍以上（*冕宁 2025 年为州级媒体披露数）</span>
+          <b>沿线四县市农村收入九年变化：越西（+108%）与喜德（+114%）增速翻倍</b>
+          <span>只高亮高海拔两县，其余两县市退为中性灰作参照（*冕宁 2025 年为州级媒体披露数）</span>
         </div>
         <div class="ec-slope">${svg(sw, sh, slope)}</div>
       </div>

@@ -4226,6 +4226,71 @@ body {
 .sr-fk strong { font: 700 13px/1.4 var(--sans); color: var(--ink); }
 .sr-fk span { font: 400 11.5px/1.5 var(--sans); color: var(--muted); }
 
+/* 第一程：财新式同比例尺 1:1 并排空间对照图（无框报刊双栏） */
+.sc-cmp-wrap { margin-top: 8px; }
+.sc-cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 26px;
+}
+.sc-cmp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding-top: 12px;
+  border-top: 2px solid var(--green2);
+}
+.sc-cmp-panel.is-hi { border-top-color: var(--red); }
+.sc-cmp-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sc-cmp-tag {
+  display: block;
+  font: 700 11.5px/1.2 var(--sans);
+  letter-spacing: .04em;
+  margin-bottom: 3px;
+}
+.sc-cmp-top h4 {
+  margin: 0;
+  font: 700 16px/1.25 var(--serif);
+  color: var(--ink);
+}
+.sc-cmp-stat {
+  font: 900 24px/1 var(--title);
+  white-space: nowrap;
+}
+.sc-cmp-cvbox { width: 100%; overflow: hidden; }
+.sc-cmp-cvbox canvas { display: block; width: 100%; height: auto; }
+.sc-cmp-sub {
+  font: 400 13px/1.55 var(--sans);
+  color: var(--muted);
+}
+.sc-cmp-leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font: 500 12px/1.4 var(--sans);
+  color: var(--muted);
+}
+.sc-cmp-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.sc-cmp-leg i { display: inline-block; }
+.sc-cmp-leg .scl-old { width: 16px; height: 2.5px; background: var(--green2); }
+.sc-cmp-leg .scl-new { width: 16px; height: 2.2px; background: #595249; }
+.sc-cmp-leg .scl-rd { width: 16px; height: 1.5px; background: #7a5d3e; }
+.sc-cmp-leg .scl-r20 { width: 14px; height: 14px; border-radius: 50%; border: 1.4px dashed var(--red); }
+
+@media (max-width: 720px) {
+  .sc-cmp-grid { grid-template-columns: 1fr; gap: 22px; }
+  .sc-cmp-stat { font-size: 21px; }
+}
+
 @media (max-width: 820px) {
   .sr-qgrid, .sr-fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
 }

@@ -40,10 +40,10 @@
       { code: 'G', name: '高速动车组（含京沪首开一站直达）', speed: 350, label: '分类 350 km/h', badge: '2026.12 新图京沪最快 4 时 08 分', type: 'emu', col: '#4a453f' },
       { code: 'T', name: '高速动车组（12.28 启用 T 字头）', speed: 300, label: '分类 300 km/h', badge: '2026 版重编 · 4,271 列', type: 'emu', col: '#c48e32', hi: 'tk' },
       { code: 'K', name: '高速动车组（12.28 启用 K 字头）', speed: 225, label: '分类 200–250 km/h', badge: '2026 版重编 · 2,766 列（画面取 225）', type: 'emu', col: '#c48e32', hi: 'tk' },
-      { code: 'D / C', name: '动力集中动车组 / 城际动车组', speed: 180, label: '分类 ≤200 km/h', badge: '新成昆线路设计时速 160（画面取 180）', type: 'emu', col: '#595249' },
+      { code: 'D / C', name: '动力集中动车组 / 城际动车组', speed: 180, label: '分类 ≤200 km/h', badge: '动画取 180，沿线新成昆铁路设计时速 160', type: 'emu', col: '#595249' },
       { code: 'Z', name: '最高 160 km/h 普速旅客列车', speed: 160, label: '分类 160 km/h', badge: '既有普速类别 · 开行基本不变', type: 'std', col: '#7a7165' },
       { code: 'N', name: '最高 140 km/h 普速旅客列车', speed: 140, label: '分类 140 km/h', badge: '既有普速类别 · 开行基本不变', type: 'std', col: '#8d8477' },
-      { code: 'V6533', name: '普速慢车 · 大凉山公益慢火车', speed: 40.4, label: '全程均速约 40.4 km/h', badge: '属 V 级（≤120）· 停 23 次占 92 分（16.5%）', type: 'slow', col: '#1e4637', hi: 'v' }
+      { code: 'V6533', name: '普速慢车 · 大凉山公益慢火车', speed: 40.4, label: '全程均速约 40.4 km/h', badge: 'V 类最高 120 km/h · 途中停站 92 分钟', type: 'slow', col: '#1e4637', hi: 'v' }
     ];
 
     const emuSvg = col => `<svg viewBox="0 0 88 18" width="88" height="18" aria-hidden="true">
@@ -97,14 +97,14 @@
     g.innerHTML = `<div class="sr-wrap">
       <div class="sr-news-bar">
         <div class="sr-ev">
-          <span>2026.12.09 同份调图消息</span>
-          <b>京沪首开 4 时 08 分一站直达</b>
-          <em>全路 12,418 列统一重编（T 4,271 列、K 2,766 列）；凉山等公益慢火车列在同一新图</em>
+          <span>2026 年 12 月 28 日调图</span>
+          <b>京沪一站直达，最快 4 小时 08 分</b>
+          <em>新图沿用 G 字头，也用 T、K 标记动车组。凉山的 V 字头公益慢火车继续开行。</em>
         </div>
         <div class="sr-ev is-v">
           <span>V6533 停站拆解（12 月图定）</span>
           <b>558 分钟含 92 分钟停站（16.5%）</b>
-          <em>前六行为选取的部分分类速度，V6533 为单车全程均速（扣停站后约 48.4 km/h，线路与调度均影响速度）</em>
+          <em>扣去 23 站停留的时间，剩下 466 分钟走 376 公里，折合时速约 48.4 公里。</em>
         </div>
         <button type="button" class="sr-toggle" aria-pressed="false">暂停动态</button>
       </div>

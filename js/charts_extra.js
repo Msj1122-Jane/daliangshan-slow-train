@@ -11,7 +11,7 @@
     const PANELS = [
       {
         id: 'mn',
-        tag: '河谷大站 · 同站零接驳',
+        tag: '河谷大站 · 两种车同站停靠',
         title: '冕宁站（海拔 1,653 米）',
         stat: '0 公里',
         sub: '新老铁路共用站房，无需绕行盘山路',
@@ -52,8 +52,8 @@
       <div class="sc-cmp-leg" aria-label="同比例尺图例">
         <span><i class="scl-old"></i>老成昆慢车线</span>
         <span><i class="scl-new"></i>新成昆动车线</span>
-        <span><i class="scl-rd"></i>2025 真实山谷公路网</span>
-        <span><i class="scl-r20"></i>以老站为圆心的 20 公里半径圈（两幅比例尺 1:1 完全一致）</span>
+        <span><i class="scl-rd"></i>2025 年道路数据</span>
+        <span><i class="scl-r20"></i>圆圈半径 20 公里，红色虚线连接两站，实际驾车路线另计</span>
       </div>
     </div>`;
 
@@ -179,7 +179,7 @@
           c.beginPath(); c.rect(fx - 5.5, fy - 5.5, 11, 11);
           c.fillStyle = '#f7f2e7'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = '#595249'; c.stroke();
           label('越西动车站', fx + 10, fy, '#595249', 'left', 12);
-          label('盘山绕行 53.7 km', mx - 4, my, '#a62c22', 'right', 11.5);
+          label('公路里程 53.7 km', mx - 4, my, '#a62c22', 'right', 11.5);
           label('（直线 39.8 km）', mx - 4, my + 15, '#6e6357', 'right', 10.5);
           // 红峰老站圆点
           c.beginPath(); c.arc(ox, oy, 6, 0, Math.PI * 2);
@@ -192,7 +192,7 @@
           c.beginPath(); c.arc(ox, oy, 3.6, 0, Math.PI * 2);
           c.fillStyle = '#1e4637'; c.fill();
           label('冕宁站（新老同站）', ox + 11, oy - 2, '#1e4637', 'left', 12.5);
-          label('换乘 0 km · 0 分钟', ox + 11, oy + 14, '#595249', 'left', 11);
+          label('同站上车 · 无需换站', ox + 11, oy + 14, '#595249', 'left', 11);
         }
 
         // 6. 完全一致的 10 公里比例尺（左下角）＋极细图廓
@@ -223,10 +223,10 @@
      ========================================================================== */
   INTER.carcount = box => {
     const OBS = [
-      { n: '尔塞河', sub: '论文用名', v: 120, note: '沿山起点陆续上车' },
-      { n: '乐武', sub: '高寒小站', v: 236, note: '较前站 +116 人' },
-      { n: '铁口', sub: '旧停靠点', v: 475, note: '较前站 +239 人' },
-      { n: '喜德', sub: '五站峰值', v: 579, hi: true, note: '六厢人数达观测最高' },
+      { n: '尔塞河', sub: '论文用名', v: 120, note: '第一次计数' },
+      { n: '乐武', sub: '高寒小站', v: 236, note: '较上次多 116 人' },
+      { n: '铁口', sub: '旧停靠点', v: 475, note: '较上次多 239 人' },
+      { n: '喜德', sub: '五站峰值', v: 579, hi: true, note: '五次中人数最多' },
       { n: '冕宁', sub: '泸沽枢纽', v: 301, drop: true, note: '较喜德净减 278 人' }
     ];
     const maxV = 600;
@@ -257,10 +257,10 @@
     box.innerHTML = `<div class="cc-wrap ed-flat">
       <div class="cc-callout">
         <div class="cc-c-num"><b>−278<i>人</i></b><span>喜德（579 人）→ 冕宁（301 人）</span></div>
-        <p>2022 年 2 月 19 日南下 7–12 号六节车厢五站实测：车厢人数在喜德升至 <strong>579 人</strong>，到冕宁（泸沽镇）骤降至 <strong>301 人</strong>，净减近一半——这么多人为什么在这一带结束行程？</p>
+        <p>从喜德到冕宁，这六节车厢的人数减少了约 48%。到了冕宁，车里仍有 301 人，超过第一次清点时的两倍。</p>
       </div>
       <div class="cc-grid">${cardsHtml}</div>
-      <p class="cc-foot-note">每格示意约 10 人（满格 600 人）；仅代表 2022 年 2 月 19 日特定日期第 7–12 号车厢的历史计数，净减数含车厢间走动，不等同在冕宁下车实数，不可直接套用于 2026 年实时客流。</p>
+      <p class="cc-foot-note">每格约 10 人，满格表示 600 人。只统计 2022 年 2 月 19 日第 7 至 12 号车厢的人数。换车厢也可能影响计数，不能据此得出冕宁站有多少人下车。</p>
     </div>`;
   };
 
@@ -414,7 +414,7 @@
       <div class="soc-grid">
         <div class="soc-panel">
           <div class="soc-ph">
-            <b>喜德沿线 5 乡镇 0–14 岁人口比重（0% 基线线性对比）</b>
+            <b>喜德县五个乡镇，孩子占当地人口多少？（0 至 14 岁）</b>
             <span>31.9% 至 36.7%，为全国七普均值 17.95% 的 1.78 至 2.05 倍（红条超两倍）</span>
           </div>
           <div class="soc-rose">${svg(bw2, bh2, barChart)}</div>
@@ -504,7 +504,7 @@
       `<i class="wf-c${i < 40 ? ' is-warn' : ' is-base'}"></i>`).join('');
 
     const CASES = [
-      { title: '沙马拉达运两三百斤花椒（2020 · 吉克尔正一家）', slow: 10, slowTxt: '<10 元', road: 200, roadTxt: '200 元+', max: 210, note: '四五个背篼进城：慢车票价与汽车人货费对比' },
+      { title: '沙马拉达运两三百斤花椒（2020 · 吉克尔正一家）', slow: 10, slowTxt: '<10 元', road: 200, roadTxt: '200 元+', max: 210, note: '慢车只列票价，汽车包含货费，无法据此算出总共省了多少' },
       { title: '喜德 ↔ 月华通学（2020 · 人民网报道）', slow: 4, slowTxt: '4 元', road: 20, roadTxt: '20 元', max: 24, note: '无直达汽车须转车，单程 4 元对 20 元（5 倍）' },
       { title: '冕宁 → 喜德（公开报道单程参照）', slow: 3, slowTxt: '3 元', road: 12, roadTxt: '12 元', max: 24, note: '同区间硬座与公路汽车单程对比（4 倍）' }
     ];
@@ -524,8 +524,8 @@
     box.innerHTML = `<div class="gp-wrap ed-flat">
       <div class="gp-left">
         <div class="gp-ph">
-          <b>2024 年全州 2,318 个建制村，915 个靠预约客车</b>
-          <span>占比 39.5%（凉山 2024 年州级口径，不直接代表单站周边比例）</span>
+          <b>2024 年，凉山有 915 个建制村采用预约客运</b>
+          <span>占全州 2,318 个建制村的 39.5%，每格约代表 1%</span>
         </div>
         <div class="gp-wf-box">
           <div class="wf-grid gp-wf">${vCells}</div>
@@ -550,8 +550,8 @@
 
       <div class="gp-right">
         <div class="gp-ph">
-          <b>布尔依哈 45 元运输账拆解（2017 年澎湃新闻个人自述）</b>
-          <span>冕宁进上千斤大米白菜回普雄：10 元火车票只占 22.2%，并非全部出门成本</span>
+          <b>布尔依哈花的 45 元，去了哪里？</b>
+          <span>2017 年他告诉澎湃新闻记者，拉货到站比往返火车票贵一倍</span>
         </div>
         <div class="gp-stack-box">
           <div class="gp-stack-bar" role="img" aria-label="往返火车票10元占22.2%、请人拉货到站20元占44.4%、车站货费15元占33.3%">
@@ -566,8 +566,8 @@
           </div>
         </div>
         <div class="gp-ph" style="margin-top:18px">
-          <b>三组 0 基线慢车与公路费用案例</b>
-          <span>严格按 0 基线真实比例绘制（各自年份与货量独立，不跨组相加）</span>
+          <b>同一趟出门，坐火车和坐汽车各花多少？</b>
+          <span>各组按自己的刻度比较。第一组是家庭运货，其余为乘客票价。</span>
         </div>
         <div class="gp-bars-list">${barsHtml}</div>
       </div>
@@ -585,7 +585,7 @@
       { f: 0, t: 16, lbl: '再坐一站到德昌（晚30分）' },
       { f: 24, t: 16, lbl: '攀枝花南→德昌（北上37分）' },
       { f: 3, t: 12, lbl: '尼波→冕宁（235分）' },
-      { f: 12, t: 3, lbl: '反过来 冕宁→尼波（回不来）' }
+      { f: 12, t: 3, lbl: '冕宁→尼波（错过返程）' }
     ];
     const MIN_OPTS = [
       { m: 1, cnt: 156, lbl: '只要接得上（156/600）' },
@@ -601,7 +601,7 @@
       <div class="mc-v2-top">
         <div>
           <h4>再坐一站，或把起点终点对调，还能当天回来吗？</h4>
-          <p>全线 25 站共 600 组有方向站对，仅 156 组（26%）靠这对慢车能当天折返；试着点击下方场景或任选两站对调。</p>
+          <p>选一段路，再预留出站、办事和回站候车的时间，看看还赶不赶得上。</p>
         </div>
       </div>
       <div class="mc-demos" role="group" aria-label="典型双向场景">${DEMOS.map((d, i) =>
@@ -654,7 +654,7 @@
         resEl.innerHTML = `<strong>到站后，距回程发车还有 ${gap} 分钟（${Math.floor(gap / 60) ? Math.floor(gap / 60) + ' 小时 ' : ''}${gap % 60} 分）</strong>
           <p>${hm(depGo)} 从${o.n}出发（${firstCode}），${hm(arrGo)} 抵${t.n}；回程 ${hm(depBack)} 发车（${backCode}），${hm(arrBack)} 回到${o.n}站（两次经出发站相隔 ${Math.floor(span / 60)} 小时 ${span % 60} 分）。</p>`;
       } else {
-        resEl.innerHTML = `<strong>到站时，回程车已开走 ${-gap} 分钟——当天回不来</strong>
+        resEl.innerHTML = `<strong>到站时，回程车已开走 ${-gap} 分钟——当天赶不上返程慢车</strong>
           <p>${hm(depGo)} 从${o.n}出发（${firstCode}），${hm(arrGo)} 才抵达${t.n}；当天回${o.n}的${backCode}在 ${hm(depBack)} 就已发车，只能过夜或另找交通方式。</p>`;
       }
 
@@ -803,15 +803,15 @@
         <div class="mn-case">
           <div class="mn-case-h">
             <span>上午 10:00 到冕宁站 · 两天样本中首班动车在 12:07</span>
-            <b>动车多等 102 分钟、车上少坐 21 分钟，抵各自车站反晚 81 分钟</b>
+            <b>等动车多花 102 分钟，路上省 21 分钟，算下来晚到站 81 分钟</b>
           </div>
           <div class="mn-svg">${amSvg}</div>
         </div>
 
         <div class="mn-case is-counter">
           <div class="mn-case-h">
-            <span>上午 11:40 到冕宁站（反例）</span>
-            <b>慢车已开走；12:07–21:31 仍有 7 趟动车（车程 24–26 分钟）直达西昌西</b>
+            <span>如果上午 11:40 才到冕宁站</span>
+            <b>慢车已经开走，12:07 至 21:31 还有 7 趟动车直达西昌西</b>
           </div>
           <div class="mn-svg">${noonSvg}</div>
         </div>

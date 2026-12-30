@@ -160,7 +160,7 @@
   });
   $('.pic-stairs')?.insertAdjacentHTML('beforeend', '<small>示意插画</small>');
   $$('.gfx[role=img]').forEach(g => g.setAttribute('role', 'group'));
-  const PH = [['01-stairs-buckets', '通往站台的台阶上，红桶和背篓'], ['00-platform-station', '普雄站'], ['03-baskets-crowd', '背着背篓排队进站'], ['08-nian-pork', '红桶里装着肉'], ['05-aisle-sack', '候车室里，背篓上搁着满满的袋子'], ['06-mother-basket', '背着背篓、带着两个孩子'], ['10-green-carriage', '绿皮车厢'], ['11-rust-sign', '墙上的“5633/4”铁牌'], ['12-study-car-window', '3 号学习车厢'], ['13-bookshelf', '学习车厢里的书架'], ['07-vendor-fruit', '提着一篮零食糖果叫卖的人'], ['09-valley', '车窗外的山谷和村子']];
+  const PH = [['01-stairs-buckets', '通往站台的台阶上，红桶和背篓'], ['00-platform-station', '普雄站'], ['03-baskets-crowd', '背着背篓排队进站'], ['08-nian-pork', '一只打开的红桶里装着肉'], ['05-aisle-sack', '背篓上还搁着一个鼓鼓的袋子'], ['06-mother-basket', '背着背篓、带着两个孩子'], ['10-green-carriage', '绿皮车厢'], ['11-rust-sign', '墙上的“5633/4”铁牌'], ['12-study-car-window', '3 号学习车厢'], ['13-bookshelf', '学习车厢里的书架'], ['07-vendor-fruit', '提着一篮零食糖果叫卖的人'], ['09-valley', '车窗外的山谷和村子']];
   const photoRatio = name => name.startsWith('00-') ? '1400/790' : /^(01|05|07|10|13)-/.test(name) ? '3/4' : '4/3';
   const renderFilm = dup => `<div class="film-group"${dup ? ' aria-hidden="true"' : ''}>` + PH.map((p, i) => `<button type="button" class="film-frame" data-ph="${i}"${dup ? ' tabindex="-1"' : ''} aria-label="查看大图：${p[1]}"><span class="film-img"><img src="img/photos/${p[0]}.jpg" alt="${dup ? '' : p[1]}" style="aspect-ratio:${photoRatio(p[0])}"${!dup && i < 6 ? '' : ' loading="lazy"'} decoding="async"></span><span class="film-cap"><b>${String(i + 1).padStart(2, '0')}</b>${p[1]}</span></button>`).join('') + '</div>';
   const phGrid = $('.ph-grid');

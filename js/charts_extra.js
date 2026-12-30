@@ -497,14 +497,11 @@
   };
 
   /* ==========================================================================
-     第四程：2024 全州 2,318 村客运结构 × 布尔依哈 45 元运输账拆解 ＋ 0 基线精确费用比例条
+     第三程：布尔依哈 45 元运输账拆解 ＋ 三组 0 基线慢车与公路车费对照（纯粹单一主题，告别拼盘）
      ========================================================================== */
   INTER.gap = box => {
-    const vCells = Array.from({ length: 100 }, (_, i) =>
-      `<i class="wf-c${i < 40 ? ' is-warn' : ' is-base'}"></i>`).join('');
-
     const CASES = [
-      { title: '沙马拉达运两三百斤花椒（2020 · 吉克尔正一家）', slow: 10, slowTxt: '<10 元', road: 200, roadTxt: '200 元+', max: 210, note: '慢车只列票价，汽车包含货费，无法据此算出总共省了多少' },
+      { title: '沙马拉达运两三百斤花椒（2020 · 吉克尔正一家）', slow: 10, slowTxt: '<10 元', road: 200, roadTxt: '200 元+', max: 210, note: '慢车为家庭车票，汽车含人货包车费（两笔口径不同，各自独立参照）' },
       { title: '喜德 ↔ 月华通学（2020 · 人民网报道）', slow: 4, slowTxt: '4 元', road: 20, roadTxt: '20 元', max: 24, note: '无直达汽车须转车，单程 4 元对 20 元（5 倍）' },
       { title: '冕宁 → 喜德（公开报道单程参照）', slow: 3, slowTxt: '3 元', road: 12, roadTxt: '12 元', max: 24, note: '同区间硬座与公路汽车单程对比（4 倍）' }
     ];
@@ -524,34 +521,8 @@
     box.innerHTML = `<div class="gp-wrap ed-flat">
       <div class="gp-left">
         <div class="gp-ph">
-          <b>2024 年，凉山有 915 个建制村采用预约客运</b>
-          <span>占全州 2,318 个建制村的 39.5%，每格约代表 1%</span>
-        </div>
-        <div class="gp-wf-box">
-          <div class="wf-grid gp-wf">${vCells}</div>
-          <div class="gp-wf-leg">
-            <span><i style="background:#a62c22"></i>预约响应式 915 村（39.5%）</span>
-            <span><i style="background:#1e4637"></i>定线、区域及公交 1,403 村</span>
-          </div>
-        </div>
-        <div class="gp-town">
-          <div class="gp-th"><span>全州 299 个乡镇通车模式（2024 台账）</span></div>
-          <div class="gp-bar" aria-label="定线194、农村公交52、区域33、预约20">
-            <i style="width:64.9%;background:#1e4637">194</i>
-            <i style="width:17.4%;background:#567867">52</i>
-            <i style="width:11.0%;background:#8a6434">33</i>
-            <i style="width:6.7%;background:#a62c22">20</i>
-          </div>
-          <div class="gp-tleg">
-            <span>定线 194</span><span>公交 52</span><span>区域 33</span><span class="is-r">预约 20</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="gp-right">
-        <div class="gp-ph">
-          <b>布尔依哈花的 45 元，去了哪里？</b>
-          <span>2017 年他告诉澎湃新闻记者，拉货到站比往返火车票贵一倍</span>
+          <b>布尔依哈花的 45 元，最贵的一笔花在上火车之前</b>
+          <span>2017 年他每隔三四天从冕宁进上千斤大米白菜回普雄，往返火车票只占 22.2%</span>
         </div>
         <div class="gp-stack-box">
           <div class="gp-stack-bar" role="img" aria-label="往返火车票10元占22.2%、请人拉货到站20元占44.4%、车站货费15元占33.3%">
@@ -565,9 +536,13 @@
             <span><b style="color:#a62c22">33.3%</b> 车站另收货费 15 元</span>
           </div>
         </div>
-        <div class="gp-ph" style="margin-top:18px">
-          <b>同一趟出门，坐火车和坐汽车各花多少？</b>
-          <span>各组按自己的刻度比较。第一组是家庭运货，其余为乘客票价。</span>
+        <p class="gp-takeaway">低票价稳住了“人出门”的门槛，但对大宗进货的小商贩而言，接驳搬运和货费才是真正的隐性大头。</p>
+      </div>
+
+      <div class="gp-right">
+        <div class="gp-ph">
+          <b>同一趟出门，坐慢车和坐汽车各花多少？</b>
+          <span>严格 0 基线比例绘制；各组按各自年份与货量独立对照，不跨组相加</span>
         </div>
         <div class="gp-bars-list">${barsHtml}</div>
       </div>

@@ -129,7 +129,7 @@
 
     const summaryHtml = `<div class="f3-hero" aria-label="高海拔车站与其余车站前往选定对照动车站公路距离统计对比">
       <b class="f3-big">${ratio}<i>倍</i></b>
-      <p>估算海拔 2000 米以上的 7 座小站平均规划驾车 <strong>${avgHi.toFixed(1)} 公里</strong>，其余 8 站均值 ${avgLo.toFixed(1)} 公里（约 ${ratio} 倍；若剔除同站冕宁，低组 7 站均值 20.4 公里、约 2.1 倍）。悬停或轻点任意车站可看明细。</p>
+      <p>海拔两千米以上的 7 座深山小站，开车去动车站平均足足要走 <strong>${avgHi.toFixed(1)} 公里</strong>，比其余 8 座河谷站（均值 ${avgLo.toFixed(1)} 公里）多出一倍不止（剔除同站冕宁后约 2.1 倍）。悬停或轻点车站可看明细。</p>
     </div>`;
 
     const cols = ['#ece7db', '#e0dacb', '#d1cab7', '#bfb6a2'];

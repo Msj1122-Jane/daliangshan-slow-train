@@ -5992,3 +5992,52 @@ body {
 @media (max-width: 860px) {
   .sb-hand { font-size: 14px; line-height: 1.72; }
 }
+
+/* 13. 深度重构：出版级统一视觉眉线、图 4 延伸抽屉与第三程运费账本 */
+.sr-fold {
+  margin-top: 18px;
+  border-top: 1px solid rgba(31, 26, 23, .18);
+  border-bottom: 1px solid rgba(31, 26, 23, .14);
+}
+.sr-fold > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 4px;
+  cursor: pointer;
+  list-style: none;
+  font: 600 14px/1.45 var(--sans);
+  color: var(--ink);
+}
+.sr-fold > summary::-webkit-details-marker { display: none; }
+.sr-fold > summary em {
+  font-style: normal;
+  font: 600 12.5px/1 var(--sans);
+  color: var(--green2);
+  white-space: nowrap;
+}
+.sr-fold[open] > summary em { color: var(--red); }
+.sr-fold .sr-season { margin-top: 6px; padding-bottom: 16px; }
+.gp-takeaway {
+  margin: 14px 0 0;
+  padding: 10px 0 0 12px;
+  border-left: 2.5px solid var(--red);
+  font: 400 13.5px/1.68 var(--sans);
+  color: var(--ink);
+}
+/* 统一图表主副标题层次与顶部报刊眉线（学谷雨/人大/澎湃） */
+.fig .ft, .inter .ft {
+  padding-top: 14px;
+  border-top: 2px solid rgba(31, 26, 23, .72);
+}
+.fig .ft-sub, .inter .ft-sub, .stage .ft-sub {
+  color: #544c42;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.foot .src {
+  border-top: 1px solid rgba(31, 26, 23, .14);
+  padding-top: 8px;
+  color: #62584d;
+}

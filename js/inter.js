@@ -737,12 +737,7 @@
         </div>
       </div>`;
 
-    box.innerHTML = `<div class="jn-head">
-      <span class="nb-eyebrow">沿线手记</span>
-      <h4>从普雄到攀枝花南，翻开七页沿线手记</h4>
-      <p class="jn-disc">手账引文摘自新华社报道。沿线故事、查票记录和插图由我们整理。</p>
-    </div>
-    <div class="jn-stage">
+    box.innerHTML = `<div class="jn-stage">
       <div class="choices jn-tabs is-7" role="tablist" aria-label="翻阅七个站点篇章">${tabsHtml}</div>
       <div class="book" aria-live="polite">${renderSpread(STATIONS[0], 0)}</div>
     </div>`;
@@ -1060,38 +1055,38 @@
       {
         num: '一',
         title: '县城轻装办事或远行',
-        badge: '车程更短',
+        badge: '动车更顺手',
         cls: 'is-fast',
         img: 'emu1.webp',
-        who: '不带大件行李，从冕宁、喜德或普雄进西昌、去成都',
-        fact: '以 12 月两天的班次为例，冕宁去西昌西每天有 7 趟动车，车程 24 至 26 分钟。11:40 到站，慢车已经开走，动车还有 7 趟可选。'
+        who: '不带大件行李 · 进西昌或去成都',
+        fact: '冕宁至西昌西日行 7 趟动车（24–26 分），中午及下午出行省时明显。'
       },
       {
         num: '二',
-        title: '牵羊走亲戚 · 依火达拉',
+        title: '牵活羊走亲戚',
         badge: '14 号专厢',
         cls: 'is-slow',
         img: 'v-goat.webp',
-        who: '69 岁尼波老乡牵一只山羊，坐车去喜德送给亲戚（2025）',
-        fact: '普通动车不允许旅客随身带羊。依火达拉搭乘的慢火车有家畜车厢，能把羊一起带到喜德。'
+        who: '尼波 → 喜德 · 依火达拉（2025）',
+        fact: '动车禁带一般活畜，慢车设人畜分离专厢且免收运费。'
       },
       {
         num: '三',
-        title: '运花椒出山 · 沙马拉达',
-        badge: '四五个背篼',
+        title: '背大件山货出山',
+        badge: '拆座大件区',
         cls: 'is-slow',
         img: 'i-pepper.webp',
-        who: '吉克尔正一家去喜德、冕宁卖两三百斤花椒（2020）',
-        fact: '按这家人当年的说法，坐汽车连人带货要花 200 多元，慢车票不到 10 元。'
+        who: '沙马拉达运花椒 · 吉克尔正一家（2020）',
+        fact: '四五个背篼难塞进动车 130cm 限规，汽车连人带货 200 余元，慢车票不足 10 元。'
       },
       {
         num: '四',
-        title: '周末往返家校 · 沿线学生',
-        badge: '喜德每周逾 700 人',
+        title: '周五赶车回家住一晚',
+        badge: '喜德每周 700+ 人',
         cls: 'is-slow',
         img: 'car2.webp',
-        who: '同样是周五放学，能不能赶上北行的那班车？',
-        fact: '2017 年，月华中学把周五放学时间定在 13:30。离慢车开走还有 32 分钟，学校到车站约八百米。'
+        who: '沿线寄宿生周末往返家校',
+        fact: '学校曾配合慢车发点调早放学，留出 32 分钟奔向 14:02 的北上列车。'
       }
     ];
 

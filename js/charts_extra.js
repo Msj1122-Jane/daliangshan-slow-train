@@ -573,12 +573,6 @@
     const optsHtml = S.map((st, i) => `<option value="${i}">${st.n}（${st.km}km）</option>`).join('');
 
     box.innerHTML = `<div class="mc-wrap ed-flat mc-v2">
-      <div class="mc-v2-top">
-        <div>
-          <h4>再坐一站，或把起点终点对调，还能当天回来吗？</h4>
-          <p>选一段路，再预留出站、办事和回站候车的时间，看看还赶不赶得上。</p>
-        </div>
-      </div>
       <div class="mc-demos" role="group" aria-label="典型双向场景">${DEMOS.map((d, i) =>
         `<button type="button" data-d="${i}" aria-pressed="${i === 0}">${d.lbl}</button>`).join('')}</div>
       <div class="mc-pick">

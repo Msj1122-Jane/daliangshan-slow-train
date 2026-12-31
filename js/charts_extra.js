@@ -11,10 +11,10 @@
     const PANELS = [
       {
         id: 'mn',
-        tag: '河谷大站 · 两种车同站停靠',
+        tag: '河谷大站 · 同站换车',
         title: '冕宁站（海拔 1,653 米）',
         stat: '0 公里',
-        sub: '新老铁路共用站房，无需绕行盘山路',
+        sub: '新老铁路共用站房，同站即可换车',
         center: [28.2892, 102.1927],
         oldPt: { n: '冕宁站（新老共用）', ll: [28.2892, 102.1927] },
         fastPt: null,
@@ -192,7 +192,7 @@
           c.beginPath(); c.arc(ox, oy, 3.6, 0, Math.PI * 2);
           c.fillStyle = '#1e4637'; c.fill();
           label('冕宁站（新老同站）', ox + 11, oy - 2, '#1e4637', 'left', 12.5);
-          label('同站上车 · 无需换站', ox + 11, oy + 14, '#595249', 'left', 11);
+          label('同站换车 · 无需绕山', ox + 11, oy + 14, '#595249', 'left', 11);
         }
 
         // 6. 完全一致的 10 公里比例尺（左下角）＋极细图廓
@@ -592,11 +592,45 @@
       </div>
       <div class="mc-res" aria-live="polite"></div>
       <div class="mc-svgbox"></div>
-      <p class="mc-caveat">间隔指去程到站至回程发车时刻差，尚未扣除进出站、往返市场与提前候车时间；回站也不等于到家，且不代表其他交通方式。</p>
+      <div class="mc-od-block">
+        <div class="mc-od-head">
+          <div>
+            <h5>一条线，在西昌南和德昌之间切成了两段</h5>
+            <p class="mc-od-change"></p>
+          </div>
+          <div class="mc-od-stats">
+            <b class="mc-od-tot"></b>
+            <span class="mc-od-ways"></span>
+          </div>
+        </div>
+        <div class="mc-od-key" aria-label="25×25 折返矩阵图例">
+          <span><i style="background:#1e4637"></i>能留够</span>
+          <span><i style="background:#c48e32"></i>能接车，未留够</span>
+          <span><i style="background:#ddd6c8"></i>回程已开</span>
+          <span><i class="is-sel"></i>当前所选行程</span>
+        </div>
+        <div class="mc-od-svgbox"></div>
+        <div class="mc-od-tip" aria-live="polite"></div>
+        <p class="mc-od-hint">横读一行出发站不变，竖读一列下车站不变；点击任意格子可立即切换上方单程时钟对照。</p>
+      </div>
+      <p class="mc-caveat">间隔指 2026 年 12 月调图前 V6533/V6534 图定到站至反向列车开出的时刻差，尚未扣除进出站、往返市场与提前候车时间；回站不等于到家，也不代表其他交通方式。</p>
     </div>`;
 
     const selF = box.querySelector('.mc-from'), selT = box.querySelector('.mc-to');
     const resEl = box.querySelector('.mc-res'), svgBox = box.querySelector('.mc-svgbox');
+    const odChange = box.querySelector('.mc-od-change'), odTot = box.querySelector('.mc-od-tot'), odWays = box.querySelector('.mc-od-ways');
+    const odSvgBox = box.querySelector('.mc-od-svgbox'), odTip = box.querySelector('.mc-od-tip');
+
+    const gapOf = (i, j) => {
+      if (i === j) return -9999;
+      return i < j ? (S[j].nd - S[j].sa) : (S[j].sd - S[j].na);
+    };
+    const CHANGE_NOTE = {
+      1: '普雄到西昌南 16 站先南下占 120 种，德昌到攀枝花南 9 站先北上占 36 种，各自拼成一块绿三角；跨过西昌南/德昌界线的 16 × 9 = 144 对车站，换哪个方向出发都回不来。',
+      60: '少掉的 8 种全在德昌这一列——从南边 8 站北上到德昌，距南下回程发车都只剩 37 分钟。',
+      120: '比留 1 小时再少 22 种——南下到西昌南只剩 99 分钟（少 15 种），北上到乐跃只剩 109 分钟（少 7 种），两列同时变黄。',
+      180: '比留 2 小时再少 25 种——南下到西昌只剩 132 分钟，北上到蒲坝、永郎分别只剩 141 和 179 分钟。'
+    };
 
     const draw = () => {
       selF.value = String(fromIdx);
@@ -606,7 +640,7 @@
       });
       if (fromIdx === toIdx) {
         resEl.className = 'mc-res';
-        resEl.innerHTML = '<strong>请选择两个不同的车站</strong><p>可点击上方预设场景，或任选出发站与目的站对调对比。</p>';
+        resEl.innerHTML = '<strong>请选择两个不同的车站</strong><p>可点击上方预设场景，或点选下方矩阵任意一格对比。</p>';
         svgBox.innerHTML = '';
         return;
       }
@@ -623,14 +657,14 @@
 
       resEl.className = 'mc-res' + (ok ? ' is-ok' : ' is-bad');
       if (gap > 0 && !ok) {
-        resEl.innerHTML = `<strong>两车相隔 ${gap} 分钟，低于你设定的 ${minNeed} 分钟门槛</strong>
-          <p>${hm(depGo)} 从${o.n}出发（${firstCode}），${hm(arrGo)} 抵${t.n}；回程 ${hm(depBack)} 发车（${backCode}），${hm(arrBack)} 回到${o.n}站（两次经出发站相隔 ${Math.floor(span / 60)} 小时 ${span % 60} 分）。</p>`;
+        resEl.innerHTML = `<strong>两车相隔 ${gap} 分钟，还差 ${minNeed - gap} 分钟才够你设定的门槛</strong>
+          <p>${hm(depGo)} 从${o.n}出发（${firstCode}），${hm(arrGo)} 抵${t.n}；回程 ${hm(depBack)} 发车（${backCode}），${hm(arrBack)} 回到${o.n}站。</p>`;
       } else if (gap > 0) {
-        resEl.innerHTML = `<strong>到站后，距回程发车还有 ${gap} 分钟（${Math.floor(gap / 60) ? Math.floor(gap / 60) + ' 小时 ' : ''}${gap % 60} 分）</strong>
+        resEl.innerHTML = `<strong>到${t.n}后，距回程发车还有 ${gap} 分钟（${Math.floor(gap / 60) ? Math.floor(gap / 60) + ' 小时 ' : ''}${gap % 60} 分）</strong>
           <p>${hm(depGo)} 从${o.n}出发（${firstCode}），${hm(arrGo)} 抵${t.n}；回程 ${hm(depBack)} 发车（${backCode}），${hm(arrBack)} 回到${o.n}站（两次经出发站相隔 ${Math.floor(span / 60)} 小时 ${span % 60} 分）。</p>`;
       } else {
-        resEl.innerHTML = `<strong>到站时，回程车已开走 ${-gap} 分钟——当天赶不上返程慢车</strong>
-          <p>${hm(depGo)} 从${o.n}出发（${firstCode}），${hm(arrGo)} 才抵达${t.n}；当天回${o.n}的${backCode}在 ${hm(depBack)} 就已发车，只能过夜或另找交通方式。</p>`;
+        resEl.innerHTML = `<strong>到${t.n}时，回程车已开走 ${-gap} 分钟——当天赶不上返程慢车</strong>
+          <p>${hm(depGo)} 从${o.n}出发（${firstCode}），${hm(arrGo)} 才抵达${t.n}；当天回${o.n}的${backCode}在 ${hm(depBack)} 就已开走，只能过夜或另找交通方式。</p>`;
       }
 
       const W = Math.max(300, Math.round(svgBox.clientWidth || 680));
@@ -659,6 +693,59 @@
         });
       });
       svgBox.innerHTML = svg(W, 138, s);
+
+      // 25×25 全线双向折返矩阵（16 站北段 120 种 + 9 站南段 36 种 + 144 对跨段双向死区）
+      let pCnt = 0, qCnt = 0, mr = '';
+      const X0 = 96, Y0 = 92, Z = 20;
+      const lblTxt = (tx, ty, txt, anchor = 'middle', extra = '') =>
+        `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="13" fill="#2c2620" font-family="'PingFang SC','Noto Sans SC',sans-serif"${extra}>${txt}</text>`;
+      for (let i = 0; i < S.length; i++) {
+        const y = Y0 + i * Z, xPos = X0 + i * Z;
+        mr += lblTxt(X0 - 8, y + 14.5, S[i].n, 'end');
+        mr += lblTxt(xPos + 10, 48, S[i].n, 'middle', ' writing-mode="tb"');
+        for (let j = 0; j < S.length; j++) {
+          if (i === j) continue;
+          const d = gapOf(i, j);
+          if (d >= minNeed) { if (i < j) pCnt++; else qCnt++; }
+          const fill = d >= minNeed ? '#1e4637' : d > 0 ? '#c48e32' : '#ddd6c8';
+          mr += `<rect x="${X0 + j * Z + 1}" y="${y + 1}" width="${Z - 2}" height="${Z - 2}" rx="2" fill="${fill}"/>`;
+        }
+      }
+      // 西昌南(15) 与 德昌(16) 之间的分界线
+      const splitX = X0 + 16 * Z, splitY = Y0 + 16 * Z;
+      mr += `<path d="M${splitX} ${Y0}V${Y0 + 25 * Z} M${X0} ${splitY}H${X0 + 25 * Z}" stroke="#595249" stroke-width="1.8" stroke-dasharray="4,3"/>`;
+      mr += `<rect x="${X0 + toIdx * Z}" y="${Y0 + fromIdx * Z}" width="${Z}" height="${Z}" rx="2" fill="none" stroke="#a62c22" stroke-width="3.2"/>`;
+      mr += `<text x="46" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#574f45">到站 →</text>`;
+      mr += `<text x="46" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#574f45">出发 ↓</text>`;
+      odSvgBox.innerHTML = `<svg class="mc-od-svg" viewBox="0 0 606 602" role="img" aria-label="25×25全线双向折返矩阵：行表示出发站，列表示下车站">${mr}</svg>`;
+      odTot.textContent = `${pCnt + qCnt} / 600 种`;
+      odWays.textContent = `先南下 ${pCnt} 种 · 先北上 ${qCnt} 种 · 跨段 144 对双向不可当日返`;
+      odChange.textContent = CHANGE_NOTE[minNeed] || '';
+
+      const setOdTip = (i, j) => {
+        const v = gapOf(i, j);
+        odTip.textContent = `${S[i].n} → ${S[j].n}：${v < 0 ? `回程已开走 ${-v} 分钟` : `两车相隔 ${v} 分钟${v < minNeed ? `（不足 ${minNeed} 分钟）` : ''}`}`;
+      };
+      setOdTip(fromIdx, toIdx);
+
+      const odSvg = odSvgBox.querySelector('svg');
+      const pickCell = e => {
+        const r = odSvg.getBoundingClientRect();
+        const cx = (e.clientX - r.left) * 606 / r.width;
+        const cy = (e.clientY - r.top) * 602 / r.height;
+        const j = Math.floor((cx - X0) / Z);
+        const i = Math.floor((cy - Y0) / Z);
+        return (i >= 0 && j >= 0 && i < S.length && j < S.length && i !== j) ? [i, j] : null;
+      };
+      odSvg.addEventListener('pointermove', e => {
+        const c = pickCell(e);
+        if (c) setOdTip(c[0], c[1]);
+      });
+      odSvg.addEventListener('pointerleave', () => setOdTip(fromIdx, toIdx));
+      odSvg.addEventListener('click', e => {
+        const c = pickCell(e);
+        if (c) { fromIdx = c[0]; toIdx = c[1]; draw(); }
+      });
     };
 
     box.querySelector('.mc-demos').addEventListener('click', e => {

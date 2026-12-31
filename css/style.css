@@ -6041,3 +6041,92 @@ body {
   padding-top: 8px;
   color: #62584d;
 }
+
+/* 14. 第四程：25×25 全线双向折返矩阵（整合进 #i-mktcalc，暖纸墨绿朱红一体） */
+.mc-od-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(31, 26, 23, .16);
+}
+.mc-od-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px 24px;
+  margin-bottom: 12px;
+}
+.mc-od-head h5 {
+  margin: 0 0 6px;
+  font: 700 17px/1.35 var(--serif);
+  color: var(--ink);
+}
+.mc-od-change {
+  margin: 0;
+  max-width: 560px;
+  font: 400 13.5px/1.65 var(--sans);
+  color: #4d453c;
+}
+.mc-od-stats {
+  text-align: right;
+  flex-shrink: 0;
+}
+.mc-od-tot {
+  display: block;
+  font: 900 24px/1.15 var(--title);
+  color: var(--green2);
+}
+.mc-od-ways {
+  display: block;
+  margin-top: 4px;
+  font: 500 12px/1.45 var(--sans);
+  color: var(--muted);
+}
+.mc-od-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin: 12px 0 10px;
+  font: 500 12.5px/1.4 var(--sans);
+  color: #4d453c;
+}
+.mc-od-key span { display: inline-flex; align-items: center; gap: 6px; }
+.mc-od-key i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+.mc-od-key i.is-sel {
+  background: transparent;
+  border: 2.5px solid var(--red);
+  box-sizing: border-box;
+}
+.mc-od-svgbox {
+  max-width: 560px;
+  margin: 4px auto 0;
+}
+.mc-od-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+.mc-od-tip {
+  min-height: 1.8em;
+  margin: 10px 0 4px;
+  text-align: center;
+  font: 700 13.5px/1.5 var(--sans);
+  color: var(--ink);
+}
+.mc-od-hint {
+  margin: 0;
+  text-align: center;
+  font: 400 12px/1.5 var(--sans);
+  color: var(--muted);
+}
+@media (max-width: 640px) {
+  .mc-od-stats { text-align: left; }
+  .mc-od-tot { font-size: 21px; }
+}

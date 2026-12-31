@@ -134,7 +134,8 @@
     markets3: [
       { n: '喜德', arr: '09:48', dep: '14:53', mins: 305, label: '5 小时 05 分', tag: '县城小集' },
       { n: '冕宁·泸沽', arr: '10:22', dep: '14:17', mins: 235, label: '3 小时 55 分', tag: '区域大集' },
-      { n: '西昌', arr: '11:10', dep: '13:22', mins: 132, label: '2 小时 12 分', tag: '州府大市（时刻表间隔）', tight: true }
+      { n: '西昌', arr: '11:10', dep: '13:22', mins: 132, label: '2 小时 12 分', tag: '州府大市' },
+      { n: '西昌南', arr: '11:28', dep: '13:07', mins: 99, label: '1 小时 39 分', tag: '南下折返末站', tight: true }
     ],
 
     archive1995: {

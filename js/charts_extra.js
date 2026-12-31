@@ -179,8 +179,8 @@
           c.beginPath(); c.rect(fx - 5.5, fy - 5.5, 11, 11);
           c.fillStyle = '#f7f2e7'; c.fill(); c.lineWidth = 2.2; c.strokeStyle = '#595249'; c.stroke();
           label('越西动车站', fx + 10, fy, '#595249', 'left', 12);
-          label('公路里程 53.7 km', mx - 4, my, '#a62c22', 'right', 11.5);
-          label('（直线 39.8 km）', mx - 4, my + 15, '#6e6357', 'right', 10.5);
+          label('驾车 53.7 km', mx - 4, my, '#a62c22', 'right', 11.5);
+          label('（虚线直线 39.8 km）', mx - 4, my + 15, '#6e6357', 'right', 10.5);
           // 红峰老站圆点
           c.beginPath(); c.arc(ox, oy, 6, 0, Math.PI * 2);
           c.fillStyle = '#a62c22'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#f7f2e7'; c.stroke();
@@ -260,7 +260,7 @@
         <p>从喜德到冕宁，这六节车厢的人数减少了约 48%。到了冕宁，车里仍有 301 人，超过第一次清点时的两倍。</p>
       </div>
       <div class="cc-grid">${cardsHtml}</div>
-      <p class="cc-foot-note">每格约 10 人，满格表示 600 人。只统计 2022 年 2 月 19 日第 7 至 12 号车厢的人数。换车厢也可能影响计数，不能据此得出冕宁站有多少人下车。</p>
+      <p class="cc-foot-note">每格约 10 人，满格表示 600 人；五次清点并非相邻五站，其间经停多座山腰小站。278 人为两站间六节车厢净变化，含车厢间走动与沿途上下，不等同冕宁单站下车实数。</p>
     </div>`;
   };
 
@@ -449,29 +449,37 @@
     };
 
     const COUNTIES = [
-      { n: '西昌市', v16: 14937, v25: 27418, col: '#8d8477', dL: 0, dR: 0 },
-      { n: '冕宁县*', v16: 12235, v25: 22326, col: '#8d8477', dL: 0, dR: 0 },
-      { n: '越西县', v16: 7757, v25: 16135, col: '#a62c22', hi: true, dL: -10, dR: -10 },
-      { n: '喜德县', v16: 7031, v25: 15064, col: '#a62c22', hi: true, dL: 11, dR: 11 }
+      { n: '西昌市', sn: '西昌', v16: 14937, v25: 27418, col: '#8d8477', dL: 0, dR: 0 },
+      { n: '冕宁县*', sn: '冕宁*', v16: 12235, v25: 22326, col: '#8d8477', dL: 0, dR: 0 },
+      { n: '越西县', sn: '越西', v16: 7757, v25: 16135, col: '#a62c22', hi: true, dL: -10, dR: -10 },
+      { n: '喜德县', sn: '喜德', v16: 7031, v25: 15064, col: '#a62c22', hi: true, dL: 11, dR: 11 }
     ];
-    const sw = 880, sh = 236, xL = 220, xR = 660, yT = 32, yB = 198;
-    const sY = v => yB - ((v - 5500) / (29500 - 5500)) * (yB - yT);
-    let slope = `<line x1="${xL}" y1="${yT - 8}" x2="${xL}" y2="${yB + 16}" stroke="#c9bfb0" stroke-width="1"/>`;
-    slope += `<line x1="${xR}" y1="${yT - 8}" x2="${xR}" y2="${yB + 16}" stroke="#c9bfb0" stroke-width="1"/>`;
-    slope += `<text x="${xL}" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="#574f45">2016 年（元/年）</text>`;
-    slope += `<text x="${xR}" y="16" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f1a17">2025 年（元/年）</text>`;
-    COUNTIES.forEach(ct => {
-      const y1 = sY(ct.v16), y2 = sY(ct.v25);
-      const ly1 = y1 + ct.dL, ly2 = y2 + ct.dR;
-      const gain = ((ct.v25 - ct.v16) / ct.v16 * 100).toFixed(0);
-      slope += `<line x1="${xL}" y1="${y1.toFixed(1)}" x2="${xR}" y2="${y2.toFixed(1)}" stroke="${ct.col}" stroke-width="${ct.hi ? 2.6 : 1.8}" opacity="${ct.hi ? .95 : .78}"/>`;
-      slope += `<circle cx="${xL}" cy="${y1.toFixed(1)}" r="4" fill="#f7f2e7" stroke="${ct.col}" stroke-width="2"/>`;
-      slope += `<circle cx="${xR}" cy="${y2.toFixed(1)}" r="4.4" fill="${ct.col}"/>`;
-      if (ct.dL) slope += `<line x1="${xL - 5}" y1="${y1.toFixed(1)}" x2="${xL - 14}" y2="${ly1.toFixed(1)}" stroke="${ct.col}" stroke-width=".9" opacity=".7"/>`;
-      if (ct.dR) slope += `<line x1="${xR + 5}" y1="${y2.toFixed(1)}" x2="${xR + 14}" y2="${ly2.toFixed(1)}" stroke="${ct.col}" stroke-width=".9" opacity=".7"/>`;
-      slope += `<text x="${xL - 18}" y="${(ly1 + 4).toFixed(1)}" text-anchor="end" font-size="13" font-weight="${ct.hi ? 700 : 600}" fill="${ct.col}">${ct.n}  ${ct.v16.toLocaleString()} 元</text>`;
-      slope += `<text x="${xR + 18}" y="${(ly2 + 4).toFixed(1)}" text-anchor="start" font-size="13" font-weight="700" fill="${ct.col}">${ct.v25.toLocaleString()} 元（+${gain}%）</text>`;
-    });
+
+    const buildSlope = isN => {
+      const sw = isN ? 356 : 880, sh = isN ? 232 : 236;
+      const xL = isN ? 112 : 220, xR = isN ? 236 : 660;
+      const yT = 32, yB = isN ? 196 : 198;
+      const sY = v => yB - ((v - 5500) / (29500 - 5500)) * (yB - yT);
+      let slope = `<line x1="${xL}" y1="${yT - 8}" x2="${xL}" y2="${yB + 14}" stroke="#c9bfb0" stroke-width="1"/>`;
+      slope += `<line x1="${xR}" y1="${yT - 8}" x2="${xR}" y2="${yB + 14}" stroke="#c9bfb0" stroke-width="1"/>`;
+      slope += `<text x="${xL}" y="16" text-anchor="middle" font-size="${isN ? 11.5 : 12.5}" font-weight="700" fill="#574f45">${isN ? '2016 年' : '2016 年（元/年）'}</text>`;
+      slope += `<text x="${xR}" y="16" text-anchor="middle" font-size="${isN ? 11.5 : 12.5}" font-weight="700" fill="#1f1a17">${isN ? '2025 年' : '2025 年（元/年）'}</text>`;
+      COUNTIES.forEach(ct => {
+        const y1 = sY(ct.v16), y2 = sY(ct.v25);
+        const ly1 = y1 + (isN ? ct.dL * 1.05 : ct.dL), ly2 = y2 + (isN ? ct.dR * 1.05 : ct.dR);
+        const gain = ((ct.v25 - ct.v16) / ct.v16 * 100).toFixed(0);
+        slope += `<line x1="${xL}" y1="${y1.toFixed(1)}" x2="${xR}" y2="${y2.toFixed(1)}" stroke="${ct.col}" stroke-width="${ct.hi ? 2.6 : 1.8}" opacity="${ct.hi ? .95 : .78}"/>`;
+        slope += `<circle cx="${xL}" cy="${y1.toFixed(1)}" r="4" fill="#f7f2e7" stroke="${ct.col}" stroke-width="2"/>`;
+        slope += `<circle cx="${xR}" cy="${y2.toFixed(1)}" r="4.4" fill="${ct.col}"/>`;
+        if (ct.dL) slope += `<line x1="${xL - 5}" y1="${y1.toFixed(1)}" x2="${xL - (isN ? 10 : 14)}" y2="${ly1.toFixed(1)}" stroke="${ct.col}" stroke-width=".9" opacity=".7"/>`;
+        if (ct.dR) slope += `<line x1="${xR + 5}" y1="${y2.toFixed(1)}" x2="${xR + (isN ? 10 : 14)}" y2="${ly2.toFixed(1)}" stroke="${ct.col}" stroke-width=".9" opacity=".7"/>`;
+        const leftTxt = isN ? `${ct.sn} ${(ct.v16 / 1000).toFixed(1)}k` : `${ct.n}  ${ct.v16.toLocaleString()} 元`;
+        const rightTxt = isN ? `${(ct.v25 / 1000).toFixed(1)}k (+${gain}%)` : `${ct.v25.toLocaleString()} 元（+${gain}%）`;
+        slope += `<text x="${xL - (isN ? 12 : 18)}" y="${(ly1 + 4).toFixed(1)}" text-anchor="end" font-size="${isN ? 11.5 : 13}" font-weight="${ct.hi ? 700 : 600}" fill="${ct.col}">${leftTxt}</text>`;
+        slope += `<text x="${xR + (isN ? 12 : 18)}" y="${(ly2 + 4).toFixed(1)}" text-anchor="start" font-size="${isN ? 11.5 : 13}" font-weight="700" fill="${ct.col}">${rightTxt}</text>`;
+      });
+      return svg(sw, sh, slope);
+    };
 
     box.innerHTML = `<div class="ec-wrap ed-flat">
       <div class="ec-wf-band">
@@ -489,11 +497,22 @@
       <div class="ec-slope-band">
         <div class="ec-ph">
           <b>沿线四县市农村收入九年变化：越西（+108%）与喜德（+114%）增速翻倍</b>
-          <span>只高亮高海拔两县，其余两县市退为中性灰作参照（*冕宁 2025 年为州级媒体披露数）</span>
+          <span>只高亮高海拔两县，其余两县市退为中性灰作参照（*冕宁 2025 年为州级媒体披露数；手机端 k = 千元/年）</span>
         </div>
-        <div class="ec-slope">${svg(sw, sh, slope)}</div>
+        <div class="ec-slope"></div>
       </div>
     </div>`;
+
+    const slBox = box.querySelector('.ec-slope');
+    let lastSlN = null;
+    const renderSlope = () => {
+      const isN = (box.clientWidth || window.innerWidth) < 620;
+      if (lastSlN === isN) return;
+      lastSlN = isN;
+      slBox.innerHTML = buildSlope(isN);
+    };
+    renderSlope();
+    new ResizeObserver(renderSlope).observe(box);
   };
 
   /* ==========================================================================
@@ -556,7 +575,7 @@
     const { hm } = window.KIT;
     const S = D.stops;
     const DEMOS = [
-      { f: 0, t: 15, lbl: '西昌南折返（99分）' },
+      { f: 0, t: 15, lbl: '普雄→西昌南（99分）' },
       { f: 0, t: 16, lbl: '再坐一站到德昌（晚30分）' },
       { f: 24, t: 16, lbl: '攀枝花南→德昌（北上37分）' },
       { f: 3, t: 12, lbl: '尼波→冕宁（235分）' },
@@ -605,7 +624,7 @@
         </div>
         <div class="mc-od-svgbox"></div>
         <div class="mc-od-tip" aria-live="polite"></div>
-        <p class="mc-od-hint">横读一行出发站不变，竖读一列下车站不变；点击任意格子可立即切换上方单程时钟对照。</p>
+        <p class="mc-od-hint">横读一行出发站不变，竖读一列下车站不变；桌面可点格子、手机可用上方菜单选站，红框同步定位。</p>
       </div>
       <p class="mc-caveat">间隔指 2026 年 12 月调图前 V6533/V6534 图定到站至反向列车开出的时刻差，尚未扣除进出站、往返市场与提前候车时间；回站不等于到家，也不代表其他交通方式。</p>
     </div>`;

@@ -2014,12 +2014,12 @@ svg { display: block; width: 100%; height: auto; overflow: visible; }
   .tf-item img { width: 52px; height: 46px; }
 }
 
-/* ---------- 7. FIG.06 底部三层集市横向时间条 ---------- */
+/* ---------- 7. FIG.06 底部四站集市横向时间条 ---------- */
 .mr-bars {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  max-width: 960px;
+  max-width: 980px;
   margin: 6px auto 0;
   padding: 8px 16px 4px;
   font-family: var(--sans);

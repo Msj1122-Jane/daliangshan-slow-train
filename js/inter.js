@@ -132,7 +132,7 @@
       </div>
       <div class="pa-note-bar" aria-live="polite">
         <span class="pa-nb-tag">24 组沿线风物与物资</span>
-        <p class="pa-nb-txt">整合沿线地理标志、报道携带记录与返程补给共 24 组图项（地标产区不代表每日搭车）——悬停或轻点任意手绘图标可查看核实出处。</p>
+        <p class="pa-nb-txt">整合沿线地理标志、报道携带记录与返程补给共 24 组图项（地标产区不代表每日搭车）——点击任意手绘图标查看产地与核实出处。</p>
       </div>
 
       <details class="sr-fold">
@@ -540,7 +540,7 @@
         place: '沙马拉达', yi: '', township: '喜德县沙马拉达乡火把村', pop: '3,507 人（0–14岁 36.6%）',
         stationType: '简易乘降所 · 无候车室', market: '村民赴喜德/冕宁/西昌', school: '沿线有寄宿生乘车',
         ledgerTitle: '通站公路帮人坐上车（新华每日电讯 / 澎湃）',
-        story: '下雨时，水一漫过便桥，去车站就得多走四五公里。2019 年，这里动工修一条两公里多的通站路，光路基和防护工程就花了八百多万元。',
+        story: '下雨时，水一漫过便桥，去车站就得多走四五公里。2019 年这里动工修一条两公里多的通站路，总造价 1,544 万元，其中光路基和防护工程就占八百多万元。',
         sticky: { l1: '沙马拉达 · 2,222m', l2: '08:42 到 · 08:46 开' },
         stamp: '两公里多\n通到站前', tape: 'is-red',
         vibe: '老成昆越岭隧道南口 · 至喜德西绕 41.2 公里',
@@ -647,7 +647,7 @@
         leftPic: { img: 'gm/journal.webp', cap: '英姐把餐馆电话记在本子上（示意）' },
         heroA: { img: 'produce/mulberry.webp', title: '德昌桑椹', tag: '三月，河谷里的早熟桑椹上市' },
         heroB: { img: 'produce/mango.webp', title: '攀枝花芒果', tag: '到了干热河谷，能吃到晚熟芒果' },
-        memoTip: '英姐帮王福莲捎了两筐草莓，王福莲帮她卸鹅。两人拼车到市场，各付十元。省下的钱，恰好够英姐住一晚。',
+        memoTip: '英姐帮王福莲捎了两筐草莓，王福莲帮她卸鹅。两人拼车到市场，各付 10 元。英姐说：“而且我们一起坐车，少花 10 块，我就能多攒 10 块。”',
         receipt: {
           h: '英姐的卖价和沿途车票',
           rows: [
@@ -673,7 +673,7 @@
         <div class="leaf leaf-l sb-left">
           <div class="sb-head">
             <div class="sb-top-badges">
-              <div class="sb-washi-tag ${st.tape}"><b>第${CN_STOP[idx]}站</b><span>${st.township}</span></div>
+              <div class="sb-washi-tag ${st.tape}"><b>第${CN_STOP[idx]}页</b><span>${st.township}</span></div>
               <span class="sb-type-pill">${st.stationType}</span>
             </div>
             <div class="sb-title-row">
@@ -1015,7 +1015,7 @@
         fastBadge: '绕山倒车易损',
         fastRule: '如果在山里换车，装卸也要花时间。以尼波站为例，开到越西站还要走 46.5 公里。',
         slowBadge: '小站直上',
-        slowFact: '阿依阿呷带一篓晒干的大蓟根去泸沽。她估计坐汽车得花大几十元，车里挤，麻袋也不好放。'
+        slowFact: '山腰乘降所就近上车，免去盘山倒车颠簸。沿线背药材出山的乡亲算过，坐汽车光车费就要大几十元，车里挤、麻袋也不好放（详见第三程）。'
       },
       {
         img: 'rice_oil.webp',
@@ -1024,7 +1024,7 @@
         fastBadge: '尺寸与目录受限',
         fastRule: '带农具要看尺寸和具体种类。乘动车组时，普通物品每件外部三边之和不得超过 130 厘米。',
         slowBadge: '目录允许日用农具',
-        slowFact: '公益慢火车可允许携带少量日用工具、农具。大批货物另有成本，布尔依哈在 2017 年算的那笔账里，光车站货费就有 15 元。'
+        slowFact: '公益慢火车允许携带少量日用工具与农具；大宗进货则另需核算接驳搬运与车站货费（后文第三程详拆 45 元运输账）。'
       }
     ];
     const rowsHtml = ITEMS.map(it => `
@@ -1230,7 +1230,7 @@
     const routeCount = ROUTES.length;
     box.innerHTML = `<div class="n81-wrap">
       <div class="n81-kpis n81-kpis-3">
-        <div class="is-red"><b>81<i>对</i></b><span>全国公益性慢火车（2021/2024 官方口径）</span></div>
+        <div class="is-red"><b>81<i>对</i></b><span>全国公益性慢火车（2021–2026 公开口径）</span></div>
         <div><b>21<i>省区市</i></b><span>多服务山地、林区与偏远沿线</span></div>
         <div><b>530+<i>车站</i></b><span>覆盖中小站点（样本图非全量轨线）</span></div>
       </div>

@@ -314,12 +314,10 @@
     ['#f-road', '红峰'],
     ['#ch2', '喜德'],
     ['#i-produce', '冕宁'],
-    ['#s-cars', '喜德'],
-    ['#s-marey', '西昌'],
     ['#i-journal', '__JOURNAL__'],
     ['#ch3', '西昌南'],
     ['#ch4', '德昌'],
-    ['#i-matrix', '__POLICY__'],
+    ['#i-netmap', '__POLICY__'],
     ['#i-nation81', '__POLICY__'],
     ['#ch5', '攀枝花南']
   ];

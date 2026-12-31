@@ -43,7 +43,7 @@
       { code: 'D / C', name: '动力集中动车组 / 城际动车组', speed: 180, label: '分类 ≤200 km/h', badge: '动画取 180，沿线新成昆铁路设计时速 160', type: 'emu', col: '#595249' },
       { code: 'Z', name: '最高 160 km/h 普速旅客列车', speed: 160, label: '分类 160 km/h', badge: '既有普速类别 · 开行基本不变', type: 'std', col: '#7a7165' },
       { code: 'N', name: '最高 140 km/h 普速旅客列车', speed: 140, label: '分类 140 km/h', badge: '既有普速类别 · 开行基本不变', type: 'std', col: '#8d8477' },
-      { code: 'V6533', name: '普速慢车 · 大凉山公益慢火车', speed: 40.4, label: '全程均速约 40.4 km/h', badge: 'V 类最高 120 km/h · 途中停站 92 分钟', type: 'slow', col: '#1e4637', hi: 'v' }
+      { code: 'V6533', name: '普速慢车 · 大凉山公益慢火车', speed: 40.4, label: '均速 40.4 km/h（V 类最高 120）', badge: '全程停靠 23 站共 92 分钟 · 尼波仅停 2 分钟', type: 'slow', col: '#1e4637', hi: 'v' }
     ];
 
     const emuSvg = col => `<svg viewBox="0 0 88 18" width="88" height="18" aria-hidden="true">
@@ -103,8 +103,8 @@
         </div>
         <div class="sr-ev is-v">
           <span>V6533 停站拆解（12 月图定）</span>
-          <b>558 分钟含 92 分钟停站（16.5%）</b>
-          <em>扣去 23 站停留的时间，剩下 466 分钟走 376 公里，折合时速约 48.4 公里。</em>
+          <b>558 分钟含 92 分钟停站（尼波仅停 2 分钟）</b>
+          <em>扣去 23 站停站时间，剩下 466 分钟跑 376 公里，折合时速约 48.4 公里。</em>
         </div>
         <button type="button" class="sr-toggle" aria-pressed="false">暂停动态</button>
       </div>
@@ -129,7 +129,7 @@
 
     const summaryHtml = `<div class="f3-hero" aria-label="高海拔车站与其余车站前往选定对照动车站公路距离统计对比">
       <b class="f3-big">${ratio}<i>倍</i></b>
-      <p>海拔两千米以上的 7 座深山小站，开车去动车站平均足足要走 <strong>${avgHi.toFixed(1)} 公里</strong>，比其余 8 座河谷站（均值 ${avgLo.toFixed(1)} 公里）多出一倍不止（剔除同站冕宁后约 2.1 倍）。悬停或轻点车站可看明细。</p>
+      <p>海拔两千米以上的 7 座深山小站平均 <strong>${avgHi.toFixed(1)} 公里</strong>，其余 8 座河谷站平均 ${avgLo.toFixed(1)} 公里（不含同站冕宁为 20.4 公里，约 2.1 倍）。悬停或轻点车站可看明细。</p>
     </div>`;
 
     const cols = ['#ece7db', '#e0dacb', '#d1cab7', '#bfb6a2'];

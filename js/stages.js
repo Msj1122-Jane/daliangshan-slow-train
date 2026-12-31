@@ -84,7 +84,7 @@
     const MAP_KPI = [
       ['15 站', '老成昆北段顺山盘绕（1970 通车）'],
       ['新线 4 站', '新线选取 4 座动车站 · 冕宁两线共站'],
-      ['53.7 公里', '红峰到越西 · 15 组规划路线中最远']
+      ['7 座 ≥2,000m 小站', '全留在老成昆北段 · 去动车站平均 43.4 公里']
     ];
     let lastK = -1;
 
@@ -303,7 +303,7 @@
     const fit = CW * sc < W, f0 = fit ? .5 : clamp(W / 2 / sc / CW, 0, .5) + .01, f1 = 1 - f0;
     const kpiEl = g.closest('.pin')?.querySelector('.live-kpi');
     const CAR_KPI = [
-      ['普通与集市车厢', '7 节改装车厢腾出大件区 · 13 号流动集市'],
+      ['普通与集市车厢', '2018 改装 7 节大件区 · 2023 升级 13 号流动集市'],
       ['8,800 册', '两对慢车累计投放并轮换图书 · 喜德每周 700+ 学生'],
       ['14 号专厢 · 免运费', '鸡鸭牛羊单独安放 · 排泄沟与拴栏人畜分离']
     ];
@@ -387,15 +387,16 @@
     [
       ['喜德', '305 分', C.green2, -9, 'mid'],
       ['冕宁', '235 分', C.green2, 4, 'right'],
-      ['西昌', N ? '132 分' : '132 分钟间隔', C.red, N ? -8 : 16, 'mid']
+      ['西昌', '132 分', C.green2, -8, 'mid'],
+      ['西昌南', N ? '99 分' : '西昌南 99 分（末站）', C.red, N ? 14 : 16, 'mid']
     ].forEach(([n, txt, col, yOff, pos]) => {
       const st = byName(n), x1 = x(st.sa), x2 = x(st.nd), Y = y(st.km);
-      winG += `<line x1="${x1.toFixed(1)}" y1="${Y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${Y.toFixed(1)}" stroke="${col}" stroke-width="${n === '西昌' ? 6.5 : 4.5}" opacity=".42"/>`;
-      winG += `<circle cx="${x1.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.6" fill="${C.green2}" stroke="${C.paper}" stroke-width="1.1"/>`;
-      winG += `<circle cx="${x2.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.6" fill="${C.red}" stroke="${C.paper}" stroke-width="1.1"/>`;
+      winG += `<line x1="${x1.toFixed(1)}" y1="${Y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${Y.toFixed(1)}" stroke="${col}" stroke-width="${n === '西昌南' ? 6 : 4.2}" opacity=".45"/>`;
+      winG += `<circle cx="${x1.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.4" fill="${C.green2}" stroke="${C.paper}" stroke-width="1.1"/>`;
+      winG += `<circle cx="${x2.toFixed(1)}" cy="${Y.toFixed(1)}" r="3.4" fill="${C.red}" stroke="${C.paper}" stroke-width="1.1"/>`;
       const tx = pos === 'right' ? x2 + 9 : (x1 + x2) / 2;
       const anchor = pos === 'right' ? 'start' : 'middle';
-      winG += T(tx, Y + yOff, txt, { a: anchor, s: N ? 10 : 12, w: 700, f: col, h: 5 });
+      winG += T(tx, Y + yOff, txt, { a: anchor, s: N ? 9.8 : 11.5, w: 700, f: col, h: 5 });
     });
     s += `<g id="mrWin" opacity="0">${winG}</g>`;
     s += `<path id="mrS" d="${P(southPts)}" fill="none" stroke="${C.green2}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`;

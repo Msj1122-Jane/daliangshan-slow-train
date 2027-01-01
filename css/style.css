@@ -6709,3 +6709,16 @@ sup.ref:hover, sup.ref:focus-within { opacity: 1; }
 .sc4-ed-art img {
   mix-blend-mode: multiply;
 }
+
+/* ⑤ 全国 81 对四栏核心指标带（含 35 个少数民族地区 / 104 个原国家级贫困县 / <40% 客座率） */
+.n81-kpis-4 {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+@media (max-width: 780px) {
+  .n81-kpis-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 16px !important;
+  }
+}

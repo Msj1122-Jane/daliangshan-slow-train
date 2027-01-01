@@ -1191,10 +1191,11 @@
 
     const routeCount = ROUTES.length;
     box.innerHTML = `<div class="n81-wrap">
-      <div class="n81-kpis n81-kpis-3">
-        <div class="is-red"><b>81<i>对</i></b><span>全国公益性慢火车（2021–2026 公开口径）</span></div>
-        <div><b>21<i>省区市</i></b><span>多服务山地、林区与偏远沿线</span></div>
-        <div><b>530+<i>车站</i></b><span>覆盖中小站点（样本图非全量轨线）</span></div>
+      <div class="n81-kpis n81-kpis-4">
+        <div class="is-red"><b>81<i>对</i></b><span>覆盖 21 个省区市、经停 530 多座车站</span></div>
+        <div><b>35<i>个</i></b><span>途经延边、湘西、云贵、凉山等少数民族地区</span></div>
+        <div><b>104<i>个</i></b><span>曾将 104 个原国家级贫困县市接入铁路网</span></div>
+        <div><b>&lt;40%</b><span>平均客座率不足四成，仍长期公益兜底开行</span></div>
       </div>
       <div class="cn-map-wrap">
         <div class="cn-mob-leg" aria-label="图例">

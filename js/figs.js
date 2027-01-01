@@ -34,16 +34,16 @@
   const S15 = D.stops.slice(0, 15);
   const roadTip = a => `<b>${a.n}站</b>　估算海拔 ${Math.round(a.e)} 米<br>${a.rm ? `去选定对照动车站${a.f}站：${a.rk} 公里，默认驾车 ${dur(a.rm)}` : '老站和动车站是同一个站'}`;
 
-  /* ---------- 图 1：2026 版部分铁路类别速度等级 × V6533 含停站旅行均速 ---------- */
+  /* ---------- 图 1：上下双口径分离（上：2026版车次分类最高时速同口径；下：大凉山两类列车实测运行对照） ---------- */
   FIG.dual = (g, W, N) => {
     const TIERS = [
-      { code: 'G', name: '高速动车组（含京沪首开一站直达）', speed: 350, label: '分类 350 km/h', badge: '2026.12 新图京沪最快 4 时 08 分', type: 'emu', col: '#4a453f' },
-      { code: 'T', name: '高速动车组（12.28 启用 T 字头）', speed: 300, label: '分类 300 km/h', badge: '2026 版重编 · 4,271 列', type: 'emu', col: '#c48e32', hi: 'tk' },
-      { code: 'K', name: '高速动车组（12.28 启用 K 字头）', speed: 225, label: '分类 200–250 km/h', badge: '2026 版重编 · 2,766 列（画面取 225）', type: 'emu', col: '#c48e32', hi: 'tk' },
-      { code: 'D / C', name: '动力集中动车组 / 城际动车组', speed: 180, label: '分类 ≤200 km/h', badge: '动画取 180，沿线新成昆铁路设计时速 160', type: 'emu', col: '#595249' },
-      { code: 'Z', name: '最高 160 km/h 普速旅客列车', speed: 160, label: '分类 160 km/h', badge: '既有普速类别 · 开行基本不变', type: 'std', col: '#7a7165' },
-      { code: 'N', name: '最高 140 km/h 普速旅客列车', speed: 140, label: '分类 140 km/h', badge: '既有普速类别 · 开行基本不变', type: 'std', col: '#8d8477' },
-      { code: 'V6533', name: '普速慢车 · 大凉山公益慢火车', speed: 40.4, label: '均速 40.4 km/h（V 类最高 120）', badge: '全程停靠 23 站共 92 分钟 · 尼波仅停 2 分钟', type: 'slow', col: '#1e4637', hi: 'v' }
+      { code: 'G', name: '高速动车组（含京沪首开一站直达）', speed: 350, label: '最高 350 km/h', badge: '2026.12 新图京沪最快 4 时 08 分', type: 'emu', col: '#4a453f' },
+      { code: 'T', name: '高速动车组（12.28 启用 T 字头）', speed: 300, label: '最高 300 km/h', badge: '2026 版重编 · 4,271 列', type: 'emu', col: '#c48e32', hi: 'tk' },
+      { code: 'K', name: '高速动车组（12.28 启用 K 字头）', speed: 225, label: '最高 200–250 km/h', badge: '2026 版重编 · 2,766 列（画面取 225）', type: 'emu', col: '#c48e32', hi: 'tk' },
+      { code: 'D / C', name: '动力集中动车组 / 城际动车组', speed: 180, label: '最高 ≤200 km/h', badge: '新成昆铁路设计时速 160（画面取 180）', type: 'emu', col: '#595249' },
+      { code: 'Z', name: '普速直达旅客列车', speed: 160, label: '最高 160 km/h', badge: '既有普速类别 · 开行基本不变', type: 'std', col: '#7a7165' },
+      { code: 'N', name: '普速快速旅客列车', speed: 140, label: '最高 140 km/h', badge: '既有普速类别 · 开行基本不变', type: 'std', col: '#8d8477' },
+      { code: 'V', name: '普速慢车 · 大凉山 V6533 所属级别', speed: 120, label: '分类 ≤120 km/h', badge: '统一按分类最高时速口径 · 实际大凉山全程均速见下栏', type: 'slow', col: '#1e4637', hi: 'v' }
     ];
 
     const emuSvg = col => `<svg viewBox="0 0 88 18" width="88" height="18" aria-hidden="true">
@@ -97,18 +97,28 @@
     g.innerHTML = `<div class="sr-wrap">
       <div class="sr-news-bar">
         <div class="sr-ev">
-          <span>2026 年 12 月 28 日调图</span>
-          <b>京沪一站直达，最快 4 小时 08 分</b>
-          <em>新图沿用 G 字头，也用 T、K 标记动车组。凉山的 V 字头公益慢火车继续开行。</em>
-        </div>
-        <div class="sr-ev is-v">
-          <span>V6533 停站拆解（12 月图定）</span>
-          <b>558 分钟含 92 分钟停站（尼波仅停 2 分钟）</b>
-          <em>扣去 23 站停站时间，剩下 466 分钟跑 376 公里，折合时速约 48.4 公里。</em>
+          <span>上栏口径 · 2026 版车次分类最高时速</span>
+          <b>京沪首开 4 时 08 分一站直达，T / K 划归高速动车组</b>
+          <em>7 条轨道统一按“类别最高运行时速”并排呈现，避免拿高铁最高时速直接除慢车含停站均速。</em>
         </div>
         <button type="button" class="sr-toggle" aria-pressed="false">暂停动态</button>
       </div>
-      <div class="sr-tracks" aria-label="2026版列车车次 7 级速度刻度动态对比">${rowsHtml}</div>
+      <div class="sr-tracks" aria-label="2026版列车车次 7 级分类最高时速动态对比">${rowsHtml}</div>
+      <div class="sr-real-cmp" aria-label="下栏口径：大凉山新旧两类列车实际运行对照">
+        <div class="sr-real-hd">下栏口径 · 回到大凉山：两类列车的实际运行对照</div>
+        <div class="sr-real-grid">
+          <div class="sr-real-item">
+            <span class="sr-real-k">新成昆动车（越西 → 西昌西）</span>
+            <b>46 分钟<i>设计时速 160 km/h</i></b>
+            <p>该段仅停越西、喜德西、冕宁、西昌西 4 站，穿隧道沿河谷直达。</p>
+          </div>
+          <div class="sr-real-item is-v">
+            <span class="sr-real-k">V6533 公益慢车（普雄 → 攀枝花南）</span>
+            <b>40.4 km/h<i>376 公里 · 558 分钟</i></b>
+            <p>含 23 座中间站停靠 92 分钟（尼波仅停 2 分钟）；扣去停站，运行均速约 48.4 km/h。</p>
+          </div>
+        </div>
+      </div>
     </div>`;
 
     const wrap = g.querySelector('.sr-wrap'), btn = g.querySelector('.sr-toggle');

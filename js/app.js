@@ -310,14 +310,14 @@
   });
   const ANCHOR_SPEC = [
     ['#ch0', '普雄'],
-    ['#s-map', '尼波'],
+    ['#ch1', '尼波'],
     ['#f-road', '红峰'],
     ['#ch2', '喜德'],
     ['#i-produce', '冕宁'],
     ['#i-journal', '__JOURNAL__'],
     ['#ch3', '西昌南'],
     ['#ch4', '德昌'],
-    ['#i-netmap', '__POLICY__'],
+    ['#s-marey', '__POLICY__'],
     ['#i-nation81', '__POLICY__'],
     ['#ch5', '攀枝花南']
   ];

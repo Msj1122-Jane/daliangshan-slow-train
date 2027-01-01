@@ -546,12 +546,12 @@
         <div class="gp-stack-box">
           <div class="gp-stack-bar" role="img" aria-label="往返火车票10元占22.2%、请人拉货到站20元占44.4%、车站货费15元占33.3%">
             <i style="width:22.2%;background:#1e4637">车票 ¥10</i>
-            <i style="width:44.4%;background:#8a6434">拉货到站 ¥20</i>
+            <i style="width:44.4%;background:#7c5625">拉货到站 ¥20</i>
             <i style="width:33.4%;background:#a62c22">车站货费 ¥15</i>
           </div>
           <div class="gp-stack-leg">
             <span><b style="color:#1e4637">22.2%</b> 往返火车票 10 元</span>
-            <span><b style="color:#8a6434">44.4%</b> 请人拉货到站 20 元</span>
+            <span><b style="color:#7c5625">44.4%</b> 请人拉货到站 20 元</span>
             <span><b style="color:#a62c22">33.3%</b> 车站另收货费 15 元</span>
           </div>
         </div>

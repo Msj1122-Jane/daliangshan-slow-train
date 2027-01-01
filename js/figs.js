@@ -97,25 +97,25 @@
     g.innerHTML = `<div class="sr-wrap">
       <div class="sr-news-bar">
         <div class="sr-ev">
-          <span>上栏口径 · 2026 版车次分类最高时速</span>
+          <span>全国怎么排 · 2026 版各字头列车最高时速</span>
           <b>京沪首开 4 时 08 分一站直达，T / K 划归高速动车组</b>
-          <em>7 条轨道统一按“类别最高运行时速”并排呈现，避免拿高铁最高时速直接除慢车含停站均速。</em>
+          <em>7 条轨道都按“最高运行时速”并排比，不把高铁极速和慢车含停站均速混着算。</em>
         </div>
         <button type="button" class="sr-toggle" aria-pressed="false">暂停动态</button>
       </div>
       <div class="sr-tracks" aria-label="2026版列车车次 7 级分类最高时速动态对比">${rowsHtml}</div>
-      <div class="sr-real-cmp" aria-label="下栏口径：大凉山新旧两类列车实际运行对照">
-        <div class="sr-real-hd">下栏口径 · 回到大凉山：两类列车的实际运行对照</div>
+      <div class="sr-real-cmp" aria-label="大凉山新旧两类列车实际运行对照">
+        <div class="sr-real-hd">大凉山怎么跑 · 同一段山谷，新旧两趟车的真实耗时</div>
         <div class="sr-real-grid">
           <div class="sr-real-item">
             <span class="sr-real-k">新成昆动车（越西 → 西昌西）</span>
             <b>46 分钟<i>设计时速 160 km/h</i></b>
-            <p>该段仅停越西、喜德西、冕宁、西昌西 4 站，穿隧道沿河谷直达。</p>
+            <p>该段只停越西、喜德西、冕宁、西昌西 4 站，穿隧道沿河谷直达。</p>
           </div>
           <div class="sr-real-item is-v">
             <span class="sr-real-k">V6533 公益慢车（普雄 → 攀枝花南）</span>
             <b>40.4 km/h<i>376 公里 · 558 分钟</i></b>
-            <p>含 23 座中间站停靠 92 分钟（尼波仅停 2 分钟）；扣去停站，运行均速约 48.4 km/h。</p>
+            <p>含 23 座中间站停靠 92 分钟（尼波只停 2 分钟）；扣去停站，运行均速约 48.4 km/h。</p>
           </div>
         </div>
       </div>

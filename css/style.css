@@ -6280,3 +6280,41 @@ sup.ref:hover, sup.ref:focus-within { opacity: 1; }
     font-size: 20px;
   }
 }
+
+/* ⑧ 正文内指示性小标题（.sub-h）：杂志特稿节奏，克制清晰，零重框 */
+.ch > .sub-h {
+  max-width: calc(var(--col) + 48px);
+  margin: clamp(36px, 5.2vh, 52px) auto 16px;
+  padding: 0 24px 0 38px;
+  position: relative;
+  font: 700 clamp(19px, 1.8vw, 22.5px)/1.45 var(--serif);
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+.ch > .sub-h::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: .56em;
+  width: 6px;
+  height: 6px;
+  background: var(--red);
+  transform: rotate(45deg);
+}
+.ch > .open + .sub-h,
+.ch > .open-compact + .sub-h {
+  margin-top: 8px;
+}
+.ch > .sub-h + p {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .ch > .sub-h {
+    font-size: 18.5px;
+    padding: 0 22px 0 35px;
+    margin: 30px auto 14px;
+  }
+  .ch > .sub-h::before {
+    left: 22px;
+  }
+}

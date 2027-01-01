@@ -555,7 +555,7 @@
             <span><b style="color:#a62c22">33.3%</b> 车站另收货费 15 元</span>
           </div>
         </div>
-        <p class="gp-takeaway">低票价稳住了“人出门”的门槛，但对大宗进货的小商贩而言，接驳搬运和货费才是真正的隐性大头。</p>
+        <p class="gp-takeaway">火车票便宜，人出门不肉疼；可真要一次拉上千斤货，把货抬上车前的脚力和货费才是大头。</p>
       </div>
 
       <div class="gp-right">
